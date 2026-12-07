@@ -23,6 +23,10 @@ service cloud.firestore {
       return resource.data;
     }
 
+    function isOptionalBoundedInt(data, field, minVal, maxVal) {
+      return !(field in data) || (data[field] is int && data[field] >= minVal && data[field] <= maxVal);
+    }
+
     function isValidUserProgress(data, userId) {
       return data.userId is string &&
              data.userId == request.auth.uid &&
@@ -46,6 +50,12 @@ service cloud.firestore {
              data.lastActivityEpochDay is int &&
              data.lastActivityEpochDay >= 0 &&
              data.lastActivityEpochDay <= 100000 &&
+             isOptionalBoundedInt(data, 'chronologyScore', 0, 10000) &&
+             isOptionalBoundedInt(data, 'causalityScore', 0, 10000) &&
+             isOptionalBoundedInt(data, 'geographyScore', 0, 10000) &&
+             isOptionalBoundedInt(data, 'sourceAnalysisScore', 0, 10000) &&
+             isOptionalBoundedInt(data, 'synthesisScore', 0, 10000) &&
+             isOptionalBoundedInt(data, 'activeTier', 1, 5) &&
              data.createdAt is timestamp &&
              data.createdAt <= request.time &&
              data.updatedAt is timestamp &&
@@ -78,6 +88,12 @@ service cloud.firestore {
                          'currentStreakDays',
                          'longestStreakDays',
                          'lastActivityEpochDay',
+                         'chronologyScore',
+                         'causalityScore',
+                         'geographyScore',
+                         'sourceAnalysisScore',
+                         'synthesisScore',
+                         'activeTier',
                          'createdAt',
                          'updatedAt'
                        ]) &&
@@ -96,6 +112,12 @@ service cloud.firestore {
                          'currentStreakDays',
                          'longestStreakDays',
                          'lastActivityEpochDay',
+                         'chronologyScore',
+                         'causalityScore',
+                         'geographyScore',
+                         'sourceAnalysisScore',
+                         'synthesisScore',
+                         'activeTier',
                          'updatedAt'
                        ]);
 

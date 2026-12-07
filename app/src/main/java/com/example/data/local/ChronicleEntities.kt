@@ -34,3 +34,56 @@ data class BookmarkedSourceEntity(
     val attribution: String,
     val savedAtEpochMs: Long = System.currentTimeMillis()
 )
+
+@Entity(tableName = "codex_memory")
+data class CodexMemoryEntity(
+    @PrimaryKey val conceptId: String,
+    val lessonId: String,
+    val eraId: String,
+    val title: String,
+    val summary: String,
+    val stability: Double = 2.0,
+    val difficulty: Double = 5.0,
+    val elapsedDays: Int = 0,
+    val lastReviewEpochDay: Int = 0,
+    val nextReviewEpochDay: Int = 0,
+    val lapses: Int = 0,
+    val reps: Int = 0
+)
+
+@Entity(tableName = "causal_links")
+data class CausalLinkEntity(
+    @PrimaryKey val linkId: String,
+    val eraId: String,
+    val fromLessonId: String,
+    val fromTitle: String,
+    val toTitle: String,
+    val roleLabel: String,
+    val explanation: String,
+    val unlockedAtEpochMs: Long = 0L
+)
+
+@Entity(tableName = "source_annotations")
+data class SourceAnnotationEntity(
+    @PrimaryKey val annotationId: String,
+    val lessonId: String,
+    val lessonTitle: String,
+    val sourceTitle: String,
+    val excerpt: String,
+    val tagType: String,
+    val note: String,
+    val createdAtEpochMs: Long = 0L
+)
+
+@Entity(tableName = "mastery_telemetry")
+data class MasteryTelemetryEntity(
+    @PrimaryKey val id: Int = 1,
+    val chronologyScore: Int = 0,
+    val causalityScore: Int = 0,
+    val geographyScore: Int = 0,
+    val sourceAnalysisScore: Int = 0,
+    val synthesisScore: Int = 0,
+    val activeTier: Int = 1,
+    val thesesDefendedCount: Int = 0,
+    val updatedAtEpochMs: Long = 0L
+)

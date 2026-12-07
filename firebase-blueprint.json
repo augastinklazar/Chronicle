@@ -2,7 +2,7 @@
   "entities": {
     "UserProgress": {
       "title": "UserProgress",
-      "description": "Per-user world history learning progress synchronized optionally via Google Sign-In.",
+      "description": "Per-user world history learning progress and 5-axis mastery telemetry synchronized optionally via Google Sign-In.",
       "type": "object",
       "properties": {
         "userId": {
@@ -32,6 +32,30 @@
         "lastActivityEpochDay": {
           "type": "integer",
           "description": "UTC epoch day of the most recent completed lesson."
+        },
+        "chronologyScore": {
+          "type": "integer",
+          "description": "Mastery telemetry score for Chronology axis (0..10000)."
+        },
+        "causalityScore": {
+          "type": "integer",
+          "description": "Mastery telemetry score for Causality axis (0..10000)."
+        },
+        "geographyScore": {
+          "type": "integer",
+          "description": "Mastery telemetry score for Geography & Synchronicity axis (0..10000)."
+        },
+        "sourceAnalysisScore": {
+          "type": "integer",
+          "description": "Mastery telemetry score for Primary Source Forensics axis (0..10000)."
+        },
+        "synthesisScore": {
+          "type": "integer",
+          "description": "Mastery telemetry score for Historiographical Synthesis axis (0..10000)."
+        },
+        "activeTier": {
+          "type": "integer",
+          "description": "Current Zero-to-Historian Mastery Tier level (1..5)."
         },
         "createdAt": {
           "type": "string",

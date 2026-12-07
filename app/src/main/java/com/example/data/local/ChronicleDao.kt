@@ -46,4 +46,44 @@ interface ChronicleDao {
 
     @Query("DELETE FROM bookmarked_sources WHERE sourceCardId = :sourceCardId")
     suspend fun deleteBookmark(sourceCardId: String)
+
+    // --- Chronicle 10x: FSRS Personal Codex ---
+    @Query("SELECT * FROM codex_memory ORDER BY nextReviewEpochDay ASC, stability ASC")
+    fun observeCodexMemories(): Flow<List<CodexMemoryEntity>>
+
+    @Query("SELECT * FROM codex_memory WHERE conceptId = :conceptId LIMIT 1")
+    suspend fun getCodexMemoryById(conceptId: String): CodexMemoryEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCodexMemory(memory: CodexMemoryEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAllCodexMemories(memories: List<CodexMemoryEntity>)
+
+    // --- Chronicle 10x: Causal Links ---
+    @Query("SELECT * FROM causal_links ORDER BY unlockedAtEpochMs DESC")
+    fun observeCausalLinks(): Flow<List<CausalLinkEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCausalLinks(links: List<CausalLinkEntity>)
+
+    // --- Chronicle 10x: Primary Source Forensic Notebook ---
+    @Query("SELECT * FROM source_annotations ORDER BY createdAtEpochMs DESC")
+    fun observeSourceAnnotations(): Flow<List<SourceAnnotationEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSourceAnnotation(annotation: SourceAnnotationEntity)
+
+    @Query("DELETE FROM source_annotations WHERE annotationId = :annotationId")
+    suspend fun deleteSourceAnnotation(annotationId: String)
+
+    // --- Chronicle 10x: 5-Axis Mastery Telemetry ---
+    @Query("SELECT * FROM mastery_telemetry WHERE id = 1")
+    fun observeMasteryTelemetry(): Flow<MasteryTelemetryEntity?>
+
+    @Query("SELECT * FROM mastery_telemetry WHERE id = 1")
+    suspend fun getMasteryTelemetryOnce(): MasteryTelemetryEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertMasteryTelemetry(telemetry: MasteryTelemetryEntity)
 }

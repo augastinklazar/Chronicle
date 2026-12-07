@@ -26,6 +26,12 @@ function validCreatePayload(uid, overrides = {}) {
     currentStreakDays: 1,
     longestStreakDays: 1,
     lastActivityEpochDay: 20400,
+    chronologyScore: 25,
+    causalityScore: 20,
+    geographyScore: 15,
+    sourceAnalysisScore: 30,
+    synthesisScore: 10,
+    activeTier: 2,
     createdAt: past,
     updatedAt: past,
     ...overrides,
@@ -65,7 +71,7 @@ test("Unauthenticated users cannot read or write /users/{userId}", async () => {
   await assertFails(unauthDb.collection("users").get());
 });
 
-test("Owner can create, read, partially update, and delete own progress document", async () => {
+test("Owner can create, read, partially update (including 5-axis telemetry), and delete own progress document", async () => {
   const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
   const docRef = aliceDb.collection("users").doc(ALICE_UID);
 
@@ -81,6 +87,12 @@ test("Owner can create, read, partially update, and delete own progress document
       currentStreakDays: 2,
       longestStreakDays: 2,
       lastActivityEpochDay: 20401,
+      chronologyScore: 45,
+      causalityScore: 40,
+      geographyScore: 35,
+      sourceAnalysisScore: 55,
+      synthesisScore: 30,
+      activeTier: 3,
       updatedAt: new Date(Date.now() - 1000),
     })
   );
@@ -88,7 +100,7 @@ test("Owner can create, read, partially update, and delete own progress document
   await assertSucceeds(docRef.delete());
 });
 
-test("Rejects list queries, cross-user reads/writes, ghost fields, future timestamps, and immutable mutations", async () => {
+test("Rejects list queries, cross-user reads/writes, ghost fields, future timestamps, immutable mutations, and out-of-range telemetry", async () => {
   await testEnv.withSecurityRulesDisabled(async (ctx) => {
     await ctx
       .firestore()
@@ -138,6 +150,22 @@ test("Rejects list queries, cross-user reads/writes, ghost fields, future timest
           updatedAt: new Date(Date.now() + 60000),
         })
       )
+  );
+
+  // Out-of-range activeTier rejected
+  await assertFails(
+    aliceDb
+      .collection("users")
+      .doc(ALICE_UID)
+      .set(validCreatePayload(ALICE_UID, { activeTier: 9 }))
+  );
+
+  // Negative telemetry score rejected
+  await assertFails(
+    aliceDb
+      .collection("users")
+      .doc(ALICE_UID)
+      .set(validCreatePayload(ALICE_UID, { synthesisScore: -10 }))
   );
 
   // Immutable createdAt mutation rejected

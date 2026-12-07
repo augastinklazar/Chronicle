@@ -1,0 +1,923 @@
+{
+  "packId": "chronicle-core-world-history",
+  "packVersion": "2.0.0",
+  "license": "CC-BY-SA-4.0 / Open Education",
+  "globalTimeSlices": [
+    {
+      "id": "slice_2500bce",
+      "yearNumeric": -2500,
+      "yearLabel": "c. 2500 BCE",
+      "sliceTitle": "Bronze Age River Capitals",
+      "populationCenters": "Uruk & Ur (~60k), Memphis & Giza (~50k), Mohenjo-daro (~40k)",
+      "dominantTechnologies": "Kiln-fired brick drainage, reed cuneiform, copper-bronze metallurgy, Nile sail barges",
+      "activeTradeCorridors": "Persian Gulf maritime link between Sumer and Meluhha (Indus); Red Sea cedar & turquoise routes",
+      "trackEvents": {
+        "med_europe": "Megalithic stone circles rise in Britain while Minoan craft towns take root on Crete.",
+        "asia_mena": "Sumerian city-states keep cuneiform ledgers as Harappan planners construct Mohenjo-daro's grid streets.",
+        "africa_americas": "Old Kingdom crews build the Great Pyramid of Giza while Caral-Supe flourishes in coastal Peru."
+      }
+    },
+    {
+      "id": "slice_250bce",
+      "yearNumeric": -250,
+      "yearLabel": "c. 250 BCE",
+      "sliceTitle": "Empires of Stone & Edict",
+      "populationCenters": "Pataliputra (~350k), Alexandria (~300k), Xianyang/Chang'an (~250k), Rome (~150k)",
+      "dominantTechnologies": "Astronomical geometry, carved stone pillars, cast iron plows, Mediterranean triremes",
+      "activeTradeCorridors": "Indian Ocean monsoon shipping, Hellenistic Mediterranean grain lanes, early Eurasian steppe corridors",
+      "trackEvents": {
+        "med_europe": "Eratosthenes calculates Earth's circumference in Alexandria as Rome expands across Italy.",
+        "asia_mena": "Emperor Ashoka erects multilingual Dhamma pillars across Maurya India; Qin & early Han unify China.",
+        "africa_americas": "Meroë thrives as an ironworking Nubian kingdom; Maya lowlands build monumental stucco temples."
+      }
+    },
+    {
+      "id": "slice_1050ce",
+      "yearNumeric": 1050,
+      "yearLabel": "c. 1050 CE",
+      "sliceTitle": "Age of Paper, Print & Optics",
+      "populationCenters": "Kaifeng (~1,000k), Baghdad (~900k), Córdoba (~450k), Cairo (~250k)",
+      "dominantTechnologies": "Movable-type printing, magnetic compasses, paper currency, camera obscura optics, wind/water mills",
+      "activeTradeCorridors": "Trans-Saharan gold-salt trails, Silk Road paper & textile caravans, South China Sea spice junks",
+      "trackEvents": {
+        "med_europe": "Byzantine Constantinople anchors eastern trade as Italian maritime republics and early universities stir.",
+        "asia_mena": "Song China prints Jiaozi paper money & books while Ibn al-Haytham and Ibn Sina advance science in Egypt & Persia.",
+        "africa_americas": "Ghana & nascent Mali link West African gold to North Africa; Cahokia thrives along the Mississippi."
+      }
+    },
+    {
+      "id": "slice_1492ce",
+      "yearNumeric": 1492,
+      "yearLabel": "1492 – 1520 CE",
+      "sliceTitle": "Oceans & Hemispheres Reconnect",
+      "populationCenters": "Beijing (~670k), Vijayanagara (~500k), Tenochtitlan (~250k), Paris (~225k), Cusco (~150k)",
+      "dominantTechnologies": "Mechanical alloy printing presses, caravel rigging, Andean suspension bridges & quipus, bronze cannon",
+      "activeTradeCorridors": "First transoceanic Atlantic circuit, Indian Ocean spice ports, Qhapaq Ñan Andean highway, Timbuktu book routes",
+      "trackEvents": {
+        "med_europe": "Over 250 European towns run printing presses; Iberian vessels cross the Atlantic and round Africa.",
+        "asia_mena": "Ming porcelain drives global demand; Ottoman Istanbul and Mughal precursors reshape West & South Asia.",
+        "africa_americas": "Inca Tawantinsuyu spans the Andes and Timbuktu's Sankore libraries peak as Columbian Exchange begins."
+      }
+    },
+    {
+      "id": "slice_1884ce",
+      "yearNumeric": 1884,
+      "yearLabel": "1884 – 1893 CE",
+      "sliceTitle": "Steam, Telegraphs & Suffrage",
+      "populationCenters": "London (~4.7M), New York (~2.5M), Paris (~2.3M), Tokyo (~1.3M), Calcutta (~900k)",
+      "dominantTechnologies": "Transoceanic telegraph cables, steel railways, germ-theory sanitation, standardized 24 time zones",
+      "activeTradeCorridors": "Suez Canal steamships, transcontinental rail grids, global grain & textile commodity exchanges",
+      "trackEvents": {
+        "med_europe": "Industrial cities synchronize clocks via the Meridian Conference amid labor and suffrage campaigns.",
+        "asia_mena": "Meiji Japan builds railways and public schools rapidly while anti-colonial print movements grow in India.",
+        "africa_americas": "Brazil abolishes slavery (1888) and New Zealand enacts women's suffrage (1893) amid colonial scramble in Africa."
+      }
+    },
+    {
+      "id": "slice_1968ce",
+      "yearNumeric": 1968,
+      "yearLabel": "1955 – 1993 CE",
+      "sliceTitle": "New Nations & Orbital Commons",
+      "populationCenters": "Tokyo (~20M), New York (~16M), Mexico City (~9M), Cairo (~6M), Mumbai (~6M)",
+      "dominantTechnologies": "Orbital satellites, ring-vaccination public health, silicon microchips, open HTTP/HTML Web protocols",
+      "activeTradeCorridors": "Containerized global shipping, jet aviation, undersea fiber optics, planetary scientific collaborations",
+      "trackEvents": {
+        "med_europe": "European integration deepens and CERN releases World Wide Web protocols royalty-free in 1993.",
+        "asia_mena": "Bandung Conference (1955) rallies Asian-African solidarity; smallpox eradicated globally by 1980.",
+        "africa_americas": "Seventeen African nations gain sovereignty in 1960; Apollo 8 captures 'Earthrise' above the Moon (1968)."
+      }
+    }
+  ],
+  "eraThesisDefenses": [
+    {
+      "eraId": "era_1",
+      "debatePrompt": "Was the rise of early Bronze Age states driven primarily by river-irrigation engineering or by religious & commercial centralization?",
+      "schoolsContext": "Historians contrast Karl Wittfogel's 'hydraulic state' model with modern archaeological evidence showing temples, craft specialization, and long-distance trade preceded massive state canals.",
+      "claims": [
+        {
+          "id": "e1_c1",
+          "slot": "CLAIM",
+          "label": "Multi-factor convergence: river surplus created density, while temples & trade ledgers institutionalized state authority.",
+          "rigorPoints": 40,
+          "feedback": "Strong historiographical synthesis! Modern archaeology favors multi-causal convergence over single-factor determinism."
+        },
+        {
+          "id": "e1_c2",
+          "slot": "CLAIM",
+          "label": "Irrigation alone forced absolute monarchs into power everywhere simultaneously.",
+          "rigorPoints": 20,
+          "feedback": "Too deterministic—Indus cities achieved remarkable civic water engineering without evidence of monumental royal palaces."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "e1_e1",
+          "slot": "EVIDENCE",
+          "label": "Uruk's Kushim barley tablets (3100 BCE) & Indus chert weights show institutional accounting drove urban coordination.",
+          "rigorPoints": 35,
+          "feedback": "Excellent primary archaeological corroboration spanning two independent river valleys."
+        },
+        {
+          "id": "e1_e2",
+          "slot": "EVIDENCE",
+          "label": "Later Greek legends claimed all early kings ruled through mystical miracles.",
+          "rigorPoints": 15,
+          "feedback": "Secondary myth written millennia later cannot outweigh contemporary clay tablets and excavated settlements."
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "e1_r1",
+          "slot": "REBUTTAL",
+          "label": "While critics cite Egypt's centralized Giza crews, Mohenjo-daro's Great Bath & Merer's rotating phyles prove states relied on organized civic labor rather than sheer despotism.",
+          "rigorPoints": 25,
+          "feedback": "Incisive rebuttal! You addressed the strongest counter-example directly using excavated primary evidence."
+        },
+        {
+          "id": "e1_r2",
+          "slot": "REBUTTAL",
+          "label": "Opposing historians simply have not read enough dictionaries.",
+          "rigorPoints": 5,
+          "feedback": "An ad hominem dismissal weakens historical rigor—always engage competing evidence directly."
+        }
+      ]
+    },
+    {
+      "eraId": "era_2",
+      "debatePrompt": "Did the Western Roman Empire fall primarily from internal institutional strain or external migration pressures?",
+      "schoolsContext": "Compare Peter Heather's emphasis on 4th–5th century frontier shocks with Peter Brown and Mary Beard's analysis of fiscal strain, civil wars, and Byzantine transformation.",
+      "claims": [
+        {
+          "id": "e2_c1",
+          "slot": "CLAIM",
+          "label": "Internal fiscal fragility and civil wars fatally weakened Western tax bases, turning frontier migrations into systemic collapse while the wealthier East endured.",
+          "rigorPoints": 40,
+          "feedback": "Nuanced structural claim! Accounting for why the Eastern Empire survived another 1,000 years sharpens the thesis."
+        },
+        {
+          "id": "e2_c2",
+          "slot": "CLAIM",
+          "label": "Rome vanished overnight in 476 CE because citizens forgot how to build aqueducts.",
+          "rigorPoints": 15,
+          "feedback": "Oversimplified—Roman law and administration continued robustly in Constantinople and regional successor kingdoms."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "e2_e1",
+          "slot": "EVIDENCE",
+          "label": "Loss of North African tax revenues in 439 CE starved the Western army, whereas Constantinople's intact Eastern tax base funded Justinian's legal codification.",
+          "rigorPoints": 35,
+          "feedback": "Concrete fiscal and comparative evidence directly backing your structural argument."
+        },
+        {
+          "id": "e2_e2",
+          "slot": "EVIDENCE",
+          "label": "Frontinus praised Roman aqueducts in 97 CE.",
+          "rigorPoints": 15,
+          "feedback": "Frontinus wrote nearly four centuries earlier during Rome's peak—watch chronological alignment."
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "e2_r1",
+          "slot": "REBUTTAL",
+          "label": "Even if Gothic and Vandal coalitions acted as immediate triggers, Rome had absorbed frontier peoples for centuries—only 5th-century fiscal exhaustion prevented integration.",
+          "rigorPoints": 25,
+          "feedback": "Masterful distinction between immediate triggers and long-term structural preconditions."
+        },
+        {
+          "id": "e2_r2",
+          "slot": "REBUTTAL",
+          "label": "External groups had zero effect whatsoever on Roman provinces.",
+          "rigorPoints": 10,
+          "feedback": "Overstates the case—ignoring frontier military shocks misses half the causal equation."
+        }
+      ]
+    },
+    {
+      "eraId": "era_3",
+      "debatePrompt": "Was medieval Afro-Eurasian scientific flourishing driven primarily by state patronage or by cross-cultural trade & paper networks?",
+      "schoolsContext": "Examines how Baghdad's House of Wisdom, Song printing shops, and Timbuktu's Sankore colleges depended on both political stability and bottom-up merchant & paper networks.",
+      "claims": [
+        {
+          "id": "e3_c1",
+          "slot": "CLAIM",
+          "label": "Affordable paper and trans-regional merchant networks supplied the substrate, while multilingual courts and colleges amplified translation into original science.",
+          "rigorPoints": 40,
+          "feedback": "Cohesive systems-level thesis linking material technology (paper) with institutional patronage."
+        },
+        {
+          "id": "e3_c2",
+          "slot": "CLAIM",
+          "label": "Medieval science occurred in isolated regional bubbles with no knowledge exchange.",
+          "rigorPoints": 10,
+          "feedback": "Directly contradicted by Hindu-Arabic numerals, papermaking's journey from China to Baghdad, and Timbuktu's trans-Saharan book markets."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "e3_e1",
+          "slot": "EVIDENCE",
+          "label": "Samarkand & Baghdad paper mills enabled Al-Khwarizmi's Indian-numeral algebra, just as Leo Africanus documented Timbuktu's booming book trade.",
+          "rigorPoints": 35,
+          "feedback": "Cross-continental corroboration linking Baghdad, South Asia, and West Africa."
+        },
+        {
+          "id": "e3_e2",
+          "slot": "EVIDENCE",
+          "label": "Only kings were allowed to read star charts.",
+          "rigorPoints": 10,
+          "feedback": "Inaccurate—Song urban printing and Timbuktu family libraries democratized books far beyond palaces."
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "e3_r1",
+          "slot": "REBUTTAL",
+          "label": "While critics credit caliphs or emperors alone, Timbuktu's privately funded scholar families and Song commercial printers prove vibrant scholarship outlived individual rulers.",
+          "rigorPoints": 25,
+          "feedback": "Sharp comparative rebuttal separating institutional resilience from individual monarchs."
+        },
+        {
+          "id": "e3_r2",
+          "slot": "REBUTTAL",
+          "label": "Trade never matters for intellectual history.",
+          "rigorPoints": 5,
+          "feedback": "Dismisses overwhelming primary evidence of book merchants and migrating scholars."
+        }
+      ]
+    },
+    {
+      "eraId": "era_4",
+      "debatePrompt": "Which reshaped the early modern world more fundamentally: the Printing Revolution or the Columbian Ecological Exchange?",
+      "schoolsContext": "Pits information-network history (Elizabeth Eisenstein) against environmental & economic global history (Alfred Crosby, Charles Mann).",
+      "claims": [
+        {
+          "id": "e4_c1",
+          "slot": "CLAIM",
+          "label": "The Columbian Exchange altered global biology, demographics, and silver finance immediately, while printing permanently transformed how humanity verified science and contested political rights.",
+          "rigorPoints": 40,
+          "feedback": "Balanced comparative judgment distinguishing ecological/demographic scale from epistemic/political transformation."
+        },
+        {
+          "id": "e4_c2",
+          "slot": "CLAIM",
+          "label": "Neither event changed daily life outside royal courts until 1900.",
+          "rigorPoints": 10,
+          "feedback": "Potatoes, cassava, virgin-soil epidemics, and 20 million printed books transformed ordinary lives immediately."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "e4_e1",
+          "slot": "EVIDENCE",
+          "label": "Andean potatoes and maize boosted Eurasian & African populations even as Old World epidemics devastated the Americas, while printed pamphlets propelled Haitian and French rights debates.",
+          "rigorPoints": 35,
+          "feedback": "Rich multi-regional evidence weaving environmental and intellectual history together."
+        },
+        {
+          "id": "e4_e2",
+          "slot": "EVIDENCE",
+          "label": "Gutenberg invented the magnetic compass in 1492.",
+          "rigorPoints": 5,
+          "feedback": "Chronologically and factually incorrect—magnetic compasses were documented by Shen Kuo in Song China in 1088 CE."
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "e4_r1",
+          "slot": "REBUTTAL",
+          "label": "Though environmental historians rightly highlight biology's unmatched demographic shock, without print networks neither navigational charts nor universal abolitionist arguments could have spread globally.",
+          "rigorPoints": 25,
+          "feedback": "Compelling synthesis showing how information and ecology reinforced one another."
+        },
+        {
+          "id": "e4_r2",
+          "slot": "REBUTTAL",
+          "label": "Crops do not count as history because they are agriculture.",
+          "rigorPoints": 5,
+          "feedback": "Environmental history is a core pillar of modern historiography."
+        }
+      ]
+    },
+    {
+      "eraId": "era_5",
+      "debatePrompt": "Were 20th-century breakthroughs in human rights and decolonization achieved mainly through top-down international charters or grassroots civic organizing?",
+      "schoolsContext": "Examines the dynamic between local petitions, satyagraha, and abolitionist movements versus multilateral institutions like the UN and WHO.",
+      "claims": [
+        {
+          "id": "e5_c1",
+          "slot": "CLAIM",
+          "label": "Grassroots organizers created the moral and political leverage that forced international charters into existence, while multilateral bodies scaled coordination globally.",
+          "rigorPoints": 40,
+          "feedback": "Rigorous, agency-aware thesis balancing bottom-up social movements with institutional architecture."
+        },
+        {
+          "id": "e5_c2",
+          "slot": "CLAIM",
+          "label": "Empires voluntarily dissolved solely because of polite diplomatic memos.",
+          "rigorPoints": 10,
+          "feedback": "Ignores decades of mass civic mobilization across Asia, Africa, and suffrage movements."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "e5_e1",
+          "slot": "EVIDENCE",
+          "label": "New Zealand's 32,000-signature petition (1893), Bandung's 29-nation solidarity (1955), and Hansa Mehta's inclusive revision of UDHR Article 1 show citizen-driven reform reshaping global norms.",
+          "rigorPoints": 35,
+          "feedback": "Specific, verifiable primary milestones connecting local organizing to global law."
+        },
+        {
+          "id": "e5_e2",
+          "slot": "EVIDENCE",
+          "label": "Smallpox vanished automatically when railroads were built.",
+          "rigorPoints": 5,
+          "feedback": "False—smallpox required coordinated global WHO ring vaccination across dozens of nations."
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "e5_r1",
+          "slot": "REBUTTAL",
+          "label": "While critics note that charters alone lack enforcement, Frederick Douglass's axiom holds: persistent grassroots demands turned paper promises into universal suffrage and independent nations.",
+          "rigorPoints": 25,
+          "feedback": "Powerful evidence-backed rebuttal integrating primary rhetoric with post-1945 outcomes."
+        },
+        {
+          "id": "e5_r2",
+          "slot": "REBUTTAL",
+          "label": "International organizations never accomplished anything useful.",
+          "rigorPoints": 10,
+          "feedback": "Overlooks landmark successes like global smallpox eradication (1980) and the Montreal Protocol."
+        }
+      ]
+    }
+  ],
+  "lessonEnrichments": [
+    {
+      "lessonId": "era1_sumer",
+      "masteryTier": 1,
+      "themeTags": ["Science & Print", "Law & Empire"],
+      "yearStart": -3400,
+      "yearEnd": -1750,
+      "codexConceptTitle": "Cuneiform & Base-60 Ledgers",
+      "codexConceptSummary": "Sumerian temple accounting on wet clay evolved into the world's first script, public legal codes, and the 60-minute hour.",
+      "modernBridge": {
+        "headline": "Why Your Watch Has 60 Minutes & Contracts Need Signatures",
+        "modernConnection": "Every time you sign a digital receipt, check a 60-minute clock, or read terms of service, you inhabit Mesopotamian inventions. Sumerian scribes solved human trust at scale by turning spoken promises into permanent audited records.",
+        "everydayExample": "Digital invoices, 360-degree GPS compass bearings, and public statutory law all descend directly from Uruk and Babylon."
+      },
+      "audioBriefingScript": "Welcome to Chronicle's 60-second briefing on Sumer and Cuneiform. Around 3500 BCE between the Tigris and Euphrates rivers, growing cities like Uruk faced a practical crisis: how do you track tens of thousands of barley jars and irrigation canals without forgetting? Temple accountants began pressing reed wedges into wet clay. One surviving tablet is signed by an accountant named Kushim—making the oldest recorded personal name in human history not a conqueror, but an auditor. Over centuries those wedges recorded Hammurabi's public laws and base-60 math, giving us the 60-minute hour you use today.",
+      "causalDomino": {
+        "id": "cd_sumer",
+        "catalystTitle": "Alluvial Floodplain Irrigation at Uruk (c. 3500 BCE)",
+        "catalystDate": "c. 3500 BCE",
+        "orderedChain": [
+          {
+            "id": "s_pre",
+            "title": "Barley surplus & dense urban workshops exceed human memory",
+            "role": "PRECONDITION",
+            "explanation": "Dense city populations storing communal grain created the structural need for durable accounting."
+          },
+          {
+            "id": "s_trig",
+            "title": "Temple scribes press reed wedge-marks (cuneiform) into clay tablets",
+            "role": "TRIGGER",
+            "explanation": "Fast wedge impressions unlocked repeatable phonetic writing beyond simple pictures."
+          },
+          {
+            "id": "s_rip",
+            "title": "Public law codes, base-60 astronomy & epic literature endure millennia",
+            "role": "RIPPLE",
+            "explanation": "Once writing existed for rations, societies rapidly expanded it to law, science, and poetry."
+          }
+        ],
+        "socraticSynthesis": "Notice the structural logic: writing wasn't invented in a vacuum—urban grain surpluses made administrative memory indispensable."
+      },
+      "forensicLab": {
+        "id": "fl_sumer",
+        "documentTitle": "Prologue to the Code of Hammurabi",
+        "documentOrigin": "Babylon · c. 1754 BCE (Basalt Stele)",
+        "fullExcerpt": "When Marduk sent me to rule over men, I, Hammurabi the shepherd, inscribed 282 rulings in public stone so the strong might not injure the weak, and so merchants pay exact silver weights for grain contracts.",
+        "phrases": [
+          {
+            "id": "fp_s1",
+            "phrase": "I, Hammurabi the shepherd, so the strong might not injure the weak",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Royal propaganda framing the king as a benevolent protector—even though the code itself prescribed harsher penalties for commoners than nobles."
+          },
+          {
+            "id": "fp_s2",
+            "phrase": "inscribed 282 rulings in public stone",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Displaying laws publicly signaled legitimacy to literate scribes, judges, and conquered Babylonian cities."
+          },
+          {
+            "id": "fp_s3",
+            "phrase": "merchants pay exact silver weights for grain contracts",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Standardizing commercial dispute resolution stabilized tax revenues and trade across Babylon's empire."
+          }
+        ],
+        "historianTakeaway": "Forensic reading reveals that law codes simultaneously served practical commerce and royal image-making."
+      }
+    },
+    {
+      "lessonId": "era1_nile",
+      "masteryTier": 1,
+      "themeTags": ["Law & Empire", "Trade & Networks"],
+      "yearStart": -3100,
+      "yearEnd": -1200,
+      "codexConceptTitle": "Nile Logistics & Treaty of Kadesh",
+      "codexConceptSummary": "Predictable summer Nile floods enabled rotating state construction crews, Red Sea trade, and history's earliest surviving peace treaty.",
+      "modernBridge": {
+        "headline": "Why Diplomatic Treaties Hang at the United Nations",
+        "modernConnection": "When Ramesses II and the Hittites carved the Treaty of Kadesh in 1259 BCE, they pioneered bilateral non-aggression and mutual aid clauses. Today a bronze replica of that very pact greets diplomats at UN headquarters.",
+        "everydayExample": "Modern international treaties and seasonal infrastructure schedules echo Egypt's state logistics."
+      },
+      "audioBriefingScript": "Welcome to your briefing on Ancient Egypt. Unlike Mesopotamia's unpredictable floods, the Nile rose each summer with clockwork regularity. For decades myths claimed enslaved captives built the Great Pyramid, until archaeologists uncovered Inspector Merer's papyrus logbook at Wadi al-Jarf. Merer recorded organized Egyptian crews hauling Tura limestone up engineered canals, fed by state bakeries and cared for by doctors. Centuries later, Pharaoh Hatshepsut sent trade fleets to Punt, and Ramesses II signed the Treaty of Kadesh—history's oldest surviving international peace accord.",
+      "dilemma": {
+        "id": "dil_nile",
+        "roleTitle": "Royal Overseer of Works (Old Kingdom)",
+        "setting": "Giza Plateau · Flood Season, c. 2560 BCE",
+        "scenario": "The Nile inundation has submerged farmland for three months. You must move 200 limestone blocks from Tura quarries before waters recede while keeping rotating regional crews healthy and loyal.",
+        "constraints": ["River water level drops in 60 days", "Grain rations must feed 15,000 artisans", "Harsh coercion risks desertion"],
+        "options": [
+          {
+            "id": "dn_1",
+            "label": "Construct feeder canals to Giza & expand state bakeries + medical camps",
+            "tradeOffSummary": "High upfront grain cost, maximum barge speed & crew retention",
+            "consequence": "Boats float limestone right to the plateau base, and well-fed rotating teams complete seasonal quotas reliably.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "dn_2",
+            "label": "Drag blocks overland through desert sand while cutting food rations",
+            "tradeOffSummary": "Saves grain short-term, causes severe injury & transport bottlenecks",
+            "consequence": "Hauling slows to a crawl before floodwaters subside, triggering unrest across nomes.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Excavations at Heit el-Ghurab and Merer's papyrus diary prove Old Kingdom planners chose hydraulic canals, abundant cattle/bread rations, and medical treatment for workers."
+      }
+    },
+    {
+      "lessonId": "era1_indus",
+      "masteryTier": 2,
+      "themeTags": ["Trade & Networks", "Science & Print"],
+      "yearStart": -2600,
+      "yearEnd": -1900,
+      "codexConceptTitle": "Harappan Urbanism & Meluhha Trade",
+      "codexConceptSummary": "Indus Valley cities prioritized covered municipal drainage, uniform weights, and Arabian Sea trade without monumental royal palaces.",
+      "modernBridge": {
+        "headline": "How 4,500-Year-Old Sewers Still Inspire Urban Planners",
+        "modernConnection": "Modern public health begins with clean drinking water separated from wastewater. Mohenjo-daro engineered covered household drains and standardized building codes thousands of years before industrial cities rediscovered municipal sanitation.",
+        "everydayExample": "Standardized international weights (ISO/metric) mirror the polished Harappan chert cubes shared across a million square kilometers."
+      },
+      "audioBriefingScript": "Imagine a civilization larger than Egypt and Sumer combined—yet with no giant royal tombs or battle monuments. Around 2500 BCE across modern Pakistan and northwestern India, cities like Mohenjo-daro and Dholavira featured kiln-fired bricks in an exact 1-to-2-to-4 ratio, indoor baths connected to covered brick sewers, and identical stone weight cubes for merchants sailing to Mesopotamia. When monsoon rains weakened around 1900 BCE, residents didn't vanish—they adapted by migrating east toward the fertile Ganges plain."
+    },
+    {
+      "lessonId": "era1_shang",
+      "masteryTier": 2,
+      "themeTags": ["Law & Empire", "Science & Print"],
+      "yearStart": -1600,
+      "yearEnd": -771,
+      "codexConceptTitle": "Oracle Bones & Mandate of Heaven",
+      "codexConceptSummary": "Shang divination bones preserved early Chinese characters, while Zhou thinkers introduced conditional moral legitimacy (Tianming).",
+      "modernBridge": {
+        "headline": "Why One Written Script Connects Over a Billion Speakers",
+        "modernConnection": "Because Chinese characters encode meaning rather than solely local sound, the logographic lineage born on Shang oracle bones still lets speakers of distinct regional dialects share books, news, and laws across East Asia.",
+        "everydayExample": "The Zhou concept that governments lose legitimacy when they fail their people echoes modern ideas of political accountability."
+      },
+      "audioBriefingScript": "Along China's Yellow River around 1250 BCE, Shang diviners heated ox shoulder blades until hairline cracks appeared, then carved royal questions and verified outcomes directly into the bone. Over 150,000 fragments survive—preserving the direct ancestor of modern Chinese script alongside tombs like that of Lady Fu Hao, a royal consort who commanded 13,000 troops. When the Zhou dynasty succeeded the Shang in 1046 BCE, they proclaimed the Mandate of Heaven: rulers keep authority only while governing justly."
+    },
+    {
+      "lessonId": "era2_athens",
+      "masteryTier": 2,
+      "themeTags": ["Law & Empire", "Rights & Revolutions"],
+      "yearStart": -508,
+      "yearEnd": -240,
+      "codexConceptTitle": "Sortition Democracy & Critical History",
+      "codexConceptSummary": "Athens piloted direct civic debate and random jury lotteries while Herodotus and Thucydides invented evidence-based historiography.",
+      "modernBridge": {
+        "headline": "Why Modern Juries Are Drawn by Random Lottery",
+        "modernConnection": "Whenever you receive a jury summons selected randomly from civic rolls, you are participating in Athenian sortition—designed in 508 BCE so ordinary citizens, not wealthy cliques, decide public justice.",
+        "everydayExample": "Fact-checked journalism and peer-reviewed history trace their method directly to Thucydides' insistence on eyewitness verification."
+      },
+      "audioBriefingScript": "In 508 BCE, Athenian reformer Cleisthenes shifted lawmaking to a hillside assembly where free male citizens debated and voted directly, using a bronze lottery machine called a kleroterion to pick jurors and officials at random. At the same time, historians note its stark exclusion of women and enslaved people. Amid this ferment, Herodotus and Thucydides invented critical history—seeking human causes and eyewitness evidence rather than mythic fate.",
+      "forensicLab": {
+        "id": "fl_athens",
+        "documentTitle": "Thucydides on Historical Method",
+        "documentOrigin": "Athens · c. 411 BCE (History of the Peloponnesian War)",
+        "fullExcerpt": "I have not trusted the first chance informant nor my own impressions, but tested every report with severe accuracy; I write not to win applause of the moment, but as a possession for all time.",
+        "phrases": [
+          {
+            "id": "fp_a1",
+            "phrase": "tested every report with severe accuracy",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Thucydides explicitly sets a methodological standard of cross-checking conflicting eyewitness testimonies."
+          },
+          {
+            "id": "fp_a2",
+            "phrase": "not to win applause of the moment, but as a possession for all time",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Signals he is addressing future statesmen and critical readers rather than entertainment crowds."
+          }
+        ],
+        "historianTakeaway": "Even historians who claim pure objectivity reveal their audience and polemical rivalry—here Thucydides subtly critiques Herodotus's storytelling."
+      }
+    },
+    {
+      "lessonId": "era2_maurya",
+      "masteryTier": 2,
+      "themeTags": ["Law & Empire", "Rights & Revolutions"],
+      "yearStart": -322,
+      "yearEnd": -185,
+      "codexConceptTitle": "Ashoka's Edicts of Pluralism",
+      "codexConceptSummary": "After Kalinga's carnage, Emperor Ashoka carved multilingual stone pillars promoting nonviolence, public healthcare, and interfaith respect.",
+      "modernBridge": {
+        "headline": "From Ancient Sandstone Pillars to Modern National Emblems",
+        "modernConnection": "The 24-spoked Dharma Wheel on India's national flag and the Lion Capital on its currency come straight from Ashoka's pillars—preserving an ancient vision of a diverse, multilingual society bound by civic respect.",
+        "everydayExample": "Ashoka's roadside clinics and wildlife protections anticipate modern public health and conservation ministries."
+      },
+      "audioBriefingScript": "Rarely in history has a victorious conqueror carved a public apology for war into stone. After seizing coastal Kalinga in 261 BCE at immense human cost, Maurya Emperor Ashoka embraced Dhamma—civic compassion and ethical restraint. Across his vast South Asian empire, he erected polished pillars in Prakrit, Greek, and Aramaic declaring that honoring other faiths honors one's own, while funding shade groves, wells, and medical clinics along trade highways."
+    },
+    {
+      "lessonId": "era2_han",
+      "masteryTier": 3,
+      "themeTags": ["Trade & Networks", "Science & Print"],
+      "yearStart": -202,
+      "yearEnd": 220,
+      "codexConceptTitle": "Silk Road Relays & Han Papermaking",
+      "codexConceptSummary": "Zhang Qian's diplomacy, Cai Lun's plant-fiber paper, and Zhang Heng's seismoscope connected East Asia across Eurasia.",
+      "modernBridge": {
+        "headline": "How Silk Road Relay Networks Became Global Supply Chains",
+        "modernConnection": "Just as no single merchant carried silk from Chang'an to Rome, modern smartphones rely on relay networks of minerals, chips, and software crossing dozens of borders—alongside plant-fiber paper standardized in Han China in 105 CE.",
+        "everydayExample": "Merit-based civil service exams and earthquake sensors both trace direct roots to Han dynasty workshops."
+      },
+      "audioBriefingScript": "In 138 BCE, Han envoy Zhang Qian set out west from Chang'an, survived ten years of captivity, and returned with intelligence on Central Asian oasis kingdoms—igniting Eurasian Silk Road diplomacy. Meanwhile, Han innovators refined plant-fiber paper in 105 CE and built the world's first bronze seismoscope in 132 CE. Along these oasis and Indian Ocean relays flowed not only silk and Roman glass, but grapes, music, astronomy, and Buddhist art.",
+      "causalDomino": {
+        "id": "cd_han",
+        "catalystTitle": "Zhang Qian's Mission & Han Papermaking (138 BCE – 105 CE)",
+        "catalystDate": "138 BCE – 105 CE",
+        "orderedChain": [
+          {
+            "id": "h_pre",
+            "title": "Han diplomatic security opens safe oasis stations across the Tarim Basin",
+            "role": "PRECONDITION",
+            "explanation": "Garrisoned watchtowers and diplomatic accords reduced caravan risk across desert corridors."
+          },
+          {
+            "id": "h_trig",
+            "title": "Sogdian, Kushan & Parthian merchants relay silk, paper, glass & texts",
+            "role": "TRIGGER",
+            "explanation": "Multi-stage caravan relays transformed isolated regional markets into a transcontinental exchange."
+          },
+          {
+            "id": "h_rip",
+            "title": "Papermaking and Buddhism diffuse across Central Asia, Persia & East Asia",
+            "role": "RIPPLE",
+            "explanation": "Ideas and affordable writing technology traveled alongside luxury goods, reshaping Eurasian culture."
+          }
+        ],
+        "socraticSynthesis": "Trade networks act as cultural nervous systems—material security triggers commercial relays that carry ideas far beyond their homeland."
+      }
+    },
+    {
+      "lessonId": "era2_rome",
+      "masteryTier": 3,
+      "themeTags": ["Law & Empire", "Science & Print"],
+      "yearStart": -509,
+      "yearEnd": 476,
+      "codexConceptTitle": "Roman Civil Law & Pozzolana Concrete",
+      "codexConceptSummary": "Rome united Mediterranean provinces via elastic citizenship, codified statutes, volcanic concrete infrastructure, and Byzantine continuity.",
+      "modernBridge": {
+        "headline": "Why Legal Codes, Veto Power & Self-Healing Concrete Echo Rome",
+        "modernConnection": "Civil law systems across Europe, Latin America, and parts of Asia descend from Roman jurisprudence, while modern materials scientists study Roman volcanic pozzolana lime clasts to design longer-lasting, lower-carbon marine concrete.",
+        "everydayExample": "Executive 'veto' ('I forbid') and written civic bills of rights grew directly out of Roman Republican struggles."
+      },
+      "audioBriefingScript": "Beginning as a hilltop republic on the Tiber in 509 BCE, Rome balanced senatorial councils with plebeian tribunes holding veto power and carved the Twelve Tables in public view. Roman engineers mixed lime and volcanic ash into concrete that cures underwater and still holds up the Pantheon's dome. When the Western imperial throne ended in 476 CE, the Roman state continued vigorously in the East at Constantinople for another thousand years."
+    },
+    {
+      "lessonId": "era3_baghdad",
+      "masteryTier": 3,
+      "themeTags": ["Science & Print", "Trade & Networks"],
+      "yearStart": 762,
+      "yearEnd": 1258,
+      "codexConceptTitle": "House of Wisdom, Algebra & Optics",
+      "codexConceptSummary": "Abbasid Baghdad fused Samarkand papermaking with Greek, Indian, and Persian scholarship to birth algebra, algorithms, and experimental optics.",
+      "modernBridge": {
+        "headline": "Why Every Software Algorithm Bears a Baghdad Scholar's Name",
+        "modernConnection": "Every time your phone runs a search algorithm, processes digital camera optics, or computes using digits 0 through 9, you rely on breakthroughs systematized by Al-Khwarizmi and Ibn al-Haytham across Abbasid Baghdad and Cairo.",
+        "everydayExample": "Peer-tested experiments and hospital clinical training became global standards through medieval Islamic medical centers."
+      },
+      "audioBriefingScript": "Founded in 762 CE as a circular city along the Tigris, Abbasid Baghdad harnessed newly arrived water-powered paper mills to launch one of history's great intellectual flowerings. At the House of Wisdom, Al-Khwarizmi blended Indian zero-based numerals with systematic algebra—giving us both the word 'algebra' and 'algorithm.' Soon after, Ibn al-Haytham used dark-room pinhole experiments to prove how light enters the eye, championing controlled experimentation."
+    },
+    {
+      "lessonId": "era3_song",
+      "masteryTier": 3,
+      "themeTags": ["Science & Print", "Trade & Networks"],
+      "yearStart": 618,
+      "yearEnd": 1279,
+      "codexConceptTitle": "Song Print, Compass & Jiaozi Currency",
+      "codexConceptSummary": "Tang and Song China pioneered woodblock and movable-type printing, magnetic navigation declination, and state-backed paper currency.",
+      "modernBridge": {
+        "headline": "Paper Money, Printed Books & Compass Navigation",
+        "modernConnection": "Today's paper banknotes and global shipping containers trace directly back to 11th-century Song China, where merchants invented Jiaozi currency to avoid hauling heavy bronze coins and Shen Kuo mapped magnetic compass declination.",
+        "everydayExample": "Anti-counterfeiting seals on modern currency began on Song dynasty woodblock-printed banknotes in 1024 CE."
+      },
+      "audioBriefingScript": "Four centuries before Gutenberg's press, Song China was already an information powerhouse. Building on Tang woodblock books like the 868 CE Diamond Sutra, artisan Bi Sheng forged ceramic movable type around 1040 CE. In 1024 CE, Sichuan's state-backed Jiaozi became humanity's first government paper currency, while polymath Shen Kuo documented magnetic compass declination—letting watertight merchant junks cross open oceans."
+    },
+    {
+      "lessonId": "era3_mali",
+      "masteryTier": 3,
+      "themeTags": ["Trade & Networks", "Law & Empire"],
+      "yearStart": 1235,
+      "yearEnd": 1600,
+      "codexConceptTitle": "Mali Gold Networks & Timbuktu Manuscripts",
+      "codexConceptSummary": "The Mali Empire connected trans-Saharan trade to Sankore's vast manuscript academies in astronomy, law, and conflict mediation.",
+      "modernBridge": {
+        "headline": "Preserving Endangered Digital & Physical Archives",
+        "modernConnection": "Timbuktu's scholar families safeguarded over 350,000 medieval astronomy, legal, and poetry manuscripts for centuries—even smuggling them to safety in 2012. Their custodianship inspires open digital preservation archives worldwide.",
+        "everydayExample": "Cross-continental currency stability and multilingual scholarship thrived in West Africa long before modern global finance."
+      },
+      "audioBriefingScript": "Founded by Sundiata Keita around 1235 CE along the Niger River bend, the Mali Empire paired oral historians called griots with trans-Saharan gold and salt trade. When Emperor Mansa Musa journeyed to Cairo in 1324 CE, his vast caravan placed Mali at the center of Europe's 1375 Catalan Atlas. Yet Timbuktu's greatest treasure wasn't gold—eyewitness Leo Africanus noted that scholarly manuscripts sold for more than any other merchandise."
+    },
+    {
+      "lessonId": "era3_inca",
+      "masteryTier": 3,
+      "themeTags": ["Law & Empire", "Trade & Networks"],
+      "yearStart": 1400,
+      "yearEnd": 1533,
+      "codexConceptTitle": "Qhapaq Ñan & Knotted Quipu Data",
+      "codexConceptSummary": "Tawantinsuyu administered 10 million Andean citizens via freeze-dried disaster reserves, 30,000 km of mountain highways, and decimal knotted cords.",
+      "modernBridge": {
+        "headline": "Data Encoding Beyond Ink & Climate-Resilient Terraces",
+        "modernConnection": "Inca quipucamayocs encoded structured base-10 inventory databases in knotted cotton fibers, while Andean microclimate terraces and freeze-dried chuño potatoes inspire modern high-altitude food security engineers.",
+        "everydayExample": "Strategic national emergency food reserves echo the Inca qullqa storehouse network lining the Andes."
+      },
+      "audioBriefingScript": "How do you run an empire stretching 4,000 kilometers across the highest mountains of South America without wheels, iron, or alphabetic ink? The Inca state—Tawantinsuyu—engineered terraced microclimates, freeze-dried food reserves in thousands of hillside qullqa warehouses, and 30,000 kilometers of paved Qhapaq Ñan mountain highways. Relay runners sprinted base-10 knotted cotton quipu data records across swinging grass bridges in days."
+    },
+    {
+      "lessonId": "era4_gutenberg",
+      "masteryTier": 4,
+      "themeTags": ["Science & Print", "Rights & Revolutions"],
+      "yearStart": 1377,
+      "yearEnd": 1665,
+      "codexConceptTitle": "Jikji, Mainz Presses & Peer Science",
+      "codexConceptSummary": "From Korea's 1377 metal movable type to Gutenberg's alloy press, reproducible print transformed literacy and scientific verification.",
+      "modernBridge": {
+        "headline": "Why Open Information Networks Disrupt Both Science & Politics",
+        "modernConnection": "Just as social media and the open web democratized publishing while fueling fierce civic debates, Gutenberg's press slashed book prices by 80%—enabling both peer-reviewed scientific journals and explosive religious pamphlets.",
+        "everydayExample": "Standardized diagrams in textbooks and scientific journals began when identical woodcut plates could be checked by scholars across cities."
+      },
+      "audioBriefingScript": "Nearly eighty years before Gutenberg, Korean artisans of the Goryeo dynasty cast bronze movable type to print the Jikji in 1377. In Mainz around 1455, Johannes Gutenberg combined reusable lead-tin-antimony letter molds with oil-based ink and a screw press tailored to Europe's 26-letter alphabet. Within fifty years, 20 million printed volumes circulated—making identical star charts, anatomical maps, and vernacular books affordable for the first time.",
+      "causalDomino": {
+        "id": "cd_gutenberg",
+        "catalystTitle": "Mechanical Movable-Type Press in Mainz (c. 1455)",
+        "catalystDate": "c. 1455",
+        "orderedChain": [
+          {
+            "id": "g_pre",
+            "title": "Affordable rag paper arrives in Europe via Islamic & East Asian craft networks",
+            "role": "PRECONDITION",
+            "explanation": "Without affordable paper replacing sheepskin parchment, mechanical printing could never have scaled."
+          },
+          {
+            "id": "g_trig",
+            "title": "Alloy hand-molds and screw presses cut book copying time by over 90%",
+            "role": "TRIGGER",
+            "explanation": "Workshops across 250 towns multiplied identical editions into millions of copies."
+          },
+          {
+            "id": "g_rip",
+            "title": "Reproducible star tables & peer journals launch modern collaborative science",
+            "role": "RIPPLE",
+            "explanation": "Scholars across continents could spot errors in identical diagrams and build cumulatively."
+          }
+        ],
+        "socraticSynthesis": "Technological revolutions rarely spring from one lone genius—Gutenberg's press required centuries of Asian papermaking and metallurgy as preconditions."
+      }
+    },
+    {
+      "lessonId": "era4_columbian",
+      "masteryTier": 4,
+      "themeTags": ["Trade & Networks", "Law & Empire"],
+      "yearStart": 1492,
+      "yearEnd": 1700,
+      "codexConceptTitle": "Columbian Exchange & Manila Silver",
+      "codexConceptSummary": "Sustained oceanic routes linked hemispheres—reshaping global food crops and silver finance amid catastrophic epidemics and coerced labor.",
+      "modernBridge": {
+        "headline": "Why Your Dinner Plate Is a Map of 1492",
+        "modernConnection": "Italian tomato sauce, Irish potatoes, West African cassava, Sichuan chili peppers, and Swiss chocolate exist only because Indigenous American farmers domesticated those crops millennia before transoceanic exchange connected every continent.",
+        "everydayExample": "Global commodity markets and pandemic epidemiology both study the planetary web forged after 1492."
+      },
+      "audioBriefingScript": "After 1492, sustained ocean routes reconnected the Americas and Afro-Eurasia for the first time in over 10,000 years. The ecological shock was immense: Old World livestock pathogens caused catastrophic Indigenous population losses alongside colonial coercion. Simultaneously, Indigenous American crops—potatoes, maize, cassava, tomatoes, and cacao—fed booming populations worldwide, while silver from Potosí sailed via Manila Galleons directly to Ming China.",
+      "rashomon": {
+        "id": "rash_columbian",
+        "eventTitle": "The Manila Silver & Transoceanic Circuit (c. 1580)",
+        "dateLabel": "c. 1580 CE",
+        "accounts": [
+          {
+            "id": "rc_1",
+            "speakerRole": "Andean Mitayo Miner · Potosí",
+            "vantagePoint": "Coerced Indigenous Laborer",
+            "accountText": "Every year our ayllu communities must send young men up the freezing silver mountain of Potosí under Spanish mita quotas. Mercury fumes sicken our lungs while our highland terraces go untended—all to mint coins we never keep."
+          },
+          {
+            "id": "rc_2",
+            "speakerRole": "Fujian Silk Merchant · Manila",
+            "vantagePoint": "Maritime Asian Trader",
+            "accountText": "Because the Ming Single Whip tax demands payment in silver, our junks sail south to Manila with raw silk and blue-and-white porcelain. Returning with gleaming Spanish pesos finances workshops across coastal China."
+          },
+          {
+            "id": "rc_3",
+            "speakerRole": "Seville Crown Factor",
+            "vantagePoint": "Imperial Treasury Official",
+            "accountText": "Silver galleons fund royal navies and European credit, yet prices for bread and wool soar at home as bullion floods our markets—enrichment and inflation arrive on the same tide."
+          }
+        ],
+        "factualConsensus": "All three accounts confirm that Andean silver directly fueled both European imperial finance and Ming Asian maritime commerce.",
+        "valueDivergencePrompt": "Where do these three historical vantage points diverge most sharply?",
+        "divergenceOptions": [
+          "Whether global silver wealth represented civic prosperity or devastating human & ecological extraction",
+          "Whether silver was actually mined in the Andes",
+          "Whether ships could sail across the Pacific Ocean"
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Rashomon reading shows how a single global economic circuit simultaneously generated booming Asian workshops, European inflation, and brutal human toll in the Andes."
+      }
+    },
+    {
+      "lessonId": "era4_asia_maritime",
+      "masteryTier": 4,
+      "themeTags": ["Trade & Networks", "Science & Print"],
+      "yearStart": 1405,
+      "yearEnd": 1800,
+      "codexConceptTitle": "Ming Voyages & Tokugawa Silviculture",
+      "codexConceptSummary": "Admiral Zheng He projected Ming diplomacy across the Indian Ocean while Tokugawa Japan pioneered urban literacy and sustainable forestry.",
+      "modernBridge": {
+        "headline": "Circular Cities & Reforestation Lessons from Edo Tokyo",
+        "modernConnection": "Long before modern sustainability movements, 18th-century Edo housed over a million people using closed-loop recycling of paper, ash, metal, and night-soil fertilizer alongside strict mountain reforestation laws.",
+        "everydayExample": "Modern circular-economy design and urban forestry directly echo Tokugawa environmental stewardship."
+      },
+      "audioBriefingScript": "Early modern Asia shaped global history on its own terms. From 1405 to 1433, Ming Admiral Zheng He commanded seven massive diplomatic fleets across the Indian Ocean to India, Arabia, and East Africa. Two centuries later, Tokugawa Japan entered 250 years of peace—growing Edo past one million people with vibrant woodblock prints, selective diplomatic gateways at Nagasaki, and pioneering national reforestation laws."
+    },
+    {
+      "lessonId": "era4_enlightenment",
+      "masteryTier": 4,
+      "themeTags": ["Rights & Revolutions", "Law & Empire"],
+      "yearStart": 1689,
+      "yearEnd": 1804,
+      "codexConceptTitle": "Atlantic Constitutions & Haitian Universalism",
+      "codexConceptSummary": "Enlightenment social contracts sparked revolutions across the Atlantic, pushed to true universal freedom by Olympe de Gouges and Haiti (1804).",
+      "modernBridge": {
+        "headline": "How Constitutional Rights Keep Expanding Over Time",
+        "modernConnection": "Written constitutions separating executive, legislative, and judicial branches define modern governance—yet history shows those words only became truly universal when excluded women and enslaved peoples insisted on holding revolutions to their own promises.",
+        "everydayExample": "Checks and balances, free press protections, and equal-protection clauses trace directly to 18th-century Atlantic debates."
+      },
+      "audioBriefingScript": "Across 18th-century coffeehouses and salons, philosophers argued that governments derive authority from citizens rather than divine right. Yet when American and French revolutions drafted bills of rights, they excluded women and left slavery intact. Voices like Olympe de Gouges challenged women's exclusion, while formerly enslaved revolutionaries in Saint-Domingue fought for thirteen years to proclaim Haiti in 1804—the modern Atlantic's first permanently free Black republic."
+    },
+    {
+      "lessonId": "era5_industrial",
+      "masteryTier": 4,
+      "themeTags": ["Science & Print", "Trade & Networks"],
+      "yearStart": 1769,
+      "yearEnd": 1900,
+      "codexConceptTitle": "Steam, Standard Time & Epidemiology",
+      "codexConceptSummary": "Fossil-fueled industry created railroads, global time zones, germ-theory public health, and Eunice Foote's first CO2 warming experiment.",
+      "modernBridge": {
+        "headline": "Synchronized Clocks, Clean Water & Climate Awareness",
+        "modernConnection": "Your phone's UTC time zone exists because 19th-century trains needed synchronized clocks; your clean tap water owes its safety to John Snow's 1854 cholera map; and today's climate science builds on Eunice Foote's 1856 CO2 glass-cylinder test.",
+        "everydayExample": "8-hour workdays, weekend labor standards, and public water utilities emerged from industrial-era civic struggles."
+      },
+      "audioBriefingScript": "Harnessing coal and steam unlocked energy far beyond muscle and wind. Railways shrank travel from weeks to hours and forced humanity to invent 24 standardized global time zones in 1884. Meanwhile, urban crowding spurred breakthroughs in public health—from John Snow's Broad Street cholera map to Pasteur's germ theory—even as Eunice Newton Foote warned in 1856 that rising carbon dioxide traps solar heat.",
+      "rashomon": {
+        "id": "rash_industrial",
+        "eventTitle": "The Mechanized Textile Mill · Manchester & Bengal (c. 1840)",
+        "dateLabel": "c. 1840 CE",
+        "accounts": [
+          {
+            "id": "ri_1",
+            "speakerRole": "Manchester Mill Proprietor",
+            "vantagePoint": "Industrial Capitalist",
+            "accountText": "Steam-driven power looms spin fifty times faster than hand spindles, lowering cloth prices so ordinary families can afford clean garments while railways speed deliveries to port."
+          },
+          {
+            "id": "ri_2",
+            "speakerRole": "Displaced Lancashire Handloom Weaver",
+            "vantagePoint": "Factory & Artisan Worker",
+            "accountText": "Once I set my own hours beside my family's cottage loom. Now the factory bell governs fourteen-hour shifts in lint-choked air while wages fall whenever a faster iron machine arrives."
+          },
+          {
+            "id": "ri_3",
+            "speakerRole": "Dhaka Muslin Artisan · Bengal",
+            "vantagePoint": "Colonial Economy Witness",
+            "accountText": "For centuries our fine Bengal cotton clothed emperors across Asia and Europe. Colonial tariffs now flood our own bazaars with British mill cloth while forcing villages to export raw cotton."
+          }
+        ],
+        "factualConsensus": "All three accounts verify that steam mechanization slashed unit textile costs and rapidly reorganized global cotton manufacturing.",
+        "valueDivergencePrompt": "Which insight best captures why historians study all three vantage points together?",
+        "divergenceOptions": [
+          "Industrialization simultaneously generated cheaper consumer goods, grueling factory labor conditions, and deindustrialization in colonized textile centers",
+          "Steam engines operated only inside rural cottages",
+          "Bengal weavers had never produced cotton before 1840"
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Holding entrepreneur, worker, and colonial artisan accounts side by side reveals the true global footprint of the Industrial Revolution."
+      }
+    },
+    {
+      "lessonId": "era5_rights",
+      "masteryTier": 4,
+      "themeTags": ["Rights & Revolutions", "Law & Empire"],
+      "yearStart": 1787,
+      "yearEnd": 1965,
+      "codexConceptTitle": "Global Abolition, Suffrage & UDHR",
+      "codexConceptSummary": "Mass petitions, abolitionist authors, New Zealand's 1893 suffrage win, and Hansa Mehta's 1948 UDHR wording expanded universal human dignity.",
+      "modernBridge": {
+        "headline": "Why One Edited Phrase in 1948 Matters Today",
+        "modernConnection": "When Indian delegate Hansa Mehta insisted that Article 1 of the Universal Declaration of Human Rights read 'All human beings' rather than 'All men,' she wrote gender-inclusive equality into the legal compass of over 190 nations.",
+        "everydayExample": "Citizen petitions, public literacy campaigns, and universal voting ballots remain living legacies of 19th- and 20th-century organizers."
+      },
+      "audioBriefingScript": "Human rights were never handed down passively—they were won by tireless organizing. Formerly enslaved orators like Frederick Douglass and mass consumer boycotts helped dismantle legal slavery across the Atlantic by 1888. Five years later, New Zealand's 270-meter petition secured women's national voting rights, paving the road to the 1948 Universal Declaration of Human Rights."
+    },
+    {
+      "lessonId": "era5_decolonization",
+      "masteryTier": 5,
+      "themeTags": ["Rights & Revolutions", "Law & Empire"],
+      "yearStart": 1945,
+      "yearEnd": 1975,
+      "codexConceptTitle": "Bandung Solidarity & Post-1945 Sovereignty",
+      "codexConceptSummary": "Through nonviolent mobilization and diplomacy across Asia and Africa, over 80 sovereign nations reshaped the postwar world order.",
+      "modernBridge": {
+        "headline": "Understanding Today's Multipolar Global South",
+        "modernConnection": "The diplomatic voice of Asia, Africa, and Latin America in today's United Nations and climate summits traces directly back to the 1955 Bandung Conference, where 29 newly independent nations refused to be pawns in superpower rivalries.",
+        "everydayExample": "Most modern national borders, flags, and constitutions across Asia and Africa were forged during this three-decade era."
+      },
+      "audioBriefingScript": "In 1945, a third of humanity lived under colonial rule. Within thirty years, more than eighty sovereign nations emerged—from India and Indonesia in the late 1940s to Ghana in 1957 and seventeen newly independent nations in 1960's 'Year of Africa.' At the 1955 Bandung Conference, twenty-nine Asian and African states articulated a shared vision of sovereignty, cultural dignity, and peaceful non-alignment.",
+      "dilemma": {
+        "id": "dil_bandung",
+        "roleTitle": "Foreign Minister of a Newly Independent State",
+        "setting": "Bandung Conference · April 1955",
+        "scenario": "Your young republic won independence five years ago. Both Cold War superpowers offer military aid in exchange for airbases on your soil, while domestic schools and clinics urgently need funding.",
+        "constraints": ["Fragile post-colonial treasury", "Citizens fiercely guard hard-won sovereignty", "Neighboring states seek regional trade"],
+        "options": [
+          {
+            "id": "db_1",
+            "label": "Join the Bandung Non-Aligned coalition & invest in regional trade + public education",
+            "tradeOffSummary": "Forgoes rapid superpower arms deals; safeguards sovereignty & diplomatic leverage",
+            "consequence": "Your nation keeps independent foreign policy, attracts balanced technical partnerships, and strengthens domestic institutions.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "db_2",
+            "label": "Cede strategic bases to one military bloc in exchange for immediate weapons",
+            "tradeOffSummary": "Short-term hardware influx; risks proxy conflict & domestic backlash",
+            "consequence": "Rival powers destabilize border regions and military upkeep drains school budgets.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "At Bandung in 1955, 29 Asian and African leaders championed non-alignment and anti-colonial solidarity to protect hard-won sovereignty during the Cold War."
+      }
+    },
+    {
+      "lessonId": "era5_digital",
+      "masteryTier": 5,
+      "themeTags": ["Science & Print", "Trade & Networks"],
+      "yearStart": 1945,
+      "yearEnd": 2026,
+      "codexConceptTitle": "Smallpox Eradication & the Open Web",
+      "codexConceptSummary": "International public health wiped out smallpox (1980), Apollo 8 reframed Earth as one home, and CERN gave the Web royalty-free to humanity.",
+      "modernBridge": {
+        "headline": "Why Open Standards Power Free Global Learning",
+        "modernConnection": "Every free encyclopedia, open-source textbook, and offline learning app stands on Tim Berners-Lee and CERN's 1993 decision to release Web protocols into the public domain—proving shared knowledge multiplies human potential.",
+        "everydayExample": "Global disease surveillance, open-source code, and climate treaties show planetary cooperation is historically achievable."
+      },
+      "audioBriefingScript": "Our final chapter highlights humanity's capacity for planetary cooperation. Even amid Cold War rivalry, health workers across dozens of nations eradicated smallpox forever in 1980. In 1968, Apollo 8's Earthrise photograph revealed a single borderless home suspended in space. And in 1993, CERN placed the World Wide Web into the public domain royalty-free—opening an unprecedented global commons for learning.",
+      "forensicLab": {
+        "id": "fl_digital",
+        "documentTitle": "CERN Public Domain Statement for WWW",
+        "documentOrigin": "Geneva · April 30, 1993",
+        "fullExcerpt": "CERN relinquishes all intellectual property rights to this code, both source and binary form, and permission is granted for anyone to use, duplicate, modify and redistribute it without fee to foster universal scientific exchange.",
+        "phrases": [
+          {
+            "id": "fp_d1",
+            "phrase": "relinquishes all intellectual property rights to this code... without fee",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Deliberately rejecting licensing monopolies eliminated commercial barriers that could have fractured the early internet."
+          },
+          {
+            "id": "fp_d2",
+            "phrase": "to foster universal scientific exchange",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Originally aimed at international research labs, this open grant unexpectedly catalyzed global public education and commerce."
+          }
+        ],
+        "historianTakeaway": "Institutional decisions about intellectual property and open access can shape decades of global human opportunity."
+      }
+    }
+  ]
+}

@@ -25,6 +25,12 @@ data class UserProgressCloud(
     val currentStreakDays: Long = 0L,
     val longestStreakDays: Long = 0L,
     val lastActivityEpochDay: Long = 0L,
+    val chronologyScore: Long = 0L,
+    val causalityScore: Long = 0L,
+    val geographyScore: Long = 0L,
+    val sourceAnalysisScore: Long = 0L,
+    val synthesisScore: Long = 0L,
+    val activeTier: Long = 1L,
     @ServerTimestamp val createdAt: Timestamp? = null,
     @ServerTimestamp val updatedAt: Timestamp? = null
 )
@@ -74,7 +80,13 @@ class CloudSyncDataSource(
         totalXp: Int,
         currentStreakDays: Int,
         longestStreakDays: Int,
-        lastActivityEpochDay: Int
+        lastActivityEpochDay: Int,
+        chronologyScore: Int = 0,
+        causalityScore: Int = 0,
+        geographyScore: Int = 0,
+        sourceAnalysisScore: Int = 0,
+        synthesisScore: Int = 0,
+        activeTier: Int = 1
     ): Result<Unit> {
         val docPath = "users/$userId"
         return try {
@@ -87,6 +99,12 @@ class CloudSyncDataSource(
             val safeStreak = currentStreakDays.coerceIn(0, 10_000)
             val safeLongest = longestStreakDays.coerceIn(0, 10_000)
             val safeEpochDay = lastActivityEpochDay.coerceIn(0, 100_000)
+            val safeChrono = chronologyScore.coerceIn(0, 10_000)
+            val safeCausal = causalityScore.coerceIn(0, 10_000)
+            val safeGeo = geographyScore.coerceIn(0, 10_000)
+            val safeForensic = sourceAnalysisScore.coerceIn(0, 10_000)
+            val safeSynth = synthesisScore.coerceIn(0, 10_000)
+            val safeTier = activeTier.coerceIn(1, 5)
 
             val docRef = db.collection("users").document(uid)
             val existing = docRef.get().await()
@@ -100,6 +118,12 @@ class CloudSyncDataSource(
                     "currentStreakDays" to safeStreak,
                     "longestStreakDays" to safeLongest,
                     "lastActivityEpochDay" to safeEpochDay,
+                    "chronologyScore" to safeChrono,
+                    "causalityScore" to safeCausal,
+                    "geographyScore" to safeGeo,
+                    "sourceAnalysisScore" to safeForensic,
+                    "synthesisScore" to safeSynth,
+                    "activeTier" to safeTier,
                     "createdAt" to FieldValue.serverTimestamp(),
                     "updatedAt" to FieldValue.serverTimestamp()
                 )
@@ -112,6 +136,12 @@ class CloudSyncDataSource(
                     "currentStreakDays" to safeStreak,
                     "longestStreakDays" to safeLongest,
                     "lastActivityEpochDay" to safeEpochDay,
+                    "chronologyScore" to safeChrono,
+                    "causalityScore" to safeCausal,
+                    "geographyScore" to safeGeo,
+                    "sourceAnalysisScore" to safeForensic,
+                    "synthesisScore" to safeSynth,
+                    "activeTier" to safeTier,
                     "updatedAt" to FieldValue.serverTimestamp()
                 )
                 docRef.update(updatePayload).await()

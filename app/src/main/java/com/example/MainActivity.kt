@@ -55,11 +55,13 @@ import com.example.data.ChronicleRepository
 import com.example.data.cloud.CloudSyncDataSource
 import com.example.data.cloud.attemptSilentGoogleSignIn
 import com.example.data.cloud.authStateFlow
+import com.example.data.curriculum.ContentPackLoader
 import com.example.data.local.ChronicleDatabase
 import com.example.ui.components.parchmentGrainBackdrop
 import com.example.ui.screens.ArchiveScreen
 import com.example.ui.screens.JourneyMapScreen
 import com.example.ui.screens.LessonFlowScreen
+import com.example.ui.screens.ThesisDefenseScreen
 import com.example.ui.screens.TimelineScreen
 import com.example.ui.theme.ChronicleTheme
 import com.example.viewmodel.ChronicleViewModel
@@ -72,6 +74,7 @@ private const val ROUTE_JOURNEY = "journey"
 private const val ROUTE_TIMELINE = "timeline"
 private const val ROUTE_ARCHIVE = "archive"
 private const val ROUTE_LESSON = "lesson/{lessonId}"
+private const val ROUTE_THESIS = "thesis/{eraId}"
 
 private data class TopLevelDestination(
     val route: String,
@@ -82,8 +85,8 @@ private data class TopLevelDestination(
 
 private val TopDestinations = listOf(
     TopLevelDestination(ROUTE_JOURNEY, "Journey", Icons.Filled.Explore, Icons.Outlined.Explore),
-    TopLevelDestination(ROUTE_TIMELINE, "Timeline", Icons.Filled.Timeline, Icons.Outlined.Timeline),
-    TopLevelDestination(ROUTE_ARCHIVE, "Folio", Icons.Filled.Archive, Icons.Outlined.Archive)
+    TopLevelDestination(ROUTE_TIMELINE, "Atlas", Icons.Filled.Timeline, Icons.Outlined.Timeline),
+    TopLevelDestination(ROUTE_ARCHIVE, "Codex", Icons.Filled.Archive, Icons.Outlined.Archive)
 )
 
 class MainActivity : ComponentActivity() {
@@ -92,9 +95,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val appContext = applicationContext
+        val contentPack = ContentPackLoader.getPack(appContext)
         val repository = ChronicleRepository(
             dao = ChronicleDatabase.getInstance(appContext).chronicleDao(),
-            cloudSync = CloudSyncDataSource(appContext)
+            cloudSync = CloudSyncDataSource(appContext),
+            contentPack = contentPack
         )
 
         setContent {
@@ -120,7 +125,6 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
     val timelineState by chronicleViewModel.timelineState.collectAsStateWithLifecycle()
     val cloudState by chronicleViewModel.cloudState.collectAsStateWithLifecycle()
 
-    // Observe optional Google Sign-In state reactively; never blocks offline learning
     val firebaseUser by Firebase.auth.authStateFlow()
         .collectAsStateWithLifecycle(initialValue = Firebase.auth.currentUser)
 
@@ -204,9 +208,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                         .padding(innerPadding)
                 ) {
                     if (showPrimaryNav && useNavigationRail) {
-                        NavigationRail(
-                            containerColor = MaterialTheme.colorScheme.surface
-                        ) {
+                        NavigationRail(containerColor = MaterialTheme.colorScheme.surface) {
                             TopDestinations.forEach { dest ->
                                 val selected = currentRoute == dest.route
                                 NavigationRailItem(
@@ -241,14 +243,16 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                             composable(ROUTE_JOURNEY) {
                                 JourneyMapScreen(
                                     uiState = uiState,
+                                    contentPack = chronicleViewModel.contentPack,
                                     cloudStatus = cloudState.syncStatus,
                                     onOpenLesson = { lessonId ->
                                         navController.navigate("lesson/$lessonId")
                                     },
+                                    onOpenThesisDefense = { eraId ->
+                                        navController.navigate("thesis/$eraId")
+                                    },
                                     onLockedEraClicked = { message ->
-                                        scope.launch {
-                                            snackbarHostState.showSnackbar(message)
-                                        }
+                                        scope.launch { snackbarHostState.showSnackbar(message) }
                                     }
                                 )
                             }
@@ -257,6 +261,9 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                 TimelineScreen(
                                     state = timelineState,
                                     unlockedEraIds = unlockedEraIds,
+                                    onToggleAtlasMode = chronicleViewModel::setTimelineAtlasMode,
+                                    onTogglePinnedTrack = chronicleViewModel::togglePinnedTrack,
+                                    onTimeSliceExplored = chronicleViewModel::onTimeSliceExplored,
                                     onSelectEra = chronicleViewModel::selectTimelineEra,
                                     onSelectRegion = chronicleViewModel::selectTimelineRegion,
                                     onSearchChange = chronicleViewModel::updateTimelineSearch,
@@ -264,9 +271,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                         navController.navigate("lesson/$lessonId")
                                     },
                                     onLockedLessonClicked = { message ->
-                                        scope.launch {
-                                            snackbarHostState.showSnackbar(message)
-                                        }
+                                        scope.launch { snackbarHostState.showSnackbar(message) }
                                     }
                                 )
                             }
@@ -274,7 +279,10 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                             composable(ROUTE_ARCHIVE) {
                                 ArchiveScreen(
                                     uiState = uiState,
+                                    contentPack = chronicleViewModel.contentPack,
                                     cloudState = cloudState,
+                                    onReviewCodex = chronicleViewModel::reviewCodexConcept,
+                                    onDeleteAnnotation = chronicleViewModel::deleteSourceAnnotation,
                                     onSetThemePolarity = chronicleViewModel::setThemePolarity,
                                     onRemoveBookmark = chronicleViewModel::removeBookmark,
                                     onManualSync = { chronicleViewModel.triggerManualCloudSync() },
@@ -303,7 +311,25 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                 )
                                 LessonFlowScreen(
                                     viewModel = lessonVm,
-                                    onExitLesson = { navController.popBackStack() }
+                                    onExitLesson = { navController.popBackStack() },
+                                    onOpenThesisDefense = { eraId ->
+                                        navController.navigate("thesis/$eraId")
+                                    }
+                                )
+                            }
+
+                            composable(
+                                route = ROUTE_THESIS,
+                                arguments = listOf(navArgument("eraId") { type = NavType.StringType })
+                            ) { entry ->
+                                val eraId = entry.arguments?.getString("eraId") ?: "era_1"
+                                ThesisDefenseScreen(
+                                    eraId = eraId,
+                                    thesis = chronicleViewModel.contentPack.thesisByEraId[eraId],
+                                    onBack = { navController.popBackStack() },
+                                    onDefenseSubmitted = { defendedEraId, rigorScore ->
+                                        chronicleViewModel.submitThesisDefense(defendedEraId, rigorScore)
+                                    }
                                 )
                             }
                         }
