@@ -1,0 +1,105 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProgress(data, userId) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId == userId &&
+             data.userId.size() <= 128 &&
+             data.completedLessonIds is list &&
+             data.completedLessonIds.size() <= 100 &&
+             (data.completedLessonIds.size() == 0 || data.completedLessonIds[0] is string) &&
+             data.bookmarkedSourceIds is list &&
+             data.bookmarkedSourceIds.size() <= 200 &&
+             (data.bookmarkedSourceIds.size() == 0 || data.bookmarkedSourceIds[0] is string) &&
+             data.totalXp is int &&
+             data.totalXp >= 0 &&
+             data.totalXp <= 1000000 &&
+             data.currentStreakDays is int &&
+             data.currentStreakDays >= 0 &&
+             data.currentStreakDays <= 10000 &&
+             data.longestStreakDays is int &&
+             data.longestStreakDays >= 0 &&
+             data.longestStreakDays <= 10000 &&
+             data.lastActivityEpochDay is int &&
+             data.lastActivityEpochDay >= 0 &&
+             data.lastActivityEpochDay <= 100000 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'completedLessonIds',
+                         'bookmarkedSourceIds',
+                         'totalXp',
+                         'currentStreakDays',
+                         'longestStreakDays',
+                         'lastActivityEpochDay',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'completedLessonIds',
+                         'bookmarkedSourceIds',
+                         'totalXp',
+                         'currentStreakDays',
+                         'longestStreakDays',
+                         'lastActivityEpochDay',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidUserProgress(incoming(), userId);
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidUserProgress(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'completedLessonIds',
+                         'bookmarkedSourceIds',
+                         'totalXp',
+                         'currentStreakDays',
+                         'longestStreakDays',
+                         'lastActivityEpochDay',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+  }
+}

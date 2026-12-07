@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Per-user world history learning progress synchronized optionally via Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this learning record."
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "Bounded list of completed historical lesson identifiers."
+        },
+        "bookmarkedSourceIds": {
+          "type": "array",
+          "description": "Bounded list of bookmarked primary-source card identifiers."
+        },
+        "totalXp": {
+          "type": "integer",
+          "description": "Total accumulated Scholar XP."
+        },
+        "currentStreakDays": {
+          "type": "integer",
+          "description": "Active consecutive daily study streak."
+        },
+        "longestStreakDays": {
+          "type": "integer",
+          "description": "Highest consecutive daily study streak achieved."
+        },
+        "lastActivityEpochDay": {
+          "type": "integer",
+          "description": "UTC epoch day of the most recent completed lesson."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "completedLessonIds",
+        "bookmarkedSourceIds",
+        "totalXp",
+        "currentStreakDays",
+        "longestStreakDays",
+        "lastActivityEpochDay",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProgress"
+      },
+      "description": "Owner-isolated learning progress document for optional Google Sign-In cloud sync."
+    }
+  }
+}

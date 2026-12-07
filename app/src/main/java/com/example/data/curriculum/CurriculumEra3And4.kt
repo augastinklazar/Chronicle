@@ -1,0 +1,739 @@
+package com.example.data.curriculum
+
+import com.example.R
+import com.example.model.ChronologyEventItem
+import com.example.model.ConceptPair
+import com.example.model.HistorianSource
+import com.example.model.HistoricalEra
+import com.example.model.HistoryChallenge
+import com.example.model.HistoryLesson
+import com.example.model.StoryCard
+
+internal object CurriculumEra3And4 {
+
+    val era3 = HistoricalEra(
+        id = "era_3",
+        romanNumeral = "III",
+        orderIndex = 3,
+        title = "Crossroads of Knowledge",
+        subtitle = "Libraries, printing, trans-Saharan gold, and Andean highways",
+        dateRange = "600 CE – 1450 CE",
+        bannerResId = R.drawable.img_era_crossroads_1796654484185,
+        artifactName = "Brass Planispheric Astrolabe",
+        artifactOrigin = "Baghdad & Al-Andalus · c. 950 CE",
+        artifactDescription = "Engraved with celestial arcs and latitude plates, this handheld astronomical computer enabled scholars to tell time, chart stars, and navigate oceans.",
+        lessons = listOf(
+            HistoryLesson(
+                id = "era3_baghdad",
+                eraId = "era_3",
+                orderInEra = 1,
+                title = "Baghdad & the House of Wisdom",
+                subtitle = "Algebra, optics, paper mills, and the great translation movement",
+                region = "West Asia & North Africa",
+                dateLabel = "762 – 1258 CE",
+                readMinutes = 3,
+                xpReward = 120,
+                hookQuestion = "How did a circular city on the Tigris become the world's premier crossroads of Greek, Indian, and Persian science?",
+                overviewSummary = "Founded by the Abbasid Caliphate in 762 CE, Baghdad drew Muslim, Christian, Jewish, and Sabian scholars together. Using newly arrived papermaking craft, they translated ancient treatises and launched original breakthroughs in mathematics and medicine.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era3_baghdad_c1",
+                        chapterLabel = "I · City of Peace",
+                        heading = "Paper Mills Meet Global Libraries",
+                        dateStamp = "c. 795 CE",
+                        narrative = "After papermaking spread westward along Central Asian routes from China to Samarkand, Baghdad opened large water-powered paper mills. Books became dramatically cheaper than sheepskin parchment, fueling bustling bookbinder markets and the famed Bayt al-Hikma (House of Wisdom).",
+                        globalContextNote = "Meanwhile in Fez, Morocco (859 CE), Fatima al-Fihri founded al-Qarawiyyin, recognized by UNESCO as the oldest continually operating degree-granting institution."
+                    ),
+                    StoryCard(
+                        id = "era3_baghdad_c2",
+                        chapterLabel = "II · Mathematics Reborn",
+                        heading = "Al-Khwarizmi, Zero & Algebra",
+                        dateStamp = "c. 820 CE",
+                        narrative = "Central Asian scholar Muhammad ibn Musa al-Khwarizmi worked in Baghdad synthesizing Indian positional numerals (0–9) with systematic problem-solving methods. His treatise 'Kitab al-Jabr' gave the world the word 'algebra,' while the Latin rendering of his own name gave us 'algorithm.'",
+                        primarySourceQuote = "What is easiest and most useful in arithmetic, such as men constantly require in cases of inheritance, legacies, partition, lawsuits, and trade.",
+                        primarySourceAuthor = "Al-Khwarizmi, The Compendious Book on Calculation by Completion and Balancing (c. 820 CE)",
+                        globalContextNote = "Hindu-Arabic numerals simplified calculation far beyond Roman numerals, later accelerating European banking and astronomy."
+                    ),
+                    StoryCard(
+                        id = "era3_baghdad_c3",
+                        chapterLabel = "III · Experimental Science",
+                        heading = "Ibn al-Haytham and the Camera Obscura",
+                        dateStamp = "c. 1021 CE",
+                        narrative = "In Cairo and Basra, physicist Ibn al-Haytham (Alhazen) challenged ancient Greek theories that eyes shoot rays outward. Through dark-room pinhole experiments in his Book of Optics, he proved light travels in straight lines into the eye—championing controlled experimentation as the test of truth.",
+                        globalContextNote = "Physician Ibn Sina (Avicenna) likewise wrote the Canon of Medicine (1025 CE), used as a standard medical textbook from Persia to European universities for five centuries."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.ConceptMatch(
+                        id = "era3_baghdad_q1",
+                        prompt = "Match each scholar of the Islamic Golden Age to their breakthrough:",
+                        pairs = listOf(
+                            ConceptPair("b1", "Al-Khwarizmi", "Algebra & Hindu-Arabic numerals"),
+                            ConceptPair("b2", "Ibn al-Haytham", "Experimental optics & theory of vision"),
+                            ConceptPair("b3", "Ibn Sina (Avicenna)", "Encyclopedic Canon of Medicine")
+                        ),
+                        historianExplanation = "Scholars across Baghdad, Basra, Cairo, and Bukhara transformed mathematics, physics, and medicine through empirical inquiry."
+                    ),
+                    HistoryChallenge.SourceQuestion(
+                        id = "era3_baghdad_q2",
+                        prompt = "What practical motivation did Al-Khwarizmi emphasize when introducing algebra?",
+                        excerpt = "\"...such as men constantly require in cases of inheritance, legacies, partition, lawsuits, and trade.\"",
+                        options = listOf(
+                            "Solving everyday commercial, surveying, and legal calculation problems systematically",
+                            "Keeping mathematical formulas secret from merchants",
+                            "Replacing papermaking with carved stone tablets"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Al-Khwarizmi framed algebra as an accessible, practical craft for surveying land, dividing estates, and conducting fair trade."
+                    ),
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era3_baghdad_q3",
+                        prompt = "Order these milestones of medieval scholarship chronologically:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("bg1", "Abbasid Caliphate founds Baghdad along the Tigris", "762 CE"),
+                            ChronologyEventItem("bg2", "Al-Khwarizmi composes his foundational treatise on algebra", "c. 820 CE"),
+                            ChronologyEventItem("bg3", "Ibn al-Haytham completes the experimental Book of Optics", "c. 1021 CE")
+                        ),
+                        historianExplanation = "Baghdad's translation and papermaking boom set the stage for centuries of original mathematics, astronomy, and optics."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "The House of Wisdom: How Arabic Science Saved Ancient Knowledge",
+                        authorOrInstitution = "Jim Al-Khalili · Historical Science Synthesis",
+                        note = "Accessible academic overview of Abbasid astronomy, algebra, and optics."
+                    ),
+                    HistorianSource(
+                        title = "Greek Thought, Arabic Culture",
+                        authorOrInstitution = "Dimitri Gutas (Yale University)",
+                        note = "Rigorous historical study of the Graeco-Arabic translation movement."
+                    )
+                )
+            ),
+            HistoryLesson(
+                id = "era3_song",
+                eraId = "era_3",
+                orderInEra = 2,
+                title = "Tang & Song: Print, Compass & Paper Money",
+                subtitle = "China's medieval commercial and technological transformation",
+                region = "East Asia",
+                dateLabel = "618 – 1279 CE",
+                readMinutes = 3,
+                xpReward = 120,
+                hookQuestion = "Why did Song China print paper currency and star charts four centuries before Europe's printing press?",
+                overviewSummary = "During the cosmopolitan Tang and inventive Song dynasties, China experienced an unprecedented burst of urbanization, woodblock and movable-type printing, magnetic navigation, and maritime commerce.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era3_song_c1",
+                        chapterLabel = "I · Early Print Culture",
+                        heading = "Woodblocks & Bi Sheng's Movable Type",
+                        dateStamp = "868 – 1040 CE",
+                        narrative = "The Diamond Sutra—printed in 868 CE and preserved in the desert caves of Dunhuang—is the world's oldest surviving dated printed book. Around 1040 CE, artisan Bi Sheng crafted reusable fired-clay movable type, enabling Song workshops to print poetry, agricultural manuals, and medical guides by the tens of thousands.",
+                        globalContextNote = "Affordable printed study guides broadened participation in China's merit-based civil service examinations."
+                    ),
+                    StoryCard(
+                        id = "era3_song_c2",
+                        chapterLabel = "II · Ocean Navigation",
+                        heading = "The Magnetic Compass and Watertight Hulls",
+                        dateStamp = "1088 CE",
+                        narrative = "Polymath Shen Kuo described magnetic needles pointing south in his 'Dream Pool Essays' (1088 CE), noting magnetic declination centuries before European navigators. Combined with sternpost rudders and watertight ship bulkheads, Song merchant junks sailed reliably across the South China Sea and Indian Ocean.",
+                        primarySourceQuote = "Magicians rub the point of a needle with lodestone; then it is able to point to the south. Yet it always inclines slightly to the east.",
+                        primarySourceAuthor = "Shen Kuo, Mengxi Bitan (Dream Pool Essays, 1088 CE)",
+                        globalContextNote = "Chinese mariners also carried detailed star-altitude charts linking Guangzhou and Quanzhou to ports in Java, Sri Lanka, and Arabia."
+                    ),
+                    StoryCard(
+                        id = "era3_song_c3",
+                        chapterLabel = "III · Urban Vitality",
+                        heading = "Jiaozi Paper Currency & Bustling Kaifeng",
+                        dateStamp = "1024 CE",
+                        narrative = "Heavy strings of bronze coins slowed thriving Silk and tea merchants in Sichuan. Merchants began issuing promissory receipts called Jiaozi, which the Song government standardized in 1024 CE as the world's first state-backed paper currency—complete with anti-counterfeiting woodblock stamps and red ink seals.",
+                        globalContextNote = "When Venetian traveler Marco Polo later visited Yuan-era China (built on Song foundations), Europeans barely believed his descriptions of paper money and coal-burning cities."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.SourceQuestion(
+                        id = "era3_song_q1",
+                        prompt = "What subtle geophysical phenomenon did Song scientist Shen Kuo document in 1088 CE?",
+                        excerpt = "\"...it is able to point to the south. Yet it always inclines slightly to the east.\"",
+                        options = listOf(
+                            "Magnetic declination—the slight angle between magnetic poles and true geographic poles",
+                            "That compasses only functioned inside desert caves",
+                            "That lodestone needles pointed randomly toward nearby mountains"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Shen Kuo was the first writer in human history to record true magnetic declination, making open-ocean compass navigation far more accurate."
+                    ),
+                    HistoryChallenge.ConceptMatch(
+                        id = "era3_song_q2",
+                        prompt = "Pair each Tang or Song innovation with its historical first:",
+                        pairs = listOf(
+                            ConceptPair("sn1", "Diamond Sutra (868 CE)", "Oldest dated surviving printed book"),
+                            ConceptPair("sn2", "Bi Sheng (c. 1040 CE)", "Ceramic movable-type printing"),
+                            ConceptPair("sn3", "Jiaozi (1024 CE)", "First state-issued paper currency")
+                        ),
+                        historianExplanation = "Printing, paper currency, and maritime compasses made Song China the most commercially dynamic economy of the 11th century."
+                    ),
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era3_song_q3",
+                        prompt = "Place these Chinese print and science milestones in chronological order:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("sg1", "Woodblock-printed Diamond Sutra produced in Tang China", "868 CE"),
+                            ChronologyEventItem("sg2", "Song state standardizes Jiaozi paper money", "1024 CE"),
+                            ChronologyEventItem("sg3", "Shen Kuo publishes compass declination in Dream Pool Essays", "1088 CE")
+                        ),
+                        historianExplanation = "Tang woodblock printing preceded Song financial and navigational breakthroughs by roughly two centuries."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "Science and Civilisation in China",
+                        authorOrInstitution = "Joseph Needham (Cambridge University Press)",
+                        note = "Monumental scholarly catalog of Song printing, compasses, and engineering."
+                    ),
+                    HistorianSource(
+                        title = "The Diamond Sutra (Or.8210/P.2)",
+                        authorOrInstitution = "British Library · International Dunhuang Project",
+                        note = "Open digital archive of the 868 CE woodblock scroll."
+                    )
+                )
+            ),
+            HistoryLesson(
+                id = "era3_mali",
+                eraId = "era_3",
+                orderInEra = 3,
+                title = "Mali & the Manuscripts of Timbuktu",
+                subtitle = "Trans-Saharan caravans, Mansa Musa, and West African scholarship",
+                region = "West Africa",
+                dateLabel = "c. 1235 – 1600 CE",
+                readMinutes = 3,
+                xpReward = 120,
+                hookQuestion = "Why did a medieval Spanish mapmaker place a West African emperor holding a golden orb at the heart of the 1375 Catalan Atlas?",
+                overviewSummary = "Founded by Sundiata Keita along the fertile Niger River bend, the Mali Empire orchestrated the gold-and-salt trade across the Sahara and transformed Timbuktu into a celebrated center of libraries and law.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era3_mali_c1",
+                        chapterLabel = "I · Oral Charter",
+                        heading = "Sundiata Keita & the Kouroukan Fouga",
+                        dateStamp = "c. 1235 CE",
+                        narrative = "United by the Mandinka leader Sundiata Keita, the Mali Empire governed diverse farming, fishing, and herding communities across West Africa. Griots (jali)—master oral historians—preserved the Kouroukan Fouga (Manden Charter), proclaiming social peace, respect for travelers, and mutual obligations across clans.",
+                        globalContextNote = "Salt mined at Saharan oases like Taghaza was traded nearly ounce-for-ounce for alluvial gold from Bambuk and Bure along the Niger."
+                    ),
+                    StoryCard(
+                        id = "era3_mali_c2",
+                        chapterLabel = "II · Global Fame",
+                        heading = "Mansa Musa's 1324 Pilgrimage",
+                        dateStamp = "1324 CE",
+                        narrative = "When Emperor Mansa Musa journeyed from Mali across the Sahara to Cairo and Mecca with thousands of attendants, scholars, and camels laden with gold dust, his generosity temporarily depressed gold prices in Cairo for a decade—placing Mali permanently on Mediterranean and European world maps.",
+                        primarySourceQuote = "Here are great store of doctors, judges, priests, and other learned men... and hither are brought diverse manuscripts or written books out of Barbary, which are sold for more money than any other merchandise.",
+                        primarySourceAuthor = "Leo Africanus, Description of Africa (describing Timbuktu, c. 1526)",
+                        globalContextNote = "On returning from Cairo, Mansa Musa brought architect Abu Ishaq al-Sahili to help build earthen mosques and centers of learning in Gao and Timbuktu."
+                    ),
+                    StoryCard(
+                        id = "era3_mali_c3",
+                        chapterLabel = "III · City of Books",
+                        heading = "Sankore & Hundreds of Thousands of Manuscripts",
+                        dateStamp = "c. 1400 – 1590 CE",
+                        narrative = "Under Mali and its successor the Songhai Empire, Timbuktu's Sankore quarter housed dozens of scholar-led colleges and family libraries. Hundreds of thousands of surviving manuscripts—written in Arabic and West African Ajami scripts—cover astronomy, poetry, contract law, medicine, and conflict mediation.",
+                        globalContextNote = "In 2012–2013, brave Timbuktu librarians and families smuggled over 350,000 manuscripts in metal trunks to safety in Bamako."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.SourceQuestion(
+                        id = "era3_mali_q1",
+                        prompt = "According to 16th-century traveler Leo Africanus, what was the most lucrative trade item in Timbuktu?",
+                        excerpt = "\"...diverse manuscripts or written books... are sold for more money than any other merchandise.\"",
+                        options = listOf(
+                            "Scholarly books and hand-copied manuscripts",
+                            "European wool coats",
+                            "Porcelain teapots from Japan"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Far from being merely a gold trading post, Timbuktu's intellectual economy prized books and legal scholarship above luxury goods."
+                    ),
+                    HistoryChallenge.ConceptMatch(
+                        id = "era3_mali_q2",
+                        prompt = "Connect each West African cultural landmark with its role:",
+                        pairs = listOf(
+                            ConceptPair("ml1", "Griots (Jali)", "Master oral historians preserving royal charters"),
+                            ConceptPair("ml2", "Catalan Atlas (1375)", "Depicts Mansa Musa as emblem of global wealth"),
+                            ConceptPair("ml3", "Sankore libraries", "Hundreds of thousands of astronomy & law texts")
+                        ),
+                        historianExplanation = "West African history unites living oral traditions with vast written manuscript archives still studied today."
+                    ),
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era3_mali_q3",
+                        prompt = "Place these West African historical milestones in order:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("ma_1", "Sundiata Keita unifies the Mali Empire", "c. 1235 CE"),
+                            ChronologyEventItem("ma_2", "Mansa Musa's caravan visits Cairo en route to Mecca", "1324 CE"),
+                            ChronologyEventItem("ma_3", "Abraham Cresques paints Mansa Musa on the Catalan Atlas", "1375 CE")
+                        ),
+                        historianExplanation = "Within a century of Sundiata's founding, Mansa Musa's pilgrimage made Mali famous across Africa, West Asia, and Europe."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "The Meanings of Timbuktu",
+                        authorOrInstitution = "Shamil Jeppie & Souleymane Bachir Diagne (HSRC / CODESRIA)",
+                        note = "Collaborative scholarship by African historians on Timbuktu's manuscript heritage."
+                    ),
+                    HistorianSource(
+                        title = "Timbuktu World Heritage Dossier",
+                        authorOrInstitution = "UNESCO World Heritage Centre",
+                        note = "Conservation records of Sankore, Djinguereber, and Sidi Yahia."
+                    )
+                )
+            ),
+            HistoryLesson(
+                id = "era3_inca",
+                eraId = "era_3",
+                orderInEra = 4,
+                title = "Tawantinsuyu: Stone Roads & Knotted Quipu",
+                subtitle = "Andean mountain engineering, reciprocity, and record-keeping without ink",
+                region = "The Americas",
+                dateLabel = "c. 1400 – 1533 CE",
+                readMinutes = 3,
+                xpReward = 120,
+                hookQuestion = "How did the largest empire in the pre-Columbian Americas administer 10 million people across the Andes without wheels or alphabetic writing?",
+                overviewSummary = "Stretching over 4,000 kilometers along South America's Pacific spine, the Inca Empire—Tawantinsuyu ('Four Parts Together')—mastered high-altitude agriculture, earthquake-proof masonry, suspension bridges, and knotted-cord data archives.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era3_inca_c1",
+                        chapterLabel = "I · Vertical Ecology",
+                        heading = "Terraces, Freeze-Dried Crops & Qullqa Warehouses",
+                        dateStamp = "c. 1438 CE",
+                        narrative = "Andean farmers turned steep mountain slopes into microclimate laboratories. Stone terraces (andenes) warmed frost-prone nights, enabling hundreds of varieties of potatoes, quinoa, and maize. Surpluses were freeze-dried into chuño and stored in thousands of ventilated hillside storehouses (qullqa) to feed communities during droughts.",
+                        globalContextNote = "Rather than using currency taxes, the Inca relied on mit'a—rotational community labor paid back with state feasts, textiles, and disaster insurance."
+                    ),
+                    StoryCard(
+                        id = "era3_inca_c2",
+                        chapterLabel = "II · Knotted Information",
+                        heading = "Quipu: Base-10 Data in Cotton and Alpaca Fiber",
+                        dateStamp = "c. 1460 CE",
+                        narrative = "Trained accountants called quipucamayocs recorded censuses, tribute quotas, and storehouse inventories on quipus—clusters of dyed cotton or camelid cords tied in decimal knots, where knot style, color, and twist direction encoded exact numerical and administrative categories.",
+                        primarySourceQuote = "They had such order and accuracy in their knotted cords that not a single pair of sandals or measure of grain went uncounted across the valleys.",
+                        primarySourceAuthor = "Pedro Cieza de León, Crónica del Perú (1553), eyewitness Spanish chronicler",
+                        globalContextNote = "Modern anthropologists and data scientists are still deciphering narrative and calendrical patterns encoded inside surviving museum quipus."
+                    ),
+                    StoryCard(
+                        id = "era3_inca_c3",
+                        chapterLabel = "III · Qhapaq Ñan",
+                        heading = "The Great Andean Road and Chasqui Runners",
+                        dateStamp = "c. 1490 CE",
+                        narrative = "Over 30,000 kilometers of paved stone paths, cliff-carved staircases, and woven grass suspension bridges—the Qhapaq Ñan—linked Quito to central Chile. Relay runners (chasquis) stationed every few kilometers sprinted messages and quipus over 240 kilometers per day across 4,000-meter passes.",
+                        globalContextNote = "Completing Era III unlocks Era IV: Oceans, Print & Revolutions (1450 – 1800)."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.ConceptMatch(
+                        id = "era3_inca_q1",
+                        prompt = "Pair each Andean system with its function in Tawantinsuyu:",
+                        pairs = listOf(
+                            ConceptPair("in1", "Quipu knotted cords", "Base-10 census & warehouse accounting"),
+                            ConceptPair("in2", "Qhapaq Ñan & Chasquis", "Mountain highway & rapid relay runners"),
+                            ConceptPair("in3", "Qullqa storehouses", "Famine relief & freeze-dried food reserves")
+                        ),
+                        historianExplanation = "Andean engineering solved extreme altitude, seismic hazards, and long-distance logistics with extraordinary ingenuity."
+                    ),
+                    HistoryChallenge.SourceQuestion(
+                        id = "era3_inca_q2",
+                        prompt = "How did the Inca state collect public contributions from provinces instead of using gold coins?",
+                        excerpt = null,
+                        options = listOf(
+                            "Through mit'a—rotational labor service supported by state hospitality and grain reserves",
+                            "By importing paper bills from Song China",
+                            "By requiring coastal merchants to pay in silver euros"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Andean political economy rested on reciprocity (ayni) and rotational public service (mit'a) rather than coined money."
+                    ),
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era3_inca_q3",
+                        prompt = "Order these milestones of Inca statecraft:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("ic1", "Pachacuti rebuilds Cusco and expands Tawantinsuyu", "c. 1438 CE"),
+                            ChronologyEventItem("ic2", "Qhapaq Ñan highway spans over 30,000 km across the Andes", "c. 1490 CE"),
+                            ChronologyEventItem("ic3", "Pedro Cieza de León records eyewitness accounts of quipus", "1553 CE")
+                        ),
+                        historianExplanation = "Within a single century, Inca planners unified diverse Andean traditions into an extraordinary continental infrastructure."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "The Incas (2nd Edition)",
+                        authorOrInstitution = "Terence N. D'Altroy (Columbia University)",
+                        note = "Comprehensive archaeological synthesis of Inca economy, masonry, and roads."
+                    ),
+                    HistorianSource(
+                        title = "Qhapaq Ñan, Andean Road System",
+                        authorOrInstitution = "UNESCO World Heritage Centre",
+                        note = "Six-nation heritage survey of pre-Hispanic mountain highways."
+                    )
+                )
+            )
+        )
+    )
+
+    val era4 = HistoricalEra(
+        id = "era_4",
+        romanNumeral = "IV",
+        orderIndex = 4,
+        title = "Oceans, Print & Revolutions",
+        subtitle = "Movable type, ecological exchange, maritime Asia, and rights",
+        dateRange = "1450 – 1800",
+        bannerResId = R.drawable.img_era_revolutions_1796654482524,
+        artifactName = "Lead Alloy Movable Type Matrix",
+        artifactOrigin = "Mainz, Holy Roman Empire · c. 1455",
+        artifactDescription = "Cast rapidly in reusable hand molds and coated with oil-based ink, standardized metal letters cut the cost of copying books by over eighty percent.",
+        lessons = listOf(
+            HistoryLesson(
+                id = "era4_gutenberg",
+                eraId = "era_4",
+                orderInEra = 1,
+                title = "Ink & Metal: The Printing Revolution",
+                subtitle = "From Korean Jikji to Mainz presses and scientific networks",
+                region = "Europe & East Asia",
+                dateLabel = "1377 – 1600",
+                readMinutes = 3,
+                xpReward = 130,
+                hookQuestion = "Why did a goldsmith's hand-mold for casting metal letters reshape science, religion, and literacy across continents?",
+                overviewSummary = "Building on East Asian paper and Korea's earlier metal movable type (the 1377 Jikji), Johannes Gutenberg combined oil-based ink, a screw press, and precision alloy molds in Mainz—igniting Europe's information explosion.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era4_gut_c1",
+                        chapterLabel = "I · Global Lineage",
+                        heading = "Korea's Jikji and Mainz's Workshop",
+                        dateStamp = "1377 – 1455",
+                        narrative = "Nearly eighty years before Gutenberg, Korean artisans of the Goryeo dynasty cast bronze movable type to print the Buddhist anthology 'Jikji' in 1377—the oldest extant book printed with metal movable type. In Mainz around 1450, Johannes Gutenberg adapted screw presses and an alloy of lead, tin, and antimony ideal for Europe's 26-letter alphabet.",
+                        globalContextNote = "Because alphabetic languages needed only a few dozen reusable letter punches, mechanical typesetting scaled dramatically across European cities."
+                    ),
+                    StoryCard(
+                        id = "era4_gut_c2",
+                        chapterLabel = "II · Speed of Ideas",
+                        heading = "Twenty Million Volumes in Fifty Years",
+                        dateStamp = "1455 – 1500",
+                        narrative = "Before printing, copying a single Bible by hand took a monastic scribe over a year. By 1500, more than 250 European towns ran printing shops that had produced roughly 20 million books—anatomical atlases, star tables, vernacular translations, and civic pamphlets.",
+                        primarySourceQuote = "It is a press, certainly, but a press from which shall flow in inexhaustible streams the most abundant and most marvelous liquor that has ever flowed to relieve the thirst of men.",
+                        primarySourceAuthor = "Early Renaissance praise of printing, echoing humanist circles in Venice and Basel (c. 1500)",
+                        globalContextNote = "Exact reproducible diagrams meant astronomers like Copernicus and anatomists like Vesalius could compare identical charts and correct errors collaboratively."
+                    ),
+                    StoryCard(
+                        id = "era4_gut_c3",
+                        chapterLabel = "III · Scientific Method",
+                        heading = "Journals, Peer Debate & Vernacular Literacy",
+                        dateStamp = "c. 1665",
+                        narrative = "Printed books gradually shifted from elite Latin into everyday local languages, broadening literacy among artisans and women. By 1665, the Royal Society launched 'Philosophical Transactions,' establishing published scientific peer review.",
+                        globalContextNote = "Print also fueled intense religious debates during the Reformation, proving information revolutions transform politics as deeply as science."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era4_gut_q1",
+                        prompt = "Arrange these printing milestones from earliest to latest:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("g1", "Korean artisans print Jikji using bronze movable type", "1377"),
+                            ChronologyEventItem("g2", "Gutenberg's Mainz workshop prints the 42-line Bible", "c. 1455"),
+                            ChronologyEventItem("g3", "Over 20 million printed books circulate across Europe", "1500")
+                        ),
+                        historianExplanation = "Metal movable type began in Korea in the 14th century before Gutenberg's screw-press system accelerated alphabetic printing in Europe."
+                    ),
+                    HistoryChallenge.ConceptMatch(
+                        id = "era4_gut_q2",
+                        prompt = "Match each factor of the print revolution to its effect:",
+                        pairs = listOf(
+                            ConceptPair("gp1", "Goryeo Korea's Jikji (1377)", "Oldest surviving metal-type printed book"),
+                            ConceptPair("gp2", "Identical printed diagrams", "Allowed scientists to verify & correct charts"),
+                            ConceptPair("gp3", "Vernacular editions", "Expanded literacy beyond Latin scholars")
+                        ),
+                        historianExplanation = "Standardized diagrams and affordable vernacular books laid the foundation for modern science and public education."
+                    ),
+                    HistoryChallenge.SourceQuestion(
+                        id = "era4_gut_q3",
+                        prompt = "Why did Gutenberg's mechanical press scale so rapidly across 15th-century Europe?",
+                        excerpt = null,
+                        options = listOf(
+                            "Combining durable alloy molds, oil-based ink, and a small phonetic alphabet enabled rapid mass production",
+                            "European rulers outlawed handwritten letters in 1455",
+                            "Papermaking had not yet reached Asia"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Paper (originating in Han China and spreading via the Islamic world) plus Gutenberg's alloy mold and phonetic alphabet created an unprecedented production multiplier."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "The Printing Revolution in Early Modern Europe",
+                        authorOrInstitution = "Elizabeth L. Eisenstein (University of Michigan)",
+                        note = "Foundational study of print's impact on science and scholarship."
+                    ),
+                    HistorianSource(
+                        title = "Baegun Hwasang Chorok Buljo Jikji Simche Yojeol",
+                        authorOrInstitution = "UNESCO Memory of the World Register",
+                        note = "Official documentation of the 1377 Korean metal movable-type edition."
+                    )
+                )
+            ),
+            HistoryLesson(
+                id = "era4_columbian",
+                eraId = "era_4",
+                orderInEra = 2,
+                title = "The Columbian Exchange",
+                subtitle = "When two hemispheres reconnected—crops, silver, and human toll",
+                region = "Global / Atlantic & Pacific",
+                dateLabel = "1492 – 1700",
+                readMinutes = 3,
+                xpReward = 130,
+                hookQuestion = "How did Andean potatoes and Mexican tomatoes end up defining Italian and Irish cuisine—at a staggering human cost?",
+                overviewSummary = "After 1492, sustained oceanic voyages linked Afro-Eurasia and the Americas for the first time in over 10,000 years, triggering history's most dramatic biological, agricultural, and economic transformation.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era4_col_c1",
+                        chapterLabel = "I · Biological Shock",
+                        heading = "Old World Pathogens & Indigenous Resilience",
+                        dateStamp = "1492 – 1600",
+                        narrative = "Because Afro-Eurasian populations had lived for millennia beside domesticated cattle, pigs, and sheep, they carried endemic viruses like smallpox and measles. When European expeditions arrived in the Americas, virgin-soil epidemics alongside colonial warfare caused catastrophic Indigenous population losses—estimated by historians at 70% to 90% in many regions within a century.",
+                        globalContextNote = "Despite immense devastation, Indigenous nations across the Americas preserved languages, botanical knowledge, and political agency that shape the hemisphere today."
+                    ),
+                    StoryCard(
+                        id = "era4_col_c2",
+                        chapterLabel = "II · Global Pantry",
+                        heading = "Crops That Fed the Planet",
+                        dateStamp = "1500 – 1700",
+                        narrative = "Domesticated by Indigenous American farmers over thousands of years, maize, potatoes, cassava, sweet potatoes, tomatoes, cacao, and chili peppers spread worldwide. High-calorie potatoes transformed northern European harvests, cassava bolstered West African food security, and sweet potatoes fed booming Ming and Qing China.",
+                        primarySourceQuote = "The potato has become the bread of the poor and the shield against famine in cold climates where wheat fails.",
+                        primarySourceAuthor = "18th-century European agricultural commentary on Andean Solanum tuberosum",
+                        globalContextNote = "In return, horses, cattle, wheat, coffee, and sugarcane crossed westward into the Americas, reshaping Great Plains cultures and plantation economies."
+                    ),
+                    StoryCard(
+                        id = "era4_col_c3",
+                        chapterLabel = "III · First Global Currency",
+                        heading = "Potosí Silver & the Manila Galleons",
+                        dateStamp = "1571",
+                        narrative = "Silver mined under brutal coerced labor at Potosí (Bolivia) and Zacatecas (Mexico) flowed eastward to Europe and westward across the Pacific via Manila Galleons directly to Ming China—creating the first truly planetary trade circuit, tragically intertwined with the transatlantic enslavement of over 12 million Africans.",
+                        globalContextNote = "Historian Alfred Crosby coined the term 'Columbian Exchange' in 1972 to show how ecology and biology shaped modern world history as powerfully as kings."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.ConceptMatch(
+                        id = "era4_col_q1",
+                        prompt = "Match each item of the Columbian Exchange with its hemispheric origin:",
+                        pairs = listOf(
+                            ConceptPair("co1", "Potatoes, maize & cassava", "Domesticated in the Americas"),
+                            ConceptPair("co2", "Horses, wheat & coffee", "Introduced from Afro-Eurasia"),
+                            ConceptPair("co3", "Manila Galleons (1571)", "Linked American silver to Asian markets")
+                        ),
+                        historianExplanation = "Modern global diets—from spicy Sichuan chilies to Italian marinara—are direct legacies of Indigenous American agriculture."
+                    ),
+                    HistoryChallenge.SourceQuestion(
+                        id = "era4_col_q2",
+                        prompt = "Why did the arrival of Afro-Eurasian diseases prove so devastating in the Americas after 1492?",
+                        excerpt = null,
+                        options = listOf(
+                            "Millennia of geographic separation meant Indigenous peoples lacked prior immunity to livestock-borne Old World pathogens",
+                            "The Americas had no cities or agricultural settlements before 1492",
+                            "European doctors carried antibiotics that cured every illness"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Immunological isolation—compounded by colonial displacement and forced labor—caused the sharpest demographic crisis in recorded human history."
+                    ),
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era4_col_q3",
+                        prompt = "Order these milestones of early global integration:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("cl1", "Atlantic voyages reconnect the Americas and Afro-Eurasia", "1492"),
+                            ChronologyEventItem("cl2", "Andean silver mining expands at Potosí", "1545"),
+                            ChronologyEventItem("cl3", "Manila Galleon route completes a continuous Pacific-Atlantic trade loop", "1571")
+                        ),
+                        historianExplanation = "With the founding of Manila in 1571, every inhabited continent except Australia was linked in continuous annual trade."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "The Columbian Exchange: Biological and Cultural Consequences of 1492",
+                        authorOrInstitution = "Alfred W. Crosby (University of Texas)",
+                        note = "Classic environmental history defining the hemispheric biological exchange."
+                    ),
+                    HistorianSource(
+                        title = "1493: Uncovering the New World Columbus Created",
+                        authorOrInstitution = "Charles C. Mann · Historical Synthesis",
+                        note = "Accessible synthesis of Manila Galleons, global crops, and Atlantic labor."
+                    )
+                )
+            ),
+            HistoryLesson(
+                id = "era4_asia_maritime",
+                eraId = "era_4",
+                orderInEra = 3,
+                title = "Treasure Fleets & Edo Urban Culture",
+                subtitle = "Zheng He's Indian Ocean diplomacy and Japan's flourishing peace",
+                region = "East & Southeast Asia",
+                dateLabel = "1405 – 1800",
+                readMinutes = 3,
+                xpReward = 130,
+                hookQuestion = "How did Ming China launch wooden ships four times longer than Columbus's Santa María—and why did Edo Japan thrive during two centuries of regulated trade?",
+                overviewSummary = "Early modern Asia was no passive backdrop to European voyaging: Ming treasure fleets sailed from Nanjing to East Africa, while Tokugawa Japan built one of the world's largest, most literate cities at Edo.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era4_asia_c1",
+                        chapterLabel = "I · Indian Ocean Diplomacy",
+                        heading = "Admiral Zheng He's Seven Voyages",
+                        dateStamp = "1405 – 1433",
+                        narrative = "Between 1405 and 1433, Muslim court admiral Zheng He commanded massive Ming Chinese fleets carrying up to 27,000 sailors, diplomats, and physicians across Southeast Asia, Calicut (India), Hormuz, Aden, and Malindi in East Africa—exchanging silk and porcelain for spices, pearls, and even a giraffe.",
+                        primarySourceQuote = "We have traversed more than one hundred thousand li of immense water spaces... and behold the distant peoples of the oceans in peace.",
+                        primarySourceAuthor = "Zheng He's Changle Stone Tablet Inscription (1431)",
+                        globalContextNote = "After 1433, Ming officials redirected treasury funds toward northern frontier defenses and rebuilding the Grand Canal rather than overseas colonies."
+                    ),
+                    StoryCard(
+                        id = "era4_asia_c2",
+                        chapterLabel = "II · Edo Metropolis",
+                        heading = "Woodblock Prints, Literacy & Ecological Forestry",
+                        dateStamp = "1603 – 1800",
+                        narrative = "Following decades of civil war, the Tokugawa shogunate ushered in over 250 years of peace in Japan. Edo (modern Tokyo) swelled past one million residents—larger than London or Paris—powered by high literacy, lending bookstores, Kabuki theater, and Ukiyo-e woodblock prints.",
+                        globalContextNote = "Rather than total 'isolation,' Tokugawa Japan maintained active diplomatic and commercial gateways with Korea, the Ryukyu Kingdom, Chinese merchants, and Dutch traders at Nagasaki's Dejima island."
+                    ),
+                    StoryCard(
+                        id = "era4_asia_c3",
+                        chapterLabel = "III · Forest Conservation",
+                        heading = "Sustainable Silviculture in Tokugawa Japan",
+                        dateStamp = "c. 1680",
+                        narrative = "When rapid urban castle-building depleted Japan's mountain timber in the 1600s, Tokugawa administrators pioneered strict reforestation laws, cedar-sapling plantations, and community forestry manuals—turning an ecological crisis into lush regrown forests.",
+                        globalContextNote = "Edo's dense recycling networks—for paper, ash, scrap iron, and organic fertilizer—made it one of pre-industrial history's most resource-efficient cities."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.SourceQuestion(
+                        id = "era4_asia_q1",
+                        prompt = "How do modern historians characterize Tokugawa Japan's foreign policy (often simplified as 'isolation')?",
+                        excerpt = null,
+                        options = listOf(
+                            "Controlled maritime gateways maintaining selective trade with Korea, China, Ryukyu, and the Dutch at Nagasaki",
+                            "Zero contact or trade with any non-Japanese person for 250 years",
+                            "Continuous naval invasions across the Indian Ocean"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Historians now prefer 'maritime restrictions' (kaikin) over total isolation, noting vibrant scholarship ('Dutch Studies' / Rangaku) and regional Asian diplomacy."
+                    ),
+                    HistoryChallenge.ConceptMatch(
+                        id = "era4_asia_q2",
+                        prompt = "Pair each early modern Asian achievement with its context:",
+                        pairs = listOf(
+                            ConceptPair("as1", "Zheng He's Fleets (1405–1433)", "Ming diplomatic voyages to India & East Africa"),
+                            ConceptPair("as2", "Edo (Tokyo) c. 1720", "Over 1 million residents, woodblocks & high literacy"),
+                            ConceptPair("as3", "Dejima, Nagasaki", "Regulated gateway for Dutch & scientific exchange")
+                        ),
+                        historianExplanation = "Early modern East Asia drove global manufacturing, maritime diplomacy, and urban print culture."
+                    ),
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era4_asia_q3",
+                        prompt = "Order these East Asian milestones chronologically:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("ea1", "Zheng He sails Ming treasure fleets into the Indian Ocean", "1405"),
+                            ChronologyEventItem("ea2", "Tokugawa Ieyasu establishes the Edo shogunate", "1603"),
+                            ChronologyEventItem("ea3", "Tokugawa reforestation & forestry codes restore Japanese mountains", "c. 1680")
+                        ),
+                        historianExplanation = "Zheng He's voyages preceded the Tokugawa era by two centuries, illustrating Asia's diverse political choices."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "Zheng He: China and the Oceans in the Early Ming Dynasty",
+                        authorOrInstitution = "Edward L. Dreyer (University of Miami)",
+                        note = "Primary archival history of the Ming treasure fleets."
+                    ),
+                    HistorianSource(
+                        title = "The Green Archipelago: Forestry in Pre-Industrial Japan",
+                        authorOrInstitution = "Conrad Totman (Yale University)",
+                        note = "Environmental history of Tokugawa conservation and urban sustainability."
+                    )
+                )
+            ),
+            HistoryLesson(
+                id = "era4_enlightenment",
+                eraId = "era_4",
+                orderInEra = 4,
+                title = "Reason, Rights & Atlantic Revolutions",
+                subtitle = "Constitutions, salons, and Haiti's universal freedom struggle",
+                region = "Atlantic World",
+                dateLabel = "1689 – 1804",
+                readMinutes = 3,
+                xpReward = 130,
+                hookQuestion = "How did Enlightenment debates in coffeehouses and Caribbean sugar plantations redefine who counted as a free citizen?",
+                overviewSummary = "Across the 18th-century Atlantic world, philosophers challenged divine-right monarchy in favor of popular sovereignty—sparking revolutions in North America, France, Latin America, and Haiti.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era4_enl_c1",
+                        chapterLabel = "I · New Political Ideas",
+                        heading = "Social Contracts & Separation of Powers",
+                        dateStamp = "1689 – 1762",
+                        narrative = "Thinkers such as John Locke, Montesquieu, Voltaire, and Jean-Jacques Rousseau argued that legitimate governments rest on the consent of the governed rather than royal birthright, and that dividing executive, legislative, and judicial powers guards against tyranny.",
+                        globalContextNote = "Women hosted intellectual salons across Paris and London, while Olympe de Gouges (1791) and Mary Wollstonecraft (1792) argued boldly that universal rights must include women."
+                    ),
+                    StoryCard(
+                        id = "era4_enl_c2",
+                        chapterLabel = "II · Revolutionary Constitutions",
+                        heading = "Rights Declared—and Tested",
+                        dateStamp = "1776 – 1789",
+                        narrative = "The American Revolution (1776) and French Revolution (1789) enshrined written bills of rights and representative republics. Yet stark contradictions persisted: both republics initially excluded women from voting and tolerated slavery in their economies.",
+                        primarySourceQuote = "Woman is born free and remains equal to man in rights. Social distinctions may be based only on common utility.",
+                        primarySourceAuthor = "Olympe de Gouges, Declaration of the Rights of Woman and of the Female Citizen (1791)",
+                        globalContextNote = "Across the Spanish Americas, figures like Simón Bolívar and José de San Martín soon drew on Enlightenment and local constitutional traditions to forge independent republics."
+                    ),
+                    StoryCard(
+                        id = "era4_enl_c3",
+                        chapterLabel = "III · Radical Universalism",
+                        heading = "The Haitian Revolution (1791–1804)",
+                        dateStamp = "1791 – 1804",
+                        narrative = "In Saint-Domingue—France's wealthiest Caribbean colony—enslaved Africans led by Toussaint Louverture and Jean-Jacques Dessalines took the promise of universal liberty literally. Overcoming French, Spanish, and British armies, they proclaimed Haiti in 1804: the first independent Black republic and the first nation in the modern Atlantic to abolish slavery permanently.",
+                        globalContextNote = "Completing Era IV unlocks Era V: Industrialization to Interconnected Earth (1800 – Present)."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.SourceQuestion(
+                        id = "era4_enl_q1",
+                        prompt = "Why did Olympe de Gouges publish her 1791 Declaration during the French Revolution?",
+                        excerpt = "\"Woman is born free and remains equal to man in rights.\"",
+                        options = listOf(
+                            "To challenge the exclusion of women from the French Revolution's promises of universal citizenship",
+                            "To restore absolute hereditary monarchy in France",
+                            "To oppose written constitutions across Europe"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "De Gouges exposed the gap between revolutionary rhetoric of 'universal rights' and laws restricting civic participation to men."
+                    ),
+                    HistoryChallenge.ConceptMatch(
+                        id = "era4_enl_q2",
+                        prompt = "Match each 18th-century milestone with its historical breakthrough:",
+                        pairs = listOf(
+                            ConceptPair("en1", "Montesquieu", "Separation of government powers"),
+                            ConceptPair("en2", "Olympe de Gouges (1791)", "Declaration of the Rights of Woman"),
+                            ConceptPair("en3", "Haitian Revolution (1804)", "First modern republic founded by freed people")
+                        ),
+                        historianExplanation = "The Atlantic Revolutions were a connected conversation spanning Paris, Philadelphia, Port-au-Prince, and Caracas."
+                    ),
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era4_enl_q3",
+                        prompt = "Place these Atlantic Revolution milestones in chronological order:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("er1", "French National Assembly issues Declaration of the Rights of Man", "1789"),
+                            ChronologyEventItem("er2", "Olympe de Gouges publishes Declaration of the Rights of Woman", "1791"),
+                            ChronologyEventItem("er3", "Haiti declares independence as a free republic", "1804")
+                        ),
+                        historianExplanation = "Within fifteen turbulent years, revolutionary ideas echoed across both sides of the Atlantic, culminating in Haitian independence."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "Avengers of the New World: The Story of the Haitian Revolution",
+                        authorOrInstitution = "Laurent Dubois (University of Virginia)",
+                        note = "Acclaimed study of Haitian universalism and Atlantic emancipation."
+                    ),
+                    HistorianSource(
+                        title = "The Age of Revolution: 1789–1848",
+                        authorOrInstitution = "Eric Hobsbawm",
+                        note = "Classic historical framework connecting political and economic revolutions."
+                    )
+                )
+            )
+        )
+    )
+}
