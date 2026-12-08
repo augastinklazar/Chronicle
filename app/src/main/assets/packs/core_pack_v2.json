@@ -1,8 +1,22 @@
 {
   "packId": "chronicle-core-world-history",
-  "packVersion": "2.1.0",
+  "packVersion": "2.2.0",
   "license": "CC-BY-SA-4.0 / Open Education",
   "globalTimeSlices": [
+    {
+      "id": "slice_10000bce",
+      "yearNumeric": -10000,
+      "yearLabel": "10,000 BCE",
+      "sliceTitle": "The Holocene Thaw & First Farmers",
+      "populationCenters": "Göbekli Tepe gathering sanctuary (Anatolia), Natufian semi-sedentary hamlets (~500), Jomon coastal villages (Japan)",
+      "dominantTechnologies": "Flint sickles, ground-stone mortars, woven baskets, early wild-grain tending, kiln-fired Jomon pottery",
+      "activeTradeCorridors": "Anatolian volcanic obsidian exchange, Red Sea shell trails, seasonal mammoth-steppe migration routes",
+      "trackEvents": {
+        "med_europe": "Retreating Ice Age glaciers open northern forests where Mesolithic fishers craft barbed harpoons and dugout canoes.",
+        "asia_mena": "Natufian foragers in the Levant harvest wild wheat and barley while hunters carve 16-ton limestone pillars at Göbekli Tepe; Yangtze valley groups gather wild rice.",
+        "africa_americas": "A lush 'Green Sahara' hosts lakes, hippos, and early rock-art pastoralists; Indigenous peoples thrive across every ecological zone of the Americas."
+      }
+    },
     {
       "id": "slice_3000bce",
       "yearNumeric": -3000,
@@ -1701,6 +1715,194 @@
           }
         ],
         "historianTakeaway": "Comparing 1993's open-protocol manifesto with today's platform debates shows how legal and economic choices—not software code alone—decide whether an information medium stays open."
+      }
+    },
+    {
+      "lessonId": "era1_neolithic",
+      "masteryTier": 1,
+      "themeTags": ["Origins", "Agriculture", "Migration", "Climate", "Global"],
+      "yearStart": -70000,
+      "yearEnd": -4000,
+      "modernBridge": {
+        "headline": "Nearly every calorie on your dinner plate was engineered by Neolithic farmers",
+        "modernConnection": "Wheat, rice, maize, potatoes, and lentils were selectively bred from wild grasses and bitter roots by anonymous prehistoric farmers—creating the stored food surplus that made cities, writing, and science possible.",
+        "everydayExample": "Your morning bread, rice bowl, or coffee cup is a ten-thousand-year botanical collaboration passed down from Holocene farming villages."
+      },
+      "audioBriefingScript": "Picture Earth seventy thousand years ago. There are no borders, no kings, no smartphones, and no cities—just small, tight-knit bands of Homo sapiens sitting around campfires in East and Southern Africa. What turned those scattered bands into a planet-spanning civilization? First came language and imagination: the ability to swap maps, invent shared stories, and cooperate with strangers. Carrying bone needles, fire-making kits, and curiosity, our ancestors walked along Asian coastlines, paddled rafts across open ocean to Australia fifty thousand years ago, painted luminous horses on cave walls, and crossed into the Americas. For tens of thousands of years, foraging worked brilliantly—providing varied diets in just a few hours of daily work. Then, around ten thousand BCE, the Ice Age ended. Warmer, wetter Holocene weather carpeted hillsides in wild wheat, rice, and maize. Communities began staying put, saving seeds from the plumpest stalks, and herding goats and sheep. It was a startling bargain: skeletons show early farmers worked harder and faced new livestock diseases, yet storable grain fed booming populations and freed specialists to invent pottery, metalworking, and writing. Every empire in history began with a handful of saved seeds.",
+      "codexConceptTitle": "The Neolithic Agricultural Revolution",
+      "codexConceptSummary": "Holocene climate warming enabled independent domestication of wheat, rice, and maize across seven regions—creating storable surplus, villages, and social specialization.",
+      "causalDomino": {
+        "id": "cd_neolithic",
+        "catalystTitle": "How Melting Glaciers Turned Foragers Into City Builders",
+        "catalystDate": "c. 10,000 – 4500 BCE",
+        "orderedChain": [
+          {
+            "id": "cd_n1",
+            "title": "Ice Age ends, ushering in the warm, stable Holocene climate",
+            "role": "PRECONDITION",
+            "explanation": "Predictable rainfall and milder winters allowed wild cereals like wheat, barley, and rice to spread abundantly."
+          },
+          {
+            "id": "cd_n2",
+            "title": "Communities settle beside dense wild stands and selectively plant hardy seeds",
+            "role": "TRIGGER",
+            "explanation": "Replanting non-shattering wild grains launched domestication across West Asia, China, Mesoamerica, and Africa."
+          },
+          {
+            "id": "cd_n3",
+            "title": "Storable grain surpluses feed rapid population growth inside permanent villages",
+            "role": "RIPPLE",
+            "explanation": "Year-round granaries shortened birth intervals and anchored families to fixed mudbrick houses."
+          },
+          {
+            "id": "cd_n4",
+            "title": "Surplus frees non-farming artisans, priests, builders, and early rulers",
+            "role": "RIPPLE",
+            "explanation": "Specialization birthed pottery kilns, bronze smelting, property rules, and eventually the first river-valley cities."
+          }
+        ],
+        "socraticSynthesis": "Notice how climate change acted as a structural precondition rather than an instant switch—human seed selection turned abundant wild grasses into the engine of civilization."
+      }
+    },
+    {
+      "lessonId": "era2_maya",
+      "masteryTier": 3,
+      "themeTags": ["Science", "Engineering", "Americas", "Math", "Climate"],
+      "yearStart": -250,
+      "yearEnd": 900,
+      "modernBridge": {
+        "headline": "Zero was invented independently in the Americas—proving mathematics is a universal human language",
+        "modernConnection": "Long before Europe adopted Hindu-Arabic zero, Mesoamerican scribes used a stylized shell glyph as a positional zero to track centuries and planetary cycles alongside engineered urban rainwater filtration.",
+        "everydayExample": "Modern computer code relies on binary zeros and ones, while sustainable city planners today study ancient Maya zeolite-sand water reservoirs for drought resilience."
+      },
+      "audioBriefingScript": "Stand atop a limestone pyramid at Tikal in the year seven hundred and look across the green canopy of Guatemala. Most people imagine silent jungle ruins—yet at its height, you would have seen a gleaming whitewashed metropolis of eighty thousand residents, busy open-air markets, and paved limestone causeways threading through terraced gardens. Building a great city in the Maya lowlands required solving a brutal puzzle: torrential rain pours down for half the year, then vanishes for six scorching months while porous limestone bedrock drains every drop underground. Maya engineers turned the entire city into a giant catchment basin, tilting plastered plazas to channel rainwater into deep reservoirs filtered naturally through volcanic zeolite sand. Inside those thriving capitals, Maya astronomer-mathematicians perfected a base-twenty positional number system complete with a shell-shaped zero—enabling them to predict eclipses and track Venus over centuries. When severe multi-decade droughts struck around eight hundred and fifty CE, rival southern kingdoms fought bitterly and their divine kings lost legitimacy. Yet the Maya never vanished: power shifted north to vibrant coastal cities like Chichen Itza, and millions of Maya speakers carry their languages and heritage vibrantly into the twenty-first century.",
+      "codexConceptTitle": "Classic Maya Hydrology & Positional Zero",
+      "codexConceptSummary": "Classic Maya cities paired independent base-20 positional zero and precision astronomy with sloped plaza-catchment reservoirs sustaining dense rainforest populations.",
+      "dilemma": {
+        "id": "dil_maya",
+        "roleTitle": "Master Water-Engineer & Royal Counselor",
+        "setting": "Lowland Maya Capital of Tikal, c. 830 CE",
+        "scenario": "Three consecutive rainy seasons have fallen forty percent below normal. Your central Corriental reservoir holds barely five months of clean drinking water, rival Calakmul is raiding border farms, and the king's court urges building a colossal new victory pyramid to appease the rain gods.",
+        "constraints": [
+          "Quarrying and plastering a giant limestone pyramid burns enormous firewood, accelerating local deforestation.",
+          "If clean drinking water runs dry, urban artisans and farmers will abandon the city entirely.",
+          "Halting royal rituals abruptly may weaken political unity during border raids."
+        ],
+        "options": [
+          {
+            "id": "dm_1",
+            "label": "Redirect mason crews to deepen zeolite-filtered reservoirs, enforce water rationing, and shift to compact ritual ceremonies",
+            "tradeOffSummary": "Sacrifices monumental prestige to protect watershed capacity and urban survival.",
+            "consequence": "Reservoir longevity stretches across multi-year dry spells, slowing deforestation and keeping core farming families anchored near the capital.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "dm_2",
+            "label": "Double down on prestige pyramids and border wars to project divine authority and seize neighbor granaries",
+            "tradeOffSummary": "Projects short-term royal strength while draining forests, labor, and reservoir reserves.",
+            "consequence": "Lime-plaster kilns strip surrounding hillsides, erosion silts up reservoirs, and families steadily migrate northward to Yucatan trade towns.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "dm_3",
+            "label": "Abandon all farming terraces immediately and rely solely on coastal salt shipments",
+            "tradeOffSummary": "Overestimates overland pack-transport capacity without wheeled draft animals.",
+            "consequence": "Inland food shortages intensify rapidly because bulk grain cannot easily be carried hundreds of kilometers on foot.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Paleoclimate lake cores show many southern Classic Maya courts kept escalating warfare and monumental construction during the 9th-century megadroughts—hastening political collapse while resilient communities adapted northward in Yucatan."
+      }
+    },
+    {
+      "lessonId": "era3_mongols",
+      "masteryTier": 3,
+      "themeTags": ["Trade", "Empire", "Global", "Logistics", "Disease"],
+      "yearStart": 1206,
+      "yearEnd": 1368,
+      "modernBridge": {
+        "headline": "Passports, express postal networks, and global supply-chain shocks began on the Mongol steppe",
+        "modernConnection": "Pax Mongolica unified overland Eurasia under protected metal passports (paiza), relay stations (Yam), and paper-money exchanges—accelerating both cross-cultural invention and pandemic spread.",
+        "everydayExample": "Every international passport at an airport checkpoint and every modern debate over supply-chain vulnerability echoes the 13th-century Eurasian web."
+      },
+      "audioBriefingScript": "Few empires in human history trigger stronger whiplash than the Mongols. In twelve-oh-six, a steppe survivor named Temüjin—born into bitter poverty after rivals poisoned his father—united nomadic clans under a radical rule: promote warriors and administrators by merit, never by aristocratic birth. As Genghis Khan, he and his grandsons carved out the largest contiguous land empire ever mapped, stretching from the Pacific Ocean to the Danube River. Their siege warfare was merciless, leveling resistant cities from Samarkand to Baghdad. Yet once the dust settled, something astonishing happened. Across their vast realm—known as Pax Mongolica—the Mongols erected the Yam, a high-speed relay network of horse stations where imperial couriers flashed messages three hundred kilometers a day. Foreign merchants flashing inscribed metal passports called paiza traveled safely from Venice to Hangzhou; Persian astronomers worked beside Chinese engineers in Kublai Khan's court; and tax exemptions protected Buddhist, Muslim, Christian, and Daoist clergy alike. That hyper-connected highway brought printing, compasses, and gunpowder knowledge westward—and also carried plague fleas to Crimea in thirteen forty-seven, sparking the Black Death. The Mongol century proved that wiring the world together multiplies both brilliance and vulnerability.",
+      "codexConceptTitle": "Pax Mongolica & Eurasian Hyper-Connectivity",
+      "codexConceptSummary": "Mongol meritocratic governance, Yam relay highways, and paiza passports forged an unprecedented Eurasian trade web that transmitted both technologies and the Black Death.",
+      "rashomon": {
+        "id": "rash_mongols",
+        "eventTitle": "Life Along the Pax Mongolica Corridor (c. 1290–1348 CE)",
+        "dateLabel": "1290–1348 CE",
+        "accounts": [
+          {
+            "id": "rm_1",
+            "speakerRole": "Florentine Silk Merchant (Pegolotti's Handbook)",
+            "vantagePoint": "Black Sea to Cathay Caravan Route",
+            "accountText": "The overland road from Tana on the Black Sea to Khanbaliq is remarkably safe by day and by night under the Great Khan's guards. With imperial silver paper notes accepted in every market and horses waiting at Yam stations, a bold merchant can cross Asia in months rather than years."
+          },
+          {
+            "id": "rm_2",
+            "speakerRole": "Persian Court Scholar & Chronicler",
+            "vantagePoint": "Ilkhanate Tabriz Observatory",
+            "accountText": "Our grandparents wept as Hulagu's armies burned Baghdad's libraries and shattered ancient irrigation canals. Yet today, under Ilkhanid patronage, Chinese astronomers, Arab physicians, and Persian historians collaborate under one roof in Maragheh to compile the most accurate planetary tables ever written."
+          },
+          {
+            "id": "rm_3",
+            "speakerRole": "Crimean Port Physician at Caffa",
+            "vantagePoint": "Genoese Black Sea Trading Post (1347)",
+            "accountText": "The very caravans and grain galleys that made our harbor rich have brought an invisible terror from the eastern steppe. Sailors fall feverish within hours, and ships fleeing westward toward Messina and Venice carry the contagion across every sea lane."
+          }
+        ],
+        "factualConsensus": "All three eyewitnesses confirm that Mongol rule knitted East Asia, West Asia, and the Mediterranean into a single high-speed network of roads, commerce, and scholarly exchange.",
+        "valueDivergencePrompt": "What fundamental historical tension do these three vantage points reveal about Pax Mongolica?",
+        "divergenceOptions": [
+          "The exact same imperial infrastructure that delivered safe commerce and cross-cultural science also grew out of violent conquest and enabled rapid transcontinental pandemic spread.",
+          "All three witnesses agree that Mongol rule cut off trade between Italy and China completely.",
+          "The Persian scholar denies that any destruction occurred during the initial Mongol invasions."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "World historians use Pax Mongolica as the classic case study of historical complexity: conquest, scientific synthesis, commercial security, and epidemiological shock were threads of one single network."
+      }
+    },
+    {
+      "lessonId": "era5_world_wars",
+      "masteryTier": 4,
+      "themeTags": ["War", "Diplomacy", "Science", "Rights", "Global"],
+      "yearStart": 1914,
+      "yearEnd": 1949,
+      "modernBridge": {
+        "headline": "The United Nations, nuclear arms control, and international humanitarian law were forged in the ashes of 1945",
+        "modernConnection": "Thirty-one years of industrialized total war proved unchecked great-power rivalry plus modern technology could devastate entire continents—prompting permanent global diplomacy and decolonization.",
+        "everydayExample": "United Nations peacekeeping, Geneva Convention protections for civilians, and nuclear non-proliferation treaties remain daily guardrails built directly from 1914–1949 lessons."
+      },
+      "audioBriefingScript": "Imagine waking up in the spring of nineteen fourteen. European capitals gleamed with electric trams, global trade was booming, and confident commentators declared that modern economies were too intertwined for a major war. Within ninety days, a single assassination in Sarajevo tripped an interlocking web of military alliances and plunged humanity into thirty-one years of catastrophe. World War One turned steel mills, chemistry labs, and railways into industrial slaughter—dragging millions of European and colonial soldiers from India, Africa, and Southeast Asia into mud trenches and shattering four ancient empires. Barely two decades later, the nineteen twenty-nine Great Depression crushed fragile democracies and empowered militant fascist regimes, igniting World War Two across Europe, China, North Africa, and the Pacific. Over seventy million people perished, including six million Jews murdered in the industrialized horror of the Holocaust, before atomic bombs obliterated Hiroshima and Nagasaki in August nineteen forty-five. Yet out of the darkest chapter in modern history came a decisive structural pivot: European empires could no longer sustain colonial rule, scientists warned that nuclear weapons demanded international restraint, and fifty nations gathered in San Francisco to sign the United Nations Charter—writing modern international law into existence.",
+      "codexConceptTitle": "Total War, Nuclear Dawn & The UN Order",
+      "codexConceptSummary": "The 1914–1945 global crisis shattered European empires, introduced nuclear weapons, and catalyzed the United Nations and modern international humanitarian law.",
+      "forensicLab": {
+        "id": "fl_world_wars",
+        "documentTitle": "The Franck Report — Scientists' Warning on Atomic Weapons",
+        "documentOrigin": "University of Chicago Metallurgical Laboratory, June 11, 1945 (adapted excerpt)",
+        "fullExcerpt": "We scientists working on nuclear fission urge the Secretary of War to consider that nuclear power cannot remain an American monopoly for more than a few years. A surprise atomic attack against Japan would precipitate a global nuclear arms race and sacrifice international trust. Therefore, an open technical demonstration before international observers offers the wisest path toward enforceable world control of atomic energy.",
+        "phrases": [
+          {
+            "id": "fp_ww1",
+            "phrase": "urge the Secretary of War",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Identifies the exact executive decision-maker (U.S. Secretary of War Henry Stimson) whom the Manhattan Project scientists sought to persuade before August 1945."
+          },
+          {
+            "id": "fp_ww2",
+            "phrase": "nuclear power cannot remain an American monopoly for more than a few years",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "A scientific assessment grounded in open pre-war physics—vindicated when the Soviet Union tested its first atomic device just four years later in 1949."
+          },
+          {
+            "id": "fp_ww3",
+            "phrase": "precipitate a global nuclear arms race and sacrifice international trust",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Reveals the authors' deep moral and geopolitical priority: preventing long-term Cold War nuclear proliferation rather than optimizing solely for short-term tactical shock."
+          }
+        ],
+        "historianTakeaway": "Dissecting the June 1945 Franck Report reveals that even inside the Manhattan Project, scientists fiercely debated the long-term global consequences of crossing the nuclear threshold."
       }
     }
   ]

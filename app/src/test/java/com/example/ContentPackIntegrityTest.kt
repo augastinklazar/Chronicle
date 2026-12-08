@@ -26,11 +26,11 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `all 20 catalog lessons exist in core pack with Pro Labs living legacy and 150 plus word audio scripts`() {
+    fun `all 24 catalog lessons exist in core pack with Pro Labs living legacy and 150 plus word audio scripts`() {
         val pack = loadPack()
         val catalogIds = WorldHistoryCatalog.allLessons.map { it.id }.toSet()
 
-        assertEquals("Expected 20 curriculum lessons in catalog", 20, catalogIds.size)
+        assertEquals("Expected 24 curriculum lessons in catalog", 24, catalogIds.size)
         assertEquals(
             "Every catalog lesson must have a matching enrichment in core_pack_v2.json",
             catalogIds,

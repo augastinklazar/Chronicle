@@ -4,14 +4,30 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.Explore
@@ -21,23 +37,31 @@ import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -57,13 +81,17 @@ import com.example.data.cloud.attemptSilentGoogleSignIn
 import com.example.data.cloud.authStateFlow
 import com.example.data.curriculum.ContentPackLoader
 import com.example.data.local.ChronicleDatabase
-import com.example.ui.components.parchmentGrainBackdrop
+import com.example.ui.components.vintagePaperBackdrop
 import com.example.ui.screens.ArchiveScreen
 import com.example.ui.screens.JourneyMapScreen
 import com.example.ui.screens.LessonFlowScreen
 import com.example.ui.screens.ThesisDefenseScreen
 import com.example.ui.screens.TimelineScreen
 import com.example.ui.theme.ChronicleTheme
+import com.example.ui.theme.DeepExhibitionCharcoal
+import com.example.ui.theme.ExhibitionMarigold
+import com.example.ui.theme.LuminousMarigold
+import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.viewmodel.ChronicleViewModel
 import com.example.viewmodel.LessonSessionViewModel
 import com.google.firebase.Firebase
@@ -161,45 +189,28 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
-                .parchmentGrainBackdrop()
+                .vintagePaperBackdrop()
         ) {
             val useNavigationRail = maxWidth >= 600.dp
 
             Scaffold(
-                containerColor = MaterialTheme.colorScheme.background.copy(alpha = 0f),
+                containerColor = Color.Transparent,
                 contentWindowInsets = WindowInsets.safeDrawing,
                 snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
                 bottomBar = {
                     if (showPrimaryNav && !useNavigationRail) {
-                        NavigationBar(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            windowInsets = WindowInsets.navigationBars,
-                            tonalElevation = 0.dp
-                        ) {
-                            TopDestinations.forEach { dest ->
-                                val selected = currentRoute == dest.route
-                                NavigationBarItem(
-                                    selected = selected,
-                                    onClick = {
-                                        navController.navigate(dest.route) {
-                                            popUpTo(navController.graph.findStartDestination().id) {
-                                                saveState = true
-                                            }
-                                            launchSingleTop = true
-                                            restoreState = true
-                                        }
-                                    },
-                                    icon = {
-                                        Icon(
-                                            imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                            contentDescription = dest.label
-                                        )
-                                    },
-                                    label = { Text(dest.label) },
-                                    modifier = Modifier.testTag("nav_${dest.route}")
-                                )
+                        ExhibitionNavigationDock(
+                            currentRoute = currentRoute,
+                            onNavigate = { route ->
+                                navController.navigate(route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
                             }
-                        }
+                        )
                     }
                 }
             ) { innerPadding ->
@@ -209,7 +220,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                         .padding(innerPadding)
                 ) {
                     if (showPrimaryNav && useNavigationRail) {
-                        NavigationRail(containerColor = MaterialTheme.colorScheme.surface) {
+                        NavigationRail(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)) {
                             TopDestinations.forEach { dest ->
                                 val selected = currentRoute == dest.route
                                 NavigationRailItem(
@@ -299,7 +310,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                 route = ROUTE_LESSON,
                                 arguments = listOf(navArgument("lessonId") { type = NavType.StringType })
                             ) { entry ->
-                                val lessonId = entry.arguments?.getString("lessonId") ?: "era1_sumer"
+                                val lessonId = entry.arguments?.getString("lessonId") ?: "era1_neolithic"
                                 val lessonVm: LessonSessionViewModel = viewModel(
                                     key = "lesson_session_$lessonId",
                                     factory = viewModelFactory {
@@ -314,6 +325,11 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                 LessonFlowScreen(
                                     viewModel = lessonVm,
                                     onExitLesson = { navController.popBackStack() },
+                                    onOpenNextLesson = { nextLessonId ->
+                                        navController.navigate("lesson/$nextLessonId") {
+                                            popUpTo(ROUTE_JOURNEY) { inclusive = false }
+                                        }
+                                    },
                                     onOpenThesisDefense = { eraId, isPreview ->
                                         chronicleViewModel.clearLastThesisResult()
                                         navController.navigate("thesis/$eraId?preview=$isPreview")
@@ -360,6 +376,113 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                 )
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExhibitionNavigationDock(
+    currentRoute: String?,
+    onNavigate: (String) -> Unit
+) {
+    val haptic = LocalHapticFeedback.current
+    val isDark = LocalChronicleDarkMode.current
+    val marigold = if (isDark) LuminousMarigold else ExhibitionMarigold
+    val activeInk = DeepExhibitionCharcoal
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 18.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            shape = RoundedCornerShape(22.dp),
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.97f),
+            border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.85f)),
+            shadowElevation = 6.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .widthIn(max = 420.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 7.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TopDestinations.forEach { dest ->
+                    val selected = currentRoute == dest.route
+                    val interactionSource = remember { MutableInteractionSource() }
+                    val scale by animateFloatAsState(
+                        targetValue = if (selected) 1.03f else 0.97f,
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                            stiffness = Spring.StiffnessMedium
+                        ),
+                        label = "dock_item_scale"
+                    )
+                    val contentColor by animateColorAsState(
+                        targetValue = if (selected) activeInk else MaterialTheme.colorScheme.onSurfaceVariant,
+                        label = "dock_item_color"
+                    )
+
+                    val pillMod = if (selected) {
+                        Modifier
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(
+                                Brush.linearGradient(
+                                    colors = listOf(
+                                        marigold,
+                                        marigold.copy(alpha = 0.88f)
+                                    )
+                                )
+                            )
+                    } else {
+                        Modifier.clip(RoundedCornerShape(16.dp))
+                    }
+
+                    Row(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .graphicsLayer {
+                                scaleX = scale
+                                scaleY = scale
+                            }
+                            .then(pillMod)
+                            .clickable(
+                                interactionSource = interactionSource,
+                                indication = null,
+                                role = Role.Tab
+                            ) {
+                                if (!selected) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onNavigate(dest.route)
+                                }
+                            }
+                            .testTag("nav_${dest.route}"),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                            contentDescription = dest.label,
+                            tint = contentColor,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = dest.label,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = contentColor,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                        )
                     }
                 }
             }

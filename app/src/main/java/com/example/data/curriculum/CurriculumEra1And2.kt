@@ -16,17 +16,104 @@ internal object CurriculumEra1And2 {
         romanNumeral = "I",
         orderIndex = 1,
         title = "Dawn of Civilizations",
-        subtitle = "River valleys, first scripts, and planned cities",
-        dateRange = "3500 BCE – 600 BCE",
+        subtitle = "First migrations, farming villages, river valleys, and scripts",
+        dateRange = "70,000 BCE – 600 BCE",
         bannerResId = R.drawable.img_era_ancient_1796654481295,
         artifactName = "Sumerian Clay Ration Tablet",
         artifactOrigin = "Uruk, Mesopotamia · c. 3100 BCE",
         artifactDescription = "Impressed with a reed stylus on damp river clay, early accounting tablets evolved into the world's oldest surviving literary script.",
         lessons = listOf(
             HistoryLesson(
-                id = "era1_sumer",
+                id = "era1_neolithic",
                 eraId = "era_1",
                 orderInEra = 1,
+                title = "Out of Africa & The First Farmers",
+                subtitle = "How campfire storytellers crossed the globe and invented agriculture",
+                region = "East Africa & Fertile Crescent",
+                dateLabel = "c. 70,000 – 4000 BCE",
+                readMinutes = 3,
+                xpReward = 100,
+                hookQuestion = "If foraging took only four hours a day, why did humanity trade wild freedom for backbreaking wheat fields?",
+                overviewSummary = "Start at the literal beginning of human history. Before kings, money, or cities existed, small bands of Homo sapiens walked out of Africa, crossed oceans to Australia and the Americas, and—when the Ice Age melted—sparked the Neolithic Farming Revolution that created surplus food, villages, and eventually every civilization on Earth.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era1_neo_c1",
+                        chapterLabel = "I · The Great Walk",
+                        heading = "Campfires, Stories & Crossing Every Continent",
+                        dateStamp = "c. 70,000 – 15,000 BCE",
+                        narrative = "Long before stone pyramids, our ancestors carried humanity's greatest toolkit inside their heads: language, cooperation, and shared imagination. Starting from East and Southern Africa, small bands followed coastlines and seasonal game into Asia, sailed bamboo rafts to Australia by 50,000 BCE, painted galloping bison inside dark caves at Chauvet and Sulawesi, and crossed Beringia into the Americas—becoming the first truly global species.",
+                        globalContextNote = "Early Homo sapiens shared the planet briefly with Neanderthals in Eurasia and Denisovans in Asia—and modern DNA proves our ancestors met and mingled."
+                    ),
+                    StoryCard(
+                        id = "era1_neo_c2",
+                        chapterLabel = "II · The Ice Melts",
+                        heading = "The Accidental Invention of Farming",
+                        dateStamp = "c. 10,000 – 8000 BCE",
+                        narrative = "Around 10,000 BCE, the last Ice Age thawed into a warm, stable climate called the Holocene. In the hills of the Fertile Crescent, wild barley and einkorn wheat grew so thick that families could harvest months of calories in weeks—and began staying put. Independently, communities domesticated rice along China's Yangtze River, maize and squash in Mexico, potatoes in the Andes, and sorghum in West Africa.",
+                        primarySourceQuote = "At Göbekli Tepe, hunter-gatherers carved 16-ton T-shaped limestone pillars 6,000 years before Stonehenge—proving shared ritual came even before cities.",
+                        primarySourceAuthor = "Archaeological synthesis of Göbekli Tepe, southeastern Anatolia (c. 9600 BCE)",
+                        globalContextNote = "Farming was not invented once and copied; at least seven distinct regions around the world domesticated local plants independently."
+                    ),
+                    StoryCard(
+                        id = "era1_neo_c3",
+                        chapterLabel = "III · The Bargain",
+                        heading = "Granaries, Pottery & The Birth of Inequality",
+                        dateStamp = "c. 7500 – 4500 BCE",
+                        narrative = "Agriculture carried a jaw-dropping plot twist. Skeletons show early farmers worked harder, stood shorter, and caught more diseases from livestock than neighboring foragers. Yet farming produced one unstoppable superpower: stored grain surplus. Full granaries fed booming populations—and freed specialists to become potters, weavers, metallurgists, priests, and soldiers in bustling mudbrick towns like Çatalhöyük.",
+                        globalContextNote = "Once food could be stored in jars and locked behind walls, humanity invented property lines, inheritance, taxes—and the first walled towns."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era1_neo_q1",
+                        prompt = "Trace humanity's first great leap in chronological order:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("n1", "Homo sapiens bands migrate out of Africa across Asia and to Australia", "c. 60,000–50,000 BCE"),
+                            ChronologyEventItem("n2", "End of the Ice Age triggers wild grain domestication in the Fertile Crescent", "c. 10,000 BCE"),
+                            ChronologyEventItem("n3", "Dense farming towns like Çatalhöyük flourish with pottery and granaries", "c. 7000 BCE")
+                        ),
+                        historianExplanation = "Humans peopled nearly the entire planet as skilled foragers tens of thousands of years before Holocene warming enabled settled farming villages."
+                    ),
+                    HistoryChallenge.ConceptMatch(
+                        id = "era1_neo_q2",
+                        prompt = "Connect each cradle of early agriculture with its signature domesticated crop:",
+                        pairs = listOf(
+                            ConceptPair("np1", "Fertile Crescent (West Asia)", "Wheat, barley, and lentils"),
+                            ConceptPair("np2", "Yangtze River Valley (China)", "Wet-field rice"),
+                            ConceptPair("np3", "Mesoamerica & Andes", "Maize, squash, and potatoes")
+                        ),
+                        historianExplanation = "Agriculture was a global human breakthrough—invented independently on multiple continents using distinct native plants."
+                    ),
+                    HistoryChallenge.SourceQuestion(
+                        id = "era1_neo_q3",
+                        prompt = "What surprising trade-off do archaeologists uncover when comparing early farmers' skeletons with nearby foragers?",
+                        excerpt = null,
+                        options = listOf(
+                            "Early farmers had harder labor and narrower diets, yet stored surplus supported far larger settled populations and craft specialists",
+                            "Early farmers immediately invented steel plows and lived twice as long as foragers",
+                            "Farming only appeared in Mesopotamia and never developed independently elsewhere"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Historians call farming a 'demographic engine': even when individual workloads rose, storable grain fed dense communities that birthed pottery, metallurgy, and cities."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "Against the Grain: A Deep History of the Earliest States",
+                        authorOrInstitution = "James C. Scott (Yale University)",
+                        note = "Landmark synthesis on Holocene ecology, early grain domestication, and village life."
+                    ),
+                    HistorianSource(
+                        title = "First Farmers: The Origins of Agricultural Societies",
+                        authorOrInstitution = "Peter Bellwood (Australian National University)",
+                        note = "Global archaeological comparison of independent agricultural revolutions."
+                    )
+                )
+            ),
+            HistoryLesson(
+                id = "era1_sumer",
+                eraId = "era_1",
+                orderInEra = 2,
                 title = "Clay, Barley & Cuneiform",
                 subtitle = "How temple ledgers in Sumer birthed human writing",
                 region = "Mesopotamia",
@@ -123,7 +210,7 @@ internal object CurriculumEra1And2 {
             HistoryLesson(
                 id = "era1_nile",
                 eraId = "era_1",
-                orderInEra = 2,
+                orderInEra = 3,
                 title = "The Nile, Maat & Monumental Egypt",
                 subtitle = "Seasonal floods, hieroglyphs, and skilled builders of Giza",
                 region = "Northeast Africa",
@@ -218,7 +305,7 @@ internal object CurriculumEra1And2 {
             HistoryLesson(
                 id = "era1_indus",
                 eraId = "era_1",
-                orderInEra = 3,
+                orderInEra = 4,
                 title = "Grid Cities of the Indus Valley",
                 subtitle = "Urban sanitation, standardized weights, and an undeciphered script",
                 region = "South Asia",
@@ -313,7 +400,7 @@ internal object CurriculumEra1And2 {
             HistoryLesson(
                 id = "era1_shang",
                 eraId = "era_1",
-                orderInEra = 4,
+                orderInEra = 5,
                 title = "Oracle Bones & Bronze of the Shang",
                 subtitle = "Early Chinese script, piece-mold bronze casting, and Mandate of Heaven",
                 region = "East Asia",
@@ -769,6 +856,93 @@ internal object CurriculumEra1And2 {
                         title = "De Aquaeductu Urbis Romae",
                         authorOrInstitution = "Frontinus · Public Domain Historical Text",
                         note = "Primary engineering treatise on Rome's nine imperial aqueducts."
+                    )
+                )
+            ),
+            HistoryLesson(
+                id = "era2_maya",
+                eraId = "era_2",
+                orderInEra = 5,
+                title = "Maya Sky-Watchers & Zero",
+                subtitle = "Rainforest hydrology, Venus calendars, and the shell-glyph zero",
+                region = "Mesoamerica",
+                dateLabel = "c. 250 BCE – 900 CE",
+                readMinutes = 3,
+                xpReward = 120,
+                hookQuestion = "How did Maya mathematicians calculate Venus's orbit to within a single day in 500 years—without iron tools or glass lenses?",
+                overviewSummary = "While Rome expanded across the Mediterranean and Han caravans crossed Central Asia, Maya city-states like Tikal, Palenque, and Calakmul engineered limestone water reservoirs in the tropical rainforest, invented a positional symbol for zero independently of Eurasia, and carved one of the world's richest phonetic-logographic scripts.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era2_maya_c1",
+                        chapterLabel = "I · Rainforest Cities",
+                        heading = "Limestone Pyramids & Engineered Reservoirs",
+                        dateStamp = "c. 250 – 750 CE",
+                        narrative = "Far from being isolated jungle temples, Classic Maya capitals like Tikal and Caracol were sprawling garden-cities of 60,000 to 100,000 people connected by raised white-limestone highways (sacbeob). Because the porous Yucatan bedrock lacked surface rivers, Maya engineers paved entire plazas at gentle slopes to funnel monsoon rainwater into sand-and-zeolite filtered reservoirs that sustained cities through six-month dry seasons.",
+                        globalContextNote = "Modern airborne LiDAR scans beneath the Guatemalan canopy have revealed tens of thousands of terraced farms, canals, and defensive walls—doubling estimates of Maya urban scale."
+                    ),
+                    StoryCard(
+                        id = "era2_maya_c2",
+                        chapterLabel = "II · Shell-Glyph Zero",
+                        heading = "Base-20 Astronomy & Living Scripts",
+                        dateStamp = "c. 36 BCE – 800 CE",
+                        narrative = "Centuries before zero reached Europe, Mesoamerican scribes represented zero with an elegant stylized shell glyph inside a base-20 positional system. Using crossed sighting sticks from stepped observatories, Maya astronomers tracked solar eclipses, lunar months, and the 584-day cycle of Venus with astonishing precision—recording royal histories and celestial tables in bark-paper screenfold codices.",
+                        primarySourceQuote = "On the day 9.9.2.4.8, K'inich Janaab Pakal ascended to the lordship of Lakamha' (Palenque), keeper of the sacred lineage and calendar.",
+                        primarySourceAuthor = "Deciphered hieroglyphic inscription from the Temple of the Inscriptions, Palenque (7th century CE)",
+                        globalContextNote = "Only four pre-colonial Maya bark-paper codices survived Spanish colonial burnings, making carved stone stelae and ceramic vessels priceless archives."
+                    ),
+                    StoryCard(
+                        id = "era2_maya_c3",
+                        chapterLabel = "III · Not a Disappearance",
+                        heading = "Drought, Political Shift & Living Heritage",
+                        dateStamp = "c. 800 – 950 CE",
+                        narrative = "Popular myths claim the Maya 'mysteriously vanished'—historians know better. Between 800 and 950 CE, severe multi-decade droughts collided with escalating warfare among rival southern lowland kingdoms, collapsing faith in divine kings (Ajaw) who promised rain. People migrated north toward coastal trade hubs like Chichen Itza and Mayapan, and over six million Maya people still speak Maya languages across Mexico and Central America today.",
+                        globalContextNote = "When Tikal's southern kings fell around 850 CE, Abbasid Baghdad's House of Wisdom was flourishing across the Atlantic."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.ConceptMatch(
+                        id = "era2_maya_q1",
+                        prompt = "Pair each Classic Maya achievement with its engineering or intellectual role:",
+                        pairs = listOf(
+                            ConceptPair("my1", "Shell glyph in base-20 math", "Independent invention of positional zero"),
+                            ConceptPair("my2", "Sloped plazas & zeolite reservoirs", "Filtered rainwater storage for dry seasons"),
+                            ConceptPair("my3", "Deciphered stone stelae & codices", "Exact Long Count dates & royal histories")
+                        ),
+                        historianExplanation = "Maya cities combined sophisticated hydrological engineering with some of the most precise pre-modern mathematics and astronomy on Earth."
+                    ),
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era2_maya_q2",
+                        prompt = "Arrange these Mesoamerican milestones chronologically:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("myo1", "Earliest Long Count calendar inscriptions appear with positional zero", "c. 36 BCE"),
+                            ChronologyEventItem("myo2", "Palenque & Tikal reach their Classic architectural and scientific height", "c. 650 CE"),
+                            ChronologyEventItem("myo3", "Southern lowland monarchies fracture amid severe multi-decade droughts", "c. 850–900 CE")
+                        ),
+                        historianExplanation = "Classic Maya civilization thrived for over six centuries before climate stress and political rivalry shifted power northward to Yucatan trade cities."
+                    ),
+                    HistoryChallenge.SourceQuestion(
+                        id = "era2_maya_q3",
+                        prompt = "Why do modern historians reject the popular headline that the Maya 'mysteriously vanished'?",
+                        excerpt = null,
+                        options = listOf(
+                            "Southern lowland royal dynasties collapsed during severe droughts and wars, while populations shifted north and millions of Maya descendants thrive today",
+                            "Archaeologists have found no Maya writing or calendars after 100 CE",
+                            "Spanish ships conquered Tikal in 850 CE"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Political collapse of specific divine kingships is not the disappearance of a people—Northern Yucatan cities flourished for centuries afterward, and Maya communities remain vibrant today."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "Breaking the Maya Code",
+                        authorOrInstitution = "Michael D. Coe (Yale University)",
+                        note = "Classic history of how epigraphers deciphered Maya hieroglyphs and Long Count dates."
+                    ),
+                    HistorianSource(
+                        title = "Ancient Maya Water Management & LiDAR Surveys",
+                        authorOrInstitution = "National Geographic / PACUNAM Archaeological Consortium",
+                        note = "Recent remote-sensing discoveries of Maya reservoirs, terraces, and urban highways."
                     )
                 )
             )

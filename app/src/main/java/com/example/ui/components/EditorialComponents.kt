@@ -1,5 +1,11 @@
 package com.example.ui.components
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -14,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -26,10 +33,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -37,61 +44,32 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.model.HistoricalEra
+import com.example.ui.theme.CormorantDisplayFamily
+import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.eraAccentFor
+import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
 @Composable
-fun Modifier.parchmentGrainBackdrop(): Modifier {
-    val bg = MaterialTheme.colorScheme.background
-    val grainTint = MaterialTheme.colorScheme.outline.copy(alpha = 0.22f)
-    return this
-        .background(bg)
-        .drawBehind {
-            // Subtle archival folio grid & fiber marks
-            val step = 48.dp.toPx()
-            var y = step
-            while (y < size.height) {
-                drawLine(
-                    color = grainTint.copy(alpha = 0.08f),
-                    start = Offset(0f, y),
-                    end = Offset(size.width, y),
-                    strokeWidth = 1f
-                )
-                y += step
-            }
-            // Delicate deterministic parchment flecks
-            val cols = 14
-            val rows = 24
-            val dx = size.width / cols
-            val dy = size.height / rows
-            for (r in 0 until rows) {
-                for (c in 0 until cols) {
-                    val hash = ((r * 31 + c * 17) * 2654435761L) and 0xFFFF
-                    val ox = (hash % 100) / 100f * dx
-                    val oy = ((hash / 100) % 100) / 100f * dy
-                    drawCircle(
-                        color = grainTint.copy(alpha = 0.12f),
-                        radius = if (hash % 3L == 0L) 1.5f else 0.9f,
-                        center = Offset(c * dx + ox, r * dy + oy)
-                    )
-                }
-            }
-        }
-}
+fun Modifier.parchmentGrainBackdrop(): Modifier = vintagePaperBackdrop()
 
 @Composable
 fun InkHairlineCard(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.surface,
     borderColor: Color = MaterialTheme.colorScheme.outline,
-    cornerRadius: Dp = 10.dp,
+    cornerRadius: Dp = 16.dp,
+    gradientOverlay: Brush? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Surface(
@@ -101,7 +79,12 @@ fun InkHairlineCard(
         border = BorderStroke(1.dp, borderColor),
         tonalElevation = 0.dp
     ) {
-        Column(content = content)
+        val innerMod = if (gradientOverlay != null) {
+            Modifier.background(gradientOverlay)
+        } else {
+            Modifier
+        }
+        Column(modifier = innerMod, content = content)
     }
 }
 
@@ -116,11 +99,11 @@ fun TelemetryPill(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(20.dp),
-        color = containerColor,
-        border = BorderStroke(1.dp, tint.copy(alpha = 0.28f))
+        color = containerColor.copy(alpha = 0.90f),
+        border = BorderStroke(1.dp, tint.copy(alpha = 0.30f))
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
@@ -149,27 +132,77 @@ fun WaxSealBadge(
     contentColor: Color,
     ringColor: Color,
     size: Dp = 54.dp,
+    pulseHalo: Boolean = false,
     modifier: Modifier = Modifier
 ) {
+    val infiniteTransition = rememberInfiniteTransition(label = "seal_pulse")
+    val pulseScale by infiniteTransition.animateFloat(
+        initialValue = 1.0f,
+        targetValue = if (pulseHalo) 1.15f else 1.0f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1900),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "seal_halo_scale"
+    )
+    val pulseAlpha by infiniteTransition.animateFloat(
+        initialValue = if (pulseHalo) 0.36f else 0f,
+        targetValue = 0f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1900),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "seal_halo_alpha"
+    )
+
     Box(
-        modifier = modifier
-            .size(size)
-            .clip(CircleShape)
-            .background(backgroundColor)
-            .border(2.dp, ringColor, CircleShape)
-            .padding(4.dp)
-            .border(1.dp, contentColor.copy(alpha = 0.35f), CircleShape),
+        modifier = modifier.size(size),
         contentAlignment = Alignment.Center
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = contentDescription,
-            tint = contentColor,
-            modifier = Modifier.size(size * 0.44f)
-        )
+        if (pulseHalo) {
+            Box(
+                modifier = Modifier
+                    .size(size)
+                    .graphicsLayer {
+                        scaleX = pulseScale
+                        scaleY = pulseScale
+                        alpha = pulseAlpha
+                    }
+                    .clip(CircleShape)
+                    .background(ringColor)
+            )
+        }
+        Box(
+            modifier = Modifier
+                .size(size)
+                .clip(CircleShape)
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(
+                            backgroundColor,
+                            backgroundColor.copy(alpha = 0.90f)
+                        )
+                    )
+                )
+                .border(2.dp, ringColor, CircleShape)
+                .padding(4.dp)
+                .border(1.dp, contentColor.copy(alpha = 0.38f), CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDescription,
+                tint = contentColor,
+                modifier = Modifier.size(size * 0.44f)
+            )
+        }
     }
 }
 
+/**
+ * Exhibition-framed Era Illustration Banner inspired by Artmea arched botanical prints
+ * and Historical Science showroom cards (giant serif numeral + arched gallery frame).
+ */
 @Composable
 fun EraIllustrationBanner(
     era: HistoricalEra,
@@ -177,103 +210,127 @@ fun EraIllustrationBanner(
     isMastered: Boolean,
     modifier: Modifier = Modifier
 ) {
+    val isDark = LocalChronicleDarkMode.current
+    val accent = eraAccentFor(era.id, isDark)
     val outlineColor = MaterialTheme.colorScheme.outline
     val surfaceColor = MaterialTheme.colorScheme.surface
     val inkColor = MaterialTheme.colorScheme.onSurface
-    val vermilion = MaterialTheme.colorScheme.primary
-    val bronze = MaterialTheme.colorScheme.secondary
-    val sage = MaterialTheme.colorScheme.tertiary
+    val numeral = era.orderIndex.toString().padStart(2, '0')
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(16f / 8.5f)
-            .clip(RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(accent.folderStock.copy(alpha = 0.45f))
+            .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
-        val grayscaleFilter = if (!isUnlocked) {
-            ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.15f) })
-        } else null
-
-        if (era.bannerResId != null) {
-            Image(
-                painter = painterResource(id = era.bannerResId),
-                contentDescription = "${era.title} editorial woodblock illustration",
-                contentScale = ContentScale.Crop,
-                colorFilter = grayscaleFilter,
-                alpha = if (isUnlocked) 1f else 0.55f,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else {
-            // Bespoke Era V Archival Celestial Meridian & Interconnected Globe Engraving
-            ModernOrbitalCanvasArt(
-                inkColor = if (isUnlocked) inkColor else inkColor.copy(alpha = 0.45f),
-                accentColor = if (isUnlocked) vermilion else outlineColor,
-                bronzeColor = if (isUnlocked) bronze else outlineColor,
-                paperColor = surfaceColor,
-                modifier = Modifier.fillMaxSize()
-            )
-        }
-
-        // Bottom subtle vignette for crisp badge readability
-        Box(
+        // Subtle topographic contour lines behind the arched frame
+        TopographicContourCanvas(
+            lineColor = accent.primary,
+            ridgeCount = 5,
+            alphaBase = 0.22f,
             modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            Color.Transparent,
-                            surfaceColor.copy(alpha = 0.88f)
-                        )
-                    )
-                )
+                .fillMaxWidth()
+                .height(140.dp)
+                .align(Alignment.BottomCenter)
         )
 
-        // Roman Numeral Hanko Seal top-left
-        Surface(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(12.dp),
-            shape = RoundedCornerShape(6.dp),
-            color = if (isMastered) sage else if (isUnlocked) vermilion else MaterialTheme.colorScheme.surfaceVariant,
-            border = BorderStroke(1.dp, surfaceColor.copy(alpha = 0.7f))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Text(
-                text = "ERA ${era.romanNumeral}",
-                style = MaterialTheme.typography.labelMedium,
-                color = if (isUnlocked || isMastered) surfaceColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-            )
-        }
-
-        // Date Range Stamp top-right
-        Surface(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(12.dp),
-            shape = RoundedCornerShape(6.dp),
-            color = surfaceColor.copy(alpha = 0.92f),
-            border = BorderStroke(1.dp, outlineColor)
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
+            // Left editorial index column (Image 5 '01 HISTORICAL SCIENCE' aesthetic)
+            Column(
+                modifier = Modifier.weight(0.46f),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                if (!isUnlocked) {
-                    Icon(
-                        imageVector = Icons.Default.Lock,
-                        contentDescription = "Locked era",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(12.dp)
+                Text(
+                    text = numeral,
+                    fontFamily = CormorantDisplayFamily,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 56.sp,
+                    lineHeight = 52.sp,
+                    color = inkColor
+                )
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = if (isMastered) MaterialTheme.colorScheme.tertiary else accent.primary
+                ) {
+                    Text(
+                        text = if (isMastered) "SEALED · ERA ${era.romanNumeral}" else "ERA ${era.romanNumeral}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
                 }
                 Text(
                     text = era.dateRange,
                     style = MaterialTheme.typography.labelSmall,
-                    color = inkColor
+                    color = inkColor.copy(alpha = 0.80f),
+                    fontWeight = FontWeight.Medium
                 )
+                Text(
+                    text = accent.paletteLabel.uppercase(),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                    color = accent.primary,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            // Right tall arched exhibition frame (Image 3 Artmea arched engraving!)
+            ArchedExhibitionFrame(
+                borderColor = inkColor.copy(alpha = 0.65f),
+                modifier = Modifier
+                    .weight(0.54f)
+                    .aspectRatio(0.95f)
+            ) {
+                val grayscaleFilter = if (!isUnlocked) {
+                    ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.18f) })
+                } else null
+
+                if (era.bannerResId != null) {
+                    Image(
+                        painter = painterResource(id = era.bannerResId),
+                        contentDescription = "${era.title} editorial exhibition print",
+                        contentScale = ContentScale.Crop,
+                        colorFilter = grayscaleFilter,
+                        alpha = if (isUnlocked) 1f else 0.55f,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    ModernOrbitalCanvasArt(
+                        inkColor = if (isUnlocked) inkColor else inkColor.copy(alpha = 0.45f),
+                        accentColor = if (isUnlocked) accent.gradientStart else outlineColor,
+                        secondaryColor = if (isUnlocked) accent.gradientEnd else outlineColor,
+                        paperColor = surfaceColor,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+
+                if (!isUnlocked) {
+                    Surface(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(8.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        color = surfaceColor.copy(alpha = 0.92f)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Lock,
+                                contentDescription = "Era preview",
+                                tint = inkColor,
+                                modifier = Modifier.size(12.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("CH. 1 OPEN", style = MaterialTheme.typography.labelSmall, color = inkColor)
+                        }
+                    }
+                }
             }
         }
     }
@@ -283,112 +340,83 @@ fun EraIllustrationBanner(
 private fun ModernOrbitalCanvasArt(
     inkColor: Color,
     accentColor: Color,
-    bronzeColor: Color,
+    secondaryColor: Color,
     paperColor: Color,
     modifier: Modifier = Modifier
 ) {
-    Canvas(modifier = modifier.background(paperColor)) {
+    val infiniteTransition = rememberInfiniteTransition(label = "orbital_banner")
+    val orbitAngle by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = (2f * PI).toFloat(),
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 16000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "satellite_orbit"
+    )
+
+    Canvas(
+        modifier = modifier.background(
+            Brush.linearGradient(
+                colors = listOf(
+                    paperColor,
+                    accentColor.copy(alpha = 0.14f),
+                    secondaryColor.copy(alpha = 0.18f)
+                )
+            )
+        )
+    ) {
         val cx = size.width * 0.5f
         val cy = size.height * 0.52f
-        val radius = size.minDimension * 0.36f
+        val radius = size.minDimension * 0.34f
 
-        // Background engraved longitude hatch lines
-        val step = size.width / 18f
-        for (i in 1 until 18) {
-            drawLine(
-                color = inkColor.copy(alpha = 0.08f),
-                start = Offset(i * step, 0f),
-                end = Offset(i * step, size.height),
-                strokeWidth = 1f
-            )
-        }
-
-        // Concentric orbital rings
         drawCircle(
-            color = bronzeColor.copy(alpha = 0.45f),
-            radius = radius * 1.45f,
+            brush = Brush.radialGradient(
+                colors = listOf(secondaryColor.copy(alpha = 0.28f), Color.Transparent),
+                center = Offset(cx, cy),
+                radius = radius * 1.85f
+            ),
+            radius = radius * 1.85f,
+            center = Offset(cx, cy)
+        )
+
+        drawCircle(
+            color = secondaryColor.copy(alpha = 0.60f),
+            radius = radius * 1.38f,
             center = Offset(cx, cy),
             style = Stroke(
                 width = 1.6f,
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f), 0f)
             )
         )
-        drawCircle(
-            color = inkColor.copy(alpha = 0.22f),
-            radius = radius * 1.85f,
-            center = Offset(cx, cy),
-            style = Stroke(width = 1.2f)
-        )
 
-        // Central engraved globe
         drawCircle(
-            color = bronzeColor.copy(alpha = 0.14f),
+            color = accentColor.copy(alpha = 0.16f),
             radius = radius,
             center = Offset(cx, cy)
         )
         drawCircle(
-            color = inkColor.copy(alpha = 0.8f),
+            color = inkColor.copy(alpha = 0.80f),
             radius = radius,
             center = Offset(cx, cy),
-            style = Stroke(width = 2.4f)
+            style = Stroke(width = 2.0f)
         )
 
-        // Latitude parallels
-        for (lat in listOf(-0.55f, -0.25f, 0.0f, 0.25f, 0.55f)) {
+        for (lat in listOf(-0.55f, 0.0f, 0.55f)) {
             val y = cy + radius * lat
             val halfW = kotlin.math.sqrt((1f - lat * lat).coerceAtLeast(0f)) * radius
             drawLine(
                 color = inkColor.copy(alpha = 0.45f),
                 start = Offset(cx - halfW, y),
                 end = Offset(cx + halfW, y),
-                strokeWidth = if (lat == 0f) 2f else 1.2f
+                strokeWidth = if (lat == 0f) 1.8f else 1.1f
             )
         }
 
-        // Meridians & compass ticks
-        for (angleDeg in 0 until 360 step 30) {
-            val rad = Math.toRadians(angleDeg.toDouble())
-            val start = Offset(
-                cx + (radius * 1.04f * cos(rad)).toFloat(),
-                cy + (radius * 1.04f * sin(rad)).toFloat()
-            )
-            val end = Offset(
-                cx + (radius * 1.15f * cos(rad)).toFloat(),
-                cy + (radius * 1.15f * sin(rad)).toFloat()
-            )
-            drawLine(
-                color = inkColor.copy(alpha = 0.5f),
-                start = start,
-                end = end,
-                strokeWidth = if (angleDeg % 90 == 0) 2.5f else 1.2f
-            )
-        }
-
-        // Orbital satellite / Voyager sun disc accent
-        val satX = cx + radius * 1.45f * 0.72f
-        val satY = cy - radius * 1.45f * 0.68f
-        drawCircle(
-            color = accentColor,
-            radius = 10f,
-            center = Offset(satX, satY)
-        )
-        drawCircle(
-            color = paperColor,
-            radius = 4f,
-            center = Offset(satX, satY)
-        )
-
-        // Telegraph / radio arc waves on left
-        val leftX = size.width * 0.16f
-        val leftY = cy
-        for (r in listOf(22f, 40f, 58f)) {
-            drawCircle(
-                color = accentColor.copy(alpha = 0.35f),
-                radius = r,
-                center = Offset(leftX, leftY),
-                style = Stroke(width = 1.6f)
-            )
-        }
-        drawCircle(color = inkColor, radius = 5f, center = Offset(leftX, leftY))
+        val satX = cx + (radius * 1.38f * cos(orbitAngle))
+        val satY = cy + (radius * 1.38f * sin(orbitAngle))
+        drawCircle(color = secondaryColor.copy(alpha = 0.32f), radius = 14f, center = Offset(satX, satY))
+        drawCircle(color = secondaryColor, radius = 7.5f, center = Offset(satX, satY))
+        drawCircle(color = paperColor, radius = 3f, center = Offset(satX, satY))
     }
 }

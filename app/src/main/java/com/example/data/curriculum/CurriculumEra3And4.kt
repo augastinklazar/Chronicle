@@ -370,6 +370,93 @@ internal object CurriculumEra3And4 {
                         note = "Six-nation heritage survey of pre-Hispanic mountain highways."
                     )
                 )
+            ),
+            HistoryLesson(
+                id = "era3_mongols",
+                eraId = "era_3",
+                orderInEra = 5,
+                title = "The Mongol Web & Pax Mongolica",
+                subtitle = "Steppe horsemen, Yam express passports, and the shock of Eurasian unity",
+                region = "Eurasian Steppe",
+                dateLabel = "1206 – 1368 CE",
+                readMinutes = 3,
+                xpReward = 130,
+                hookQuestion = "How did a nomadic orphan from the Mongolian steppe wire China, Persia, and Eastern Europe into one superhighway—and accidentally trigger Europe's Renaissance?",
+                overviewSummary = "In a single lifetime, Temüjin (Genghis Khan) and his successors built the largest contiguous land empire in human history. Their conquests were devastatingly brutal, yet once peace settled—the 'Pax Mongolica'—silk, paper money, astronomical charts, gunpowder, pasta-making ideas, and tragically plague bacilli raced across Eurasia at unprecedented speed.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era3_mon_c1",
+                        chapterLabel = "I · Merit Over Bloodline",
+                        heading = "Composite Bows & Decimal Discipline",
+                        dateStamp = "1206 – 1227 CE",
+                        narrative = "Born into exile after rivals murdered his father, Temüjin unified rival steppe tribes by shattering aristocratic clan loyalty. He reorganized armies into decimal units of 10, 100, 1,000, and 10,000—promoting commanders strictly by talent rather than noble birth. Armed with recurve horn-and-sinew bows and rapid siege engineers recruited from conquered Chinese and Persian cities, Mongol armies outmaneuvered kingdoms ten times their population.",
+                        globalContextNote = "Under Mongol law (Yassa), looting before battle ended was punishable by death—keeping armies razor-focused while protecting skilled artisans, doctors, and scribes."
+                    ),
+                    StoryCard(
+                        id = "era3_mon_c2",
+                        chapterLabel = "II · The Passport Highway",
+                        heading = "Yam Relays, Paiza Tablets & Religious Pluralism",
+                        dateStamp = "c. 1250 – 1330 CE",
+                        narrative = "Once borders stabilized under Kublai Khan in China and the Ilkhanate in Persia, the Mongols built the Yam: thousands of relay stations spaced a day's ride apart where couriers swapped fresh horses to deliver dispatches 300 kilometers a day. Merchants carrying inscribed metal passports (paiza) could travel safely from Venice to Hangzhou, while imperial courts hosted tax-exempt Buddhist monks, Muslim astronomers, Nestorian Christians, and Daoist scholars side by side.",
+                        primarySourceQuote = "A maiden carrying a nugget of gold on her head could wander safely from the land of sunrise to the land of sunset without fear of harm.",
+                        primarySourceAuthor = "Contemporary Eurasian chroniclers describing the security of Pax Mongolica trade corridors (c. 1300 CE)",
+                        globalContextNote = "Both Venetian traveler Marco Polo and Moroccan jurist Ibn Battuta relied on Mongol postal security and paper currency during their legendary journeys."
+                    ),
+                    StoryCard(
+                        id = "era3_mon_c3",
+                        chapterLabel = "III · The Unintended Ripple",
+                        heading = "Global Connectivity & The Black Death",
+                        dateStamp = "1346 – 1353 CE",
+                        narrative = "Hyper-connectivity carried a terrifying hidden price. Alongside silk, compasses, and block-printing manuals, the same caravan relays and Black Sea ships transported Yersinia pestis fleas from Central Asian marmot populations into Crimea, Egypt, and Italy. The resulting Black Death killed roughly 30% to 50% of populations across Europe and the Middle East—shattering feudal serfdom, raising survivors' wages, and accelerating early modern social change.",
+                        globalContextNote = "History's tightest networks always amplify both breakthroughs and shocks—a lesson linking 14th-century Silk Road caravans directly to modern global pandemics."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.ConceptMatch(
+                        id = "era3_mon_q1",
+                        prompt = "Match each Mongol institution with how it transformed Eurasia:",
+                        pairs = listOf(
+                            ConceptPair("mg1", "Yam horse-relay network", "Express 300 km/day imperial communications"),
+                            ConceptPair("mg2", "Paiza metal passports", "Protected cross-border merchants & diplomats"),
+                            ConceptPair("mg3", "Merit-based decimal armies", "Replaced aristocratic birthright with tactical skill")
+                        ),
+                        historianExplanation = "Mongol rule paired ruthless military organization with remarkably pragmatic logistics, trade protection, and religious tolerance."
+                    ),
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era3_mon_q2",
+                        prompt = "Order these turning points of the Mongol century:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("mgo1", "Steppe kurultai proclaims Temüjin as Genghis Khan", "1206 CE"),
+                            ChronologyEventItem("mgo2", "Kublai Khan establishes the Yuan Dynasty linking China to Eurasian overland trade", "1271 CE"),
+                            ChronologyEventItem("mgo3", "Plague travels along Black Sea trade corridors into the Mediterranean", "1347 CE")
+                        ),
+                        historianExplanation = "Unification on the steppe led to continental trade integration under the Yuan and Ilkhanate—whose corridors later transmitted the Black Death."
+                    ),
+                    HistoryChallenge.SourceQuestion(
+                        id = "era3_mon_q3",
+                        prompt = "Why do world historians view the Mongol Empire as a paradox of destruction and global integration?",
+                        excerpt = "\"A maiden carrying a nugget of gold on her head could wander safely from the land of sunrise to the land of sunset.\"",
+                        options = listOf(
+                            "Brutal conquests devastated cities like Baghdad, yet subsequent Pax Mongolica trade corridors united Eurasian science, commerce, and diplomacy as never before",
+                            "The Mongols closed the Silk Road and outlawed all foreign merchants",
+                            "The Mongol Empire existed exclusively on islands in the Pacific"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Balanced historiography holds both truths at once: immense human suffering during conquest alongside unprecedented transcontinental exchange afterward."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "The Secret History of the Mongols",
+                        authorOrInstitution = "13th-Century Mongolian Chronicle (trans. Igor de Rachewiltz)",
+                        note = "Primary indigenous narrative of Temüjin's rise and steppe diplomacy."
+                    ),
+                    HistorianSource(
+                        title = "Genghis Khan and the Making of the Modern World",
+                        authorOrInstitution = "Jack Weatherford / Comparative World History Synthesis",
+                        note = "Accessible synthesis on Pax Mongolica postal relays, paper money, and trade."
+                    )
+                )
             )
         )
     )

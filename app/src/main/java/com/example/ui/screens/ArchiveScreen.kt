@@ -79,8 +79,19 @@ import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.data.local.CausalLinkEntity
 import com.example.data.local.FsrsRating
 import com.example.model.ThemePolarity
+import com.example.ui.components.CircularArchivalStamp
+import com.example.ui.components.HairlineCenterDotDivider
 import com.example.ui.components.InkHairlineCard
+import com.example.ui.components.KineticHeadline
+import com.example.ui.components.ManilaFolderTabItem
 import com.example.ui.components.MasteryPentagonRadarCard
+import com.example.ui.components.StackedManilaFolderTabs
+import com.example.ui.theme.FolderStockApricot
+import com.example.ui.theme.FolderStockApricotDark
+import com.example.ui.theme.FolderStockRose
+import com.example.ui.theme.FolderStockRoseDark
+import com.example.ui.theme.FolderStockSage
+import com.example.ui.theme.FolderStockSageDark
 import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.eraAccentFor
 import com.example.viewmodel.ChronicleUiState
@@ -142,16 +153,37 @@ fun ArchiveScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item(key = "archive_header") {
-                Column {
-                    Text(
-                        text = "FSRS-4.5 PERSONAL CODEX & SCHOLAR FOLIO",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = "Personal Codex",
-                        style = MaterialTheme.typography.displayMedium,
-                        color = MaterialTheme.colorScheme.onBackground
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "FSRS-4.5 PERSONAL CODEX & FOLIO",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold
+                            )
+                            KineticHeadline(
+                                text = "Personal Codex",
+                                style = MaterialTheme.typography.displayMedium,
+                                color = MaterialTheme.colorScheme.onBackground,
+                                staggerDelayMs = 40L
+                            )
+                        }
+                        CircularArchivalStamp(
+                            topLabel = "FSRS",
+                            bottomLabel = "4.5",
+                            inkColor = MaterialTheme.colorScheme.onBackground,
+                            accentColor = MaterialTheme.colorScheme.secondary,
+                            size = 60.dp
+                        )
+                    }
+                    HairlineCenterDotDivider(
+                        lineColor = MaterialTheme.colorScheme.outline,
+                        dotColor = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -191,45 +223,45 @@ fun ArchiveScreen(
                 }
             }
 
-            // Personal Codex Workspace Switcher: Review Queue | Causal Web | Scholar Notebook
+            // Personal Codex Physical Manila Folder Switcher: Review Queue | Causal Web | Scholar Notebook
             item(key = "codex_tab_bar") {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                val codexFolderTabs = remember(
+                    uiState.codexItems.size,
+                    uiState.causalLinks.size,
+                    uiState.sourceAnnotations.size,
+                    isDark
                 ) {
-                    items(CodexTab.entries, key = { it.name }) { tab ->
-                        val countSuffix = when (tab) {
-                            CodexTab.REVIEW_QUEUE -> " (${uiState.codexItems.size})"
-                            CodexTab.CAUSAL_WEB -> " (${uiState.causalLinks.size})"
-                            CodexTab.NOTEBOOK -> " (${uiState.sourceAnnotations.size})"
-                        }
-                        FilterChip(
-                            selected = activeTab == tab,
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                activeTab = tab
-                            },
-                            label = { Text("${tab.label}$countSuffix") },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = when (tab) {
-                                        CodexTab.REVIEW_QUEUE -> Icons.Default.Psychology
-                                        CodexTab.CAUSAL_WEB -> Icons.Default.Link
-                                        CodexTab.NOTEBOOK -> Icons.Default.EditNote
-                                    },
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = MaterialTheme.colorScheme.primary,
-                                selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                                selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary
-                            ),
-                            modifier = Modifier.testTag("codex_tab_${tab.name.lowercase()}")
+                    listOf(
+                        ManilaFolderTabItem(
+                            id = CodexTab.REVIEW_QUEUE.name.lowercase(),
+                            label = "Review",
+                            badge = "${uiState.codexItems.size}",
+                            stockColor = if (isDark) FolderStockApricotDark else FolderStockApricot
+                        ),
+                        ManilaFolderTabItem(
+                            id = CodexTab.CAUSAL_WEB.name.lowercase(),
+                            label = "Causal Web",
+                            badge = "${uiState.causalLinks.size}",
+                            stockColor = if (isDark) FolderStockSageDark else FolderStockSage
+                        ),
+                        ManilaFolderTabItem(
+                            id = CodexTab.NOTEBOOK.name.lowercase(),
+                            label = "Notebook",
+                            badge = "${uiState.sourceAnnotations.size}",
+                            stockColor = if (isDark) FolderStockRoseDark else FolderStockRose
                         )
-                    }
+                    )
                 }
+                StackedManilaFolderTabs(
+                    tabs = codexFolderTabs,
+                    selectedId = activeTab.name.lowercase(),
+                    onSelect = { selectedId ->
+                        activeTab = CodexTab.entries.firstOrNull {
+                            it.name.lowercase() == selectedId
+                        } ?: CodexTab.REVIEW_QUEUE
+                    },
+                    testTagPrefix = "codex_tab"
+                )
             }
 
             when (activeTab) {

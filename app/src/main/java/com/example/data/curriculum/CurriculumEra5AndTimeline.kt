@@ -198,9 +198,96 @@ internal object CurriculumEra5AndTimeline {
                 )
             ),
             HistoryLesson(
-                id = "era5_decolonization",
+                id = "era5_world_wars",
                 eraId = "era_5",
                 orderInEra = 3,
+                title = "The Shattered Century: 1914–1949",
+                subtitle = "Total war, the collapse of empires, nuclear dawn, and the United Nations",
+                region = "Europe, Asia & Global",
+                dateLabel = "1914 – 1949",
+                readMinutes = 3,
+                xpReward = 145,
+                hookQuestion = "How did thirty-one years of industrialized war dismantle centuries-old empires and force humanity to invent international law?",
+                overviewSummary = "Between 1914 and 1945, the same factories, railways, and chemistry that powered the Industrial Revolution were turned into total war across Europe, Asia, Africa, and the Pacific. Out of unimaginable tragedy—trenches, the Holocaust, and Hiroshima—emerged the collapse of European empires, the nuclear age, and the 1945 founding of the United Nations.",
+                storyCards = listOf(
+                    StoryCard(
+                        id = "era5_ww_c1",
+                        chapterLabel = "I · The Tinderbox",
+                        heading = "Alliances, Industrial Trenches & A Global War",
+                        dateStamp = "1914 – 1918",
+                        narrative = "When an assassin's bullet struck Archduke Franz Ferdinand in Sarajevo in June 1914, rigid European military alliances pulled continent after continent into industrialized slaughter. Machine guns, poison gas, and artillery froze the Western Front into mud trenches, while over four million colonial soldiers from India, Africa, Indochina, and the Caribbean fought across Europe, Mesopotamia, and East Africa. By 1918, four giant empires—Russian, Austro-Hungarian, Ottoman, and German—had shattered.",
+                        globalContextNote = "The 1918 influenza pandemic rode troopships home across every continent, infecting a third of humanity and exposing how tightly war had wired the globe."
+                    ),
+                    StoryCard(
+                        id = "era5_ww_c2",
+                        chapterLabel = "II · Depression & Total War",
+                        heading = "Fascism, Global Resistance & The Holocaust",
+                        dateStamp = "1929 – 1945",
+                        narrative = "The 1929 Great Depression shattered fragile democracies and fueled militant ultranationalism in Germany, Italy, and Imperial Japan. From Japan's invasion of China in 1937 and Germany's assault on Poland in 1939 to Stalingrad, Normandy, and the Pacific, World War II became history's deadliest conflict—claiming over 70 million lives, including six million Jews and millions of others systematically murdered by the Nazi regime in the Holocaust.",
+                        primarySourceQuote = "We the peoples of the United Nations, determined to save succeeding generations from the scourge of war, which twice in our lifetime has brought untold sorrow to mankind...",
+                        primarySourceAuthor = "Preamble to the Charter of the United Nations, signed in San Francisco (June 26, 1945)",
+                        globalContextNote = "Women stepped into factories, intelligence codebreaking at Bletchley Park, and field medicine worldwide—permanently transforming post-war labor and civic life."
+                    ),
+                    StoryCard(
+                        id = "era5_ww_c3",
+                        chapterLabel = "III · Atomic Dawn",
+                        heading = "Hiroshima, The UN & The Cold War Hinge",
+                        dateStamp = "1945 – 1949",
+                        narrative = "In August 1945, atomic bombs destroyed Hiroshima and Nagasaki, proving science had crossed a threshold where human conflict could threaten civilization itself. Exhausted European powers could no longer hold distant colonies, opening the door to global decolonization—while the United States and Soviet Union entered a four-decade Cold War standoff, bounded by new institutions like the United Nations and Geneva Conventions.",
+                        globalContextNote = "Understanding 1914–1949 explains the modern world map: NATO, the UN Security Council, nuclear deterrence, and post-colonial independence all began here."
+                    )
+                ),
+                challenges = listOf(
+                    HistoryChallenge.ChronologyOrder(
+                        id = "era5_ww_q1",
+                        prompt = "Sequence these defining turning points of the early 20th century:",
+                        eventsInCorrectOrder = listOf(
+                            ChronologyEventItem("wwo1", "Assassination in Sarajevo triggers World War I across global empires", "1914"),
+                            ChronologyEventItem("wwo2", "Global Great Depression destabilizes interwar democracies", "1929"),
+                            ChronologyEventItem("wwo3", "United Nations Charter is signed in San Francisco as WWII concludes", "1945")
+                        ),
+                        historianExplanation = "Historians often study 1914–1945 as one connected crisis: World War I shattered old empires, economic collapse fueled extremism, and World War II forced a new international order."
+                    ),
+                    HistoryChallenge.ConceptMatch(
+                        id = "era5_ww_q2",
+                        prompt = "Match each post-1945 consequence with what drove it:",
+                        pairs = listOf(
+                            ConceptPair("wwp1", "United Nations Charter (1945)", "Institutional safeguard against total war"),
+                            ConceptPair("wwp2", "Collapse of European imperial treasuries", "Accelerated Asian & African decolonization"),
+                            ConceptPair("wwp3", "Hiroshima & Nagasaki (August 1945)", "Entered humanity into the nuclear deterrence age")
+                        ),
+                        historianExplanation = "World War II ended European global hegemony and launched simultaneously the UN era, the Cold War, and global decolonization."
+                    ),
+                    HistoryChallenge.SourceQuestion(
+                        id = "era5_ww_q3",
+                        prompt = "Why does the 1945 United Nations Charter begin with the words 'We the peoples' rather than 'We the kings'?",
+                        excerpt = "\"We the peoples of the United Nations, determined to save succeeding generations from the scourge of war...\"",
+                        options = listOf(
+                            "To ground international law and peace in shared human dignity and popular sovereignty after two catastrophic wars",
+                            "Because all national governments had been permanently dissolved in 1945",
+                            "To exclude Asian and African nations from future membership"
+                        ),
+                        correctIndex = 0,
+                        historianExplanation = "Drafted amid the rubble of 1945, the Charter linked lasting peace directly to fundamental human rights and self-determination."
+                    )
+                ),
+                sources = listOf(
+                    HistorianSource(
+                        title = "The World in Depression & The Age of Extremes",
+                        authorOrInstitution = "Eric Hobsbawm / Comparative 20th-Century Historiography",
+                        note = "Synthesis connecting the two World Wars, economic crisis, and the collapse of empires."
+                    ),
+                    HistorianSource(
+                        title = "Charter of the United Nations (1945)",
+                        authorOrInstitution = "United Nations Dag Hammarskjöld Archive",
+                        note = "Primary founding treaty establishing modern international law and peace diplomacy."
+                    )
+                )
+            ),
+            HistoryLesson(
+                id = "era5_decolonization",
+                eraId = "era_5",
+                orderInEra = 4,
                 title = "Decolonization & New Nations",
                 subtitle = "Independence across Asia and Africa and the Bandung spirit",
                 region = "Asia & Africa",
@@ -287,7 +374,7 @@ internal object CurriculumEra5AndTimeline {
             HistoryLesson(
                 id = "era5_digital",
                 eraId = "era_5",
-                orderInEra = 4,
+                orderInEra = 5,
                 title = "Pale Blue Dot & Open Knowledge",
                 subtitle = "Computing, spaceflight, vaccines, and humanity's shared commons",
                 region = "Global & Orbital",
@@ -375,6 +462,18 @@ internal object CurriculumEra5AndTimeline {
     )
 
     val timelineMilestones: List<TimelineMilestone> = listOf(
+        TimelineMilestone(
+            id = "tm_neolithic",
+            yearNumeric = -10000,
+            yearLabel = "c. 10,000 BCE",
+            eraId = "era_1",
+            eraTitle = "Dawn of Civilizations",
+            region = "East Africa & Fertile Crescent",
+            title = "Holocene Thaw & The Neolithic Farming Dawn",
+            summary = "As Ice Age glaciers retreat, human communities independently domesticate wild grains, rice, maize, and squash—creating stored surplus and the first permanent villages.",
+            parallelContext = "Hunter-gatherer builders in Anatolia erect the monumental carved stone pillars of Göbekli Tepe.",
+            linkedLessonId = "era1_neolithic"
+        ),
         TimelineMilestone(
             id = "tm_uruk",
             yearNumeric = -3200,
@@ -532,6 +631,18 @@ internal object CurriculumEra5AndTimeline {
             linkedLessonId = "era2_rome"
         ),
         TimelineMilestone(
+            id = "tm_maya_zero",
+            yearNumeric = 650,
+            yearLabel = "c. 650 CE",
+            eraId = "era_2",
+            eraTitle = "Classical Worlds & Great Roads",
+            region = "Mesoamerica",
+            title = "Classic Maya Observatories & Shell-Glyph Zero",
+            summary = "Maya mathematicians and engineers at Palenque and Tikal pair base-20 positional zero with rainwater filtration reservoirs and exact Venus calendars.",
+            parallelContext = "Across the Atlantic, Tang China flourishes and early Islamic caliphates expand across the Mediterranean.",
+            linkedLessonId = "era2_maya"
+        ),
+        TimelineMilestone(
             id = "tm_baghdad",
             yearNumeric = 820,
             yearLabel = "c. 820 CE",
@@ -578,6 +689,18 @@ internal object CurriculumEra5AndTimeline {
             summary = "Song scientist Shen Kuo explains magnetic navigation needles, fossils, and Bi Sheng's movable-type printing.",
             parallelContext = "The University of Bologna is formally coalescing as Europe's oldest university.",
             linkedLessonId = "era3_song"
+        ),
+        TimelineMilestone(
+            id = "tm_mongols",
+            yearNumeric = 1206,
+            yearLabel = "1206 – 1347 CE",
+            eraId = "era_3",
+            eraTitle = "Crossroads of Knowledge",
+            region = "Eurasian Steppe",
+            title = "Pax Mongolica & The Yam Express Highway",
+            summary = "Temüjin unites the steppe and creates a transcontinental corridor of horse relays, passports, and trade linking China, Persia, and Eastern Europe.",
+            parallelContext = "In West Africa, Mali rises under Sundiata Keita while Venice and Genoa expand Mediterranean shipping.",
+            linkedLessonId = "era3_mongols"
         ),
         TimelineMilestone(
             id = "tm_mansa_musa",
@@ -698,6 +821,18 @@ internal object CurriculumEra5AndTimeline {
             summary = "After a 270-meter petition signed by 32,000 women, New Zealand becomes the first self-governing nation with women's voting rights.",
             parallelContext = "Railroads, trade unions, and anti-colonial newspapers are expanding civic participation worldwide.",
             linkedLessonId = "era5_rights"
+        ),
+        TimelineMilestone(
+            id = "tm_world_wars",
+            yearNumeric = 1945,
+            yearLabel = "1914 – 1945",
+            eraId = "era_5",
+            eraTitle = "Industrial to Interconnected Earth",
+            region = "Europe, Asia & Global",
+            title = "End of World War II & Founding of the United Nations",
+            summary = "Following thirty-one years of industrialized global war and the nuclear dawn, fifty nations sign the UN Charter to build a framework for peace and sovereignty.",
+            parallelContext = "Anti-colonial leaders across Asia and Africa prepare the final push to end European colonial empires.",
+            linkedLessonId = "era5_world_wars"
         ),
         TimelineMilestone(
             id = "tm_udhr",

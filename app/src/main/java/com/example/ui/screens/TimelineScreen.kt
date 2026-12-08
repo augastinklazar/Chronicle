@@ -60,12 +60,20 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.model.ChronoRegionTrack
 import com.example.model.GlobalTimeSlice
 import com.example.model.TimelineMilestone
+import com.example.ui.components.EditorialSpecRuleRow
+import com.example.ui.components.HairlineCenterDotDivider
 import com.example.ui.components.InkHairlineCard
+import com.example.ui.components.KineticHeadline
+import com.example.ui.theme.CormorantDisplayFamily
+import com.example.ui.theme.DeepExhibitionCharcoal
+import com.example.ui.theme.ExhibitionMarigold
 import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.LuminousMarigold
 import com.example.ui.theme.eraAccentFor
 import com.example.viewmodel.TimelineUiState
 
@@ -113,15 +121,17 @@ fun TimelineScreen(
                             text = if (state.isMultiTrackAtlas) {
                                 "SYNCHRONIZED CHRONO-ATLAS · TIER 3"
                             } else {
-                                "CHRONOLOGICAL SPINE · 5,500 YEARS"
+                                "CHRONOLOGICAL SPINE · 70,000 YEARS"
                             },
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold
                         )
-                        Text(
+                        KineticHeadline(
                             text = if (state.isMultiTrackAtlas) "Chrono-Atlas" else "World Timeline",
                             style = MaterialTheme.typography.displayMedium,
-                            color = MaterialTheme.colorScheme.onBackground
+                            color = MaterialTheme.colorScheme.onBackground,
+                            staggerDelayMs = 40L
                         )
                     }
 
@@ -159,6 +169,11 @@ fun TimelineScreen(
                         )
                     }
                 }
+
+                HairlineCenterDotDivider(
+                    lineColor = MaterialTheme.colorScheme.outline,
+                    dotColor = MaterialTheme.colorScheme.primary
+                )
 
                 if (state.isMultiTrackAtlas) {
                     // Regional Track Pinning Row
@@ -394,6 +409,8 @@ fun TimelineScreen(
                     )
                 }
                 Text(activeMilestone.title, style = MaterialTheme.typography.headlineMedium)
+                EditorialSpecRuleRow(label = "Chronology", value = activeMilestone.yearLabel)
+                EditorialSpecRuleRow(label = "Region", value = activeMilestone.region)
                 Text(activeMilestone.summary, style = MaterialTheme.typography.bodyLarge)
                 Surface(
                     shape = RoundedCornerShape(10.dp),
@@ -477,41 +494,45 @@ private fun MultiTrackChronoAtlasList(
                     .testTag("time_slice_${slice.id}"),
                 borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
             ) {
-                // Tappable Time Slice Header Bar
+                // Tappable Time Slice Header Bar with Editorial Cormorant Date Stamp
+                val marigold = if (isDark) LuminousMarigold else ExhibitionMarigold
                 Surface(
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(role = Role.Button) { onInspectSlice(slice) }
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
-                            color = MaterialTheme.colorScheme.primary
+                            shape = RoundedCornerShape(8.dp),
+                            color = marigold
                         ) {
                             Text(
                                 text = slice.yearLabel,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onPrimary,
+                                fontFamily = CormorantDisplayFamily,
                                 fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                fontSize = 18.sp,
+                                lineHeight = 20.sp,
+                                color = DeepExhibitionCharcoal,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
-                        Spacer(modifier = Modifier.width(10.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = slice.sliceTitle,
-                                style = MaterialTheme.typography.titleSmall,
+                                style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
-                                text = "Tap for Global Snapshot",
+                                text = "TAP FOR GLOBAL SNAPSHOT",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold
                             )
                         }
                         Icon(
