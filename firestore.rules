@@ -15,6 +15,10 @@ service cloud.firestore {
       return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    function isOwner(userId) {
+      return isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -25,6 +29,10 @@ service cloud.firestore {
 
     function isOptionalBoundedInt(data, field, minVal, maxVal) {
       return !(field in data) || (data[field] is int && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
     }
 
     function isValidUserProgress(data, userId) {
@@ -56,19 +64,83 @@ service cloud.firestore {
              isOptionalBoundedInt(data, 'sourceAnalysisScore', 0, 10000) &&
              isOptionalBoundedInt(data, 'synthesisScore', 0, 10000) &&
              isOptionalBoundedInt(data, 'activeTier', 1, 5) &&
+             isOptionalBoundedInt(data, 'thesesDefendedCount', 0, 100) &&
              data.createdAt is timestamp &&
              data.createdAt <= request.time &&
              data.updatedAt is timestamp &&
              data.updatedAt <= request.time;
     }
 
+    function isValidCodexMemory(data, conceptId) {
+      return data.keys().hasAll([
+               'conceptId', 'lessonId', 'eraId', 'title', 'summary',
+               'stability', 'difficulty', 'elapsedDays', 'lastReviewEpochDay',
+               'nextReviewEpochDay', 'lapses', 'reps', 'updatedAtEpochMs'
+             ]) &&
+             data.keys().hasOnly([
+               'conceptId', 'lessonId', 'eraId', 'title', 'summary',
+               'stability', 'difficulty', 'elapsedDays', 'lastReviewEpochDay',
+               'nextReviewEpochDay', 'lapses', 'reps', 'updatedAtEpochMs'
+             ]) &&
+             data.conceptId == conceptId &&
+             isValidId(data.lessonId) &&
+             isValidId(data.eraId) &&
+             isBoundedString(data.title, 200) &&
+             isBoundedString(data.summary, 1000) &&
+             data.stability is number && data.stability >= 0.0 && data.stability <= 500.0 &&
+             data.difficulty is number && data.difficulty >= 1.0 && data.difficulty <= 10.0 &&
+             data.elapsedDays is int && data.elapsedDays >= 0 && data.elapsedDays <= 100000 &&
+             data.lastReviewEpochDay is int && data.lastReviewEpochDay >= 0 && data.lastReviewEpochDay <= 100000 &&
+             data.nextReviewEpochDay is int && data.nextReviewEpochDay >= 0 && data.nextReviewEpochDay <= 200000 &&
+             data.lapses is int && data.lapses >= 0 && data.lapses <= 10000 &&
+             data.reps is int && data.reps >= 0 && data.reps <= 10000 &&
+             data.updatedAtEpochMs is int && data.updatedAtEpochMs >= 0;
+    }
+
+    function isValidAnnotation(data, annotationId) {
+      return data.keys().hasAll([
+               'annotationId', 'lessonId', 'lessonTitle', 'sourceTitle',
+               'excerpt', 'tagType', 'note', 'createdAtEpochMs', 'updatedAtEpochMs'
+             ]) &&
+             data.keys().hasOnly([
+               'annotationId', 'lessonId', 'lessonTitle', 'sourceTitle',
+               'excerpt', 'tagType', 'note', 'createdAtEpochMs', 'updatedAtEpochMs'
+             ]) &&
+             data.annotationId == annotationId &&
+             isValidId(data.lessonId) &&
+             isBoundedString(data.lessonTitle, 200) &&
+             isBoundedString(data.sourceTitle, 200) &&
+             isBoundedString(data.excerpt, 1000) &&
+             isBoundedString(data.tagType, 64) &&
+             isBoundedString(data.note, 2000) &&
+             data.createdAtEpochMs is int && data.createdAtEpochMs >= 0 &&
+             data.updatedAtEpochMs is int && data.updatedAtEpochMs >= 0;
+    }
+
+    function isValidThesisDefense(data, eraId) {
+      return data.keys().hasAll([
+               'eraId', 'bestRigorScore', 'attempts', 'completedAtEpochMs',
+               'selectedClaimId', 'selectedEvidenceId', 'selectedRebuttalId', 'updatedAtEpochMs'
+             ]) &&
+             data.keys().hasOnly([
+               'eraId', 'bestRigorScore', 'attempts', 'completedAtEpochMs',
+               'selectedClaimId', 'selectedEvidenceId', 'selectedRebuttalId', 'updatedAtEpochMs'
+             ]) &&
+             data.eraId == eraId &&
+             data.bestRigorScore is int && data.bestRigorScore >= 0 && data.bestRigorScore <= 100 &&
+             data.attempts is int && data.attempts >= 1 && data.attempts <= 1000 &&
+             data.completedAtEpochMs is int && data.completedAtEpochMs >= 0 &&
+             isBoundedString(data.selectedClaimId, 128) &&
+             isBoundedString(data.selectedEvidenceId, 128) &&
+             isBoundedString(data.selectedRebuttalId, 128) &&
+             data.updatedAtEpochMs is int && data.updatedAtEpochMs >= 0;
+    }
+
     match /users/{userId} {
-      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow get: if isOwner(userId);
       allow list: if false;
 
-      allow create: if isSignedIn() &&
-                       isValidId(userId) &&
-                       request.auth.uid == userId &&
+      allow create: if isOwner(userId) &&
                        incoming().keys().hasAll([
                          'userId',
                          'completedLessonIds',
@@ -94,14 +166,13 @@ service cloud.firestore {
                          'sourceAnalysisScore',
                          'synthesisScore',
                          'activeTier',
+                         'thesesDefendedCount',
                          'createdAt',
                          'updatedAt'
                        ]) &&
                        isValidUserProgress(incoming(), userId);
 
-      allow update: if isSignedIn() &&
-                       isValidId(userId) &&
-                       request.auth.uid == userId &&
+      allow update: if isOwner(userId) &&
                        isValidUserProgress(incoming(), userId) &&
                        incoming().userId == existing().userId &&
                        incoming().createdAt == existing().createdAt &&
@@ -118,10 +189,29 @@ service cloud.firestore {
                          'sourceAnalysisScore',
                          'synthesisScore',
                          'activeTier',
+                         'thesesDefendedCount',
                          'updatedAt'
                        ]);
 
-      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow delete: if isOwner(userId);
+
+      match /codex/{conceptId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(conceptId) && isValidCodexMemory(incoming(), conceptId);
+        allow delete: if isOwner(userId) && isValidId(conceptId);
+      }
+
+      match /annotations/{annotationId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(annotationId) && isValidAnnotation(incoming(), annotationId);
+        allow delete: if isOwner(userId) && isValidId(annotationId);
+      }
+
+      match /thesisDefenses/{eraId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(eraId) && isValidThesisDefense(incoming(), eraId);
+        allow delete: if isOwner(userId) && isValidId(eraId);
+      }
     }
   }
 }

@@ -91,7 +91,7 @@ import com.example.viewmodel.LessonSessionViewModel
 fun LessonFlowScreen(
     viewModel: LessonSessionViewModel,
     onExitLesson: () -> Unit,
-    onOpenThesisDefense: (String) -> Unit = {},
+    onOpenThesisDefense: (eraId: String, isPreview: Boolean) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -249,7 +249,9 @@ fun LessonFlowScreen(
                         state = state,
                         eraAccent = eraAccent,
                         onReturnToMap = onExitLesson,
-                        onLaunchThesisDefense = { onOpenThesisDefense(state.era.id) }
+                        onLaunchThesisDefense = {
+                            onOpenThesisDefense(state.era.id, block.earnedArtifactEra == null)
+                        }
                     )
                 }
             }
@@ -1072,7 +1074,14 @@ private fun CelebrationBlockView(
         ) {
             Icon(Icons.Default.Gavel, contentDescription = null, tint = eraAccent.primary, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Try Tier 5 Socratic Thesis Defense", color = eraAccent.primary)
+            Text(
+                text = if (celebration.earnedArtifactEra != null) {
+                    "Launch Tier 5 Socratic Thesis Defense"
+                } else {
+                    "Preview Tier 5 Thesis Defense (No XP)"
+                },
+                color = eraAccent.primary
+            )
         }
 
         Button(

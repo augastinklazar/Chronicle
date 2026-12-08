@@ -74,7 +74,7 @@ private const val ROUTE_JOURNEY = "journey"
 private const val ROUTE_TIMELINE = "timeline"
 private const val ROUTE_ARCHIVE = "archive"
 private const val ROUTE_LESSON = "lesson/{lessonId}"
-private const val ROUTE_THESIS = "thesis/{eraId}"
+private const val ROUTE_THESIS = "thesis/{eraId}?preview={preview}"
 
 private data class TopLevelDestination(
     val route: String,
@@ -124,6 +124,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
     val uiState by chronicleViewModel.chronicleState.collectAsStateWithLifecycle()
     val timelineState by chronicleViewModel.timelineState.collectAsStateWithLifecycle()
     val cloudState by chronicleViewModel.cloudState.collectAsStateWithLifecycle()
+    val lastThesisResult by chronicleViewModel.lastThesisResult.collectAsStateWithLifecycle()
 
     val firebaseUser by Firebase.auth.authStateFlow()
         .collectAsStateWithLifecycle(initialValue = Firebase.auth.currentUser)
@@ -248,8 +249,9 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                     onOpenLesson = { lessonId ->
                                         navController.navigate("lesson/$lessonId")
                                     },
-                                    onOpenThesisDefense = { eraId ->
-                                        navController.navigate("thesis/$eraId")
+                                    onOpenThesisDefense = { eraId, isPreview ->
+                                        chronicleViewModel.clearLastThesisResult()
+                                        navController.navigate("thesis/$eraId?preview=$isPreview")
                                     },
                                     onLockedEraClicked = { message ->
                                         scope.launch { snackbarHostState.showSnackbar(message) }
@@ -312,23 +314,48 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                 LessonFlowScreen(
                                     viewModel = lessonVm,
                                     onExitLesson = { navController.popBackStack() },
-                                    onOpenThesisDefense = { eraId ->
-                                        navController.navigate("thesis/$eraId")
+                                    onOpenThesisDefense = { eraId, isPreview ->
+                                        chronicleViewModel.clearLastThesisResult()
+                                        navController.navigate("thesis/$eraId?preview=$isPreview")
                                     }
                                 )
                             }
 
                             composable(
                                 route = ROUTE_THESIS,
-                                arguments = listOf(navArgument("eraId") { type = NavType.StringType })
+                                arguments = listOf(
+                                    navArgument("eraId") { type = NavType.StringType },
+                                    navArgument("preview") {
+                                        type = NavType.BoolType
+                                        defaultValue = false
+                                    }
+                                )
                             ) { entry ->
                                 val eraId = entry.arguments?.getString("eraId") ?: "era_1"
+                                val isPreview = entry.arguments?.getBoolean("preview") ?: false
+                                val unlockedCodexLessonIds = remember(uiState.codexItems) {
+                                    uiState.codexItems.map { it.entity.lessonId }.toSet()
+                                }
                                 ThesisDefenseScreen(
                                     eraId = eraId,
                                     thesis = chronicleViewModel.contentPack.thesisByEraId[eraId],
-                                    onBack = { navController.popBackStack() },
-                                    onDefenseSubmitted = { defendedEraId, rigorScore ->
-                                        chronicleViewModel.submitThesisDefense(defendedEraId, rigorScore)
+                                    isPreviewMode = isPreview,
+                                    unlockedCodexLessonIds = unlockedCodexLessonIds,
+                                    existingDefense = uiState.thesisDefensesByEra[eraId],
+                                    lastResult = lastThesisResult,
+                                    onBack = {
+                                        chronicleViewModel.clearLastThesisResult()
+                                        navController.popBackStack()
+                                    },
+                                    onDefenseSubmitted = { defendedEraId, rigorScore, claimId, evidenceId, rebuttalId, previewFlag ->
+                                        chronicleViewModel.submitThesisDefense(
+                                            eraId = defendedEraId,
+                                            rigorScore = rigorScore,
+                                            selectedClaimId = claimId,
+                                            selectedEvidenceId = evidenceId,
+                                            selectedRebuttalId = rebuttalId,
+                                            isPreviewMode = previewFlag
+                                        )
                                     }
                                 )
                             }

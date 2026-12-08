@@ -13,6 +13,7 @@ import com.example.data.local.FsrsScheduler
 import com.example.data.local.LessonProgressEntity
 import com.example.data.local.MasteryTelemetryEntity
 import com.example.data.local.SourceAnnotationEntity
+import com.example.data.local.ThesisDefenseEntity
 import com.example.data.local.UserStatsEntity
 import com.example.model.ThemePolarity
 import com.google.firebase.Firebase
@@ -28,11 +29,19 @@ data class SyncSummary(
     val syncedAtEpochMs: Long
 )
 
+data class ThesisDefenseResult(
+    val xpAwarded: Int,
+    val isFirstDefense: Boolean,
+    val previousBestScore: Int,
+    val newBestScore: Int,
+    val isPreviewMode: Boolean
+)
+
 class ChronicleRepository(
     private val dao: ChronicleDao,
     private val cloudSync: CloudSyncDataSource,
     val contentPack: LoadedContentPack = ContentPackLoader.getPack(),
-    private val auth: FirebaseAuth = Firebase.auth
+    private val auth: FirebaseAuth? = runCatching { Firebase.auth }.getOrNull()
 ) {
     val allProgressFlow: Flow<Map<String, LessonProgressEntity>> =
         dao.observeAllProgress().map { list -> list.associateBy { it.lessonId } }
@@ -54,6 +63,9 @@ class ChronicleRepository(
 
     val masteryTelemetryFlow: Flow<MasteryTelemetryEntity> =
         dao.observeMasteryTelemetry().map { it ?: MasteryTelemetryEntity() }
+
+    val thesisDefensesFlow: Flow<Map<String, ThesisDefenseEntity>> =
+        dao.observeAllThesisDefenses().map { list -> list.associateBy { it.eraId } }
 
     suspend fun recordLessonCompletion(
         lessonId: String,
@@ -100,7 +112,7 @@ class ChronicleRepository(
             )
         )
 
-        // Seed FSRS Personal Codex concept & Causal Links for this lesson
+        // Seed FSRS Personal Codex concept (reps = 0) & Causal Links for this lesson
         seedCodexAndCausalForLesson(lessonId, todayEpochDay, nowMs)
 
         // Update 5-Axis Mastery Telemetry
@@ -123,7 +135,7 @@ class ChronicleRepository(
             updatedTelemetry.copy(activeTier = computeActiveTier(updatedTelemetry))
         )
 
-        val signedInUid = auth.currentUser?.uid
+        val signedInUid = auth?.currentUser?.uid
         if (!signedInUid.isNullOrBlank()) {
             syncWithCloud(signedInUid)
         }
@@ -142,6 +154,7 @@ class ChronicleRepository(
         val existingCodex = dao.getCodexMemoryById(conceptId)
 
         if (existingCodex == null) {
+            // Seed with reps = 0 so the first review cleanly runs FSRS-4.5 initial learning branch
             dao.upsertCodexMemory(
                 CodexMemoryEntity(
                     conceptId = conceptId,
@@ -150,13 +163,14 @@ class ChronicleRepository(
                     title = enrichment?.codexConceptTitle?.ifBlank { lesson.title } ?: lesson.title,
                     summary = enrichment?.codexConceptSummary?.ifBlank { lesson.overviewSummary }
                         ?: lesson.overviewSummary,
-                    stability = 1.8,
-                    difficulty = 5.0,
+                    stability = FsrsScheduler.initialStability(FsrsRating.GOOD),
+                    difficulty = FsrsScheduler.initialDifficulty(FsrsRating.GOOD),
                     elapsedDays = 0,
                     lastReviewEpochDay = todayEpochDay,
-                    nextReviewEpochDay = todayEpochDay, // Ready for first Chronicle Briefing immediately
+                    nextReviewEpochDay = todayEpochDay,
                     lapses = 0,
-                    reps = 1
+                    reps = 0,
+                    updatedAtEpochMs = nowMs
                 )
             )
         } else {
@@ -178,27 +192,48 @@ class ChronicleRepository(
                     lastReviewEpochDay = todayEpochDay,
                     nextReviewEpochDay = result.nextReviewEpochDay,
                     lapses = result.lapses,
-                    reps = result.reps
+                    reps = result.reps,
+                    updatedAtEpochMs = nowMs
                 )
             )
         }
 
-        // Seed Causal Domino links if present
+        // Seed Causal Domino links if present, plus Living Legacy causal edge so every lesson enriches Causal Web
+        val linksToInsert = mutableListOf<CausalLinkEntity>()
         val domino = enrichment?.causalDomino
         if (domino != null && domino.orderedChain.size >= 2) {
-            val links = domino.orderedChain.zipWithNext().mapIndexed { idx, (fromCard, toCard) ->
-                CausalLinkEntity(
-                    linkId = "${domino.id}_edge_$idx",
-                    eraId = lesson.eraId,
-                    fromLessonId = lesson.id,
-                    fromTitle = fromCard.title,
-                    toTitle = toCard.title,
-                    roleLabel = "${fromCard.role.label} -> ${toCard.role.label}",
-                    explanation = toCard.explanation,
-                    unlockedAtEpochMs = nowMs
+            domino.orderedChain.zipWithNext().forEachIndexed { idx, (fromCard, toCard) ->
+                linksToInsert.add(
+                    CausalLinkEntity(
+                        linkId = "${domino.id}_edge_$idx",
+                        eraId = lesson.eraId,
+                        fromLessonId = lesson.id,
+                        fromTitle = fromCard.title,
+                        toTitle = toCard.title,
+                        roleLabel = "${fromCard.role.label} -> ${toCard.role.label}",
+                        explanation = toCard.explanation,
+                        unlockedAtEpochMs = nowMs
+                    )
                 )
             }
-            dao.upsertCausalLinks(links)
+        }
+        val bridge = enrichment?.modernBridge
+        if (bridge != null) {
+            linksToInsert.add(
+                CausalLinkEntity(
+                    linkId = "legacy_${lesson.id}",
+                    eraId = lesson.eraId,
+                    fromLessonId = lesson.id,
+                    fromTitle = enrichment.codexConceptTitle.ifBlank { lesson.title },
+                    toTitle = bridge.headline,
+                    roleLabel = "Long-Term Ripple -> Living Legacy",
+                    explanation = bridge.modernConnection,
+                    unlockedAtEpochMs = nowMs
+                )
+            )
+        }
+        if (linksToInsert.isNotEmpty()) {
+            dao.upsertCausalLinks(linksToInsert)
         }
     }
 
@@ -226,7 +261,8 @@ class ChronicleRepository(
                 lastReviewEpochDay = todayEpochDay,
                 nextReviewEpochDay = result.nextReviewEpochDay,
                 lapses = result.lapses,
-                reps = result.reps
+                reps = result.reps,
+                updatedAtEpochMs = nowMs
             )
         )
 
@@ -259,7 +295,8 @@ class ChronicleRepository(
                 excerpt = excerpt.trim(),
                 tagType = tagType,
                 note = note.trim(),
-                createdAtEpochMs = nowMs
+                createdAtEpochMs = nowMs,
+                updatedAtEpochMs = nowMs
             )
         )
 
@@ -286,32 +323,105 @@ class ChronicleRepository(
         dao.upsertMasteryTelemetry(updated.copy(activeTier = computeActiveTier(updated)))
     }
 
-    suspend fun recordThesisDefense(eraId: String, rigorScore: Int): Int {
-        val nowMs = System.currentTimeMillis()
-        val xpAwarded = if (rigorScore >= 85) 140 else if (rigorScore >= 65) 100 else 60
-        val currentStats = dao.getUserStatsOnce() ?: UserStatsEntity()
-        dao.upsertUserStats(
-            currentStats.copy(
-                totalXp = currentStats.totalXp + xpAwarded
+    /**
+     * Records a Tier 5 Socratic Thesis Defense with strict anti-farming rules:
+     * - Preview mode grants 0 XP and makes no persistent telemetry mutations.
+     * - First defense for an era awards full XP, synthesis boost, and increments thesesDefendedCount once.
+     * - Subsequent replays award XP/synthesis delta ONLY if rigorScore improves over bestRigorScore,
+     *   and NEVER increment thesesDefendedCount again for the same era.
+     */
+    suspend fun recordThesisDefense(
+        eraId: String,
+        rigorScore: Int,
+        selectedClaimId: String = "",
+        selectedEvidenceId: String = "",
+        selectedRebuttalId: String = "",
+        isPreviewMode: Boolean = false
+    ): ThesisDefenseResult {
+        val safeScore = rigorScore.coerceIn(0, 100)
+        val existing = dao.getThesisDefenseByEra(eraId)
+        if (isPreviewMode) {
+            return ThesisDefenseResult(
+                xpAwarded = 0,
+                isFirstDefense = false,
+                previousBestScore = existing?.bestRigorScore ?: 0,
+                newBestScore = existing?.bestRigorScore ?: 0,
+                isPreviewMode = true
             )
-        )
+        }
 
-        val telemetry = dao.getMasteryTelemetryOnce() ?: MasteryTelemetryEntity()
-        val synthGain = (rigorScore / 2).coerceIn(15, 55)
-        val updated = telemetry.copy(
-            synthesisScore = (telemetry.synthesisScore + synthGain).coerceAtMost(10_000),
-            sourceAnalysisScore = (telemetry.sourceAnalysisScore + 15).coerceAtMost(10_000),
-            causalityScore = (telemetry.causalityScore + 15).coerceAtMost(10_000),
-            thesesDefendedCount = telemetry.thesesDefendedCount + 1,
-            updatedAtEpochMs = nowMs
-        )
-        dao.upsertMasteryTelemetry(updated.copy(activeTier = computeActiveTier(updated)))
+        val nowMs = System.currentTimeMillis()
+        val isFirst = existing == null
+        val prevBest = existing?.bestRigorScore ?: 0
+        val improvement = (safeScore - prevBest).coerceAtLeast(0)
+        val newBest = max(prevBest, safeScore)
 
-        val signedInUid = auth.currentUser?.uid
+        val defenseEntity = ThesisDefenseEntity(
+            eraId = eraId,
+            bestRigorScore = newBest,
+            attempts = (existing?.attempts ?: 0) + 1,
+            completedAtEpochMs = nowMs,
+            selectedClaimId = if (isFirst || improvement > 0) selectedClaimId else existing.selectedClaimId,
+            selectedEvidenceId = if (isFirst || improvement > 0) selectedEvidenceId else existing.selectedEvidenceId,
+            selectedRebuttalId = if (isFirst || improvement > 0) selectedRebuttalId else existing.selectedRebuttalId
+        )
+        dao.upsertThesisDefense(defenseEntity)
+
+        val xpAwarded: Int
+        val synthGain: Int
+        val forensicGain: Int
+        val causalGain: Int
+        val defendedIncrement: Int
+
+        if (isFirst) {
+            xpAwarded = if (safeScore >= 85) 140 else if (safeScore >= 65) 100 else 60
+            synthGain = (safeScore / 2).coerceIn(15, 55)
+            forensicGain = 15
+            causalGain = 15
+            defendedIncrement = 1
+        } else if (improvement > 0) {
+            xpAwarded = (improvement * 1.4).toInt().coerceIn(5, 80)
+            synthGain = (improvement / 2).coerceIn(3, 35)
+            forensicGain = 0
+            causalGain = 0
+            defendedIncrement = 0
+        } else {
+            xpAwarded = 0
+            synthGain = 0
+            forensicGain = 0
+            causalGain = 0
+            defendedIncrement = 0
+        }
+
+        if (xpAwarded > 0) {
+            val currentStats = dao.getUserStatsOnce() ?: UserStatsEntity()
+            dao.upsertUserStats(currentStats.copy(totalXp = currentStats.totalXp + xpAwarded))
+        }
+
+        if (synthGain > 0 || defendedIncrement > 0) {
+            val telemetry = dao.getMasteryTelemetryOnce() ?: MasteryTelemetryEntity()
+            val updated = telemetry.copy(
+                synthesisScore = (telemetry.synthesisScore + synthGain).coerceAtMost(10_000),
+                sourceAnalysisScore = (telemetry.sourceAnalysisScore + forensicGain).coerceAtMost(10_000),
+                causalityScore = (telemetry.causalityScore + causalGain).coerceAtMost(10_000),
+                thesesDefendedCount = telemetry.thesesDefendedCount + defendedIncrement,
+                updatedAtEpochMs = nowMs
+            )
+            dao.upsertMasteryTelemetry(updated.copy(activeTier = computeActiveTier(updated)))
+        }
+
+        val signedInUid = auth?.currentUser?.uid
         if (!signedInUid.isNullOrBlank()) {
             syncWithCloud(signedInUid)
         }
-        return xpAwarded
+
+        return ThesisDefenseResult(
+            xpAwarded = xpAwarded,
+            isFirstDefense = isFirst,
+            previousBestScore = prevBest,
+            newBestScore = newBest,
+            isPreviewMode = false
+        )
     }
 
     private fun computeActiveTier(t: MasteryTelemetryEntity): Int {
@@ -350,7 +460,7 @@ class ChronicleRepository(
                 )
             )
         }
-        val signedInUid = auth.currentUser?.uid
+        val signedInUid = auth?.currentUser?.uid
         if (!signedInUid.isNullOrBlank()) {
             syncWithCloud(signedInUid)
         }
@@ -359,7 +469,7 @@ class ChronicleRepository(
 
     suspend fun removeBookmark(sourceCardId: String) {
         dao.deleteBookmark(sourceCardId)
-        val signedInUid = auth.currentUser?.uid
+        val signedInUid = auth?.currentUser?.uid
         if (!signedInUid.isNullOrBlank()) {
             syncWithCloud(signedInUid)
         }
@@ -375,6 +485,9 @@ class ChronicleRepository(
         val localStats = dao.getUserStatsOnce() ?: UserStatsEntity()
         val localBookmarks = dao.getBookmarkedSourcesOnce()
         val localTelemetry = dao.getMasteryTelemetryOnce() ?: MasteryTelemetryEntity()
+        val localCodex = dao.getAllCodexMemoriesOnce()
+        val localAnnotations = dao.getAllSourceAnnotationsOnce()
+        val localDefenses = dao.getAllThesisDefensesOnce()
 
         val cloudResult = cloudSync.fetchUserProgress(userId)
         if (cloudResult.isFailure) {
@@ -403,6 +516,63 @@ class ChronicleRepository(
         if (missingLocally.isNotEmpty()) {
             dao.upsertAllProgress(missingLocally)
             missingLocally.forEach { seedCodexAndCausalForLesson(it.lessonId, todayEpochDay, nowMs) }
+        }
+
+        // Sync subcollection 1: Codex FSRS memory (last-write-wins by updatedAtEpochMs)
+        val cloudCodex = cloudSync.fetchCodexMemories(userId).getOrDefault(emptyList())
+        val mergedCodexById = mutableMapOf<String, CodexMemoryEntity>()
+        localCodex.forEach { mergedCodexById[it.conceptId] = it }
+        cloudCodex.forEach { remote ->
+            val remoteEntity = remote.toEntity()
+            val local = mergedCodexById[remoteEntity.conceptId]
+            if (local == null || remoteEntity.updatedAtEpochMs > local.updatedAtEpochMs) {
+                mergedCodexById[remoteEntity.conceptId] = remoteEntity
+            }
+        }
+        val mergedCodexList = mergedCodexById.values.toList()
+        if (mergedCodexList.isNotEmpty()) {
+            dao.upsertAllCodexMemories(mergedCodexList)
+            cloudSync.upsertCodexMemories(userId, mergedCodexList)
+        }
+
+        // Sync subcollection 2: Source Annotations (last-write-wins by updatedAtEpochMs)
+        val cloudAnnotations = cloudSync.fetchAnnotations(userId).getOrDefault(emptyList())
+        val mergedAnnById = mutableMapOf<String, SourceAnnotationEntity>()
+        localAnnotations.forEach { mergedAnnById[it.annotationId] = it }
+        cloudAnnotations.forEach { remote ->
+            val remoteEntity = remote.toEntity()
+            val local = mergedAnnById[remoteEntity.annotationId]
+            if (local == null || remoteEntity.updatedAtEpochMs > local.updatedAtEpochMs) {
+                mergedAnnById[remoteEntity.annotationId] = remoteEntity
+            }
+        }
+        val mergedAnnList = mergedAnnById.values.toList()
+        if (mergedAnnList.isNotEmpty()) {
+            dao.upsertAllSourceAnnotations(mergedAnnList)
+            cloudSync.upsertAnnotations(userId, mergedAnnList)
+        }
+
+        // Sync subcollection 3: Thesis Defenses (keep best score & max attempts per era)
+        val cloudDefenses = cloudSync.fetchThesisDefenses(userId).getOrDefault(emptyList())
+        val mergedDefensesByEra = mutableMapOf<String, ThesisDefenseEntity>()
+        localDefenses.forEach { mergedDefensesByEra[it.eraId] = it }
+        cloudDefenses.forEach { remote ->
+            val remoteEntity = remote.toEntity()
+            val local = mergedDefensesByEra[remoteEntity.eraId]
+            if (local == null) {
+                mergedDefensesByEra[remoteEntity.eraId] = remoteEntity
+            } else {
+                val winner = if (remoteEntity.bestRigorScore > local.bestRigorScore) remoteEntity else local
+                mergedDefensesByEra[remoteEntity.eraId] = winner.copy(
+                    attempts = max(local.attempts, remoteEntity.attempts),
+                    completedAtEpochMs = max(local.completedAtEpochMs, remoteEntity.completedAtEpochMs)
+                )
+            }
+        }
+        val mergedDefensesList = mergedDefensesByEra.values.toList()
+        if (mergedDefensesList.isNotEmpty()) {
+            dao.upsertAllThesisDefenses(mergedDefensesList)
+            cloudSync.upsertThesisDefenses(userId, mergedDefensesList)
         }
 
         val localBookmarkIds = localBookmarks.map { it.sourceCardId }.toSet()
@@ -444,12 +614,17 @@ class ChronicleRepository(
         val mergedGeo = max(localTelemetry.geographyScore, (cloud?.geographyScore ?: 0L).toInt())
         val mergedForensic = max(localTelemetry.sourceAnalysisScore, (cloud?.sourceAnalysisScore ?: 0L).toInt())
         val mergedSynth = max(localTelemetry.synthesisScore, (cloud?.synthesisScore ?: 0L).toInt())
+        val mergedThesesCount = max(
+            max(localTelemetry.thesesDefendedCount, (cloud?.thesesDefendedCount ?: 0L).toInt()),
+            mergedDefensesList.size
+        )
         val mergedTelemetry = localTelemetry.copy(
             chronologyScore = mergedChrono,
             causalityScore = mergedCausal,
             geographyScore = mergedGeo,
             sourceAnalysisScore = mergedForensic,
             synthesisScore = mergedSynth,
+            thesesDefendedCount = mergedThesesCount,
             updatedAtEpochMs = nowMs
         )
         val mergedTier = max(
@@ -470,7 +645,8 @@ class ChronicleRepository(
             geographyScore = mergedGeo,
             sourceAnalysisScore = mergedForensic,
             synthesisScore = mergedSynth,
-            activeTier = mergedTier
+            activeTier = mergedTier,
+            thesesDefendedCount = mergedThesesCount
         )
         if (saveResult.isFailure) {
             return Result.failure(saveResult.exceptionOrNull() ?: Exception("Failed to upload progress"))

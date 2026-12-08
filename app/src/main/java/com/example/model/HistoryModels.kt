@@ -117,7 +117,8 @@ data class ThesisArgumentPiece(
     val slot: String, // "CLAIM", "EVIDENCE", "REBUTTAL"
     val label: String,
     val rigorPoints: Int,
-    val feedback: String
+    val feedback: String,
+    val linkedLessonId: String? = null
 )
 
 data class SocraticThesisData(

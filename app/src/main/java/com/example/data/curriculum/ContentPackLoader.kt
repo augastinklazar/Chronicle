@@ -50,26 +50,30 @@ object ContentPackLoader {
     private fun parseFromAssets(context: Context): LoadedContentPack {
         return try {
             val rawJson = context.assets.open(CORE_PACK_ASSET).bufferedReader().use { it.readText() }
-            val root = JSONObject(rawJson)
-
-            val slices = parseTimeSlices(root.optJSONArray("globalTimeSlices"))
-            val theses = parseThesisDefenses(root.optJSONArray("eraThesisDefenses"))
-                .associateBy { it.eraId }
-            val enrichments = parseLessonEnrichments(root.optJSONArray("lessonEnrichments"))
-                .associateBy { it.lessonId }
-
-            LoadedContentPack(
-                packId = root.optString("packId", "chronicle-core-world-history"),
-                packVersion = root.optString("packVersion", "2.0.0"),
-                license = root.optString("license", "CC-BY-SA-4.0"),
-                enrichmentsByLessonId = enrichments,
-                globalTimeSlices = slices,
-                thesisByEraId = theses
-            )
+            parseFromJsonString(rawJson)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to parse bundled content pack", e)
             LoadedContentPack()
         }
+    }
+
+    fun parseFromJsonString(rawJson: String): LoadedContentPack {
+        val root = JSONObject(rawJson)
+
+        val slices = parseTimeSlices(root.optJSONArray("globalTimeSlices"))
+        val theses = parseThesisDefenses(root.optJSONArray("eraThesisDefenses"))
+            .associateBy { it.eraId }
+        val enrichments = parseLessonEnrichments(root.optJSONArray("lessonEnrichments"))
+            .associateBy { it.lessonId }
+
+        return LoadedContentPack(
+            packId = root.optString("packId", "chronicle-core-world-history"),
+            packVersion = root.optString("packVersion", "2.0.0"),
+            license = root.optString("license", "CC-BY-SA-4.0"),
+            enrichmentsByLessonId = enrichments,
+            globalTimeSlices = slices,
+            thesisByEraId = theses
+        )
     }
 
     private fun parseTimeSlices(array: JSONArray?): List<GlobalTimeSlice> {
@@ -132,7 +136,8 @@ object ContentPackLoader {
                     slot = obj.getString("slot"),
                     label = obj.getString("label"),
                     rigorPoints = obj.getInt("rigorPoints"),
-                    feedback = obj.getString("feedback")
+                    feedback = obj.getString("feedback"),
+                    linkedLessonId = obj.optString("linkedLessonId", "").ifBlank { null }
                 )
             )
         }

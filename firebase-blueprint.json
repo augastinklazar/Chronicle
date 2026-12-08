@@ -5,68 +5,22 @@
       "description": "Per-user world history learning progress and 5-axis mastery telemetry synchronized optionally via Google Sign-In.",
       "type": "object",
       "properties": {
-        "userId": {
-          "type": "string",
-          "description": "Authenticated Firebase UID owning this learning record."
-        },
-        "completedLessonIds": {
-          "type": "array",
-          "description": "Bounded list of completed historical lesson identifiers."
-        },
-        "bookmarkedSourceIds": {
-          "type": "array",
-          "description": "Bounded list of bookmarked primary-source card identifiers."
-        },
-        "totalXp": {
-          "type": "integer",
-          "description": "Total accumulated Scholar XP."
-        },
-        "currentStreakDays": {
-          "type": "integer",
-          "description": "Active consecutive daily study streak."
-        },
-        "longestStreakDays": {
-          "type": "integer",
-          "description": "Highest consecutive daily study streak achieved."
-        },
-        "lastActivityEpochDay": {
-          "type": "integer",
-          "description": "UTC epoch day of the most recent completed lesson."
-        },
-        "chronologyScore": {
-          "type": "integer",
-          "description": "Mastery telemetry score for Chronology axis (0..10000)."
-        },
-        "causalityScore": {
-          "type": "integer",
-          "description": "Mastery telemetry score for Causality axis (0..10000)."
-        },
-        "geographyScore": {
-          "type": "integer",
-          "description": "Mastery telemetry score for Geography & Synchronicity axis (0..10000)."
-        },
-        "sourceAnalysisScore": {
-          "type": "integer",
-          "description": "Mastery telemetry score for Primary Source Forensics axis (0..10000)."
-        },
-        "synthesisScore": {
-          "type": "integer",
-          "description": "Mastery telemetry score for Historiographical Synthesis axis (0..10000)."
-        },
-        "activeTier": {
-          "type": "integer",
-          "description": "Current Zero-to-Historian Mastery Tier level (1..5)."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Immutable server timestamp written with FieldValue.serverTimestamp()."
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Server timestamp of the latest sync written with FieldValue.serverTimestamp()."
-        }
+        "userId": { "type": "string" },
+        "completedLessonIds": { "type": "array" },
+        "bookmarkedSourceIds": { "type": "array" },
+        "totalXp": { "type": "integer" },
+        "currentStreakDays": { "type": "integer" },
+        "longestStreakDays": { "type": "integer" },
+        "lastActivityEpochDay": { "type": "integer" },
+        "chronologyScore": { "type": "integer" },
+        "causalityScore": { "type": "integer" },
+        "geographyScore": { "type": "integer" },
+        "sourceAnalysisScore": { "type": "integer" },
+        "synthesisScore": { "type": "integer" },
+        "activeTier": { "type": "integer" },
+        "thesesDefendedCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": [
         "userId",
@@ -79,14 +33,111 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "CodexMemory": {
+      "title": "CodexMemory",
+      "description": "FSRS-4.5 spaced-repetition memory state for an unlocked historical concept.",
+      "type": "object",
+      "properties": {
+        "conceptId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "eraId": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "stability": { "type": "number" },
+        "difficulty": { "type": "number" },
+        "elapsedDays": { "type": "integer" },
+        "lastReviewEpochDay": { "type": "integer" },
+        "nextReviewEpochDay": { "type": "integer" },
+        "lapses": { "type": "integer" },
+        "reps": { "type": "integer" },
+        "updatedAtEpochMs": { "type": "integer" }
+      },
+      "required": [
+        "conceptId",
+        "lessonId",
+        "eraId",
+        "title",
+        "summary",
+        "stability",
+        "difficulty",
+        "elapsedDays",
+        "lastReviewEpochDay",
+        "nextReviewEpochDay",
+        "lapses",
+        "reps",
+        "updatedAtEpochMs"
+      ]
+    },
+    "SourceAnnotation": {
+      "title": "SourceAnnotation",
+      "description": "Primary source forensic highlight or scholar synthesis note.",
+      "type": "object",
+      "properties": {
+        "annotationId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "lessonTitle": { "type": "string" },
+        "sourceTitle": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "tagType": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "updatedAtEpochMs": { "type": "integer" }
+      },
+      "required": [
+        "annotationId",
+        "lessonId",
+        "lessonTitle",
+        "sourceTitle",
+        "excerpt",
+        "tagType",
+        "note",
+        "createdAtEpochMs",
+        "updatedAtEpochMs"
+      ]
+    },
+    "ThesisDefense": {
+      "title": "ThesisDefense",
+      "description": "Best historiographical rigor score and selections for an era's Tier 5 Socratic Thesis Defense.",
+      "type": "object",
+      "properties": {
+        "eraId": { "type": "string" },
+        "bestRigorScore": { "type": "integer" },
+        "attempts": { "type": "integer" },
+        "completedAtEpochMs": { "type": "integer" },
+        "selectedClaimId": { "type": "string" },
+        "selectedEvidenceId": { "type": "string" },
+        "selectedRebuttalId": { "type": "string" },
+        "updatedAtEpochMs": { "type": "integer" }
+      },
+      "required": [
+        "eraId",
+        "bestRigorScore",
+        "attempts",
+        "completedAtEpochMs",
+        "selectedClaimId",
+        "selectedEvidenceId",
+        "selectedRebuttalId",
+        "updatedAtEpochMs"
+      ]
     }
   },
   "firestore": {
     "/users/{userId}": {
-      "schema": {
-        "$ref": "#/entities/UserProgress"
-      },
+      "schema": { "$ref": "#/entities/UserProgress" },
       "description": "Owner-isolated learning progress document for optional Google Sign-In cloud sync."
+    },
+    "/users/{userId}/codex/{conceptId}": {
+      "schema": { "$ref": "#/entities/CodexMemory" },
+      "description": "Owner-isolated FSRS Personal Codex concept state synced with last-write-wins resolution."
+    },
+    "/users/{userId}/annotations/{annotationId}": {
+      "schema": { "$ref": "#/entities/SourceAnnotation" },
+      "description": "Owner-isolated Forensic Scholar Notebook entries synced with last-write-wins resolution."
+    },
+    "/users/{userId}/thesisDefenses/{eraId}": {
+      "schema": { "$ref": "#/entities/ThesisDefense" },
+      "description": "Owner-isolated Tier 5 Socratic Thesis Defense completion records preventing XP farming across devices."
     }
   }
 }

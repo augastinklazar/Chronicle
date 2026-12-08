@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import android.app.Activity
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,9 +17,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.AutoStories
@@ -27,6 +30,7 @@ import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Psychology
@@ -63,6 +67,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -70,15 +75,25 @@ import androidx.credentials.CredentialManager
 import com.example.data.cloud.signInWithGoogleInteractive
 import com.example.data.cloud.signOutGoogle
 import com.example.data.curriculum.LoadedContentPack
+import com.example.data.curriculum.WorldHistoryCatalog
+import com.example.data.local.CausalLinkEntity
 import com.example.data.local.FsrsRating
 import com.example.model.ThemePolarity
 import com.example.ui.components.InkHairlineCard
 import com.example.ui.components.MasteryPentagonRadarCard
+import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.eraAccentFor
 import com.example.viewmodel.ChronicleUiState
 import com.example.viewmodel.CloudAccountUiState
 import com.example.viewmodel.CloudSyncStatus
 import com.example.viewmodel.CodexReviewItem
 import java.util.Locale
+
+private enum class CodexTab(val label: String) {
+    REVIEW_QUEUE("Review Queue"),
+    CAUSAL_WEB("Causal Web"),
+    NOTEBOOK("Scholar Notebook")
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -100,11 +115,19 @@ fun ArchiveScreen(
     val credentialManager = remember(context) { CredentialManager.create(context) }
     var isAuthLoading by remember { mutableStateOf(false) }
 
+    var activeTab by remember { mutableStateOf(CodexTab.REVIEW_QUEUE) }
+    var inspectedCausalLink by remember { mutableStateOf<CausalLinkEntity?>(null) }
+
     // Daily 2-Minute FSRS Chronicle Briefing modal state
     var briefingActive by remember { mutableStateOf(false) }
     var briefingQueue by remember { mutableStateOf<List<CodexReviewItem>>(emptyList()) }
     var briefingIndex by remember { mutableStateOf(0) }
     var showBriefingAnswer by remember { mutableStateOf(false) }
+
+    val isDark = LocalChronicleDarkMode.current
+    val causalLinksByEra = remember(uiState.causalLinks) {
+        uiState.causalLinks.groupBy { it.eraId }
+    }
 
     Box(
         modifier = modifier.fillMaxSize(),
@@ -121,7 +144,7 @@ fun ArchiveScreen(
             item(key = "archive_header") {
                 Column {
                     Text(
-                        text = "FSRS PERSONAL CODEX & SCHOLAR FOLIO",
+                        text = "FSRS-4.5 PERSONAL CODEX & SCHOLAR FOLIO",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -168,180 +191,360 @@ fun ArchiveScreen(
                 }
             }
 
-            // Daily 2-Minute Chronicle Briefing (FSRS Engine)
-            item(key = "fsrs_briefing_card") {
-                val reviewable = uiState.codexItems.sortedBy { it.retrievabilityPercent }
-                InkHairlineCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("fsrs_briefing_card"),
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-                    borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+            // Personal Codex Workspace Switcher: Review Queue | Causal Web | Scholar Notebook
+            item(key = "codex_tab_bar") {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Psychology, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = "DAILY 2-MINUTE CHRONICLE BRIEFING · FSRS",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
-                                fontWeight = FontWeight.Bold
-                            )
+                    items(CodexTab.entries, key = { it.name }) { tab ->
+                        val countSuffix = when (tab) {
+                            CodexTab.REVIEW_QUEUE -> " (${uiState.codexItems.size})"
+                            CodexTab.CAUSAL_WEB -> " (${uiState.causalLinks.size})"
+                            CodexTab.NOTEBOOK -> " (${uiState.sourceAnnotations.size})"
                         }
-                        Spacer(modifier = Modifier.height(6.dp))
-                        if (reviewable.isEmpty()) {
-                            Text(
-                                text = "Complete your first story on the Journey Map to seed your Personal Codex. FSRS will automatically track memory stability and resurface fading concepts.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        } else {
-                            Text(
-                                text = "${uiState.dueCodexCount} of ${reviewable.size} unlocked concepts ready for active recall reinforcement.",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Spacer(modifier = Modifier.height(10.dp))
-                            Button(
-                                onClick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    briefingQueue = reviewable.take(5)
-                                    briefingIndex = 0
-                                    showBriefingAnswer = false
-                                    briefingActive = true
-                                },
-                                shape = RoundedCornerShape(8.dp),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(48.dp)
-                                    .testTag("launch_fsrs_briefing_button")
-                            ) {
-                                Text("Start 2-Minute FSRS Briefing (${reviewable.take(5).size} concepts)")
-                            }
-                        }
+                        FilterChip(
+                            selected = activeTab == tab,
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                activeTab = tab
+                            },
+                            label = { Text("${tab.label}$countSuffix") },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = when (tab) {
+                                        CodexTab.REVIEW_QUEUE -> Icons.Default.Psychology
+                                        CodexTab.CAUSAL_WEB -> Icons.Default.Link
+                                        CodexTab.NOTEBOOK -> Icons.Default.EditNote
+                                    },
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                                selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary
+                            ),
+                            modifier = Modifier.testTag("codex_tab_${tab.name.lowercase()}")
+                        )
                     }
                 }
             }
 
-            // Unlocked Personal Codex Memory Stability Index
-            if (uiState.codexItems.isNotEmpty()) {
-                item(key = "codex_index_header") {
-                    Text(
-                        text = "CODEX MEMORY STABILITY (${uiState.codexItems.size})",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.secondary
-                    )
-                }
-                items(uiState.codexItems.take(8), key = { it.entity.conceptId }) { item ->
-                    InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = item.entity.title,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                Text(
-                                    text = "${item.retrievabilityPercent}% recall · ${String.format(Locale.US, "%.1fd", item.entity.stability)}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (item.retrievabilityPercent >= 85) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            LinearProgressIndicator(
-                                progress = { item.retrievabilityPercent / 100f },
-                                modifier = Modifier.fillMaxWidth().height(4.dp),
-                                color = if (item.retrievabilityPercent >= 85) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
-                                trackColor = MaterialTheme.colorScheme.surfaceVariant
-                            )
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = item.entity.summary,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Forensic Scholar Notebook (SourceAnnotationEntity)
-            item(key = "annotations_header") {
-                Text(
-                    text = "FORENSIC SCHOLAR NOTEBOOK (${uiState.sourceAnnotations.size})",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.secondary
-                )
-            }
-            if (uiState.sourceAnnotations.isEmpty()) {
-                item(key = "annotations_empty") {
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.EditNote, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text(
-                                text = "Corroborated Forensic Lab tags and your own story annotations automatically appear in this scholarly notebook.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            } else {
-                items(uiState.sourceAnnotations, key = { it.annotationId }) { ann ->
-                    InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Surface(
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = MaterialTheme.colorScheme.secondaryContainer
-                                ) {
+            when (activeTab) {
+                CodexTab.REVIEW_QUEUE -> {
+                    item(key = "fsrs_briefing_card") {
+                        val reviewable = uiState.codexItems.sortedBy { it.retrievabilityPercent }
+                        InkHairlineCard(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("fsrs_briefing_card"),
+                            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                            borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Default.Psychology, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = ann.tagType.uppercase(),
+                                        text = "DAILY 2-MINUTE CHRONICLE BRIEFING · FSRS-4.5",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.Bold
                                     )
                                 }
-                                IconButton(
-                                    onClick = { onDeleteAnnotation(ann.annotationId) },
-                                    modifier = Modifier.size(48.dp)
-                                ) {
-                                    Icon(Icons.Default.DeleteOutline, contentDescription = "Delete note", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Spacer(modifier = Modifier.height(6.dp))
+                                if (reviewable.isEmpty()) {
+                                    Text(
+                                        text = "Complete your first story on the Journey Map to seed your Personal Codex. FSRS-4.5 will track memory stability and resurface fading concepts.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                } else {
+                                    Text(
+                                        text = "${uiState.dueCodexCount} of ${reviewable.size} unlocked concepts ready for active recall reinforcement.",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.height(10.dp))
+                                    Button(
+                                        onClick = {
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            briefingQueue = reviewable.take(5)
+                                            briefingIndex = 0
+                                            showBriefingAnswer = false
+                                            briefingActive = true
+                                        },
+                                        shape = RoundedCornerShape(8.dp),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(48.dp)
+                                            .testTag("launch_fsrs_briefing_button")
+                                    ) {
+                                        Text("Start 2-Minute FSRS Briefing (${reviewable.take(5).size} concepts)")
+                                    }
                                 }
                             }
+                        }
+                    }
+
+                    if (uiState.codexItems.isNotEmpty()) {
+                        item(key = "codex_index_header") {
                             Text(
-                                text = "“${ann.excerpt}”",
-                                style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
-                                color = MaterialTheme.colorScheme.onSurface
+                                text = "CODEX MEMORY STABILITY (${uiState.codexItems.size})",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.secondary
                             )
-                            Spacer(modifier = Modifier.height(4.dp))
+                        }
+                        items(uiState.codexItems, key = { it.entity.conceptId }) { item ->
+                            InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
+                                Column(modifier = Modifier.padding(14.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = item.entity.title,
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        Text(
+                                            text = "${item.retrievabilityPercent}% · ${String.format(Locale.US, "%.1fd", item.entity.stability)} · ${item.entity.reps}r",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (item.retrievabilityPercent >= 85) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    LinearProgressIndicator(
+                                        progress = { item.retrievabilityPercent / 100f },
+                                        modifier = Modifier.fillMaxWidth().height(4.dp),
+                                        color = if (item.retrievabilityPercent >= 85) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
+                                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                                    )
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Text(
+                                        text = item.entity.summary,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                CodexTab.CAUSAL_WEB -> {
+                    item(key = "causal_web_header") {
+                        Text(
+                            text = "UNLOCKED CAUSAL WEB (${uiState.causalLinks.size} DIRECTED EDGES)",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                    }
+
+                    if (uiState.causalLinks.isEmpty()) {
+                        item(key = "causal_web_empty") {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("causal_web_empty_state")
+                            ) {
+                                Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Default.Link, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Text(
+                                        text = "Complete stories and Causal Domino labs to map directed Cause -> Effect chains across world history here.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        WorldHistoryCatalog.eras.forEach { era ->
+                            val eraLinks = causalLinksByEra[era.id].orEmpty()
+                            if (eraLinks.isNotEmpty()) {
+                                val accent = eraAccentFor(era.id, isDark)
+                                item(key = "causal_era_hdr_${era.id}") {
+                                    Text(
+                                        text = "ERA ${era.romanNumeral} · ${era.title.uppercase()} (${eraLinks.size})",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = accent.primary,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                                items(eraLinks, key = { it.linkId }) { link ->
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clickable(role = Role.Button) {
+                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                inspectedCausalLink = link
+                                            }
+                                            .testTag("causal_link_card_${link.linkId}"),
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = MaterialTheme.colorScheme.surface,
+                                        border = BorderStroke(1.dp, accent.primary.copy(alpha = 0.4f))
+                                    ) {
+                                        Column(modifier = Modifier.padding(14.dp)) {
+                                            Surface(
+                                                shape = RoundedCornerShape(4.dp),
+                                                color = accent.container
+                                            ) {
+                                                Text(
+                                                    text = link.roleLabel.uppercase(),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = accent.primary,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                                                )
+                                            }
+                                            Spacer(modifier = Modifier.height(8.dp))
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                            ) {
+                                                Text(
+                                                    text = link.fromTitle,
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                                Icon(
+                                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                                    contentDescription = "causes",
+                                                    tint = accent.primary,
+                                                    modifier = Modifier.size(16.dp)
+                                                )
+                                                Text(
+                                                    text = link.toTitle,
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    color = accent.primary,
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                            }
+                                            Spacer(modifier = Modifier.height(4.dp))
+                                            Text(
+                                                text = "Tap to inspect causal mechanism & linked Codex concept",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                CodexTab.NOTEBOOK -> {
+                    item(key = "annotations_header") {
+                        Text(
+                            text = "FORENSIC SCHOLAR NOTEBOOK (${uiState.sourceAnnotations.size})",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                    }
+                    if (uiState.sourceAnnotations.isEmpty()) {
+                        item(key = "annotations_empty") {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Default.EditNote, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Text(
+                                        text = "Corroborated Forensic Lab tags and your own story annotations automatically appear in this scholarly notebook.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        items(uiState.sourceAnnotations, key = { it.annotationId }) { ann ->
+                            InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
+                                Column(modifier = Modifier.padding(14.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = MaterialTheme.colorScheme.secondaryContainer
+                                        ) {
+                                            Text(
+                                                text = ann.tagType.uppercase(),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                            )
+                                        }
+                                        IconButton(
+                                            onClick = { onDeleteAnnotation(ann.annotationId) },
+                                            modifier = Modifier.size(48.dp)
+                                        ) {
+                                            Icon(Icons.Default.DeleteOutline, contentDescription = "Delete note", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                    Text(
+                                        text = "“${ann.excerpt}”",
+                                        style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = ann.note,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = "${ann.lessonTitle} · ${ann.sourceTitle}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (uiState.bookmarks.isNotEmpty()) {
+                        item(key = "bookmarks_header") {
                             Text(
-                                text = ann.note,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                text = "SAVED PRIMARY SOURCES (${uiState.bookmarks.size})",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.secondary
                             )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = "${ann.lessonTitle} · ${ann.sourceTitle}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary
-                            )
+                        }
+                        items(uiState.bookmarks, key = { it.sourceCardId }) { bookmark ->
+                            InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
+                                Column(modifier = Modifier.padding(14.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text("${bookmark.lessonTitle} · ${bookmark.dateStamp}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                        IconButton(onClick = { onRemoveBookmark(bookmark.sourceCardId) }, modifier = Modifier.size(48.dp)) {
+                                            Icon(Icons.Default.DeleteOutline, contentDescription = "Remove saved source", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                    Text("\"${bookmark.quote}\"", style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
+                                    Text("— ${bookmark.attribution}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
                         }
                     }
                 }
@@ -411,35 +614,6 @@ fun ArchiveScreen(
                 }
             }
 
-            // Saved Primary Sources
-            if (uiState.bookmarks.isNotEmpty()) {
-                item(key = "bookmarks_header") {
-                    Text(
-                        text = "SAVED PRIMARY SOURCES (${uiState.bookmarks.size})",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.secondary
-                    )
-                }
-                items(uiState.bookmarks, key = { it.sourceCardId }) { bookmark ->
-                    InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text("${bookmark.lessonTitle} · ${bookmark.dateStamp}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                                IconButton(onClick = { onRemoveBookmark(bookmark.sourceCardId) }, modifier = Modifier.size(48.dp)) {
-                                    Icon(Icons.Default.DeleteOutline, contentDescription = "Remove saved source", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
-                            Text("\"${bookmark.quote}\"", style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
-                            Text("— ${bookmark.attribution}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                }
-            }
-
             // Reading Polarity Switcher
             item(key = "polarity_card") {
                 InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
@@ -477,12 +651,102 @@ fun ArchiveScreen(
                             Text("Chronicle Core Pack v${uiState.contentPackVersion} · Open Knowledge", style = MaterialTheme.typography.titleSmall)
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "Free, offline-first world history grounded in primary sources, causal systems thinking, and FSRS retention—zero paywalls, zero countdown timers, zero punitive hearts.",
+                                text = "Free, offline-first world history grounded in primary sources, causal systems thinking, and FSRS-4.5 retention—zero paywalls, zero countdown timers, zero punitive hearts.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
+                }
+            }
+        }
+    }
+
+    // Causal Link Inspector Sheet — Links back to Personal Codex concept
+    val selectedLink = inspectedCausalLink
+    if (selectedLink != null) {
+        val lesson = WorldHistoryCatalog.findLesson(selectedLink.fromLessonId)
+        val codexEntry = uiState.codexItems.firstOrNull { it.entity.lessonId == selectedLink.fromLessonId }
+        val accent = eraAccentFor(selectedLink.eraId, isDark)
+        ModalBottomSheet(
+            onDismissRequest = { inspectedCausalLink = null },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = MaterialTheme.colorScheme.surface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 10.dp)
+                    .padding(bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "CAUSAL EDGE · ${selectedLink.roleLabel.uppercase()}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = accent.primary,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "${selectedLink.fromTitle} -> ${selectedLink.toTitle}",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                if (selectedLink.explanation.isNotBlank()) {
+                    Text(
+                        text = selectedLink.explanation,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+                if (lesson != null) {
+                    Text(
+                        text = "Origin Story: ${lesson.title} (${lesson.dateLabel})",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (codexEntry != null) {
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = accent.container.copy(alpha = 0.5f),
+                        border = BorderStroke(1.dp, accent.primary.copy(alpha = 0.4f))
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = "LINKED CODEX CONCEPT",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = accent.primary,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = "${codexEntry.retrievabilityPercent}% recall · ${String.format(Locale.US, "%.1fd", codexEntry.entity.stability)}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.tertiary
+                                )
+                            }
+                            Text(
+                                text = codexEntry.entity.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = codexEntry.entity.summary,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+                Button(
+                    onClick = { inspectedCausalLink = null },
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    shape = RoundedCornerShape(8.dp)
+                ) {
+                    Text("Close Causal Inspector")
                 }
             }
         }
@@ -510,7 +774,7 @@ fun ArchiveScreen(
                         Text("Briefing Complete!", style = MaterialTheme.typography.headlineSmall)
                     }
                     Text(
-                        text = "Memory stability intervals have been updated in your offline FSRS Codex.",
+                        text = "FSRS-4.5 memory stability intervals have been updated in your offline Codex.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -525,7 +789,7 @@ fun ArchiveScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "FSRS BRIEFING · ${briefingIndex + 1} OF ${briefingQueue.size}",
+                            text = "FSRS-4.5 BRIEFING · ${briefingIndex + 1} OF ${briefingQueue.size}",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
@@ -649,7 +913,7 @@ private fun CloudSyncCardSection(
             Spacer(modifier = Modifier.height(6.dp))
             if (cloudState.signedInUid == null) {
                 Text(
-                    text = "Sign in with Google anytime to back up your stories, bookmarks, and 5-axis Mastery Telemetry across devices.",
+                    text = "Sign in with Google anytime to back up your stories, Codex FSRS memory, forensic annotations, and Thesis Defenses across devices.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

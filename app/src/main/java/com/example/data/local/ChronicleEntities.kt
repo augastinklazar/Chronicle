@@ -48,7 +48,8 @@ data class CodexMemoryEntity(
     val lastReviewEpochDay: Int = 0,
     val nextReviewEpochDay: Int = 0,
     val lapses: Int = 0,
-    val reps: Int = 0
+    val reps: Int = 0,
+    val updatedAtEpochMs: Long = 0L
 )
 
 @Entity(tableName = "causal_links")
@@ -72,7 +73,8 @@ data class SourceAnnotationEntity(
     val excerpt: String,
     val tagType: String,
     val note: String,
-    val createdAtEpochMs: Long = 0L
+    val createdAtEpochMs: Long = 0L,
+    val updatedAtEpochMs: Long = 0L
 )
 
 @Entity(tableName = "mastery_telemetry")
@@ -86,4 +88,15 @@ data class MasteryTelemetryEntity(
     val activeTier: Int = 1,
     val thesesDefendedCount: Int = 0,
     val updatedAtEpochMs: Long = 0L
+)
+
+@Entity(tableName = "thesis_defenses")
+data class ThesisDefenseEntity(
+    @PrimaryKey val eraId: String,
+    val bestRigorScore: Int = 0,
+    val attempts: Int = 0,
+    val completedAtEpochMs: Long = 0L,
+    val selectedClaimId: String = "",
+    val selectedEvidenceId: String = "",
+    val selectedRebuttalId: String = ""
 )

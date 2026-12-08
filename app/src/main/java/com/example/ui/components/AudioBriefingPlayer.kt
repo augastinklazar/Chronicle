@@ -173,7 +173,7 @@ fun AudioBriefingPlayer(
                         )
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
-                            text = "COMMUTE AUDIO BRIEFING · 60S",
+                            text = "COMMUTE AUDIO BRIEFING · 90S",
                             style = MaterialTheme.typography.labelSmall,
                             color = accentColor,
                             fontWeight = FontWeight.SemiBold

@@ -19,7 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -39,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.curriculum.LoadedContentPack
 import com.example.data.curriculum.WorldHistoryCatalog
+import com.example.data.local.CausalLinkEntity
 import com.example.data.local.LessonProgressEntity
 import com.example.data.local.MasteryTelemetryEntity
 import com.example.model.MasteryTier
@@ -74,7 +76,6 @@ fun MasteryPentagonRadarCard(
         "Forensics" to telemetry.sourceAnalysisScore,
         "Synthesis" to telemetry.synthesisScore
     )
-    // Scale gracefully up to 100 per axis for radar fill
     val normalized = axes.map { (_, score) -> (score / 100f).coerceIn(0.12f, 1f) }
 
     InkHairlineCard(
@@ -131,7 +132,6 @@ fun MasteryPentagonRadarCard(
                     val cy = size.height / 2f
                     val maxR = size.minDimension * 0.46f
 
-                    // Concentric pentagon webs
                     listOf(0.33f, 0.66f, 1f).forEach { ring ->
                         val webPath = Path()
                         for (i in 0 until 5) {
@@ -148,7 +148,6 @@ fun MasteryPentagonRadarCard(
                         )
                     }
 
-                    // Spokes
                     for (i in 0 until 5) {
                         val angle = (-PI / 2.0) + (2.0 * PI * i / 5.0)
                         drawLine(
@@ -162,7 +161,6 @@ fun MasteryPentagonRadarCard(
                         )
                     }
 
-                    // Learner mastery polygon
                     val dataPath = Path()
                     val points = mutableListOf<Offset>()
                     for (i in 0 until 5) {
@@ -224,13 +222,14 @@ fun KnowledgeConstellationView(
     selectedTheme: String,
     contentPack: LoadedContentPack,
     progressMap: Map<String, LessonProgressEntity>,
-    unlockedEraIds: Set<String>,
+    causalLinks: List<CausalLinkEntity>,
+    recommendedLessonId: String?,
     onSelectTheme: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
-    onLockedClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalChronicleDarkMode.current
+    val primaryColor = MaterialTheme.colorScheme.primary
     val outlineColor = MaterialTheme.colorScheme.outline
     val completedColor = MaterialTheme.colorScheme.tertiary
 
@@ -240,15 +239,20 @@ fun KnowledgeConstellationView(
             val tags = contentPack.enrichmentsByLessonId[lesson.id]?.themeTags.orEmpty()
             tags.any { tag ->
                 when (selectedTheme) {
-                    "Trade & Networks" -> tag.contains("Trade", true) || tag.contains("Silk", true) || tag.contains("Silver", true) || tag.contains("Global", true)
-                    "Science & Print" -> tag.contains("Science", true) || tag.contains("Print", true) || tag.contains("Engineering", true) || tag.contains("Writing", true) || tag.contains("Digital", true)
-                    "Law & Empire" -> tag.contains("Law", true) || tag.contains("Empire", true) || tag.contains("Governance", true) || tag.contains("State", true)
-                    "Rights & Revolutions" -> tag.contains("Rights", true) || tag.contains("Revolution", true) || tag.contains("Decolonization", true) || tag.contains("Democracy", true)
+                    "Trade & Networks" -> tag.contains("Trade", true) || tag.contains("Silk", true) || tag.contains("Silver", true) || tag.contains("Global", true) || tag.contains("Maritime", true)
+                    "Science & Print" -> tag.contains("Science", true) || tag.contains("Print", true) || tag.contains("Engineering", true) || tag.contains("Writing", true) || tag.contains("Digital", true) || tag.contains("Innovation", true)
+                    "Law & Empire" -> tag.contains("Law", true) || tag.contains("Empire", true) || tag.contains("Governance", true) || tag.contains("State", true) || tag.contains("Bureaucracy", true)
+                    "Rights & Revolutions" -> tag.contains("Rights", true) || tag.contains("Revolution", true) || tag.contains("Decolonization", true) || tag.contains("Democracy", true) || tag.contains("Reform", true)
                     else -> true
                 }
             }
         }
     }
+
+    val matchingLessonIds = matchingLessons.map { it.id }.toSet()
+    val causalByLessonId = causalLinks.groupBy { it.fromLessonId }
+    val activeCausalCount = causalLinks.count { it.fromLessonId in matchingLessonIds }
+    val isThematicFilterActive = selectedTheme != "All Threads"
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -272,99 +276,180 @@ fun KnowledgeConstellationView(
             }
         }
 
-        // Interactive Canvas Star-Map across Eras I..V
+        // Interactive Canvas Star-Map across Eras I..V with Thematic & Causal Edges
         InkHairlineCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag("knowledge_constellation_canvas")
         ) {
             Column(modifier = Modifier.padding(14.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.AutoAwesome,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.AutoAwesome,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "CONSTELLATION · ${matchingLessons.size} NODES",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                     Text(
-                        text = "CROSS-ERA CONSTELLATION · ${matchingLessons.size} CONNECTED NODES",
+                        text = "$activeCausalCount causal edges",
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold
+                        color = if (activeCausalCount > 0) completedColor else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = if (isThematicFilterActive) {
+                        "Non-linear theme thread active — tap any connected story below to jump directly across eras."
+                    } else {
+                        "Select a thematic thread to trace cross-era lineages and unlock direct jumps across all five eras."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(10.dp))
                 Canvas(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(140.dp)
+                        .height(150.dp)
                 ) {
-                    val nodes = matchingLessons.take(12)
+                    val nodes = matchingLessons.take(15)
                     if (nodes.isEmpty()) return@Canvas
+
                     val coords = nodes.mapIndexed { idx, lesson ->
                         val eraIdx = (WorldHistoryCatalog.findEra(lesson.eraId)?.orderIndex ?: 1) - 1
-                        val x = size.width * (0.10f + 0.80f * (eraIdx / 4f))
-                        val yBand = ((idx % 3) * 0.28f) + 0.22f
+                        val x = size.width * (0.09f + 0.82f * (eraIdx / 4f))
+                        val withinEraIndex = nodes.take(idx).count { it.eraId == lesson.eraId }
+                        val yBand = (0.18f + (withinEraIndex % 4) * 0.21f).coerceIn(0.15f, 0.85f)
                         Offset(x, size.height * yBand)
                     }
-                    // Thematic connecting threads
+
+                    // 1. Subtle thematic connecting edges between related nodes (cross-era lineage)
                     for (i in 0 until coords.lastIndex) {
+                        val a = nodes[i]
+                        val b = nodes[i + 1]
+                        val bothUnlockedCausal = causalByLessonId.containsKey(a.id) && causalByLessonId.containsKey(b.id)
+                        val edgeColor = when {
+                            bothUnlockedCausal -> completedColor.copy(alpha = 0.82f)
+                            isThematicFilterActive -> primaryColor.copy(alpha = 0.52f)
+                            else -> outlineColor.copy(alpha = 0.42f)
+                        }
+                        val stroke = if (bothUnlockedCausal) 2.6f else if (isThematicFilterActive) 2.0f else 1.4f
                         drawLine(
-                            color = outlineColor.copy(alpha = 0.55f),
+                            color = edgeColor,
                             start = coords[i],
                             end = coords[i + 1],
-                            strokeWidth = 1.8f
+                            strokeWidth = stroke,
+                            pathEffect = if (bothUnlockedCausal || isThematicFilterActive) null else PathEffect.dashPathEffect(floatArrayOf(8f, 6f), 0f)
                         )
                     }
-                    // Star nodes colored by Era Accent or Completed Sage
+
+                    // 2. Additional thematic cross-links sharing an exact tag when a theme filter is active
+                    if (isThematicFilterActive) {
+                        for (i in nodes.indices) {
+                            val tagsA = contentPack.enrichmentsByLessonId[nodes[i].id]?.themeTags.orEmpty().toSet()
+                            for (j in i + 2 until nodes.size) {
+                                val tagsB = contentPack.enrichmentsByLessonId[nodes[j].id]?.themeTags.orEmpty().toSet()
+                                if (tagsA.intersect(tagsB).isNotEmpty()) {
+                                    drawLine(
+                                        color = primaryColor.copy(alpha = 0.25f),
+                                        start = coords[i],
+                                        end = coords[j],
+                                        strokeWidth = 1.2f
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // 3. Star nodes colored by Era Accent or Completed Sage, with outer causal halo
                     nodes.forEachIndexed { idx, lesson ->
                         val accent = eraAccentFor(lesson.eraId, isDark)
                         val isDone = progressMap[lesson.id]?.completed == true
-                        val isOpen = lesson.eraId in unlockedEraIds
-                        val color: Color = when {
-                            isDone -> completedColor
-                            isOpen -> accent.primary
-                            else -> outlineColor
+                        val hasCausal = causalByLessonId.containsKey(lesson.id)
+                        val color: Color = if (isDone) completedColor else accent.primary
+                        if (hasCausal) {
+                            drawCircle(
+                                color = completedColor.copy(alpha = 0.35f),
+                                radius = 14.dp.toPx(),
+                                center = coords[idx],
+                                style = Stroke(width = 1.5.dp.toPx())
+                            )
                         }
-                        drawCircle(color = color.copy(alpha = 0.22f), radius = 12.dp.toPx(), center = coords[idx])
-                        drawCircle(color = color, radius = 5.5.dp.toPx(), center = coords[idx])
+                        drawCircle(color = color.copy(alpha = 0.22f), radius = 10.dp.toPx(), center = coords[idx])
+                        drawCircle(color = color, radius = 5.dp.toPx(), center = coords[idx])
                     }
                 }
             }
         }
 
-        // Connected Lesson Cards for the active constellation thread
+        // Connected Lesson Cards — Non-linearly playable directly from the Constellation!
         matchingLessons.forEach { lesson ->
             val enrichment = contentPack.enrichmentsByLessonId[lesson.id]
             val era = WorldHistoryCatalog.findEra(lesson.eraId)
             val accent = eraAccentFor(lesson.eraId, isDark)
             val isCompleted = progressMap[lesson.id]?.completed == true
-            val isUnlocked = lesson.eraId in unlockedEraIds
+            val isRecommended = lesson.id == recommendedLessonId
+            val nodeCausalCount = causalByLessonId[lesson.id]?.size ?: 0
 
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(role = Role.Button) {
-                        if (isUnlocked) onOpenLesson(lesson.id)
-                        else onLockedClick("Complete prior era to unlock Era ${era?.romanNumeral ?: ""} stories.")
-                    }
+                    .clickable(role = Role.Button) { onOpenLesson(lesson.id) }
                     .testTag("constellation_node_${lesson.id}"),
                 shape = RoundedCornerShape(10.dp),
                 color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, if (isCompleted) completedColor else accent.primary.copy(alpha = 0.4f))
+                border = BorderStroke(
+                    width = if (isRecommended) 1.5.dp else 1.dp,
+                    color = when {
+                        isCompleted -> completedColor
+                        isRecommended -> accent.primary
+                        else -> accent.primary.copy(alpha = 0.42f)
+                    }
+                )
             ) {
                 Row(
                     modifier = Modifier.padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "ERA ${era?.romanNumeral ?: ""} · ${lesson.dateLabel} · TIER ${enrichment?.masteryTier ?: 1}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = accent.primary,
-                            fontWeight = FontWeight.SemiBold
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "ERA ${era?.romanNumeral ?: ""} · ${lesson.dateLabel} · TIER ${enrichment?.masteryTier ?: 1}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = accent.primary,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            if (isRecommended) {
+                                Surface(
+                                    shape = RoundedCornerShape(4.dp),
+                                    color = accent.container
+                                ) {
+                                    Text(
+                                        text = "RECOMMENDED",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = accent.primary,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                    )
+                                }
+                            }
+                        }
                         Text(
                             text = lesson.title,
                             style = MaterialTheme.typography.titleSmall,
@@ -377,15 +462,23 @@ fun KnowledgeConstellationView(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
+                        if (nodeCausalCount > 0) {
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(
+                                text = "$nodeCausalCount unlocked causal link${if (nodeCausalCount == 1) "" else "s"} in Codex",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = completedColor
+                            )
+                        }
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     Icon(
                         imageVector = when {
                             isCompleted -> Icons.Default.Check
-                            isUnlocked -> Icons.AutoMirrored.Filled.ArrowForward
-                            else -> Icons.Default.Lock
+                            isRecommended -> Icons.Default.Explore
+                            else -> Icons.AutoMirrored.Filled.ArrowForward
                         },
-                        contentDescription = null,
+                        contentDescription = if (isCompleted) "Completed story" else "Open story",
                         tint = if (isCompleted) completedColor else accent.primary,
                         modifier = Modifier.size(18.dp)
                     )

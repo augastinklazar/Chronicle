@@ -21,8 +21,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -45,7 +47,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.ThesisDefenseResult
 import com.example.data.curriculum.WorldHistoryCatalog
+import com.example.data.local.ThesisDefenseEntity
 import com.example.model.SocraticThesisData
 import com.example.model.ThesisArgumentPiece
 import com.example.ui.components.InkHairlineCard
@@ -57,8 +61,19 @@ import com.example.ui.theme.eraAccentFor
 fun ThesisDefenseScreen(
     eraId: String,
     thesis: SocraticThesisData?,
+    isPreviewMode: Boolean,
+    unlockedCodexLessonIds: Set<String>,
+    existingDefense: ThesisDefenseEntity?,
+    lastResult: ThesisDefenseResult?,
     onBack: () -> Unit,
-    onDefenseSubmitted: (eraId: String, rigorScore: Int) -> Unit,
+    onDefenseSubmitted: (
+        eraId: String,
+        rigorScore: Int,
+        claimId: String,
+        evidenceId: String,
+        rebuttalId: String,
+        isPreviewMode: Boolean
+    ) -> Unit,
     modifier: Modifier = Modifier
 ) {
     BackHandler { onBack() }
@@ -95,7 +110,11 @@ fun ThesisDefenseScreen(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "TIER 5 CAPSTONE · ERA ${era.romanNumeral}",
+                        text = if (isPreviewMode) {
+                            "TIER 5 PREVIEW (NO XP) · ERA ${era.romanNumeral}"
+                        } else {
+                            "TIER 5 CAPSTONE · ERA ${era.romanNumeral}"
+                        },
                         style = MaterialTheme.typography.labelSmall,
                         color = eraAccent.primary,
                         fontWeight = FontWeight.Bold
@@ -103,6 +122,46 @@ fun ThesisDefenseScreen(
                     Text(
                         text = "Socratic Thesis Defense",
                         style = MaterialTheme.typography.titleLarge
+                    )
+                }
+            }
+
+            if (isPreviewMode) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("thesis_preview_banner")
+                ) {
+                    Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.Visibility,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Preview Mode (No XP): Explore the historiographical seminar freely. Complete all lessons in Era ${era.romanNumeral} to record graded mastery & XP.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    }
+                }
+            } else if (existingDefense != null) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.55f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Prior Seminar Record: Best Rigor ${existingDefense.bestRigorScore}/100 across ${existingDefense.attempts} defense(s). Improve your rigor score to earn delta mastery XP.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        modifier = Modifier.padding(12.dp)
                     )
                 }
             }
@@ -154,6 +213,7 @@ fun ThesisDefenseScreen(
                 subtitle = "Select the most defensible structural thesis:",
                 options = thesis.claims,
                 selected = selectedClaim,
+                unlockedCodexLessonIds = emptySet(),
                 accentColor = eraAccent.primary,
                 accentContainer = eraAccent.container,
                 locked = evaluatedScore != null,
@@ -166,9 +226,10 @@ fun ThesisDefenseScreen(
             ThesisSlotSection(
                 stepNumber = "2",
                 title = "Primary-Source & Comparative Evidence",
-                subtitle = "Anchor your claim with concrete historical records:",
+                subtitle = "Anchor your claim with historical records (options unlocked in your Personal Codex are badged):",
                 options = thesis.evidenceOptions,
                 selected = selectedEvidence,
+                unlockedCodexLessonIds = unlockedCodexLessonIds,
                 accentColor = eraAccent.primary,
                 accentContainer = eraAccent.container,
                 locked = evaluatedScore != null,
@@ -181,9 +242,10 @@ fun ThesisDefenseScreen(
             ThesisSlotSection(
                 stepNumber = "3",
                 title = "Counter-Argument Rebuttal",
-                subtitle = "Anticipate and dismantle the strongest objection:",
+                subtitle = "Anticipate and dismantle the strongest historiographical objection:",
                 options = thesis.rebuttalOptions,
                 selected = selectedRebuttal,
+                unlockedCodexLessonIds = emptySet(),
                 accentColor = eraAccent.primary,
                 accentContainer = eraAccent.container,
                 locked = evaluatedScore != null,
@@ -222,12 +284,18 @@ fun ThesisDefenseScreen(
                                         color = MaterialTheme.colorScheme.onTertiaryContainer,
                                         fontWeight = FontWeight.Bold
                                     )
+                                    val rewardNote = when {
+                                        isPreviewMode || lastResult?.isPreviewMode == true ->
+                                            "Preview Mode — 0 XP recorded. Master Era ${era.romanNumeral} to seal for XP."
+                                        lastResult?.isFirstDefense == true ->
+                                            "+${lastResult.xpAwarded} Scholar XP · First Thesis Defense sealed!"
+                                        lastResult != null && lastResult.xpAwarded > 0 ->
+                                            "+${lastResult.xpAwarded} Delta XP · New personal best (${lastResult.previousBestScore} -> ${lastResult.newBestScore})!"
+                                        else ->
+                                            "Replay evaluated — personal best unchanged, 0 bonus XP awarded."
+                                    }
                                     Text(
-                                        text = when {
-                                            score >= 90 -> "Publication-grade synthesis — Synthesis mastery surged."
-                                            score >= 70 -> "Strong argument — refine evidence breadth for higher rigor."
-                                            else -> "Good opening draft — beware mono-causal claims."
-                                        },
+                                        text = rewardNote,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onTertiaryContainer
                                     )
@@ -258,12 +326,19 @@ fun ThesisDefenseScreen(
                 Button(
                     onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        val total = (selectedClaim?.rigorPoints ?: 0) +
-                            (selectedEvidence?.rigorPoints ?: 0) +
-                            (selectedRebuttal?.rigorPoints ?: 0)
-                        val clamped = total.coerceIn(0, 100)
+                        val claim = selectedClaim ?: return@Button
+                        val evidence = selectedEvidence ?: return@Button
+                        val rebuttal = selectedRebuttal ?: return@Button
+                        val clamped = (claim.rigorPoints + evidence.rigorPoints + rebuttal.rigorPoints).coerceIn(0, 100)
                         evaluatedScore = clamped
-                        onDefenseSubmitted(era.id, clamped)
+                        onDefenseSubmitted(
+                            era.id,
+                            clamped,
+                            claim.id,
+                            evidence.id,
+                            rebuttal.id,
+                            isPreviewMode
+                        )
                     },
                     enabled = selectedClaim != null && selectedEvidence != null && selectedRebuttal != null,
                     modifier = Modifier
@@ -273,7 +348,11 @@ fun ThesisDefenseScreen(
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = eraAccent.primary)
                 ) {
-                    Text("Defend Thesis Before Seminar", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        text = if (isPreviewMode) "Evaluate Thesis (Preview Only)" else "Defend Thesis Before Seminar",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             } else {
                 Button(
@@ -300,6 +379,7 @@ private fun ThesisSlotSection(
     subtitle: String,
     options: List<ThesisArgumentPiece>,
     selected: ThesisArgumentPiece?,
+    unlockedCodexLessonIds: Set<String>,
     accentColor: androidx.compose.ui.graphics.Color,
     accentContainer: androidx.compose.ui.graphics.Color,
     locked: Boolean,
@@ -318,6 +398,7 @@ private fun ThesisSlotSection(
         )
         options.forEach { piece ->
             val isChosen = selected?.id == piece.id
+            val isUnlockedInCodex = piece.linkedLessonId != null && piece.linkedLessonId in unlockedCodexLessonIds
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -334,12 +415,39 @@ private fun ThesisSlotSection(
                     modifier = Modifier.padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = piece.label,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f)
-                    )
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        if (isUnlockedInCodex) {
+                            Surface(
+                                shape = RoundedCornerShape(4.dp),
+                                color = MaterialTheme.colorScheme.tertiaryContainer,
+                                modifier = Modifier.testTag("codex_badge_${piece.id}")
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.AutoStories,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                        modifier = Modifier.size(12.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(
+                                        text = "Unlocked in Codex",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+                        Text(
+                            text = piece.label,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                     if (isChosen) {
                         Spacer(modifier = Modifier.width(8.dp))
                         Icon(

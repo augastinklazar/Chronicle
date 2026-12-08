@@ -3,6 +3,7 @@ package com.example.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.ChronicleRepository
+import com.example.data.ThesisDefenseResult
 import com.example.data.curriculum.LoadedContentPack
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.data.local.BookmarkedSourceEntity
@@ -13,6 +14,7 @@ import com.example.data.local.FsrsScheduler
 import com.example.data.local.LessonProgressEntity
 import com.example.data.local.MasteryTelemetryEntity
 import com.example.data.local.SourceAnnotationEntity
+import com.example.data.local.ThesisDefenseEntity
 import com.example.data.local.UserStatsEntity
 import com.example.model.ChronoRegionTrack
 import com.example.model.EraProgressState
@@ -68,6 +70,7 @@ data class ChronicleUiState(
     val causalLinks: List<CausalLinkEntity> = emptyList(),
     val sourceAnnotations: List<SourceAnnotationEntity> = emptyList(),
     val masteryTelemetry: MasteryTelemetryEntity = MasteryTelemetryEntity(),
+    val thesisDefensesByEra: Map<String, ThesisDefenseEntity> = emptyMap(),
     val activeTier: MasteryTier = MasteryTier.ORIENTATION,
     val contentPackVersion: String = "2.0.0"
 )
@@ -92,7 +95,8 @@ private data class CodexLocalBundle(
     val codex: List<CodexMemoryEntity>,
     val causalLinks: List<CausalLinkEntity>,
     val annotations: List<SourceAnnotationEntity>,
-    val telemetry: MasteryTelemetryEntity
+    val telemetry: MasteryTelemetryEntity,
+    val thesisDefenses: Map<String, ThesisDefenseEntity>
 )
 
 class ChronicleViewModel(
@@ -114,9 +118,10 @@ class ChronicleViewModel(
         repository.codexMemoriesFlow,
         repository.causalLinksFlow,
         repository.sourceAnnotationsFlow,
-        repository.masteryTelemetryFlow
-    ) { codex, links, annotations, telemetry ->
-        CodexLocalBundle(codex, links, annotations, telemetry)
+        repository.masteryTelemetryFlow,
+        repository.thesisDefensesFlow
+    ) { codex, links, annotations, telemetry, defenses ->
+        CodexLocalBundle(codex, links, annotations, telemetry, defenses)
     }
 
     val chronicleState: StateFlow<ChronicleUiState> = combine(
@@ -130,11 +135,14 @@ class ChronicleViewModel(
 
         for (era in WorldHistoryCatalog.eras) {
             val completedCount = era.lessons.count { progressMap[it.id]?.completed == true }
-            val isUnlocked = era.orderIndex == 1 || previousEraCompleted
+            val firstLessonCompleted = era.lessons.firstOrNull()?.let { progressMap[it.id]?.completed == true } ?: false
+            // Non-linear exploration: Era 1 is unlocked, prior mastered eras unlock the next,
+            // AND completing an era's open-entry Lesson 1 unlocks the rest of that era immediately.
+            val isUnlocked = era.orderIndex == 1 || previousEraCompleted || firstLessonCompleted
             val isMastered = completedCount == era.lessons.size && era.lessons.isNotEmpty()
             val requirement = if (!isUnlocked) {
                 val prevEra = WorldHistoryCatalog.eras.firstOrNull { it.orderIndex == era.orderIndex - 1 }
-                "Complete Era ${prevEra?.romanNumeral ?: ""} (${prevEra?.title ?: ""}) to unlock"
+                "Begin Lesson 1 of Era ${era.romanNumeral} (Open Entry) or master Era ${prevEra?.romanNumeral ?: ""} to unlock all lessons"
             } else {
                 null
             }
@@ -151,9 +159,9 @@ class ChronicleViewModel(
             previousEraCompleted = isMastered
         }
 
-        val nextLessonId = erasWithStatus
-            .filter { it.isUnlocked }
-            .flatMap { it.era.lessons }
+        // Guided "Recommended Path" always points to the next sequential uncompleted lesson
+        val nextLessonId = WorldHistoryCatalog.eras
+            .flatMap { it.lessons }
             .firstOrNull { progressMap[it.id]?.completed != true }
             ?.id
             ?: WorldHistoryCatalog.allLessons.firstOrNull()?.id
@@ -163,7 +171,7 @@ class ChronicleViewModel(
             val elapsed = max(0, todayEpochDay - entity.lastReviewEpochDay).toDouble()
             val r = FsrsScheduler.retrievability(elapsed, entity.stability)
             val pct = (r * 100.0).toInt().coerceIn(0, 100)
-            val due = entity.nextReviewEpochDay <= todayEpochDay || pct < 92
+            val due = entity.reps == 0 || entity.nextReviewEpochDay <= todayEpochDay || pct < 92
             CodexReviewItem(
                 entity = entity,
                 retrievabilityPercent = pct,
@@ -186,6 +194,7 @@ class ChronicleViewModel(
             causalLinks = codexBundle.causalLinks,
             sourceAnnotations = codexBundle.annotations,
             masteryTelemetry = codexBundle.telemetry,
+            thesisDefensesByEra = codexBundle.thesisDefenses,
             activeTier = MasteryTier.fromLevel(codexBundle.telemetry.activeTier),
             contentPackVersion = repository.contentPack.packVersion
         )
@@ -202,6 +211,13 @@ class ChronicleViewModel(
 
     private val _cloudState = MutableStateFlow(CloudAccountUiState())
     val cloudState: StateFlow<CloudAccountUiState> = _cloudState.asStateFlow()
+
+    private val _lastThesisResult = MutableStateFlow<ThesisDefenseResult?>(null)
+    val lastThesisResult: StateFlow<ThesisDefenseResult?> = _lastThesisResult.asStateFlow()
+
+    fun clearLastThesisResult() {
+        _lastThesisResult.value = null
+    }
 
     fun setTimelineAtlasMode(isAtlas: Boolean) {
         _timelineFilter.update { it.copy(isMultiTrackAtlas = isAtlas) }
@@ -271,9 +287,24 @@ class ChronicleViewModel(
         }
     }
 
-    fun submitThesisDefense(eraId: String, rigorScore: Int) {
+    fun submitThesisDefense(
+        eraId: String,
+        rigorScore: Int,
+        selectedClaimId: String,
+        selectedEvidenceId: String,
+        selectedRebuttalId: String,
+        isPreviewMode: Boolean
+    ) {
         viewModelScope.launch {
-            repository.recordThesisDefense(eraId, rigorScore)
+            val result = repository.recordThesisDefense(
+                eraId = eraId,
+                rigorScore = rigorScore,
+                selectedClaimId = selectedClaimId,
+                selectedEvidenceId = selectedEvidenceId,
+                selectedRebuttalId = selectedRebuttalId,
+                isPreviewMode = isPreviewMode
+            )
+            _lastThesisResult.value = result
         }
     }
 

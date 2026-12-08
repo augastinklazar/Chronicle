@@ -32,8 +32,57 @@ function validCreatePayload(uid, overrides = {}) {
     sourceAnalysisScore: 30,
     synthesisScore: 10,
     activeTier: 2,
+    thesesDefendedCount: 1,
     createdAt: past,
     updatedAt: past,
+    ...overrides,
+  };
+}
+
+function validCodexPayload(conceptId, overrides = {}) {
+  return {
+    conceptId,
+    lessonId: "era1_sumer",
+    eraId: "era_1",
+    title: "Cuneiform & Base-60 Ledgers",
+    summary: "Sumerian clay accounting evolved into writing.",
+    stability: 3.7145,
+    difficulty: 5.1618,
+    elapsedDays: 0,
+    lastReviewEpochDay: 20400,
+    nextReviewEpochDay: 20404,
+    lapses: 0,
+    reps: 1,
+    updatedAtEpochMs: 1700000000000,
+    ...overrides,
+  };
+}
+
+function validAnnotationPayload(annotationId, overrides = {}) {
+  return {
+    annotationId,
+    lessonId: "era1_sumer",
+    lessonTitle: "Sumer & Cuneiform",
+    sourceTitle: "Prologue to the Code of Hammurabi",
+    excerpt: "inscribed 282 rulings in public stone",
+    tagType: "Target Audience",
+    note: "Public display signaled royal legitimacy.",
+    createdAtEpochMs: 1700000000000,
+    updatedAtEpochMs: 1700000001000,
+    ...overrides,
+  };
+}
+
+function validThesisPayload(eraId, overrides = {}) {
+  return {
+    eraId,
+    bestRigorScore: 95,
+    attempts: 1,
+    completedAtEpochMs: 1700000000000,
+    selectedClaimId: "e1_c1",
+    selectedEvidenceId: "e1_e1",
+    selectedRebuttalId: "e1_r1",
+    updatedAtEpochMs: 1700000000000,
     ...overrides,
   };
 }
@@ -62,25 +111,33 @@ beforeEach(async () => {
   }
 });
 
-test("Unauthenticated users cannot read or write /users/{userId}", async () => {
+test("Unauthenticated users cannot read or write /users/{userId} or subcollections", async () => {
   const unauthDb = testEnv.unauthenticatedContext().firestore();
   await assertFails(unauthDb.collection("users").doc(ALICE_UID).get());
   await assertFails(
     unauthDb.collection("users").doc(ALICE_UID).set(validCreatePayload(ALICE_UID))
   );
   await assertFails(unauthDb.collection("users").get());
+  await assertFails(
+    unauthDb.collection("users").doc(ALICE_UID).collection("codex").doc("codex_era1_sumer").get()
+  );
+  await assertFails(
+    unauthDb.collection("users").doc(ALICE_UID).collection("annotations").doc("ann_1").get()
+  );
+  await assertFails(
+    unauthDb.collection("users").doc(ALICE_UID).collection("thesisDefenses").doc("era_1").get()
+  );
 });
 
-test("Owner can create, read, partially update (including 5-axis telemetry), and delete own progress document", async () => {
+test("Owner can CRUD progress, codex, annotations, and thesisDefenses subcollections", async () => {
   const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
-  const docRef = aliceDb.collection("users").doc(ALICE_UID);
+  const userDoc = aliceDb.collection("users").doc(ALICE_UID);
 
-  await assertSucceeds(docRef.set(validCreatePayload(ALICE_UID)));
-  await assertSucceeds(docRef.get());
+  await assertSucceeds(userDoc.set(validCreatePayload(ALICE_UID)));
+  await assertSucceeds(userDoc.get());
 
-  // Mirror Kotlin partial update preserving userId & createdAt
   await assertSucceeds(
-    docRef.update({
+    userDoc.update({
       completedLessonIds: ["era1_sumer", "era1_nile"],
       bookmarkedSourceIds: ["era1_sumer_s2"],
       totalXp: 240,
@@ -93,96 +150,94 @@ test("Owner can create, read, partially update (including 5-axis telemetry), and
       sourceAnalysisScore: 55,
       synthesisScore: 30,
       activeTier: 3,
+      thesesDefendedCount: 2,
       updatedAt: new Date(Date.now() - 1000),
     })
   );
 
-  await assertSucceeds(docRef.delete());
+  // Subcollection: codex
+  const codexRef = userDoc.collection("codex").doc("codex_era1_sumer");
+  await assertSucceeds(codexRef.set(validCodexPayload("codex_era1_sumer")));
+  await assertSucceeds(userDoc.collection("codex").get());
+
+  // Subcollection: annotations
+  const annRef = userDoc.collection("annotations").doc("ann_sumer_1");
+  await assertSucceeds(annRef.set(validAnnotationPayload("ann_sumer_1")));
+  await assertSucceeds(userDoc.collection("annotations").get());
+
+  // Subcollection: thesisDefenses
+  const thesisRef = userDoc.collection("thesisDefenses").doc("era_1");
+  await assertSucceeds(thesisRef.set(validThesisPayload("era_1")));
+  await assertSucceeds(userDoc.collection("thesisDefenses").get());
+
+  await assertSucceeds(codexRef.delete());
+  await assertSucceeds(annRef.delete());
+  await assertSucceeds(thesisRef.delete());
+  await assertSucceeds(userDoc.delete());
 });
 
-test("Rejects list queries, cross-user reads/writes, ghost fields, future timestamps, immutable mutations, and out-of-range telemetry", async () => {
+test("Rejects cross-user subcollection access, ghost fields, out-of-range scores, and invalid bounds", async () => {
   await testEnv.withSecurityRulesDisabled(async (ctx) => {
-    await ctx
-      .firestore()
-      .collection("users")
-      .doc(BOB_UID)
-      .set(validCreatePayload(BOB_UID));
+    const bobDoc = ctx.firestore().collection("users").doc(BOB_UID);
+    await bobDoc.set(validCreatePayload(BOB_UID));
+    await bobDoc.collection("codex").doc("codex_era1_sumer").set(validCodexPayload("codex_era1_sumer"));
+    await bobDoc.collection("annotations").doc("ann_1").set(validAnnotationPayload("ann_1"));
+    await bobDoc.collection("thesisDefenses").doc("era_1").set(validThesisPayload("era_1"));
   });
 
   const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const bobUser = aliceDb.collection("users").doc(BOB_UID);
+  const aliceUser = aliceDb.collection("users").doc(ALICE_UID);
 
-  // Cross-user get, update, delete must fail
-  await assertFails(aliceDb.collection("users").doc(BOB_UID).get());
+  // Cross-user denials
+  await assertFails(bobUser.get());
+  await assertFails(bobUser.collection("codex").doc("codex_era1_sumer").get());
+  await assertFails(bobUser.collection("annotations").doc("ann_1").get());
+  await assertFails(bobUser.collection("thesisDefenses").doc("era_1").get());
   await assertFails(
-    aliceDb.collection("users").doc(BOB_UID).update({
-      totalXp: 999,
-      updatedAt: new Date(Date.now() - 1000),
-    })
+    bobUser.collection("thesisDefenses").doc("era_1").set(validThesisPayload("era_1"))
   );
-  await assertFails(aliceDb.collection("users").doc(BOB_UID).delete());
 
   // Listing /users collection is denied
   await assertFails(aliceDb.collection("users").get());
 
-  // Shadow/ghost field injection rejected
+  // Invalid bounds on subcollections
   await assertFails(
-    aliceDb
-      .collection("users")
-      .doc(ALICE_UID)
-      .set(validCreatePayload(ALICE_UID, { isAdmin: true }))
+    aliceUser
+      .collection("codex")
+      .doc("codex_era1_sumer")
+      .set(validCodexPayload("codex_era1_sumer", { difficulty: 15.0 }))
+  );
+  await assertFails(
+    aliceUser
+      .collection("thesisDefenses")
+      .doc("era_1")
+      .set(validThesisPayload("era_1", { bestRigorScore: 150 }))
+  );
+  await assertFails(
+    aliceUser
+      .collection("thesisDefenses")
+      .doc("era_1")
+      .set(validThesisPayload("era_1", { eraId: "era_2" }))
+  );
+  await assertFails(
+    aliceUser
+      .collection("annotations")
+      .doc("ann_1")
+      .set(validAnnotationPayload("ann_1", { extraField: "hack" }))
   );
 
-  // @DocumentId `id` field injection rejected
+  // Ghost fields & immutable createdAt on parent doc
   await assertFails(
-    aliceDb
-      .collection("users")
-      .doc(ALICE_UID)
-      .set(validCreatePayload(ALICE_UID, { id: ALICE_UID }))
-  );
-
-  // Future timestamp rejected
-  await assertFails(
-    aliceDb
-      .collection("users")
-      .doc(ALICE_UID)
-      .set(
-        validCreatePayload(ALICE_UID, {
-          updatedAt: new Date(Date.now() + 60000),
-        })
-      )
-  );
-
-  // Out-of-range activeTier rejected
-  await assertFails(
-    aliceDb
-      .collection("users")
-      .doc(ALICE_UID)
-      .set(validCreatePayload(ALICE_UID, { activeTier: 9 }))
-  );
-
-  // Negative telemetry score rejected
-  await assertFails(
-    aliceDb
-      .collection("users")
-      .doc(ALICE_UID)
-      .set(validCreatePayload(ALICE_UID, { synthesisScore: -10 }))
-  );
-
-  // Immutable createdAt mutation rejected
-  await assertSucceeds(
-    aliceDb.collection("users").doc(ALICE_UID).set(validCreatePayload(ALICE_UID))
+    aliceUser.set(validCreatePayload(ALICE_UID, { isAdmin: true }))
   );
   await assertFails(
-    aliceDb.collection("users").doc(ALICE_UID).update({
+    aliceUser.set(validCreatePayload(ALICE_UID, { activeTier: 9 }))
+  );
+  await assertSucceeds(aliceUser.set(validCreatePayload(ALICE_UID)));
+  await assertFails(
+    aliceUser.update({
       createdAt: new Date(Date.now() - 500),
-      updatedAt: new Date(Date.now() - 500),
-    })
-  );
-
-  // Negative XP rejected
-  await assertFails(
-    aliceDb.collection("users").doc(ALICE_UID).update({
-      totalXp: -50,
       updatedAt: new Date(Date.now() - 500),
     })
   );

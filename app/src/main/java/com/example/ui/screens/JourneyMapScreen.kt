@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.OfflinePin
 import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.Stars
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -64,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.curriculum.LoadedContentPack
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.data.local.LessonProgressEntity
+import com.example.data.local.ThesisDefenseEntity
 import com.example.model.EraProgressState
 import com.example.model.HistoryLesson
 import com.example.model.LessonEnrichment
@@ -84,7 +86,7 @@ fun JourneyMapScreen(
     contentPack: LoadedContentPack,
     cloudStatus: CloudSyncStatus,
     onOpenLesson: (String) -> Unit,
-    onOpenThesisDefense: (String) -> Unit,
+    onOpenThesisDefense: (eraId: String, isPreview: Boolean) -> Unit,
     onLockedEraClicked: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -93,9 +95,6 @@ fun JourneyMapScreen(
     var selectedConstellationTheme by remember { mutableStateOf("All Threads") }
 
     val nextLesson = uiState.nextRecommendedLessonId?.let { WorldHistoryCatalog.findLesson(it) }
-    val unlockedEraIds = remember(uiState.eras) {
-        uiState.eras.filter { it.isUnlocked }.map { it.era.id }.toSet()
-    }
 
     Box(
         modifier = modifier.fillMaxSize(),
@@ -165,10 +164,10 @@ fun JourneyMapScreen(
                         selectedTheme = selectedConstellationTheme,
                         contentPack = contentPack,
                         progressMap = uiState.progressByLessonId,
-                        unlockedEraIds = unlockedEraIds,
+                        causalLinks = uiState.causalLinks,
+                        recommendedLessonId = uiState.nextRecommendedLessonId,
                         onSelectTheme = { selectedConstellationTheme = it },
-                        onOpenLesson = onOpenLesson,
-                        onLockedClick = onLockedEraClicked
+                        onOpenLesson = onOpenLesson
                     )
                 }
             } else {
@@ -188,6 +187,7 @@ fun JourneyMapScreen(
                         eraState = eraState,
                         contentPack = contentPack,
                         progressMap = uiState.progressByLessonId,
+                        thesisDefense = uiState.thesisDefensesByEra[eraState.era.id],
                         recommendedLessonId = uiState.nextRecommendedLessonId,
                         onOpenLesson = onOpenLesson,
                         onOpenThesisDefense = onOpenThesisDefense,
@@ -301,13 +301,13 @@ private fun ContinueReadingHeroCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = if (isFirstLaunch) "BEGIN YOUR JOURNEY" else "UP NEXT ON THE MAP",
+                    text = if (isFirstLaunch) "RECOMMENDED PATH · BEGIN HERE" else "RECOMMENDED PATH · UP NEXT",
                     style = MaterialTheme.typography.labelSmall,
                     color = accent.primary,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "${lesson.dateLabel} · ${lesson.readMinutes} min · 60s Audio",
+                    text = "${lesson.dateLabel} · ${lesson.readMinutes} min · 90s Audio",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -354,9 +354,10 @@ private fun EraMapSection(
     eraState: EraProgressState,
     contentPack: LoadedContentPack,
     progressMap: Map<String, LessonProgressEntity>,
+    thesisDefense: ThesisDefenseEntity?,
     recommendedLessonId: String?,
     onOpenLesson: (String) -> Unit,
-    onOpenThesisDefense: (String) -> Unit,
+    onOpenThesisDefense: (eraId: String, isPreview: Boolean) -> Unit,
     onLockedEraClicked: (String) -> Unit
 ) {
     val era = eraState.era
@@ -379,7 +380,7 @@ private fun EraMapSection(
     ) {
         EraIllustrationBanner(
             era = era,
-            isUnlocked = eraState.isUnlocked,
+            isUnlocked = true, // Lesson 1 of every era is open for non-linear curiosity
             isMastered = eraState.isMastered
         )
 
@@ -393,7 +394,7 @@ private fun EraMapSection(
                     Text(
                         text = era.title,
                         style = MaterialTheme.typography.headlineSmall,
-                        color = if (eraState.isUnlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
@@ -428,22 +429,22 @@ private fun EraMapSection(
                 trackColor = MaterialTheme.colorScheme.surfaceVariant
             )
 
-            if (!eraState.isUnlocked && eraState.unlockRequirementText != null) {
-                Spacer(modifier = Modifier.height(12.dp))
+            if (!eraState.isUnlocked) {
+                Spacer(modifier = Modifier.height(10.dp))
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(role = Role.Button) {
-                            onLockedEraClicked(eraState.unlockRequirementText)
-                        }
+                    color = accent.container.copy(alpha = 0.4f),
+                    border = BorderStroke(1.dp, accent.primary.copy(alpha = 0.35f)),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Lock, contentDescription = "Era locked", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Text(eraState.unlockRequirementText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Explore, contentDescription = null, tint = accent.primary, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Lesson 1 is open anytime for curious exploration — complete it to unlock the rest of Era ${era.romanNumeral}.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                     }
                 }
             }
@@ -452,59 +453,126 @@ private fun EraMapSection(
 
             era.lessons.forEachIndexed { index, lesson ->
                 val isCompleted = progressMap[lesson.id]?.completed == true
-                val isRecommended = lesson.id == recommendedLessonId && eraState.isUnlocked
+                val isOpenEntry = lesson.orderInEra == 1 && !eraState.isUnlocked
+                val isPlayable = eraState.isUnlocked || lesson.orderInEra == 1
+                val isRecommended = lesson.id == recommendedLessonId
                 val alignRight = index % 2 == 1
 
                 LessonPathNodeRow(
                     lesson = lesson,
                     enrichment = contentPack.enrichmentsByLessonId[lesson.id],
                     eraAccent = accent,
-                    isUnlocked = eraState.isUnlocked,
+                    isUnlocked = isPlayable,
                     isCompleted = isCompleted,
                     isRecommended = isRecommended,
+                    isOpenEntry = isOpenEntry,
                     alignRight = alignRight,
                     onClick = {
-                        if (eraState.isUnlocked) onOpenLesson(lesson.id)
-                        else onLockedEraClicked(eraState.unlockRequirementText ?: "Complete the prior era to unlock.")
+                        if (isPlayable) onOpenLesson(lesson.id)
+                        else onLockedEraClicked(
+                            eraState.unlockRequirementText
+                                ?: "Complete Lesson 1 of Era ${era.romanNumeral} or finish the prior era to unlock."
+                        )
                     }
                 )
 
                 if (index < era.lessons.lastIndex) {
                     CartographicPathConnector(
                         fromRightToLeft = alignRight,
-                        isCompletedTrail = isCompleted && eraState.isUnlocked
+                        isCompletedTrail = isCompleted && isPlayable
                     )
                 }
             }
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Tier 5 Socratic Thesis Defense Capstone Launch
+            // Tier 5 Socratic Thesis Defense — Gated on eraState.isMastered with Preview Mode (No XP)
             if (contentPack.thesisByEraId.containsKey(era.id)) {
-                OutlinedButton(
-                    onClick = {
-                        if (eraState.isUnlocked) onOpenThesisDefense(era.id)
-                        else onLockedEraClicked(eraState.unlockRequirementText ?: "Unlock this era first to enter its seminar debate.")
-                    },
-                    shape = RoundedCornerShape(8.dp),
-                    border = BorderStroke(1.dp, if (eraState.isUnlocked) accent.primary else MaterialTheme.colorScheme.outline),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("thesis_capstone_${era.id}")
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Gavel,
-                        contentDescription = null,
-                        tint = if (eraState.isUnlocked) accent.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Tier 5 Socratic Thesis Defense · Era ${era.romanNumeral}",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (eraState.isUnlocked) accent.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                if (eraState.isMastered) {
+                    OutlinedButton(
+                        onClick = { onOpenThesisDefense(era.id, false) },
+                        shape = RoundedCornerShape(8.dp),
+                        border = BorderStroke(1.5.dp, accent.primary),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp)
+                            .testTag("thesis_capstone_${era.id}")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Gavel,
+                            contentDescription = null,
+                            tint = accent.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        val label = if (thesisDefense != null) {
+                            "Tier 5 Thesis Defense · Best ${thesisDefense.bestRigorScore}/100"
+                        } else {
+                            "Tier 5 Socratic Thesis Defense · Era ${era.romanNumeral}"
+                        }
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = accent.primary
+                        )
+                    }
+                } else {
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("thesis_locked_${era.id}")
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.Lock,
+                                    contentDescription = "Thesis defense locked",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "TIER 5 SOCRATIC THESIS DEFENSE · LOCKED",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            Text(
+                                text = "Complete all ${eraState.totalLessons} lessons in Era ${era.romanNumeral} (${eraState.completedLessons}/${eraState.totalLessons} done) to unlock graded Thesis Defense & Synthesis XP.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            OutlinedButton(
+                                onClick = { onOpenThesisDefense(era.id, true) },
+                                shape = RoundedCornerShape(8.dp),
+                                border = BorderStroke(1.dp, accent.primary.copy(alpha = 0.55f)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("thesis_preview_${era.id}")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Visibility,
+                                    contentDescription = null,
+                                    tint = accent.primary,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "Preview Mode (No XP)",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = accent.primary
+                                )
+                            }
+                        }
+                    }
                 }
                 Spacer(modifier = Modifier.height(10.dp))
             }
@@ -546,6 +614,7 @@ private fun LessonPathNodeRow(
     isUnlocked: Boolean,
     isCompleted: Boolean,
     isRecommended: Boolean,
+    isOpenEntry: Boolean,
     alignRight: Boolean,
     onClick: () -> Unit
 ) {
@@ -638,6 +707,21 @@ private fun LessonPathNodeRow(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
+                if (isRecommended || isOpenEntry) {
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Surface(
+                        shape = RoundedCornerShape(4.dp),
+                        color = if (isRecommended) eraAccent.primary else eraAccent.container
+                    ) {
+                        Text(
+                            text = if (isRecommended) "RECOMMENDED PATH" else "OPEN ENTRY · TIER 1",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (isRecommended) MaterialTheme.colorScheme.onPrimary else eraAccent.primary,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = lesson.title,
@@ -707,7 +791,7 @@ private fun OpenScholarshipColophon(packVersion: String) {
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "All five global eras, labs, audio briefings, and FSRS retention run 100% offline.",
+            text = "All five global eras, labs, 90-second audio briefings, and FSRS-4.5 retention run 100% offline.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

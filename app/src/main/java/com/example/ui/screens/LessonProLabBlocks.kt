@@ -49,8 +49,11 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.model.CausalDominoData
 import com.example.model.ConstraintDilemmaData
@@ -384,6 +387,54 @@ fun ForensicLabBlockView(
     val haptic = LocalHapticFeedback.current
     val allCorroborated = state.taggedForensicPhrases.size == data.phrases.size
 
+    fun tagHighlightColor(tag: ForensicTagType): Color = when (tag) {
+        ForensicTagType.AUTHOR_BIAS -> Color(0xFFC05638)
+        ForensicTagType.TARGET_AUDIENCE -> Color(0xFF2D5F8A)
+        ForensicTagType.ECONOMIC_MOTIVE -> Color(0xFFB37A21)
+        ForensicTagType.FACTUAL_CLAIM -> Color(0xFF3E7052)
+    }
+
+    val annotatedExcerpt = buildAnnotatedString {
+        val quoted = "“${data.fullExcerpt}”"
+        append(quoted)
+        data.phrases.forEach { item ->
+            val matchStart = data.fullExcerpt.indexOf(item.phrase)
+            if (matchStart >= 0) {
+                val spanStart = matchStart + 1 // +1 for opening curly quote
+                val spanEnd = spanStart + item.phrase.length
+                val tagged = state.taggedForensicPhrases[item.id]
+                val isActive = state.activeForensicPhraseId == item.id
+                when {
+                    tagged != null -> {
+                        val tint = tagHighlightColor(tagged)
+                        addStyle(
+                            style = SpanStyle(
+                                background = tint.copy(alpha = 0.24f),
+                                color = tint,
+                                fontWeight = FontWeight.SemiBold,
+                                fontStyle = FontStyle.Normal
+                            ),
+                            start = spanStart,
+                            end = spanEnd
+                        )
+                    }
+                    isActive -> {
+                        addStyle(
+                            style = SpanStyle(
+                                background = eraAccent.primary.copy(alpha = 0.16f),
+                                color = eraAccent.primary,
+                                fontWeight = FontWeight.Medium,
+                                textDecoration = TextDecoration.Underline
+                            ),
+                            start = spanStart,
+                            end = spanEnd
+                        )
+                    }
+                }
+            }
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -424,11 +475,37 @@ fun ForensicLabBlockView(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
                     Text(
-                        text = "“${data.fullExcerpt}”",
+                        text = annotatedExcerpt,
                         style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
                         color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(12.dp)
+                        modifier = Modifier
+                            .padding(12.dp)
+                            .testTag("forensic_annotated_excerpt")
                     )
+                }
+                if (state.taggedForensicPhrases.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        state.taggedForensicPhrases.values.distinct().forEach { tag ->
+                            val tint = tagHighlightColor(tag)
+                            Surface(
+                                shape = RoundedCornerShape(4.dp),
+                                color = tint.copy(alpha = 0.16f),
+                                border = BorderStroke(1.dp, tint.copy(alpha = 0.45f))
+                            ) {
+                                Text(
+                                    text = tag.label,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = tint,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }

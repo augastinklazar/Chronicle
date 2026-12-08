@@ -51,6 +51,9 @@ interface ChronicleDao {
     @Query("SELECT * FROM codex_memory ORDER BY nextReviewEpochDay ASC, stability ASC")
     fun observeCodexMemories(): Flow<List<CodexMemoryEntity>>
 
+    @Query("SELECT * FROM codex_memory")
+    suspend fun getAllCodexMemoriesOnce(): List<CodexMemoryEntity>
+
     @Query("SELECT * FROM codex_memory WHERE conceptId = :conceptId LIMIT 1")
     suspend fun getCodexMemoryById(conceptId: String): CodexMemoryEntity?
 
@@ -71,8 +74,14 @@ interface ChronicleDao {
     @Query("SELECT * FROM source_annotations ORDER BY createdAtEpochMs DESC")
     fun observeSourceAnnotations(): Flow<List<SourceAnnotationEntity>>
 
+    @Query("SELECT * FROM source_annotations")
+    suspend fun getAllSourceAnnotationsOnce(): List<SourceAnnotationEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertSourceAnnotation(annotation: SourceAnnotationEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAllSourceAnnotations(annotations: List<SourceAnnotationEntity>)
 
     @Query("DELETE FROM source_annotations WHERE annotationId = :annotationId")
     suspend fun deleteSourceAnnotation(annotationId: String)
@@ -86,4 +95,20 @@ interface ChronicleDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertMasteryTelemetry(telemetry: MasteryTelemetryEntity)
+
+    // --- Chronicle 10x: Thesis Defenses (Anti-Farm & Best Rigor Tracking) ---
+    @Query("SELECT * FROM thesis_defenses")
+    fun observeAllThesisDefenses(): Flow<List<ThesisDefenseEntity>>
+
+    @Query("SELECT * FROM thesis_defenses")
+    suspend fun getAllThesisDefensesOnce(): List<ThesisDefenseEntity>
+
+    @Query("SELECT * FROM thesis_defenses WHERE eraId = :eraId LIMIT 1")
+    suspend fun getThesisDefenseByEra(eraId: String): ThesisDefenseEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertThesisDefense(defense: ThesisDefenseEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAllThesisDefenses(defenses: List<ThesisDefenseEntity>)
 }
