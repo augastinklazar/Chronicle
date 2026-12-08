@@ -167,17 +167,42 @@ enum class ChronoRegionTrack(val id: String, val shortLabel: String, val regions
     MEDITERRANEAN_EUROPE(
         "med_europe",
         "Med & Europe",
-        setOf("Mediterranean", "Mediterranean & Europe", "Europe & East Asia", "Atlantic World")
+        setOf(
+            "Mediterranean",
+            "Mediterranean & Europe",
+            "Europe & East Asia",
+            "Atlantic World",
+            "Europe, Asia & Global"
+        )
     ),
     ASIA_MIDDLE_EAST(
         "asia_mena",
         "Asia & West Asia",
-        setOf("Mesopotamia", "South Asia", "East Asia", "East & Central Asia", "West Asia & North Africa", "East & Southeast Asia", "Asia & Africa")
+        setOf(
+            "Mesopotamia",
+            "South Asia",
+            "East Asia",
+            "East & Central Asia",
+            "West Asia & North Africa",
+            "East & Southeast Asia",
+            "Asia & Africa",
+            "Eurasian Steppe"
+        )
     ),
     AFRICA_AMERICAS_GLOBAL(
         "africa_americas",
         "Africa, Americas & Global",
-        setOf("Northeast Africa", "West Africa", "The Americas", "Global / Atlantic & Pacific", "Global / Britain to Japan", "Global", "Global & Orbital")
+        setOf(
+            "East Africa & Fertile Crescent",
+            "Northeast Africa",
+            "West Africa",
+            "The Americas",
+            "Mesoamerica",
+            "Global / Atlantic & Pacific",
+            "Global / Britain to Japan",
+            "Global",
+            "Global & Orbital"
+        )
     )
 }
 

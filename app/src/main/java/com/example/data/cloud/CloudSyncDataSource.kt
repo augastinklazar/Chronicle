@@ -348,6 +348,26 @@ class CloudSyncDataSource(
         }
     }
 
+    suspend fun deleteAnnotation(userId: String, annotationId: String): Result<Unit> {
+        val path = "users/$userId/annotations/$annotationId"
+        return try {
+            val uid = requireUserId()
+            check(uid == userId) { "Signed-in user changed; refusing cross-user delete." }
+            db.collection("users")
+                .document(uid)
+                .collection("annotations")
+                .document(annotationId)
+                .delete()
+                .await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.DELETE, path)
+            Result.failure(e)
+        }
+    }
+
     suspend fun fetchThesisDefenses(userId: String): Result<List<ThesisDefenseCloud>> {
         val path = "users/$userId/thesisDefenses"
         return try {

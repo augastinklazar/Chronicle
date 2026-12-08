@@ -61,9 +61,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 @Composable
-fun Modifier.parchmentGrainBackdrop(): Modifier = vintagePaperBackdrop()
-
-@Composable
 fun InkHairlineCard(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.surface,
@@ -89,42 +86,6 @@ fun InkHairlineCard(
 }
 
 @Composable
-fun TelemetryPill(
-    icon: ImageVector,
-    label: String,
-    tint: Color,
-    containerColor: Color,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(20.dp),
-        color = containerColor.copy(alpha = 0.90f),
-        border = BorderStroke(1.dp, tint.copy(alpha = 0.30f))
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier.size(15.dp)
-            )
-            Spacer(modifier = Modifier.width(5.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                color = tint,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
-    }
-}
-
-@Composable
 fun WaxSealBadge(
     icon: ImageVector,
     contentDescription: String,
@@ -135,38 +96,38 @@ fun WaxSealBadge(
     pulseHalo: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "seal_pulse")
-    val pulseScale by infiniteTransition.animateFloat(
-        initialValue = 1.0f,
-        targetValue = if (pulseHalo) 1.15f else 1.0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1900),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "seal_halo_scale"
-    )
-    val pulseAlpha by infiniteTransition.animateFloat(
-        initialValue = if (pulseHalo) 0.36f else 0f,
-        targetValue = 0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1900),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "seal_halo_alpha"
-    )
-
     Box(
         modifier = modifier.size(size),
         contentAlignment = Alignment.Center
     ) {
         if (pulseHalo) {
+            val infiniteTransition = rememberInfiniteTransition(label = "seal_pulse")
+            val pulseScaleState = infiniteTransition.animateFloat(
+                initialValue = 1.0f,
+                targetValue = 1.15f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(durationMillis = 1900),
+                    repeatMode = RepeatMode.Reverse
+                ),
+                label = "seal_halo_scale"
+            )
+            val pulseAlphaState = infiniteTransition.animateFloat(
+                initialValue = 0.36f,
+                targetValue = 0f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(durationMillis = 1900),
+                    repeatMode = RepeatMode.Reverse
+                ),
+                label = "seal_halo_alpha"
+            )
             Box(
                 modifier = Modifier
                     .size(size)
                     .graphicsLayer {
-                        scaleX = pulseScale
-                        scaleY = pulseScale
-                        alpha = pulseAlpha
+                        val s = pulseScaleState.value
+                        scaleX = s
+                        scaleY = s
+                        alpha = pulseAlphaState.value
                     }
                     .clip(CircleShape)
                     .background(ringColor)
@@ -345,7 +306,7 @@ private fun ModernOrbitalCanvasArt(
     modifier: Modifier = Modifier
 ) {
     val infiniteTransition = rememberInfiniteTransition(label = "orbital_banner")
-    val orbitAngle by infiniteTransition.animateFloat(
+    val orbitAngleState = infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = (2f * PI).toFloat(),
         animationSpec = infiniteRepeatable(
@@ -366,6 +327,7 @@ private fun ModernOrbitalCanvasArt(
             )
         )
     ) {
+        val orbitAngle = orbitAngleState.value
         val cx = size.width * 0.5f
         val cy = size.height * 0.52f
         val radius = size.minDimension * 0.34f

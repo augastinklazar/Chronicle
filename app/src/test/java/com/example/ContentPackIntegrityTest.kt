@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.ContentPackLoader
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.model.ChronoRegionTrack
+import com.example.ui.screens.assignMilestonesToNearestSlices
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -47,7 +48,7 @@ class ContentPackIntegrityTest {
             assertTrue("Empty modernBridge.modernConnection for ${lesson.id}", enrichment.modernBridge.modernConnection.isNotBlank())
             assertTrue("Empty modernBridge.everydayExample for ${lesson.id}", enrichment.modernBridge.everydayExample.isNotBlank())
 
-            // At least 1 Pro Reasoning Lab per lesson (20/20 coverage)
+            // At least 1 Pro Reasoning Lab per lesson (24/24 coverage)
             val hasProLab = enrichment.causalDomino != null ||
                 enrichment.forensicLab != null ||
                 enrichment.dilemma != null ||
@@ -140,6 +141,60 @@ class ContentPackIntegrityTest {
                     linked in validLessonIds
                 )
             }
+        }
+    }
+
+    @Test
+    fun `every timeline milestone and lesson region maps to a ChronoRegionTrack`() {
+        val milestones = WorldHistoryCatalog.timelineMilestones
+        assertEquals("Expected 35 timeline milestones in catalog", 35, milestones.size)
+
+        val allTrackRegions = ChronoRegionTrack.entries.flatMap { it.regions }.toSet()
+        milestones.forEach { milestone ->
+            assertTrue(
+                "Milestone '${milestone.id}' region '${milestone.region}' is not mapped to any ChronoRegionTrack",
+                milestone.region in allTrackRegions
+            )
+            val matchingTracks = ChronoRegionTrack.entries.count { milestone.region in it.regions }
+            assertEquals(
+                "Milestone '${milestone.id}' region '${milestone.region}' should belong to exactly 1 track",
+                1,
+                matchingTracks
+            )
+        }
+
+        WorldHistoryCatalog.allLessons.forEach { lesson ->
+            assertTrue(
+                "Lesson '${lesson.id}' region '${lesson.region}' is not mapped to any ChronoRegionTrack",
+                lesson.region in allTrackRegions
+            )
+        }
+    }
+
+    @Test
+    fun `assignMilestonesToNearestSlices covers all 35 milestones once with zero orphans or duplicates`() {
+        val pack = loadPack()
+        val milestones = WorldHistoryCatalog.timelineMilestones
+        assertEquals("Expected 35 timeline milestones in catalog", 35, milestones.size)
+
+        val assignedBySlice = assignMilestonesToNearestSlices(milestones, pack.globalTimeSlices)
+        val flattened = assignedBySlice.values.flatten()
+        val distinctIds = flattened.map { it.id }.toSet()
+
+        assertEquals("Every milestone must be assigned to exactly 1 slice (no orphans/duplicates)", 35, flattened.size)
+        assertEquals("All 35 assigned milestones must have distinct IDs", 35, distinctIds.size)
+
+        val requiredSpotChecks = listOf(
+            "tm_giza",
+            "tm_mohenjo",
+            "tm_hammurabi",
+            "tm_neolithic",
+            "tm_maya_zero",
+            "tm_mongols",
+            "tm_world_wars"
+        )
+        requiredSpotChecks.forEach { id ->
+            assertTrue("Expected milestone '$id' to be assigned to a Chrono-Atlas slice", id in distinctIds)
         }
     }
 }

@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -45,15 +46,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.PointMode
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -75,7 +78,9 @@ import kotlin.math.sin
 
 /**
  * Tactile speckled vintage archival paper & quiet gallery backdrop.
- * Blends fine deterministic fiber flecks (bloom / ReVillage) with warm ambient light washes.
+ * Pre-caches all 448 paper fiber coordinates and radial brushes inside [drawWithCache]
+ * and defers the drift phase read strictly into [onDrawBehind] for zero per-frame
+ * composable recompositions and zero per-frame allocations.
  */
 @Composable
 fun Modifier.vintagePaperBackdrop(): Modifier {
@@ -86,7 +91,7 @@ fun Modifier.vintagePaperBackdrop(): Modifier {
     val isDark = LocalChronicleDarkMode.current
 
     val infiniteTransition = rememberInfiniteTransition(label = "paper_light_drift")
-    val phase by infiniteTransition.animateFloat(
+    val phaseState = infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = (2f * PI).toFloat(),
         animationSpec = infiniteRepeatable(
@@ -98,58 +103,84 @@ fun Modifier.vintagePaperBackdrop(): Modifier {
 
     return this
         .background(bg)
-        .drawBehind {
+        .drawWithCache {
             val w = size.width
             val h = size.height
-            val dx = cos(phase) * w * 0.06f
-            val dy = sin(phase) * h * 0.03f
+            val aura1Radius = (w * 0.82f).coerceAtLeast(1f)
+            val aura2Radius = (w * 0.72f).coerceAtLeast(1f)
 
-            // Subtle warm gallery sunlight bloom
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        secondary.copy(alpha = if (isDark) 0.14f else 0.12f),
-                        Color.Transparent
-                    ),
-                    center = Offset(w * 0.85f + dx, h * 0.10f + dy),
-                    radius = w * 0.82f
+            val aura1Brush = Brush.radialGradient(
+                colors = listOf(
+                    secondary.copy(alpha = if (isDark) 0.14f else 0.12f),
+                    Color.Transparent
                 ),
-                radius = w * 0.82f,
-                center = Offset(w * 0.85f + dx, h * 0.10f + dy)
+                center = Offset.Zero,
+                radius = aura1Radius
             )
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        primary.copy(alpha = if (isDark) 0.12f else 0.08f),
-                        Color.Transparent
-                    ),
-                    center = Offset(w * 0.10f - dx, h * 0.62f - dy),
-                    radius = w * 0.72f
+            val aura2Brush = Brush.radialGradient(
+                colors = listOf(
+                    primary.copy(alpha = if (isDark) 0.12f else 0.08f),
+                    Color.Transparent
                 ),
-                radius = w * 0.72f,
-                center = Offset(w * 0.10f - dx, h * 0.62f - dy)
+                center = Offset.Zero,
+                radius = aura2Radius
             )
 
-            // Fine deterministic vintage paper speckles (tactile cotton rag texture)
+            // Pre-compute deterministic cotton rag paper speckles once per layout size
             val cols = 16
             val rows = 28
             val cellW = w / cols
             val cellH = h / rows
+            val boldDarkFlecks = ArrayList<Offset>(64)
+            val boldSoftFlecks = ArrayList<Offset>(64)
+            val fineDarkFlecks = ArrayList<Offset>(128)
+            val fineSoftFlecks = ArrayList<Offset>(256)
+
             for (r in 0 until rows) {
                 for (c in 0 until cols) {
                     val hash = ((r * 37 + c * 19 + 7) * 2654435761L) and 0xFFFF
                     val ox = (hash % 100) / 100f * cellW
                     val oy = ((hash / 100) % 100) / 100f * cellH
-                    val dotAlpha = if (hash % 5L == 0L) {
-                        if (isDark) 0.09f else 0.11f
-                    } else {
-                        if (isDark) 0.04f else 0.06f
+                    val pt = Offset(c * cellW + ox, r * cellH + oy)
+                    val isDarkDot = hash % 5L == 0L
+                    val isBold = hash % 4L == 0L
+                    when {
+                        isBold && isDarkDot -> boldDarkFlecks.add(pt)
+                        isBold -> boldSoftFlecks.add(pt)
+                        isDarkDot -> fineDarkFlecks.add(pt)
+                        else -> fineSoftFlecks.add(pt)
                     }
-                    drawCircle(
-                        color = ink.copy(alpha = dotAlpha),
-                        radius = if (hash % 4L == 0L) 1.55f else 0.9f,
-                        center = Offset(c * cellW + ox, r * cellH + oy)
-                    )
+                }
+            }
+
+            val darkFleckColor = ink.copy(alpha = if (isDark) 0.09f else 0.11f)
+            val softFleckColor = ink.copy(alpha = if (isDark) 0.04f else 0.06f)
+
+            onDrawBehind {
+                // Deferred state read inside draw phase only — zero composable recomposition
+                val phase = phaseState.value
+                val dx = cos(phase) * w * 0.06f
+                val dy = sin(phase) * h * 0.03f
+
+                translate(left = w * 0.85f + dx, top = h * 0.10f + dy) {
+                    drawCircle(brush = aura1Brush, radius = aura1Radius, center = Offset.Zero)
+                }
+                translate(left = w * 0.10f - dx, top = h * 0.62f - dy) {
+                    drawCircle(brush = aura2Brush, radius = aura2Radius, center = Offset.Zero)
+                }
+
+                // Batched GPU point draws instead of 448 individual drawCircle calls
+                if (boldDarkFlecks.isNotEmpty()) {
+                    drawPoints(boldDarkFlecks, PointMode.Points, darkFleckColor, strokeWidth = 3.1f, cap = StrokeCap.Round)
+                }
+                if (boldSoftFlecks.isNotEmpty()) {
+                    drawPoints(boldSoftFlecks, PointMode.Points, softFleckColor, strokeWidth = 3.1f, cap = StrokeCap.Round)
+                }
+                if (fineDarkFlecks.isNotEmpty()) {
+                    drawPoints(fineDarkFlecks, PointMode.Points, darkFleckColor, strokeWidth = 1.8f, cap = StrokeCap.Round)
+                }
+                if (fineSoftFlecks.isNotEmpty()) {
+                    drawPoints(fineSoftFlecks, PointMode.Points, softFleckColor, strokeWidth = 1.8f, cap = StrokeCap.Round)
                 }
             }
         }
@@ -208,7 +239,8 @@ fun TopographicContourCanvas(
 
 /**
  * Circular archival ink stamp seal (inspired by the top-right 'bloom' coffee journal stamp).
- * Slowly rotates its outer dashed ring while keeping the center monogram crisp.
+ * Defers rotation state into a GPU [graphicsLayer] on the outer dashed ring so the
+ * stamp's Column, Text, and Icon never recompose per frame.
  */
 @Composable
 fun CircularArchivalStamp(
@@ -220,7 +252,7 @@ fun CircularArchivalStamp(
     modifier: Modifier = Modifier
 ) {
     val infiniteTransition = rememberInfiniteTransition(label = "stamp_spin")
-    val angle by infiniteTransition.animateFloat(
+    val angleState = infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
         animationSpec = infiniteRepeatable(
@@ -234,72 +266,94 @@ fun CircularArchivalStamp(
         modifier = modifier.size(size),
         contentAlignment = Alignment.Center
     ) {
+        // Static outer rim + inner medallion (zero redraws)
         Canvas(modifier = Modifier.fillMaxSize()) {
             val r = this.size.minDimension / 2f
             val center = Offset(this.size.width / 2f, this.size.height / 2f)
 
-            // Outer solid stamp rim
             drawCircle(
                 color = inkColor.copy(alpha = 0.72f),
                 radius = r - 1.5.dp.toPx(),
                 center = center,
                 style = Stroke(width = 1.4.dp.toPx())
             )
-            // Slowly rotating notched ring
-            rotate(degrees = angle, pivot = center) {
-                drawCircle(
-                    color = inkColor.copy(alpha = 0.42f),
-                    radius = r - 5.5.dp.toPx(),
-                    center = center,
-                    style = Stroke(
-                        width = 1.1.dp.toPx(),
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 6f), 0f)
-                    )
-                )
-                for (deg in 0 until 360 step 45) {
-                    val rad = Math.toRadians(deg.toDouble())
-                    val dot = Offset(
-                        center.x + ((r - 3.5.dp.toPx()) * cos(rad)).toFloat(),
-                        center.y + ((r - 3.5.dp.toPx()) * sin(rad)).toFloat()
-                    )
-                    drawCircle(
-                        color = if (deg % 90 == 0) accentColor else inkColor.copy(alpha = 0.55f),
-                        radius = if (deg % 90 == 0) 2.2f else 1.3f,
-                        center = dot
-                    )
-                }
-            }
-            // Inner medallion circle
             drawCircle(
                 color = accentColor.copy(alpha = 0.16f),
-                radius = r * 0.48f,
+                radius = r * 0.62f,
                 center = center
             )
             drawCircle(
                 color = inkColor.copy(alpha = 0.65f),
-                radius = r * 0.48f,
+                radius = r * 0.62f,
                 center = center,
                 style = Stroke(width = 1.dp.toPx())
             )
         }
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        // Rotating notched ring deferred to graphicsLayer — zero composable recomposition
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { rotationZ = angleState.value }
+        ) {
+            val r = this.size.minDimension / 2f
+            val center = Offset(this.size.width / 2f, this.size.height / 2f)
+
+            drawCircle(
+                color = inkColor.copy(alpha = 0.42f),
+                radius = r - 5.dp.toPx(),
+                center = center,
+                style = Stroke(
+                    width = 1.1.dp.toPx(),
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 6f), 0f)
+                )
+            )
+            for (deg in 0 until 360 step 45) {
+                val rad = Math.toRadians(deg.toDouble())
+                val dot = Offset(
+                    center.x + ((r - 3.2.dp.toPx()) * cos(rad)).toFloat(),
+                    center.y + ((r - 3.2.dp.toPx()) * sin(rad)).toFloat()
+                )
+                drawCircle(
+                    color = if (deg % 90 == 0) accentColor else inkColor.copy(alpha = 0.55f),
+                    radius = if (deg % 90 == 0) 2.2f else 1.3f,
+                    center = dot
+                )
+            }
+        }
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(horizontal = 4.dp)
+        ) {
             Text(
-                text = topLabel.take(3),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, letterSpacing = 1.sp),
+                text = topLabel,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 7.5.sp,
+                    lineHeight = 9.sp,
+                    letterSpacing = 0.6.sp
+                ),
                 color = inkColor,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false
             )
             Icon(
                 imageVector = Icons.Default.Explore,
                 contentDescription = "$topLabel $bottomLabel archival stamp",
                 tint = accentColor,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier.size(14.dp)
             )
             Text(
-                text = bottomLabel.take(3),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, letterSpacing = 1.sp),
-                color = inkColor.copy(alpha = 0.8f)
+                text = bottomLabel,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 6.5.sp,
+                    lineHeight = 8.sp,
+                    letterSpacing = 0.5.sp
+                ),
+                color = inkColor.copy(alpha = 0.85f),
+                maxLines = 1,
+                softWrap = false
             )
         }
     }
@@ -381,7 +435,7 @@ fun StackedManilaFolderTabs(
         tabs.forEachIndexed { index, tab ->
             val isSelected = tab.id == selectedId
             val liftDp by animateDpAsState(
-                targetValue = if (isSelected) 0.dp else 5.dp,
+                targetValue = if (isSelected) 0.dp else 4.dp,
                 animationSpec = spring(
                     dampingRatio = Spring.DampingRatioMediumBouncy,
                     stiffness = Spring.StiffnessMedium
@@ -406,7 +460,8 @@ fun StackedManilaFolderTabs(
                     .weight(1f)
                     .zIndex(if (isSelected) 10f else (tabs.size - index).toFloat())
                     .offset(y = liftDp)
-                    .height(if (isSelected) 46.dp else 42.dp)
+                    .heightIn(min = 48.dp)
+                    .height(if (isSelected) 52.dp else 48.dp)
                     .clickable(role = Role.Tab) {
                         if (!isSelected) {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -486,13 +541,19 @@ fun ExhibitionTicketFooter(
                     text = catalogCode.uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = inkColor.copy(alpha = 0.80f),
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
                 )
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = dateStamp,
                     style = MaterialTheme.typography.labelSmall,
                     color = inkColor.copy(alpha = 0.85f),
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    softWrap = false
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))
@@ -518,6 +579,7 @@ fun ExhibitionTicketFooter(
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Row(
+                    modifier = Modifier.weight(1f),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.End
                 ) {
@@ -527,7 +589,8 @@ fun ExhibitionTicketFooter(
                         color = inkColor,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Box(

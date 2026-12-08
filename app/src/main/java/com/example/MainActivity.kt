@@ -18,10 +18,12 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -193,12 +195,17 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
         ) {
             val useNavigationRail = maxWidth >= 600.dp
 
+            val hasBottomDock = showPrimaryNav && !useNavigationRail
             Scaffold(
                 containerColor = Color.Transparent,
-                contentWindowInsets = WindowInsets.safeDrawing,
+                contentWindowInsets = if (hasBottomDock) {
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+                } else {
+                    WindowInsets.safeDrawing
+                },
                 snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
                 bottomBar = {
-                    if (showPrimaryNav && !useNavigationRail) {
+                    if (hasBottomDock) {
                         ExhibitionNavigationDock(
                             currentRoute = currentRoute,
                             onNavigate = { route ->

@@ -76,6 +76,28 @@ import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.LuminousMarigold
 import com.example.ui.theme.eraAccentFor
 import com.example.viewmodel.TimelineUiState
+import kotlin.math.abs
+
+/**
+ * Deterministically assigns each [TimelineMilestone] to the single [GlobalTimeSlice]
+ * with the smallest chronological distance `abs(milestone.yearNumeric - slice.yearNumeric)`.
+ * Guarantees 0 orphaned milestones and 0 cross-slice duplicates.
+ */
+fun assignMilestonesToNearestSlices(
+    milestones: List<TimelineMilestone>,
+    slices: List<GlobalTimeSlice>
+): Map<String, List<TimelineMilestone>> {
+    if (slices.isEmpty()) return emptyMap()
+    val grouped = linkedMapOf<String, MutableList<TimelineMilestone>>()
+    slices.forEach { grouped[it.id] = mutableListOf() }
+    milestones.forEach { milestone ->
+        val nearest = slices.minByOrNull { slice ->
+            abs(milestone.yearNumeric - slice.yearNumeric)
+        } ?: return@forEach
+        grouped.getOrPut(nearest.id) { mutableListOf() }.add(milestone)
+    }
+    return grouped
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -468,6 +490,9 @@ private fun MultiTrackChronoAtlasList(
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalChronicleDarkMode.current
+    val milestonesBySliceId = remember(slices, milestones) {
+        assignMilestonesToNearestSlices(milestones, slices)
+    }
     LazyColumn(
         modifier = modifier
             .fillMaxWidth()
@@ -484,9 +509,7 @@ private fun MultiTrackChronoAtlasList(
         }
 
         items(slices, key = { it.id }) { slice ->
-            val bandMinYear = slice.yearNumeric - 400
-            val bandMaxYear = slice.yearNumeric + 400
-            val nearbyMilestones = milestones.filter { it.yearNumeric in bandMinYear..bandMaxYear }
+            val sliceMilestones = milestonesBySliceId[slice.id].orEmpty()
 
             InkHairlineCard(
                 modifier = Modifier
@@ -553,7 +576,7 @@ private fun MultiTrackChronoAtlasList(
                 ) {
                     pinnedTracks.forEach { track ->
                         val summaryText = slice.trackEvents[track.id] ?: "Regional developments underway."
-                        val trackMilestones = nearbyMilestones.filter { it.region in track.regions }.take(2)
+                        val trackMilestones = sliceMilestones.filter { it.region in track.regions }
                         val trackEraId = trackMilestones.firstOrNull()?.eraId ?: "era_1"
                         val accent = eraAccentFor(trackEraId, isDark)
 

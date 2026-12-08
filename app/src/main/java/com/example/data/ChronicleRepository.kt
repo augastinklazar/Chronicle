@@ -19,8 +19,12 @@ import com.example.model.ThemePolarity
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlin.math.max
 
 data class SyncSummary(
@@ -43,6 +47,17 @@ class ChronicleRepository(
     val contentPack: LoadedContentPack = ContentPackLoader.getPack(),
     private val auth: FirebaseAuth? = runCatching { Firebase.auth }.getOrNull()
 ) {
+    private val backgroundSyncScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    private fun triggerOpportunisticCloudSync() {
+        val signedInUid = auth?.currentUser?.uid
+        if (!signedInUid.isNullOrBlank()) {
+            backgroundSyncScope.launch {
+                runCatching { syncWithCloud(signedInUid) }
+            }
+        }
+    }
+
     val allProgressFlow: Flow<Map<String, LessonProgressEntity>> =
         dao.observeAllProgress().map { list -> list.associateBy { it.lessonId } }
 
@@ -274,6 +289,7 @@ class ChronicleRepository(
             updatedAtEpochMs = nowMs
         )
         dao.upsertMasteryTelemetry(updated.copy(activeTier = computeActiveTier(updated)))
+        triggerOpportunisticCloudSync()
     }
 
     suspend fun saveSourceAnnotation(
@@ -306,10 +322,15 @@ class ChronicleRepository(
             updatedAtEpochMs = nowMs
         )
         dao.upsertMasteryTelemetry(updated.copy(activeTier = computeActiveTier(updated)))
+        triggerOpportunisticCloudSync()
     }
 
     suspend fun deleteSourceAnnotation(annotationId: String) {
         dao.deleteSourceAnnotation(annotationId)
+        val signedInUid = auth?.currentUser?.uid
+        if (!signedInUid.isNullOrBlank()) {
+            cloudSync.deleteAnnotation(signedInUid, annotationId)
+        }
     }
 
     suspend fun recordChronoAtlasSliceExplored() {
@@ -485,7 +506,6 @@ class ChronicleRepository(
         val localStats = dao.getUserStatsOnce() ?: UserStatsEntity()
         val localBookmarks = dao.getBookmarkedSourcesOnce()
         val localTelemetry = dao.getMasteryTelemetryOnce() ?: MasteryTelemetryEntity()
-        val localCodex = dao.getAllCodexMemoriesOnce()
         val localAnnotations = dao.getAllSourceAnnotationsOnce()
         val localDefenses = dao.getAllThesisDefensesOnce()
 
@@ -517,6 +537,9 @@ class ChronicleRepository(
             dao.upsertAllProgress(missingLocally)
             missingLocally.forEach { seedCodexAndCausalForLesson(it.lessonId, todayEpochDay, nowMs) }
         }
+
+        // Re-read local Codex memories after seeding missingLocally so newly seeded entries upload on the first pass
+        val localCodex = dao.getAllCodexMemoriesOnce()
 
         // Sync subcollection 1: Codex FSRS memory (last-write-wins by updatedAtEpochMs)
         val cloudCodex = cloudSync.fetchCodexMemories(userId).getOrDefault(emptyList())

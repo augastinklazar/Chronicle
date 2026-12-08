@@ -2,14 +2,9 @@ package com.example.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -41,7 +36,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Schedule
@@ -64,11 +58,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -76,110 +69,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.example.ui.theme.AuraApricotLight
-import com.example.ui.theme.AuraCeladonDark
-import com.example.ui.theme.AuraCeladonLight
-import com.example.ui.theme.AuraCopperDark
-import com.example.ui.theme.AuraIndigoDark
-import com.example.ui.theme.AuraLichenLight
-import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.DeepExhibitionCharcoal
 import kotlinx.coroutines.delay
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
-
-/**
- * Quiet atmospheric gradient backdrop with slowly drifting mineral radial auras
- * and razor-fine architectural hairlines. Zero visual noise, maximum gallery calm.
- */
-@Composable
-fun Modifier.ambientMineralBackdrop(): Modifier {
-    val bg = MaterialTheme.colorScheme.background
-    val hairline = MaterialTheme.colorScheme.outline.copy(alpha = 0.14f)
-    val isDark = LocalChronicleDarkMode.current
-
-    val auraOne = if (isDark) AuraCeladonDark else AuraCeladonLight
-    val auraTwo = if (isDark) AuraCopperDark else AuraApricotLight
-    val auraThree = if (isDark) AuraIndigoDark else AuraLichenLight
-
-    val infiniteTransition = rememberInfiniteTransition(label = "mineral_aura_drift")
-    val phase by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = (2f * PI).toFloat(),
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 18000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "aura_phase"
-    )
-
-    return this
-        .background(bg)
-        .drawBehind {
-            val w = size.width
-            val h = size.height
-            val driftX = cos(phase) * w * 0.08f
-            val driftY = sin(phase) * h * 0.04f
-
-            // Top-right celadon atmospheric bloom
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        auraOne.copy(alpha = if (isDark) 0.30f else 0.24f),
-                        Color.Transparent
-                    ),
-                    center = Offset(w * 0.86f + driftX, h * 0.12f + driftY),
-                    radius = w * 0.85f
-                ),
-                radius = w * 0.85f,
-                center = Offset(w * 0.86f + driftX, h * 0.12f + driftY)
-            )
-
-            // Mid-left warm terracotta/apricot atmospheric wash
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        auraTwo.copy(alpha = if (isDark) 0.22f else 0.18f),
-                        Color.Transparent
-                    ),
-                    center = Offset(w * 0.12f - driftX * 0.7f, h * 0.50f - driftY),
-                    radius = w * 0.75f
-                ),
-                radius = w * 0.75f,
-                center = Offset(w * 0.12f - driftX * 0.7f, h * 0.50f - driftY)
-            )
-
-            // Lower-right lichen/indigo undertone
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        auraThree.copy(alpha = if (isDark) 0.24f else 0.16f),
-                        Color.Transparent
-                    ),
-                    center = Offset(w * 0.78f - driftX * 0.5f, h * 0.88f + driftY * 0.6f),
-                    radius = w * 0.70f
-                ),
-                radius = w * 0.70f,
-                center = Offset(w * 0.78f - driftX * 0.5f, h * 0.88f + driftY * 0.6f)
-            )
-
-            // Minimal architectural folio hairlines
-            val step = 64.dp.toPx()
-            var y = step
-            while (y < h) {
-                drawLine(
-                    color = hairline.copy(alpha = 0.07f),
-                    start = Offset(0f, y),
-                    end = Offset(w, y),
-                    strokeWidth = 1f
-                )
-                y += step
-            }
-        }
-}
+import java.util.Calendar
 
 /**
  * Kinetic word-by-word editorial headline reveal with staggered spring lift and crisp opacity settle.
@@ -340,7 +234,8 @@ fun GradientProgressBar(
 }
 
 /**
- * Tactile spring-pressed gradient CTA button with crisp sheen and guaranteed 50dp+ touch target.
+ * Tactile spring-pressed gradient CTA button with crisp sheen, automatic WCAG AA contrast,
+ * and guaranteed 50dp+ touch target.
  */
 @Composable
 fun GradientActionButton(
@@ -352,7 +247,8 @@ fun GradientActionButton(
     leadingIcon: ImageVector? = null,
     trailingIcon: ImageVector? = Icons.AutoMirrored.Filled.ArrowForward,
     enabled: Boolean = true,
-    height: Dp = 52.dp
+    height: Dp = 52.dp,
+    contentColor: Color? = null
 ) {
     val haptic = LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
@@ -365,7 +261,10 @@ fun GradientActionButton(
         ),
         label = "cta_press_scale"
     )
-    val contentColor = Color.White
+    val resolvedContentColor = contentColor ?: run {
+        val avgLuminance = (gradientStart.luminance() + gradientEnd.luminance()) / 2f
+        if (avgLuminance > 0.36f) DeepExhibitionCharcoal else Color.White
+    }
 
     Box(
         modifier = modifier
@@ -402,7 +301,7 @@ fun GradientActionButton(
                 Icon(
                     imageVector = leadingIcon,
                     contentDescription = null,
-                    tint = contentColor,
+                    tint = resolvedContentColor,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -410,7 +309,7 @@ fun GradientActionButton(
             Text(
                 text = text,
                 style = MaterialTheme.typography.labelLarge,
-                color = contentColor,
+                color = resolvedContentColor,
                 fontWeight = FontWeight.SemiBold
             )
             if (trailingIcon != null) {
@@ -418,7 +317,7 @@ fun GradientActionButton(
                 Icon(
                     imageVector = trailingIcon,
                     contentDescription = null,
-                    tint = contentColor,
+                    tint = resolvedContentColor,
                     modifier = Modifier.size(17.dp)
                 )
             }
@@ -498,11 +397,12 @@ fun AbsoluteBasicsPrimerSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
+            val currentYear = remember { Calendar.getInstance().get(Calendar.YEAR) }
             PrimerConceptCard(
                 icon = Icons.Default.Schedule,
                 badge = "1 · HOW TO READ DATES (BCE & CE)",
                 title = "Count Down to Zero, Then Count Up",
-                body = "BCE (Before Common Era) counts backward toward year 1 — so 3200 BCE happened 2,700 years BEFORE 500 BCE. CE (Common Era) counts forward to today (2025 CE). Think of BCE like floors underground and CE like floors above ground."
+                body = "BCE (Before Common Era) counts backward toward year 1 — so 3200 BCE happened 2,700 years BEFORE 500 BCE. CE (Common Era) counts forward to today ($currentYear CE). Think of BCE like floors underground and CE like floors above ground."
             )
 
             PrimerConceptCard(
