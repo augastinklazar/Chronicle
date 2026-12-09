@@ -8,9 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.data.curriculum.CourseRegistry
 import com.example.model.ThemePolarity
@@ -384,6 +386,7 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
             CourseRegistry.COURSE_GLOBAL_PHILOSOPHY to CatalogSlotAppearance(globalPhilosophyPalette, phaseOffset = phaseBase + 72.7f)
         ),
         topicAppearances = mapOf(
+            "history" to CatalogSlotAppearance(worldPalette, phaseOffset = phaseBase + 6.8f),
             "polity" to CatalogSlotAppearance(polityPalette, phaseOffset = phaseBase + 21.6f),
             "philosophy" to CatalogSlotAppearance(philosophyPalette, phaseOffset = phaseBase + 23.1f),
             "economics" to CatalogSlotAppearance(economicsPalette, phaseOffset = phaseBase + 31.7f),
@@ -1564,9 +1567,12 @@ fun ChronicleTheme(
     atmosphere: AtmosphereChoice = AtmosphereChoice.AUTO,
     content: @Composable () -> Unit
 ) {
+    val context = LocalContext.current
+    val reducedMotion = remember(context) { context.isSystemReducedMotion() }
     CompositionLocalProvider(
         LocalChronicleDarkMode provides true,
-        LocalAtmosphereChoice provides atmosphere
+        LocalAtmosphereChoice provides atmosphere,
+        LocalReducedMotion provides reducedMotion
     ) {
         MaterialTheme(
             colorScheme = GoogleDarkColorScheme,

@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -40,6 +41,7 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.GradientTemplateStyle
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.ObsidianVoid
 import kotlin.math.cos
 import kotlin.math.sin
@@ -454,22 +456,34 @@ fun Modifier.premiumGradientTemplate(
     voidTint: Color? = null,
     midTint: Color? = null,
     luminousTint: Color? = null,
-    phaseOffset: Float = 0f
+    phaseOffset: Float = 0f,
+    phaseOffsetProvider: (() -> Float)? = null,
+    animate: Boolean = true
 ): Modifier = composed {
     val clampedIntensity = intensity.coerceIn(0.15f, 1.15f)
     val defaults = remember(style) { defaultColorsFor(style) }
+    val reducedMotion = LocalReducedMotion.current
+    val shouldAnimate = animate && !reducedMotion
 
-    // Continuous 0..20*PI phase (62.83185f) with LinearEasing for seamless long-horizon motion
-    val infiniteTransition = rememberInfiniteTransition(label = "tpl_loop_${style.name}")
-    val timeState: State<Float> = infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 62.83185f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = cycleDurationMsFor(style), easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "tpl_time_${style.name}"
-    )
+    val targetVoid = voidTint ?: defaults.voidColor
+    val targetMid = midTint ?: defaults.midColor
+    val targetLuminous = luminousTint ?: defaults.luminousColor
+
+    // Skip infinite animation completely when static or under reduced-motion to save GPU/battery
+    val timeState: State<Float> = if (shouldAnimate) {
+        val infiniteTransition = rememberInfiniteTransition(label = "tpl_loop_${style.name}")
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 62.83185f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = cycleDurationMsFor(style), easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "tpl_time_${style.name}"
+        )
+    } else {
+        remember { mutableFloatStateOf(0f) }
+    }
 
     val runtimeShader = remember(style) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -479,24 +493,24 @@ fun Modifier.premiumGradientTemplate(
         }
     }
 
-    // Smooth contextual color transitions read strictly inside draw lambdas
-    val animVoidState: State<Color> = animateColorAsState(
-        targetValue = voidTint ?: defaults.voidColor,
-        animationSpec = tween(720),
-        label = "tpl_void_${style.name}"
-    )
-    val animMidState: State<Color> = animateColorAsState(
-        targetValue = midTint ?: defaults.midColor,
-        animationSpec = tween(720),
-        label = "tpl_mid_${style.name}"
-    )
-    val animLuminousState: State<Color> = animateColorAsState(
-        targetValue = luminousTint ?: defaults.luminousColor,
-        animationSpec = tween(720),
-        label = "tpl_lum_${style.name}"
-    )
-
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && runtimeShader != null) {
+        // Smooth contextual color transitions read strictly inside draw lambdas (zero allocations)
+        val animVoidState: State<Color> = animateColorAsState(
+            targetValue = targetVoid,
+            animationSpec = tween(if (reducedMotion) 0 else 720),
+            label = "tpl_void_${style.name}"
+        )
+        val animMidState: State<Color> = animateColorAsState(
+            targetValue = targetMid,
+            animationSpec = tween(if (reducedMotion) 0 else 720),
+            label = "tpl_mid_${style.name}"
+        )
+        val animLuminousState: State<Color> = animateColorAsState(
+            targetValue = targetLuminous,
+            animationSpec = tween(if (reducedMotion) 0 else 720),
+            label = "tpl_lum_${style.name}"
+        )
+
         this.drawWithCache {
             // Allocated once per size/shader change — zero per-frame allocations!
             val shaderBrush = AgslShaderSupport.createBrush(runtimeShader)
@@ -511,6 +525,7 @@ fun Modifier.premiumGradientTemplate(
                 val resolvedMid = animMidState.value
                 val resolvedGlow = animLuminousState.value
                 val currentTime = timeState.value
+                val effectivePhase = phaseOffsetProvider?.invoke() ?: phaseOffset
 
                 val uniformsReady = AgslShaderSupport.updateUniforms(
                     shader = runtimeShader,
@@ -521,14 +536,14 @@ fun Modifier.premiumGradientTemplate(
                     voidColor = resolvedVoid,
                     midColor = resolvedMid,
                     luminousColor = resolvedGlow,
-                    phaseOffset = phaseOffset
+                    phaseOffset = effectivePhase
                 )
                 if (uniformsReady) {
                     drawRect(brush = shaderBrush)
                 } else {
                     drawCanvasFallbackDynamic(
                         style = style,
-                        time = currentTime + phaseOffset,
+                        time = currentTime + effectivePhase,
                         intensity = clampedIntensity,
                         voidColor = resolvedVoid,
                         midColor = resolvedMid,
@@ -542,7 +557,9 @@ fun Modifier.premiumGradientTemplate(
             }
         }
     } else {
-        // API 24–32 zero-allocation Canvas + cached procedural noise bitmap fallback
+        // API 24–32 zero-allocation Canvas + cached procedural noise bitmap fallback.
+        // Keyed strictly on target colors (never reading animated State inside drawWithCache)
+        // so Brush objects are never reallocated per frame during tint transitions.
         this.drawWithCache {
             val scrimBrush = if (scrimOverlay) createReadabilityScrimBrush() else null
             val cachedFallbacks = buildCachedFallbackBrushes(
@@ -550,9 +567,9 @@ fun Modifier.premiumGradientTemplate(
                 width = size.width,
                 height = size.height,
                 intensity = clampedIntensity,
-                voidColor = animVoidState.value,
-                midColor = animMidState.value,
-                luminousColor = animLuminousState.value
+                voidColor = targetVoid,
+                midColor = targetMid,
+                luminousColor = targetLuminous
             )
 
             onDrawBehind {
@@ -560,9 +577,10 @@ fun Modifier.premiumGradientTemplate(
                 val h = size.height
                 if (w <= 0f || h <= 0f) return@onDrawBehind
 
+                val effectivePhase = phaseOffsetProvider?.invoke() ?: phaseOffset
                 drawCachedCanvasFallback(
                     style = style,
-                    time = timeState.value + phaseOffset,
+                    time = timeState.value + effectivePhase,
                     brushes = cachedFallbacks
                 )
 
@@ -588,6 +606,8 @@ fun PremiumTemplateHeroCard(
     midTint: Color? = null,
     luminousTint: Color? = null,
     phaseOffset: Float = 0f,
+    phaseOffsetProvider: (() -> Float)? = null,
+    animate: Boolean = true,
     accentGlowColor: Color = MaterialTheme.colorScheme.primary,
     showContours: Boolean = true,
     content: @Composable BoxScope.() -> Unit
@@ -602,7 +622,9 @@ fun PremiumTemplateHeroCard(
                 voidTint = voidTint,
                 midTint = midTint,
                 luminousTint = luminousTint,
-                phaseOffset = phaseOffset
+                phaseOffset = phaseOffset,
+                phaseOffsetProvider = phaseOffsetProvider,
+                animate = animate
             )
             .border(
                 width = 1.15.dp,

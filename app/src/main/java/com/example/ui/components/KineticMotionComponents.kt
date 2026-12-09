@@ -82,7 +82,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.ui.theme.ChronicleMotion
 import com.example.ui.theme.DeepExhibitionCharcoal
+import com.example.ui.theme.LocalReducedMotion
 import kotlinx.coroutines.delay
 import java.util.Calendar
 
@@ -415,15 +417,13 @@ fun GradientActionButton(
  */
 fun Modifier.tactileSpringPress(
     interactionSource: MutableInteractionSource,
-    pressedScale: Float = 0.982f
+    pressedScale: Float = ChronicleMotion.PRESS_SCALE_CARD
 ): Modifier = composed {
+    val reducedMotion = LocalReducedMotion.current
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (isPressed) pressedScale else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        ),
+        targetValue = if (isPressed && !reducedMotion) pressedScale else 1f,
+        animationSpec = ChronicleMotion.snappySpring(),
         label = "card_spring_scale"
     )
     this.graphicsLayer {

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -45,6 +46,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,12 +59,14 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.CourseRegistry
@@ -72,11 +76,13 @@ import com.example.ui.components.PremiumTemplateHeroCard
 import com.example.ui.components.premiumGradientTemplate
 import com.example.ui.components.tactileSpringPress
 import com.example.ui.theme.CatalogSlotAppearance
+import com.example.ui.theme.ChronicleMotion
 import com.example.ui.theme.CormorantDisplayFamily
 import com.example.ui.theme.FrauncesDisplayFamily
 import com.example.ui.theme.GoogleSansBodyFamily
 import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.LocalAtmosphereChoice
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.ObsidianContainer
 import com.example.ui.theme.ObsidianContainerHigh
 import com.example.ui.theme.ObsidianVoid
@@ -86,8 +92,11 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
+internal fun curriculumUnitLabel(mainTopicId: String): String =
+    if (mainTopicId == "history") "eras" else "modules"
+
 /**
- * Tier 2: Frosted obsidian quick-resume dock for one-tap continuation of the active course.
+ * Tier 1B: Slim frosted obsidian quick-resume dock (~64dp) for one-tap continuation.
  */
 @Composable
 internal fun ContinueExpeditionDock(
@@ -103,7 +112,7 @@ internal fun ContinueExpeditionDock(
     val spec = slotAppearance.palette
     val resolvedStyle = atmosphere.resolve(spec.template)
     val interactionSource = remember { MutableInteractionSource() }
-    val dockShape = RoundedCornerShape(22.dp)
+    val dockShape = RoundedCornerShape(20.dp)
 
     Surface(
         shape = dockShape,
@@ -120,7 +129,7 @@ internal fun ContinueExpeditionDock(
         ),
         modifier = modifier
             .fillMaxWidth()
-            .tactileSpringPress(interactionSource)
+            .tactileSpringPress(interactionSource, ChronicleMotion.PRESS_SCALE_CARD)
             .clip(dockShape)
             .clickable(
                 interactionSource = interactionSource,
@@ -133,15 +142,15 @@ internal fun ContinueExpeditionDock(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Live animated vertical gradient accent pill
+            // Live animated 4dp shader accent bar
             Box(
                 modifier = Modifier
                     .width(4.dp)
-                    .height(42.dp)
+                    .height(34.dp)
                     .clip(CircleShape)
                     .premiumGradientTemplate(
                         style = resolvedStyle,
@@ -156,11 +165,11 @@ internal fun ContinueExpeditionDock(
 
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
+                verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(
                     text = if (isFirstChapter) "Start your first chapter" else "Pick up where you left off",
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                     fontFamily = PlusJakartaSansFamily,
                     color = spec.luminousColor,
                     fontWeight = FontWeight.SemiBold,
@@ -168,7 +177,7 @@ internal fun ContinueExpeditionDock(
                 )
                 Text(
                     text = "$courseTitle · $nextLessonTitle",
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
                     fontFamily = PlusJakartaSansFamily,
                     color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.SemiBold,
@@ -177,30 +186,206 @@ internal fun ContinueExpeditionDock(
                 )
             }
 
+            // 38dp visual play orb centered inside a 48dp accessible touch target
             Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(spec.luminousColor, spec.midColor)
-                        )
-                    ),
+                modifier = Modifier.size(48.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = Icons.Default.PlayArrow,
-                    contentDescription = if (isFirstChapter) "Start $courseTitle" else "Continue $courseTitle",
-                    tint = ObsidianVoid,
-                    modifier = Modifier.size(22.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(spec.luminousColor, spec.midColor)
+                            )
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.PlayArrow,
+                        contentDescription = if (isFirstChapter) "Start $courseTitle" else "Continue $courseTitle",
+                        tint = ObsidianVoid,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             }
         }
     }
 }
 
 /**
- * Tier 3: Full-bleed parameterized shader-backed poster card for live courses.
+ * Tier 3 ("All" Mode): Compact snap-fling horizontal exhibition shelf poster card (292dp / 316dp x 198dp).
+ */
+@Composable
+internal fun ExhibitionShelfPosterCard(
+    course: SubtopicCourse,
+    completedLessons: Int,
+    totalLessons: Int,
+    isCurrentlyActive: Boolean,
+    slotAppearance: CatalogSlotAppearance,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    cardWidth: Dp = 292.dp,
+    animate: Boolean = true
+) {
+    val atmosphere = LocalAtmosphereChoice.current
+    val spec = slotAppearance.palette
+    val resolvedTemplate = atmosphere.resolve(spec.template)
+    val useCourseTints = atmosphere.fixedTemplate == null
+    val progressFraction = (completedLessons.toFloat() / totalLessons.coerceAtLeast(1).toFloat())
+        .coerceIn(0f, 1f)
+    val interactionSource = remember { MutableInteractionSource() }
+    val unitLabel = curriculumUnitLabel(course.mainTopicId)
+
+    PremiumTemplateHeroCard(
+        style = resolvedTemplate,
+        shape = RoundedCornerShape(24.dp),
+        intensity = 0.96f,
+        scrimOverlay = true,
+        voidTint = if (useCourseTints) spec.voidColor else null,
+        midTint = if (useCourseTints) spec.midColor else null,
+        luminousTint = if (useCourseTints) spec.luminousColor else null,
+        phaseOffset = slotAppearance.phaseOffset,
+        animate = animate,
+        accentGlowColor = spec.luminousColor,
+        showContours = false,
+        modifier = modifier
+            .width(cardWidth)
+            .height(198.dp)
+            .tactileSpringPress(interactionSource, ChronicleMotion.PRESS_SCALE_CARD)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                role = Role.Button,
+                onClick = onClick
+            )
+            .testTag("catalog_course_${course.id}")
+    ) {
+        CourseEditorialMotif(
+            course = course,
+            modifier = Modifier
+                .size(126.dp)
+                .align(Alignment.TopEnd)
+                .padding(top = 4.dp, end = 4.dp)
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            // Top row: Unit + chapter pill and optional Active badge
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = ObsidianVoid.copy(alpha = 0.44f),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.20f))
+                ) {
+                    Text(
+                        text = "${course.eraCount} $unitLabel · ${course.lessonCount} ch",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontFamily = JetBrainsMonoFamily,
+                            fontSize = 10.sp,
+                            fontFeatureSettings = "tnum"
+                        ),
+                        color = Color.White.copy(alpha = 0.92f),
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                    )
+                }
+
+                if (isCurrentlyActive) {
+                    ActivePulseBadge(accentColor = spec.luminousColor)
+                }
+            }
+
+            // Middle: Fraunces title + 1-line subtitle
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    text = course.title,
+                    fontFamily = FrauncesDisplayFamily,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 21.sp,
+                    lineHeight = 25.sp,
+                    letterSpacing = (-0.2).sp,
+                    color = Color.White,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = course.subtitle,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                    fontFamily = GoogleSansBodyFamily,
+                    color = Color.White.copy(alpha = 0.84f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            // Bottom: Segmented progress bar + tabular count + action pill
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                SegmentedEraMilestoneBar(
+                    eraCount = course.eraCount,
+                    progressFraction = progressFraction,
+                    fillColor = Color.White,
+                    accentColor = spec.luminousColor
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "$completedLessons/$totalLessons · ${(progressFraction * 100).toInt()}%",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontFamily = JetBrainsMonoFamily,
+                            fontSize = 11.sp,
+                            fontFeatureSettings = "tnum"
+                        ),
+                        color = Color.White.copy(alpha = 0.86f)
+                    )
+
+                    Surface(
+                        shape = CircleShape,
+                        color = Color.White.copy(alpha = 0.16f),
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.28f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            Text(
+                                text = if (completedLessons > 0) "Continue" else "Start",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontFamily = PlusJakartaSansFamily,
+                                color = Color.White,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = "Open ${course.title}",
+                                tint = Color.White,
+                                modifier = Modifier.size(13.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Tier 3 (Focused Mode): Full-stage HorizontalPager poster card (224dp) with scroll-linked shader
+ * & motif parallax and reduced-motion/off-screen animation gating.
  */
 @Composable
 internal fun FlagshipExhibitionPosterCard(
@@ -210,7 +395,10 @@ internal fun FlagshipExhibitionPosterCard(
     isCurrentlyActive: Boolean,
     slotAppearance: CatalogSlotAppearance,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    phaseOffsetProvider: (() -> Float)? = null,
+    motifTranslationXProvider: (() -> Float)? = null,
+    animate: Boolean = true
 ) {
     val atmosphere = LocalAtmosphereChoice.current
     val spec = slotAppearance.palette
@@ -219,23 +407,25 @@ internal fun FlagshipExhibitionPosterCard(
     val progressFraction = (completedLessons.toFloat() / totalLessons.coerceAtLeast(1).toFloat())
         .coerceIn(0f, 1f)
     val interactionSource = remember { MutableInteractionSource() }
-    val isIndianHistory = course.id == CourseRegistry.COURSE_INDIAN_HISTORY
-    val isIndianPolity = course.id == CourseRegistry.COURSE_INDIAN_POLITY
+    val unitLabel = curriculumUnitLabel(course.mainTopicId)
 
     PremiumTemplateHeroCard(
         style = resolvedTemplate,
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(26.dp),
         intensity = 1.0f,
         scrimOverlay = true,
         voidTint = if (useCourseTints) spec.voidColor else null,
         midTint = if (useCourseTints) spec.midColor else null,
         luminousTint = if (useCourseTints) spec.luminousColor else null,
         phaseOffset = slotAppearance.phaseOffset,
+        phaseOffsetProvider = phaseOffsetProvider,
+        animate = animate,
         accentGlowColor = spec.luminousColor,
         showContours = false,
         modifier = modifier
             .fillMaxWidth()
-            .tactileSpringPress(interactionSource)
+            .height(224.dp)
+            .tactileSpringPress(interactionSource, ChronicleMotion.PRESS_SCALE_CARD)
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -244,33 +434,24 @@ internal fun FlagshipExhibitionPosterCard(
             )
             .testTag("catalog_course_${course.id}")
     ) {
-        // Subtle procedural editorial motif (0.14f alpha) anchored in the top-right corner
-        when {
-            isIndianPolity -> ConstitutionalPillarSealMotif(
-                modifier = Modifier
-                    .size(164.dp)
-                    .align(Alignment.TopEnd)
-                    .padding(top = 6.dp, end = 6.dp)
-            )
-            isIndianHistory -> MonsoonMandalaCompassMotif(
-                modifier = Modifier
-                    .size(164.dp)
-                    .align(Alignment.TopEnd)
-                    .padding(top = 6.dp, end = 6.dp)
-            )
-            else -> OrbitalMeridianAstrolabeMotif(
-                modifier = Modifier
-                    .size(164.dp)
-                    .align(Alignment.TopEnd)
-                    .padding(top = 6.dp, end = 6.dp)
-            )
-        }
+        CourseEditorialMotif(
+            course = course,
+            modifier = Modifier
+                .size(156.dp)
+                .align(Alignment.TopEnd)
+                .padding(top = 6.dp, end = 6.dp)
+                .graphicsLayer {
+                    motifTranslationXProvider?.let { provider ->
+                        translationX = provider()
+                    }
+                }
+        )
 
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+                .fillMaxSize()
+                .padding(horizontal = 20.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
             // Top row: Era/Module + Chapter count pill + optional Active indicator
             Row(
@@ -283,7 +464,6 @@ internal fun FlagshipExhibitionPosterCard(
                     color = ObsidianVoid.copy(alpha = 0.44f),
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.20f))
                 ) {
-                    val unitLabel = if (course.mainTopicId == "polity") "modules" else "eras"
                     Text(
                         text = "${course.eraCount} $unitLabel · ${course.lessonCount} chapters",
                         style = MaterialTheme.typography.labelSmall.copy(
@@ -302,16 +482,16 @@ internal fun FlagshipExhibitionPosterCard(
             }
 
             // Middle: Expressive Fraunces Serif Title + crisp 1-line description
-            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = course.title,
                     fontFamily = FrauncesDisplayFamily,
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 26.sp,
-                    lineHeight = 31.sp,
+                    fontSize = 24.sp,
+                    lineHeight = 29.sp,
                     letterSpacing = (-0.25).sp,
                     color = Color.White,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
@@ -324,71 +504,209 @@ internal fun FlagshipExhibitionPosterCard(
                 )
             }
 
-            // Segmented Era Progress Bar with tabular numerals
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "$completedLessons / $totalLessons completed",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = JetBrainsMonoFamily,
-                            fontFeatureSettings = "tnum"
-                        ),
-                        color = Color.White.copy(alpha = 0.82f)
-                    )
-                    Text(
-                        text = "${(progressFraction * 100).toInt()}%",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontFamily = JetBrainsMonoFamily,
-                            fontFeatureSettings = "tnum"
-                        ),
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-
+            // Bottom: Segmented Era/Module Progress Bar + CTA row
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 SegmentedEraMilestoneBar(
                     eraCount = course.eraCount,
                     progressFraction = progressFraction,
                     fillColor = Color.White,
                     accentColor = spec.luminousColor
                 )
-            }
 
-            // Friendly tactile frosted CTA pill
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Start,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Surface(
-                    shape = CircleShape,
-                    color = Color.White.copy(alpha = 0.16f),
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.32f))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                        Text(
+                            text = "$completedLessons / $totalLessons completed",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontFamily = JetBrainsMonoFamily,
+                                fontFeatureSettings = "tnum"
+                            ),
+                            color = Color.White.copy(alpha = 0.84f)
+                        )
+                        Text(
+                            text = "${(progressFraction * 100).toInt()}% mastery",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontFamily = JetBrainsMonoFamily,
+                                fontSize = 10.sp,
+                                fontFeatureSettings = "tnum"
+                            ),
+                            color = spec.luminousColor,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    Surface(
+                        shape = CircleShape,
+                        color = Color.White.copy(alpha = 0.16f),
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.32f))
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .heightIn(min = 38.dp)
+                                .padding(horizontal = 16.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(7.dp)
+                        ) {
+                            Text(
+                                text = if (completedLessons > 0) "Continue" else "Start",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontFamily = PlusJakartaSansFamily,
+                                color = Color.White,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = "Open ${course.title}",
+                                tint = Color.White,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Tier 3 (Focused Mode): Compact 2-column quick index tile (84dp tall) beneath the HorizontalPager.
+ */
+@Composable
+internal fun CourseIndexTile(
+    course: SubtopicCourse,
+    completedLessons: Int,
+    totalLessons: Int,
+    isFocusedInPager: Boolean,
+    slotAppearance: CatalogSlotAppearance,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val spec = slotAppearance.palette
+    val progressFraction = (completedLessons.toFloat() / totalLessons.coerceAtLeast(1).toFloat())
+        .coerceIn(0f, 1f)
+    val interactionSource = remember { MutableInteractionSource() }
+    val tileShape = RoundedCornerShape(16.dp)
+
+    val borderColor by animateColorAsState(
+        targetValue = if (isFocusedInPager) {
+            spec.luminousColor.copy(alpha = 0.65f)
+        } else {
+            Color.White.copy(alpha = 0.12f)
+        },
+        animationSpec = ChronicleMotion.effectFast(),
+        label = "index_tile_border_${course.id}"
+    )
+    val containerColor by animateColorAsState(
+        targetValue = if (isFocusedInPager) {
+            ObsidianContainerHigh.copy(alpha = 0.94f)
+        } else {
+            ObsidianContainer.copy(alpha = 0.84f)
+        },
+        animationSpec = ChronicleMotion.effectFast(),
+        label = "index_tile_bg_${course.id}"
+    )
+
+    Surface(
+        shape = tileShape,
+        color = containerColor,
+        border = BorderStroke(if (isFocusedInPager) 1.2.dp else 1.dp, borderColor),
+        modifier = modifier
+            .height(84.dp)
+            .tactileSpringPress(interactionSource, ChronicleMotion.PRESS_SCALE_CARD)
+            .clip(tileShape)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                role = Role.Button,
+                onClick = onClick
+            )
+            .testTag("catalog_index_tile_${course.id}")
+    ) {
+        Row(modifier = Modifier.fillMaxSize()) {
+            // Crisp 3dp vertical left accent bar
+            Box(
+                modifier = Modifier
+                    .width(3.dp)
+                    .fillMaxHeight()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(spec.luminousColor, spec.midColor)
+                        )
+                    )
+            )
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 11.dp, vertical = 9.dp),
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = course.title,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontFamily = PlusJakartaSansFamily,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 12.5.sp,
+                        lineHeight = 16.sp
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Row(
-                        modifier = Modifier
-                            .heightIn(min = 42.dp)
-                            .padding(horizontal = 18.dp, vertical = 9.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = if (completedLessons > 0) "Continue" else "Start",
-                            style = MaterialTheme.typography.labelLarge,
-                            fontFamily = PlusJakartaSansFamily,
-                            color = Color.White,
-                            fontWeight = FontWeight.SemiBold
+                            text = "$completedLessons/$totalLessons ch",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontFamily = JetBrainsMonoFamily,
+                                fontSize = 10.sp,
+                                fontFeatureSettings = "tnum"
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = "Open ${course.title}",
-                            tint = Color.White,
-                            modifier = Modifier.size(16.dp)
-                        )
+                        if (isFocusedInPager) {
+                            Text(
+                                text = "Open →",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontFamily = PlusJakartaSansFamily,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                ),
+                                color = spec.luminousColor
+                            )
+                        }
+                    }
+
+                    // Mini horizontal progress bar
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(3.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.14f))
+                    ) {
+                        if (progressFraction > 0.01f) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(progressFraction)
+                                    .fillMaxHeight()
+                                    .clip(CircleShape)
+                                    .background(
+                                        Brush.horizontalGradient(
+                                            listOf(spec.luminousColor, Color.White)
+                                        )
+                                    )
+                            )
+                        }
                     }
                 }
             }
@@ -398,16 +716,22 @@ internal fun FlagshipExhibitionPosterCard(
 
 @Composable
 private fun ActivePulseBadge(accentColor: Color) {
-    val transition = rememberInfiniteTransition(label = "active_dot_pulse")
-    val pulseState = transition.animateFloat(
-        initialValue = 0.55f,
-        targetValue = 1.0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1500, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "active_dot_alpha"
-    )
+    val reducedMotion = LocalReducedMotion.current
+    val pulseAlpha: Float = if (reducedMotion) {
+        1f
+    } else {
+        val transition = rememberInfiniteTransition(label = "active_dot_pulse")
+        val state = transition.animateFloat(
+            initialValue = 0.55f,
+            targetValue = 1.0f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1500, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "active_dot_alpha"
+        )
+        state.value
+    }
 
     Surface(
         shape = CircleShape,
@@ -415,25 +739,24 @@ private fun ActivePulseBadge(accentColor: Color) {
         border = BorderStroke(1.dp, accentColor.copy(alpha = 0.55f))
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(7.dp)
+                    .size(6.dp)
                     .graphicsLayer {
-                        val p = pulseState.value
-                        alpha = p
-                        scaleX = 0.85f + p * 0.25f
-                        scaleY = 0.85f + p * 0.25f
+                        alpha = pulseAlpha
+                        scaleX = if (reducedMotion) 1f else 0.85f + pulseAlpha * 0.25f
+                        scaleY = if (reducedMotion) 1f else 0.85f + pulseAlpha * 0.25f
                     }
                     .clip(CircleShape)
                     .background(accentColor)
             )
             Text(
                 text = "Active",
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                 fontFamily = PlusJakartaSansFamily,
                 color = Color.White,
                 fontWeight = FontWeight.SemiBold
@@ -443,7 +766,7 @@ private fun ActivePulseBadge(accentColor: Color) {
 }
 
 @Composable
-private fun SegmentedEraMilestoneBar(
+internal fun SegmentedEraMilestoneBar(
     eraCount: Int,
     progressFraction: Float,
     fillColor: Color,
@@ -482,6 +805,21 @@ private fun SegmentedEraMilestoneBar(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun CourseEditorialMotif(
+    course: SubtopicCourse,
+    modifier: Modifier = Modifier
+) {
+    when {
+        course.mainTopicId == "polity" -> ConstitutionalPillarSealMotif(modifier = modifier)
+        course.id == CourseRegistry.COURSE_INDIAN_HISTORY -> MonsoonMandalaCompassMotif(modifier = modifier)
+        course.mainTopicId == "philosophy" -> DialecticCompassOrbMotif(modifier = modifier)
+        course.mainTopicId == "economics" -> MeridianRingsEconomicsMotif(modifier = modifier)
+        course.mainTopicId == "science" -> OrbitalWaveAtomMotif(modifier = modifier)
+        else -> OrbitalMeridianAstrolabeMotif(modifier = modifier)
     }
 }
 
@@ -585,7 +923,7 @@ private fun MonsoonMandalaCompassMotif(modifier: Modifier = Modifier) {
 }
 
 /**
- * Procedural Indian Polity motif: balanced constitutional triad, three architectural pillars,
+ * Procedural Polity motif: balanced constitutional triad, three architectural pillars,
  * and a concentric Ashokan-inspired ring at subtle 0.14f alpha.
  */
 @Composable
@@ -597,7 +935,6 @@ private fun ConstitutionalPillarSealMotif(modifier: Modifier = Modifier) {
         val ink = Color.White.copy(alpha = 0.15f)
         val softInk = Color.White.copy(alpha = 0.10f)
 
-        // Concentric constitutional seal rings
         drawCircle(color = ink, radius = r, center = Offset(cx, cy), style = Stroke(width = 1.15.dp.toPx()))
         drawCircle(
             color = softInk,
@@ -606,7 +943,6 @@ private fun ConstitutionalPillarSealMotif(modifier: Modifier = Modifier) {
             style = Stroke(width = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 5f)))
         )
 
-        // Architectural pediment & balanced triad triangle
         val triad = Path().apply {
             moveTo(cx, cy - r * 0.64f)
             lineTo(cx + r * 0.62f, cy + r * 0.34f)
@@ -615,7 +951,6 @@ private fun ConstitutionalPillarSealMotif(modifier: Modifier = Modifier) {
         }
         drawPath(path = triad, color = ink, style = Stroke(width = 1.15.dp.toPx()))
 
-        // Three vertical pillars beneath the architrave
         val pillarOffsets = listOf(-0.34f, 0f, 0.34f)
         pillarOffsets.forEach { ox ->
             val px = cx + r * ox
@@ -627,7 +962,6 @@ private fun ConstitutionalPillarSealMotif(modifier: Modifier = Modifier) {
                 cap = StrokeCap.Round
             )
         }
-        // Base plinth line
         drawLine(
             color = ink,
             start = Offset(cx - r * 0.68f, cy + r * 0.44f),
@@ -641,24 +975,149 @@ private fun ConstitutionalPillarSealMotif(modifier: Modifier = Modifier) {
 }
 
 /**
- * Tier 4: Compact horizontal shelf card for upcoming subjects with bespoke parameterized gradient glow
- * and Cormorant Garamond folio numerals.
+ * Procedural Philosophy motif: geometric dialectic compass orb with intersecting rational arcs
+ * and inscribed dual-triangle / vesica geometry at 0.14f alpha.
  */
 @Composable
-internal fun UpcomingDisciplineShelfCard(
+private fun DialecticCompassOrbMotif(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val cx = size.width * 0.62f
+        val cy = size.height * 0.38f
+        val r = size.minDimension * 0.42f
+        val ink = Color.White.copy(alpha = 0.14f)
+        val softInk = Color.White.copy(alpha = 0.10f)
+
+        // Outer reasoning sphere & dashed inner horizon
+        drawCircle(color = ink, radius = r, center = Offset(cx, cy), style = Stroke(width = 1.15.dp.toPx()))
+        drawCircle(
+            color = softInk,
+            radius = r * 0.64f,
+            center = Offset(cx, cy),
+            style = Stroke(width = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 5f)))
+        )
+
+        // Intersecting dialectic vesica circles
+        drawCircle(color = ink, radius = r * 0.48f, center = Offset(cx - r * 0.24f, cy), style = Stroke(width = 1.dp.toPx()))
+        drawCircle(color = ink, radius = r * 0.48f, center = Offset(cx + r * 0.24f, cy), style = Stroke(width = 1.dp.toPx()))
+
+        // Compass bisecting axes
+        drawLine(
+            color = softInk,
+            start = Offset(cx, cy - r * 1.12f),
+            end = Offset(cx, cy + r * 1.12f),
+            strokeWidth = 0.95.dp.toPx(),
+            cap = StrokeCap.Round
+        )
+        drawLine(
+            color = softInk,
+            start = Offset(cx - r * 1.05f, cy),
+            end = Offset(cx + r * 1.05f, cy),
+            strokeWidth = 0.95.dp.toPx(),
+            cap = StrokeCap.Round
+        )
+
+        // Luminous dialectic nodes
+        drawCircle(color = Color.White.copy(alpha = 0.24f), radius = 2.8.dp.toPx(), center = Offset(cx, cy - r * 0.42f))
+        drawCircle(color = Color.White.copy(alpha = 0.24f), radius = 2.8.dp.toPx(), center = Offset(cx, cy + r * 0.42f))
+        drawCircle(color = Color.White.copy(alpha = 0.18f), radius = 2.2.dp.toPx(), center = Offset(cx, cy))
+    }
+}
+
+/**
+ * Procedural Economics motif: interlocking meridian exchange rings and equilibrium axes at 0.14f alpha.
+ */
+@Composable
+private fun MeridianRingsEconomicsMotif(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val cx = size.width * 0.62f
+        val cy = size.height * 0.38f
+        val r = size.minDimension * 0.40f
+        val ink = Color.White.copy(alpha = 0.14f)
+        val softInk = Color.White.copy(alpha = 0.10f)
+
+        drawCircle(color = ink, radius = r * 0.78f, center = Offset(cx - r * 0.28f, cy - r * 0.14f), style = Stroke(width = 1.1.dp.toPx()))
+        drawCircle(color = ink, radius = r * 0.78f, center = Offset(cx + r * 0.28f, cy + r * 0.14f), style = Stroke(width = 1.1.dp.toPx()))
+        drawCircle(
+            color = softInk,
+            radius = r * 0.46f,
+            center = Offset(cx, cy),
+            style = Stroke(width = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 5f)))
+        )
+
+        // Supply-demand equilibrium diagonal vectors
+        drawLine(
+            color = softInk,
+            start = Offset(cx - r * 0.85f, cy + r * 0.72f),
+            end = Offset(cx + r * 0.85f, cy - r * 0.72f),
+            strokeWidth = 1.dp.toPx(),
+            cap = StrokeCap.Round
+        )
+        drawLine(
+            color = softInk,
+            start = Offset(cx - r * 0.85f, cy - r * 0.56f),
+            end = Offset(cx + r * 0.85f, cy + r * 0.56f),
+            strokeWidth = 1.dp.toPx(),
+            cap = StrokeCap.Round
+        )
+        drawCircle(color = Color.White.copy(alpha = 0.24f), radius = 3.dp.toPx(), center = Offset(cx, cy))
+    }
+}
+
+/**
+ * Procedural Science motif: tilted elliptical orbital rings, sine harmonic wave, and central nucleus at 0.14f alpha.
+ */
+@Composable
+private fun OrbitalWaveAtomMotif(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val cx = size.width * 0.62f
+        val cy = size.height * 0.38f
+        val r = size.minDimension * 0.44f
+        val ink = Color.White.copy(alpha = 0.14f)
+        val softInk = Color.White.copy(alpha = 0.10f)
+
+        listOf(-32f, 32f, 90f).forEach { angle ->
+            rotate(degrees = angle, pivot = Offset(cx, cy)) {
+                drawOval(
+                    color = if (angle == 90f) softInk else ink,
+                    topLeft = Offset(cx - r, cy - r * 0.38f),
+                    size = Size(r * 2f, r * 0.76f),
+                    style = Stroke(width = 1.05.dp.toPx())
+                )
+            }
+        }
+
+        // Subtle harmonic wave across center
+        val wavePath = Path().apply {
+            val steps = 16
+            for (i in 0..steps) {
+                val frac = i / steps.toFloat()
+                val wx = cx - r * 0.95f + frac * (r * 1.90f)
+                val wy = cy + sin(frac * 2.0 * PI).toFloat() * (r * 0.20f)
+                if (i == 0) moveTo(wx, wy) else lineTo(wx, wy)
+            }
+        }
+        drawPath(path = wavePath, color = softInk, style = Stroke(width = 1.dp.toPx(), cap = StrokeCap.Round))
+
+        drawCircle(color = Color.White.copy(alpha = 0.26f), radius = 3.2.dp.toPx(), center = Offset(cx, cy))
+        drawCircle(color = Color.White.copy(alpha = 0.20f), radius = 2.4.dp.toPx(), center = Offset(cx + r * 0.62f, cy - r * 0.42f))
+    }
+}
+
+/**
+ * Tier 4: Compact Coming Soon teaser strip card (248dp x 98dp) using a static 4dp left-edge
+ * gradient accent bar with zero AGSL shader overhead.
+ */
+@Composable
+internal fun UpcomingTeaserStripCard(
     folioNumeral: String,
     topic: MainTopic,
     slotAppearance: CatalogSlotAppearance,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val atmosphere = LocalAtmosphereChoice.current
     val spec = slotAppearance.palette
-    val resolvedStyle = atmosphere.resolve(spec.template)
-    val useCustomPalette = atmosphere.fixedTemplate == null
     val interactionSource = remember { MutableInteractionSource() }
-    val totalEras = remember(topic.subtopics) { topic.subtopics.sumOf { it.eraCount } }
-    val cardShape = RoundedCornerShape(24.dp)
+    val cardShape = RoundedCornerShape(20.dp)
 
     Surface(
         shape = cardShape,
@@ -667,16 +1126,16 @@ internal fun UpcomingDisciplineShelfCard(
             width = 1.dp,
             brush = Brush.linearGradient(
                 listOf(
-                    Color.White.copy(alpha = 0.18f),
+                    Color.White.copy(alpha = 0.16f),
                     Color.White.copy(alpha = 0.05f),
-                    spec.luminousColor.copy(alpha = 0.30f)
+                    spec.luminousColor.copy(alpha = 0.28f)
                 )
             )
         ),
         modifier = modifier
-            .width(268.dp)
-            .height(204.dp)
-            .tactileSpringPress(interactionSource)
+            .width(248.dp)
+            .height(98.dp)
+            .tactileSpringPress(interactionSource, ChronicleMotion.PRESS_SCALE_CARD)
             .clip(cardShape)
             .clickable(
                 interactionSource = interactionSource,
@@ -686,34 +1145,15 @@ internal fun UpcomingDisciplineShelfCard(
             )
             .testTag("catalog_topic_${topic.id}")
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            // Parameterized top ambient glow unique to this subject
+        Row(modifier = Modifier.fillMaxSize()) {
+            // Static 4dp left-edge gradient accent bar (zero AGSL overhead)
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(104.dp)
-                    .align(Alignment.TopCenter)
-                    .premiumGradientTemplate(
-                        style = resolvedStyle,
-                        intensity = 0.62f,
-                        scrimOverlay = false,
-                        voidTint = if (useCustomPalette) spec.voidColor else null,
-                        midTint = if (useCustomPalette) spec.midColor else null,
-                        luminousTint = if (useCustomPalette) spec.luminousColor else null,
-                        phaseOffset = slotAppearance.phaseOffset
-                    )
-            )
-            // Seamless obsidian veil so typography stays crisp and readable
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
+                    .width(4.dp)
+                    .fillMaxHeight()
                     .background(
                         Brush.verticalGradient(
-                            colorStops = arrayOf(
-                                0.0f to ObsidianContainer.copy(alpha = 0.24f),
-                                0.46f to ObsidianContainer.copy(alpha = 0.88f),
-                                1.0f to ObsidianContainer.copy(alpha = 0.96f)
-                            )
+                            colors = listOf(spec.luminousColor, spec.midColor, spec.voidColor)
                         )
                     )
             )
@@ -721,10 +1161,10 @@ internal fun UpcomingDisciplineShelfCard(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 18.dp, vertical = 16.dp),
+                    .padding(horizontal = 13.dp, vertical = 11.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                // Top row: Icon medallion + Cormorant Garamond folio numeral + calm pill
+                // Top row: Icon medallion + Cormorant folio numeral + "Soon" pill
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -732,12 +1172,12 @@ internal fun UpcomingDisciplineShelfCard(
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(9.dp)
+                        horizontalArrangement = Arrangement.spacedBy(7.dp)
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(38.dp)
-                                .clip(RoundedCornerShape(12.dp))
+                                .size(28.dp)
+                                .clip(RoundedCornerShape(9.dp))
                                 .background(spec.midColor.copy(alpha = 0.26f)),
                             contentAlignment = Alignment.Center
                         ) {
@@ -745,85 +1185,75 @@ internal fun UpcomingDisciplineShelfCard(
                                 imageVector = iconForTopic(topic.iconKey),
                                 contentDescription = null,
                                 tint = spec.luminousColor,
-                                modifier = Modifier.size(19.dp)
+                                modifier = Modifier.size(15.dp)
                             )
                         }
                         Text(
                             text = folioNumeral,
                             fontFamily = CormorantDisplayFamily,
                             fontWeight = FontWeight.Medium,
-                            fontSize = 28.sp,
-                            color = Color.White.copy(alpha = 0.36f)
+                            fontSize = 20.sp,
+                            color = Color.White.copy(alpha = 0.42f)
                         )
                     }
 
                     Surface(
                         shape = CircleShape,
                         color = ObsidianContainerHigh.copy(alpha = 0.88f),
-                        border = BorderStroke(1.dp, spec.luminousColor.copy(alpha = 0.32f))
+                        border = BorderStroke(1.dp, spec.luminousColor.copy(alpha = 0.30f))
                     ) {
                         Text(
-                            text = "Coming soon",
+                            text = "Soon",
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                             fontFamily = PlusJakartaSansFamily,
                             color = spec.luminousColor,
                             fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                         )
                     }
                 }
 
-                // Middle: Fraunces serif title + DM Sans 2-line subtitle
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = topic.title,
-                        fontFamily = FrauncesDisplayFamily,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 20.sp,
-                        lineHeight = 25.sp,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = topic.subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontFamily = GoogleSansBodyFamily,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                // Bottom: Tabular course/era count + Preview affordance
+                // Bottom row: Fraunces title + "Preview →" affordance
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.Bottom
                 ) {
-                    Surface(
-                        shape = CircleShape,
-                        color = ObsidianVoid.copy(alpha = 0.55f),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(1.dp)
                     ) {
                         Text(
-                            text = "${topic.subtopics.size} courses · $totalEras eras",
+                            text = topic.title,
+                            fontFamily = FrauncesDisplayFamily,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 17.sp,
+                            lineHeight = 20.sp,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = "${topic.subtopics.size} planned courses",
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontFamily = JetBrainsMonoFamily,
+                                fontSize = 10.sp,
                                 fontFeatureSettings = "tnum"
                             ),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                            maxLines = 1
                         )
                     }
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(3.dp)
                     ) {
                         Text(
                             text = "Preview",
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                             fontFamily = PlusJakartaSansFamily,
                             color = spec.luminousColor,
                             fontWeight = FontWeight.SemiBold
@@ -832,7 +1262,7 @@ internal fun UpcomingDisciplineShelfCard(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = "Preview ${topic.title} syllabus",
                             tint = spec.luminousColor,
-                            modifier = Modifier.size(13.dp)
+                            modifier = Modifier.size(12.dp)
                         )
                     }
                 }
@@ -914,7 +1344,7 @@ internal fun UpcomingSyllabusPreviewSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
 
             val plannedTracks = topic.subtopics.filter { !it.isAvailable }.ifEmpty { topic.subtopics }
-            val unitLabel = if (topic.id == "polity") "modules" else "eras"
+            val unitLabel = curriculumUnitLabel(topic.id)
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 plannedTracks.forEach { planned ->
                     Surface(
