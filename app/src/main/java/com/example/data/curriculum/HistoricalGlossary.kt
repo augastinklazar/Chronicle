@@ -935,6 +935,146 @@ object HistoricalGlossary {
             plainDefinition = "The landmark 1992 constitutional amendments (paired with the 74th for cities) elevating rural Panchayats and urban Municipalities to a mandatory third tier of democracy with regular elections and 1/3rd reservation for women.",
             whyItMatters = "They empowered over three million elected grassroots leaders—nearly half women—though real local autonomy still depends on States devolving the '3Fs': Funds, Functions, and Functionaries.",
             eraAnchor = "Part IX & IXA · 1992"
+        ),
+        GlossaryEntry(
+            term = "State Capacity",
+            aliases = listOf("infrastructural power", "Weberian state"),
+            plainDefinition = "A state's practical administrative ability to collect taxes fairly, enforce law impartially, secure territory, and deliver public services across every district—distinct from regime type.",
+            whyItMatters = "As Max Weber and Francis Fukuyama showed, high state capacity determines whether constitutional promises actually translate into safe streets, schools, and clean water.",
+            eraAnchor = "Weber & Mann · State Theory"
+        ),
+        GlossaryEntry(
+            term = "Polyarchy",
+            aliases = listOf("public contestation", "associational autonomy"),
+            plainDefinition = "Robert Dahl's empirical benchmark for real-world democracy ('rule by the many'), requiring both inclusive adult participation AND free public contestation backed by independent media and opposition autonomy.",
+            whyItMatters = "It shatters the 'electoralist fallacy' by proving elections without free speech, independent news, and genuine opposition odds do not constitute democracy.",
+            eraAnchor = "Robert A. Dahl · 1971"
+        ),
+        GlossaryEntry(
+            term = "Illiberal Democracy",
+            aliases = listOf("constitutional liberalism"),
+            plainDefinition = "Fareed Zakaria's term for political systems that hold competitive popular elections while eroding constitutional liberalism—weakening independent courts, press freedom, and minority rights.",
+            whyItMatters = "It highlights why selecting leaders by majority vote and limiting what winners can do to critics are two distinct democratic pillars.",
+            eraAnchor = "Fareed Zakaria · 1997"
+        ),
+        GlossaryEntry(
+            term = "Majoritarian Democracy",
+            aliases = listOf("Majoritarian"),
+            plainDefinition = "Arend Lijphart's winner-take-all democratic pole concentrating power in a single-party cabinet backed by a bare parliamentary majority so rulers can govern decisively and voters know clearly whom to blame.",
+            whyItMatters = "Excels at speed and clarity of accountability, yet can alienate permanent demographic minorities in deeply segmented societies.",
+            eraAnchor = "Arend Lijphart · 1999"
+        ),
+        GlossaryEntry(
+            term = "Consensus Democracy",
+            aliases = listOf("Consociational", "consociationalism"),
+            plainDefinition = "Arend Lijphart's power-sharing democratic pole dispersing authority across multiparty coalitions, proportional representation, federalism, and independent courts so as many communities as possible govern together.",
+            whyItMatters = "Across 36 democracies, Lijphart found consensus systems matched majoritarian economic performance while delivering higher representation, turnout, and peace in diverse nations.",
+            eraAnchor = "Arend Lijphart · 1999"
+        ),
+        GlossaryEntry(
+            term = "Competitive Authoritarianism",
+            aliases = listOf("hybrid regime", "hybrid regimes"),
+            plainDefinition = "Steven Levitsky and Lucan Way's category for modern hybrid regimes where multiparty elections and courts remain legal, yet incumbents systematically tilt state media, tax audits, and election referees.",
+            whyItMatters = "It explains why twenty-first-century democratic erosion usually happens through subtle legal and financial tilting rather than open military coups.",
+            eraAnchor = "Levitsky & Way · 2010"
+        ),
+        GlossaryEntry(
+            term = "Selectorate Theory",
+            aliases = listOf("winning coalition"),
+            plainDefinition = "Bruce Bueno de Mesquita's political-survival model comparing the size of a ruler's essential 'winning coalition' (W) against the broader 'selectorate' (S) to predict governance quality.",
+            whyItMatters = "When W is tiny, leaders stay in power cheaply via crony payoffs; when W is millions of voters, building broad public goods like schools and roads is the smartest survival strategy.",
+            eraAnchor = "Bueno de Mesquita · 2003"
+        ),
+        GlossaryEntry(
+            term = "Dual Legitimacy",
+            aliases = listOf("dual democratic legitimacy", "temporal rigidity"),
+            plainDefinition = "Juan Linz's diagnosis of presidential systems where voters separately elect both President and legislature—allowing each branch to claim a direct popular mandate during paralyzing deadlocks.",
+            whyItMatters = "Paired with fixed, unbreakable calendars ('temporal rigidity'), dual legitimacy creates recurring budget shutdowns and heightened breakdown risk in polarized republics.",
+            eraAnchor = "Juan J. Linz · 1990"
+        ),
+        GlossaryEntry(
+            term = "Cohabitation",
+            aliases = listOf("semi-presidentialism", "semi-presidential"),
+            plainDefinition = "The French Fifth Republic arrangement occurring when a directly elected President must share executive power with a Prime Minister backed by a rival opposition majority in Parliament.",
+            whyItMatters = "By shifting daily domestic legislation to the opposition Prime Minister, cohabitation prevents American-style gridlock inside semi-presidential constitutions.",
+            eraAnchor = "French Fifth Republic · 1958"
+        ),
+        GlossaryEntry(
+            term = "First-Past-the-Post",
+            aliases = listOf("FPTP", "single-member plurality"),
+            plainDefinition = "A single-winner constituency voting rule (used in the US, UK, India, and Canada) awarding the seat to whichever candidate finishes first—even with far under 50% of votes.",
+            whyItMatters = "FPTP creates strong local MP links and majoritarian seat bonuses, while generating high shares of 'wasted votes' and squeezing nationally dispersed third parties.",
+            eraAnchor = "Electoral Engineering"
+        ),
+        GlossaryEntry(
+            term = "Duverger's Law",
+            aliases = listOf("mechanical effect", "psychological effect", "M+1 rule"),
+            plainDefinition = "Maurice Duverger's famous finding that single-member plurality (FPTP) districts push competition toward two viable parties via mechanical seat penalties and strategic voter psychology.",
+            whyItMatters = "Because it operates district by district, geographically concentrated regional parties in India, Canada, or Scotland can still win strong national representation.",
+            eraAnchor = "Maurice Duverger · 1951"
+        ),
+        GlossaryEntry(
+            term = "Gerrymandering",
+            aliases = listOf("packing and cracking"),
+            plainDefinition = "The partisan manipulation of geographic constituency boundaries—'packing' rivals into a few lopsided seats and 'cracking' them across others—to manufacture extra seats without winning extra votes.",
+            whyItMatters = "Independent boundary commissions (like India's Delimitation Commission or Canada's commissions) and proportional ballots are the primary constitutional cures.",
+            eraAnchor = "1812 – Present · Redistricting"
+        ),
+        GlossaryEntry(
+            term = "Proportional Representation",
+            aliases = listOf("Party-List PR", "D'Hondt", "Sainte-Laguë"),
+            plainDefinition = "An electoral family translating each party's share of popular votes directly into a matching share of parliamentary seats inside multi-member or nationwide districts.",
+            whyItMatters = "Used across most of Europe and Latin America, PR eliminates gerrymandering and wasted votes while typically producing multi-party coalition cabinets.",
+            eraAnchor = "Comparative Electoral Systems"
+        ),
+        GlossaryEntry(
+            term = "Mixed-Member Proportional",
+            aliases = listOf("MMP", "Second Vote"),
+            plainDefinition = "Germany's 1949 two-vote hybrid (adopted by New Zealand in 1996) giving every voter one local district ballot AND one compensatory party-list ballot that sets each party's fair total seat share.",
+            whyItMatters = "Widely admired by political scientists for pairing direct neighborhood accountability with proportional national fairness.",
+            eraAnchor = "Germany 1949 & NZ 1996"
+        ),
+        GlossaryEntry(
+            term = "Single Transferable Vote",
+            aliases = listOf("STV", "Instant-Runoff Voting", "IRV", "ranked-choice"),
+            plainDefinition = "A multi-winner ranked-choice ballot (used in Ireland and Australia's Senate) letting voters rank individual candidates 1, 2, 3 and transferring surplus and eliminated votes proportionally.",
+            whyItMatters = "Delivers proportional fairness without forcing voters to accept closed party lists fixed by party bosses.",
+            eraAnchor = "Ireland 1922 & Australia"
+        ),
+        GlossaryEntry(
+            term = "Electoral Threshold",
+            aliases = listOf("5% threshold", "legal threshold"),
+            plainDefinition = "The minimum percentage of national votes (commonly 4%–5% in Germany, Sweden, and New Zealand) a party must clear to receive proportional parliamentary seats.",
+            whyItMatters = "Engineered directly from the 1919 Weimar Republic's fragmentation crisis to filter out micro-splinter factions while preserving fair multiparty representation.",
+            eraAnchor = "Postwar Electoral Reform · 1949"
+        ),
+        GlossaryEntry(
+            term = "Veto Player",
+            aliases = listOf("Veto Players", "institutional veto player", "partisan veto player"),
+            plainDefinition = "George Tsebelis's unifying concept for any individual or collective actor—institutional (President, Senate) or partisan (coalition party)—whose agreement is required to change existing policy.",
+            whyItMatters = "More veto players separated by wider ideological distance lock in policy stability and protect minorities, while raising the risk of legislative gridlock.",
+            eraAnchor = "George Tsebelis · 2002"
+        ),
+        GlossaryEntry(
+            term = "Minimum Winning Coalition",
+            aliases = listOf("kingmaker", "minority cabinet"),
+            plainDefinition = "William Riker's game-theoretic prediction that office-seeking parties form the smallest parliamentary alliance able to cross 50%—containing zero surplus partners to dilute cabinet posts.",
+            whyItMatters = "Explains why small pivotal centrist 'kingmaker' parties often secure powerful cabinet ministries far disproportionate to their raw vote share.",
+            eraAnchor = "William H. Riker · 1962"
+        ),
+        GlossaryEntry(
+            term = "Westminster Model",
+            aliases = listOf("Westminster"),
+            plainDefinition = "The British-origin parliamentary majoritarian archetype pairing single-member FPTP elections, a cohesive single-party cabinet, parliamentary sovereignty, and a formal Loyal Opposition.",
+            whyItMatters = "Served as the historic template across the Commonwealth—though countries like India, Canada, and New Zealand later adapted it heavily with federalism, judicial review, or MMP.",
+            eraAnchor = "United Kingdom · Parliamentary Tradition"
+        ),
+        GlossaryEntry(
+            term = "Parliamentary Fusion",
+            aliases = listOf("constructive vote of no confidence", "constructive no-confidence"),
+            plainDefinition = "The defining feature of parliamentary democracies where the Prime Minister and Cabinet emerge from—and depend continuously on the confidence of—the elected legislature.",
+            whyItMatters = "Eliminates executive-legislative deadlock, and when paired with Germany's Article 67 constructive vote of no confidence, prevents revolving-door instability.",
+            eraAnchor = "Comparative Executives"
         )
     )
 

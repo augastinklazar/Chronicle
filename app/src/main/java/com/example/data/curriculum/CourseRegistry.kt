@@ -12,6 +12,7 @@ object CourseRegistry {
     const val COURSE_WORLD_HISTORY = "world_history"
     const val COURSE_INDIAN_HISTORY = "indian_history"
     const val COURSE_INDIAN_POLITY = "indian_polity"
+    const val COURSE_COMPARATIVE_POLITY = "comparative_political_systems"
 
     val mainTopics: List<MainTopic> = listOf(
         MainTopic(
@@ -64,15 +65,15 @@ object CourseRegistry {
                     accentHex = 0xFF4F46E5
                 ),
                 SubtopicCourse(
-                    id = "comparative_political_systems",
+                    id = COURSE_COMPARATIVE_POLITY,
                     mainTopicId = "polity",
                     title = "Comparative Political Systems",
-                    subtitle = "Majoritarian vs. Consensus Democracies, Electoral Math & Regimes",
-                    eraCount = 5,
-                    lessonCount = 20,
-                    packAssetPath = "",
-                    isAvailable = false,
-                    accentHex = 0xFF6366F1
+                    subtitle = "States, Polyarchy, Majoritarian vs. Consensus & Electoral Math",
+                    eraCount = ComparativePolityCatalog.eras.size,
+                    lessonCount = ComparativePolityCatalog.allLessons.size,
+                    packAssetPath = "packs/comparative_polity_pack_v1.json",
+                    isAvailable = true,
+                    accentHex = 0xFF0284C7
                 ),
                 SubtopicCourse(
                     id = "constitutional_theory",
@@ -196,7 +197,8 @@ object CourseRegistry {
     val allCatalogs: List<CourseCatalog> = listOf(
         WorldHistoryCatalog,
         IndianHistoryCatalog,
-        IndianPolityCatalog
+        IndianPolityCatalog,
+        ComparativePolityCatalog
     )
 
     val liveCourses: List<SubtopicCourse> = mainTopics

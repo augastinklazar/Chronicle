@@ -34,6 +34,7 @@ object ContentPackLoader {
     const val CORE_WORLD_PACK_ASSET = "packs/core_pack_v2.json"
     const val INDIAN_HISTORY_PACK_ASSET = "packs/indian_history_pack_v1.json"
     const val INDIAN_POLITY_PACK_ASSET = "packs/indian_polity_pack_v1.json"
+    const val COMPARATIVE_POLITY_PACK_ASSET = "packs/comparative_polity_pack_v1.json"
 
     private val cacheByAssetPath = java.util.concurrent.ConcurrentHashMap<String, LoadedContentPack>()
 

@@ -329,6 +329,38 @@ data class ChronoRegionTrack(
             POL_JUDICIARY,
             POL_FEDERALISM
         )
+
+        val COMP_REGIMES = ChronoRegionTrack(
+            id = "comp_regimes",
+            shortLabel = "States & Regimes",
+            regions = setOf(
+                "States & Legitimacy",
+                "Regime Architecture",
+                "Hybrid & Autocratic Regimes"
+            )
+        )
+        val COMP_EXECUTIVES = ChronoRegionTrack(
+            id = "comp_executives",
+            shortLabel = "Executives & Power",
+            regions = setOf(
+                "Presidential & Parliamentary",
+                "Coalitions & Veto Players"
+            )
+        )
+        val COMP_ELECTORAL = ChronoRegionTrack(
+            id = "comp_electoral",
+            shortLabel = "Electoral Systems",
+            regions = setOf(
+                "Electoral Engineering",
+                "Voting & Party Systems"
+            )
+        )
+
+        val comparativePolityTracks: List<ChronoRegionTrack> = listOf(
+            COMP_REGIMES,
+            COMP_EXECUTIVES,
+            COMP_ELECTORAL
+        )
     }
 }
 

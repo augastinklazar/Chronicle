@@ -1,0 +1,669 @@
+{
+  "packId": "chronicle-comparative-political-systems",
+  "packVersion": "1.0.0",
+  "license": "CC-BY-SA-4.0 / Open Education",
+  "globalTimeSlices": [
+    {
+      "id": "comp_slice_1648",
+      "yearNumeric": 1648,
+      "yearLabel": "1648",
+      "sliceTitle": "Westphalian Sovereignty & The Fiscal-Military State",
+      "populationCenters": "Münster, Osnabrück, Paris, London & Edo",
+      "dominantTechnologies": "Standing gunpowder armies, national treasuries & cartographic borders",
+      "activeTradeCorridors": "Atlantic merchant charters, Baltic grain & Asian spice routes",
+      "trackEvents": {
+        "comp_regimes": "Peace of Westphalia codifies bounded territorial sovereignty, laying the institutional template for Max Weber's modern state.",
+        "comp_executives": "Absolutist crowns bargain with merchant estates and parliaments over war taxation, seeding early executive-legislative checks.",
+        "comp_electoral": "Restricted property-based franchises and corporate estates govern early representative assemblies across Britain and the Dutch Republic."
+      }
+    },
+    {
+      "id": "comp_slice_1787",
+      "yearNumeric": 1787,
+      "yearLabel": "1787",
+      "sliceTitle": "Philadelphia & The Birth of Modern Presidentialism",
+      "populationCenters": "Philadelphia, London, Paris & Vienna",
+      "dominantTechnologies": "Printed constitutional pamphlets, federalist press & postal networks",
+      "activeTradeCorridors": "Transatlantic constitutional ideas & Enlightenment print circulation",
+      "trackEvents": {
+        "comp_regimes": "Madison's Federalist No. 51 engineers rational-legal constitutional checks to prevent both executive tyranny and majoritarian faction.",
+        "comp_executives": "The US Constitution invents modern separated-powers presidentialism with independent fixed terms for President and Congress.",
+        "comp_electoral": "Single-member district voting and indirect electoral colleges emerge alongside early bipartisan alignment debates."
+      }
+    },
+    {
+      "id": "comp_slice_1832",
+      "yearNumeric": 1832,
+      "yearLabel": "1832",
+      "sliceTitle": "Westminster Reform & Competitive Oligarchies",
+      "populationCenters": "London, Paris, Washington & Brussels",
+      "dominantTechnologies": "Industrial railways, mass newspapers & telegraphic dispatches",
+      "activeTradeCorridors": "Global steamship commerce & parliamentary reform movements",
+      "trackEvents": {
+        "comp_regimes": "Britain's Great Reform Act illustrates Robert Dahl's gradual democratization path: elite parliamentary contestation matures ahead of universal suffrage.",
+        "comp_executives": "Cabinet responsibility to the elected House of Commons consolidates the classic Westminster fusion of executive and legislature.",
+        "comp_electoral": "Abolition of rotten boroughs rationalizes single-member plurality constituencies—later analyzed by Maurice Duverger."
+      }
+    },
+    {
+      "id": "comp_slice_1919",
+      "yearNumeric": 1919,
+      "yearLabel": "1919",
+      "sliceTitle": "Weimar Pure PR & Weber's Modern State Definition",
+      "populationCenters": "Weimar, Munich, Geneva, Dublin & London",
+      "dominantTechnologies": "Mass-circulation press, radio broadcasting & national statistical bureaus",
+      "activeTradeCorridors": "Post-WWI League of Nations diplomacy & constitutional drafting missions",
+      "trackEvents": {
+        "comp_regimes": "Max Weber delivers 'Politics as a Vocation' in Munich, defining the state by its monopoly on legitimate physical force.",
+        "comp_executives": "Weimar's dual president-chancellor architecture and fragile coalitions expose how executive instability undermines young republics.",
+        "comp_electoral": "Weimar's ultra-pure PR without a legal threshold splinters the Reichstag, while Ireland prepares its 1922 adoption of ranked STV."
+      }
+    },
+    {
+      "id": "comp_slice_1949",
+      "yearNumeric": 1949,
+      "yearLabel": "1949 – 1958",
+      "sliceTitle": "Postwar Constitutional Engineering: MMP & Fifth Republic",
+      "populationCenters": "Bonn, Paris, Bern, New Delhi & Tokyo",
+      "dominantTechnologies": "Television campaigns, public opinion polling & modern polling infrastructure",
+      "activeTradeCorridors": "Postwar European integration & decolonizing constitutional assemblies",
+      "trackEvents": {
+        "comp_regimes": "Switzerland's 1959 four-party 'magic formula' and West Germany's Basic Law anchor consensus power-sharing across postwar Europe.",
+        "comp_executives": "Germany introduces the constructive vote of no confidence (1949), while France creates semi-presidentialism under the Fifth Republic (1958).",
+        "comp_electoral": "West Germany invents two-vote Mixed-Member Proportional (MMP) with a 5% threshold, and Maurice Duverger publishes Political Parties (1951)."
+      }
+    },
+    {
+      "id": "comp_slice_1999",
+      "yearNumeric": 1999,
+      "yearLabel": "1990 – Present",
+      "sliceTitle": "Polyarchy, Hybrid Regimes & Veto-Player Science",
+      "populationCenters": "Global · New Haven, Geneva, Wellington, Warsaw & Brussels",
+      "dominantTechnologies": "Cross-national democratic datasets (V-Dem), algorithmic redistricting & digital media",
+      "activeTradeCorridors": "Global democratic linkage, trade blocs & transnational civil society",
+      "trackEvents": {
+        "comp_regimes": "Arend Lijphart publishes Patterns of Democracy (1999) as Zakaria (1997) and Levitsky & Way (2010) diagnose illiberal and competitive authoritarian hybrids.",
+        "comp_executives": "Juan Linz's Perils of Presidentialism (1990) and George Tsebelis's Veto Players (2002) unify how divided powers and coalitions govern polarization.",
+        "comp_electoral": "New Zealand abandons Westminster FPTP for MMP (1996), while regional parties in India and Canada demonstrate district-level boundaries of Duverger's Law."
+      }
+    }
+  ],
+  "eraThesisDefenses": [
+    {
+      "eraId": "comp_mod1",
+      "debatePrompt": "Do Consensus democracies outperform Majoritarian Westminster democracies—or does concentrated single-party rule deliver sharper accountability and state capacity?",
+      "schoolsContext": "Arend Lijphart's consensus empirical school vs. Westminster accountability theorists (Powell, Sartori) and state-capacity scholars (Fukuyama, Tilly).",
+      "claims": [
+        {
+          "id": "comp_th1_c1",
+          "slot": "CLAIM",
+          "label": "Consensus institutions outperform pure majoritarianism in diverse societies by pairing high representation and policy stability with equal or stronger macroeconomic stewardship—provided underlying state capacity is solid.",
+          "rigorPoints": 40,
+          "feedback": "High-rigor synthesis: directly integrates Lijphart's 36-nation empirical findings with Weber/Fukuyama state-capacity prerequisites."
+        },
+        {
+          "id": "comp_th1_c2",
+          "slot": "CLAIM",
+          "label": "Majoritarian Westminster systems remain superior wherever voters prize razor-sharp electoral accountability and rapid crisis legislation, though they risk alienating permanent minorities in deeply divided societies.",
+          "rigorPoints": 35,
+          "feedback": "Nuanced trade-off claim acknowledging both Westminster's clarity of blame and its structural hazard in segmented societies."
+        },
+        {
+          "id": "comp_th1_c3",
+          "slot": "CLAIM",
+          "label": "Pure majoritarian systems always produce faster GDP growth and lower inflation because coalitions cannot make tough economic decisions.",
+          "rigorPoints": 15,
+          "feedback": "Contradicted by Lijphart's 36-democracy dataset, which showed consensus nations matched or outperformed majoritarian states on inflation and growth stability."
+        },
+        {
+          "id": "comp_th1_c4",
+          "slot": "CLAIM",
+          "label": "Constitutional design does not matter at all because holding regular elections automatically guarantees identical governance outcomes.",
+          "rigorPoints": 10,
+          "feedback": "Falls into the electoralist fallacy critiqued by Robert Dahl, Fareed Zakaria, and Levitsky & Way."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "comp_th1_e1",
+          "slot": "EVIDENCE",
+          "label": "Lijphart's 36-democracy comparison showing consensus systems like Switzerland and Germany achieved stronger voter turnout, representation, and inflation control without sacrificing macroeconomic stability.",
+          "rigorPoints": 35,
+          "feedback": "Directly anchors the claim in Lijphart's cross-national empirical matrix.",
+          "linkedLessonId": "comp_m1_majoritarian_consensus"
+        },
+        {
+          "id": "comp_th1_e2",
+          "slot": "EVIDENCE",
+          "label": "Dahl's polyarchy framework and Zakaria's illiberal-democracy warnings demonstrating that unchecked winner-take-all majorities can erode courts and media even while winning elections.",
+          "rigorPoints": 30,
+          "feedback": "Connects majoritarian concentration directly to real-world erosion of constitutional liberalism.",
+          "linkedLessonId": "comp_m1_polyarchy_dahl"
+        },
+        {
+          "id": "comp_th1_e3",
+          "slot": "EVIDENCE",
+          "label": "Weber and Fukuyama's state-capacity evidence demonstrating that Nordic high-capacity consensus states outperform low-capacity regimes regardless of formal electoral design.",
+          "rigorPoints": 30,
+          "feedback": "Sharp comparative control showing why state capacity must be analyzed alongside regime architecture.",
+          "linkedLessonId": "comp_m1_state_legitimacy"
+        },
+        {
+          "id": "comp_th1_e4",
+          "slot": "EVIDENCE",
+          "label": "Levitsky & Way's competitive authoritarianism cases showing incumbents exploit weak institutional checks to tilt media, tax audits, and election referees while preserving formal ballots.",
+          "rigorPoints": 25,
+          "feedback": "Illustrates why dispersing institutional power acts as a vital buffer against hybrid backsliding.",
+          "linkedLessonId": "comp_m1_authoritarian_hybrids"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "comp_th1_r1",
+          "slot": "REBUTTAL",
+          "label": "Even if consensus coalitions blur who voters should blame at election time—and can freeze ethnic lines if rigidly consociational—dispersed institutional checks remain safer than winner-take-all exclusion in plural nations.",
+          "rigorPoints": 35,
+          "feedback": "Masterful rebuttal integrating both Westminster clarity critiques and Donald Horowitz's warning about rigid ethnic quotas."
+        },
+        {
+          "id": "comp_th1_r2",
+          "slot": "REBUTTAL",
+          "label": "While critics warn that consensus bargaining moves slowly during emergencies, high-capacity consensus states overcome delay through delegated central banks and pre-negotiated coalition pacts.",
+          "rigorPoints": 30,
+          "feedback": "Directly addresses the speed critique with real institutional mechanisms."
+        },
+        {
+          "id": "comp_th1_r3",
+          "slot": "REBUTTAL",
+          "label": "No Westminster country has ever reformed its institutions because pure majoritarianism is permanently fixed in British law.",
+          "rigorPoints": 10,
+          "feedback": "Inaccurate: both the UK (devolution, independent Bank of England, UK Supreme Court) and New Zealand (1996 MMP) shifted noticeably toward consensus traits."
+        },
+        {
+          "id": "comp_th1_r4",
+          "slot": "REBUTTAL",
+          "label": "Selectorate Theory proves only single-party autocracies can supply long-term infrastructure and public schools.",
+          "rigorPoints": 10,
+          "feedback": "Reverses Selectorate Theory completely: large winning coalitions in democracies—not small autocratic cliques—maximize incentives for broad public goods."
+        }
+      ]
+    },
+    {
+      "eraId": "comp_mod2",
+      "debatePrompt": "Do Parliamentary systems handle deep political polarization better than Presidential systems—or do electoral math and veto players matter even more than the executive label?",
+      "schoolsContext": "Juan Linz's parliamentary-stability school vs. José Antonio Cheibub's historical reassessment and George Tsebelis's unifying Veto Player Theory.",
+      "claims": [
+        {
+          "id": "comp_th2_c1",
+          "slot": "CLAIM",
+          "label": "Parliamentary systems—especially when fortified by constructive no-confidence and threshold-guarded proportional voting—absorb polarization more safely than rigid presidential systems, though total veto-player distance ultimately drives gridlock in both.",
+          "rigorPoints": 40,
+          "feedback": "Top-tier comparative synthesis linking Juan Linz's flexibility advantage directly to electoral thresholds and Tsebelis's veto-player lens."
+        },
+        {
+          "id": "comp_th2_c2",
+          "slot": "CLAIM",
+          "label": "Executive labels alone misdiagnose polarization: what truly governs stability is how electoral rules (FPTP vs. MMP) and partisan veto players shape party fragmentation and coalition bargaining.",
+          "rigorPoints": 35,
+          "feedback": "Strong institutionalist thesis anchored in Duverger, Sartori, and Tsebelis."
+        },
+        {
+          "id": "comp_th2_c3",
+          "slot": "CLAIM",
+          "label": "Presidentialism eliminates polarization completely because voters choose one unifying national figure who can override Congress effortlessly.",
+          "rigorPoints": 10,
+          "feedback": "Contradicts Linz's core finding: winner-take-all presidential races often intensify zero-sum polarization and collide with rival congressional mandates."
+        },
+        {
+          "id": "comp_th2_c4",
+          "slot": "CLAIM",
+          "label": "Pure proportional representation with zero entry threshold is always the safest way to eliminate legislative gridlock.",
+          "rigorPoints": 10,
+          "feedback": "Ignores the classic 1919 Weimar lesson: zero-threshold PR multiplies partisan veto players and fractures coalitions."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "comp_th2_e1",
+          "slot": "EVIDENCE",
+          "label": "Juan Linz's analysis of dual democratic legitimacy and temporal rigidity contrasted with West Germany's 1949 Article 67 constructive vote of no confidence (used cleanly in 1982).",
+          "rigorPoints": 35,
+          "feedback": "Directly contrasts presidential deadlock against parliamentary self-correction.",
+          "linkedLessonId": "comp_m2_presidential_parliamentary"
+        },
+        {
+          "id": "comp_th2_e2",
+          "slot": "EVIDENCE",
+          "label": "George Tsebelis's Veto Player comparison showing that multiparty parliamentary coalitions (Italy, Belgium) and divided presidential governments (US) both stall when ideological distance between veto players widens.",
+          "rigorPoints": 35,
+          "feedback": "Demonstrates why veto-player distance cuts across formal regime labels.",
+          "linkedLessonId": "comp_m2_coalitions_veto"
+        },
+        {
+          "id": "comp_th2_e3",
+          "slot": "EVIDENCE",
+          "label": "Germany's 5%-threshold two-vote MMP and New Zealand's 1996 reform proving electoral engineering can deliver proportionality without Weimar-style micro-party chaos.",
+          "rigorPoints": 30,
+          "feedback": "Concrete proof that electoral thresholds actively regulate party-system health.",
+          "linkedLessonId": "comp_m2_proportional_mixed"
+        },
+        {
+          "id": "comp_th2_e4",
+          "slot": "EVIDENCE",
+          "label": "Duverger's Law and regional-party evidence in India and Canada showing FPTP compresses local races to two contenders while permitting geographically concentrated regional parties nationally.",
+          "rigorPoints": 25,
+          "feedback": "Highlights how electoral geography mediates polarization and coalition formation.",
+          "linkedLessonId": "comp_m2_fptp_duverger"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "comp_th2_r1",
+          "slot": "REBUTTAL",
+          "label": "Although José Antonio Cheibub showed many presidential breakdowns reflected prior military legacies rather than presidentialism alone, parliamentary fusion still avoids fixed-term dual-legitimacy crises when parties polarize sharply.",
+          "rigorPoints": 35,
+          "feedback": "Scholar-grade rebuttal engaging Cheibub's empirical challenge fairly without abandoning Linz's structural insight."
+        },
+        {
+          "id": "comp_th2_r2",
+          "slot": "REBUTTAL",
+          "label": "While critics point to French Fifth Republic cohabitation as proof semi-presidentialism solves deadlock, cohabitation itself works only because the Prime Minister answers to the parliamentary majority.",
+          "rigorPoints": 30,
+          "feedback": "Sharp comparative insight showing why premier-presidential flexibility borrows directly from parliamentarism."
+        },
+        {
+          "id": "comp_th2_r3",
+          "slot": "REBUTTAL",
+          "label": "Parliamentary democracies never experience minority cabinets or lengthy coalition negotiations.",
+          "rigorPoints": 10,
+          "feedback": "False: Belgium once negotiated a federal coalition for 541 days, and Scandinavian democracies routinely govern through minority cabinets."
+        },
+        {
+          "id": "comp_th2_r4",
+          "slot": "REBUTTAL",
+          "label": "Arrow's Impossibility Theorem proves First-Past-the-Post satisfies every fairness criterion simultaneously.",
+          "rigorPoints": 10,
+          "feedback": "Arrow's theorem proves the exact opposite—no single voting rule can satisfy every ideal fairness axiom simultaneously."
+        }
+      ]
+    }
+  ],
+  "lessonEnrichments": [
+    {
+      "lessonId": "comp_m1_state_legitimacy",
+      "masteryTier": 1,
+      "themeTags": ["State Capacity", "Weber", "Tilly", "Sovereignty"],
+      "yearStart": 1648,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Digital Public Infrastructure Needs Weberian State Capacity",
+        "modernConnection": "Whether a country builds clean drinking water networks, rapid disaster response, or digital identity rails like Estonia's X-Road and India's UPI, success hinges less on lofty constitutional slogans than on rational-legal administrative capacity.",
+        "everydayExample": "Every time a local magistrate enforces a contract impartially or a municipal water board repairs a burst pipe without bribes, you are witnessing Michael Mann's infrastructural state capacity in action."
+      },
+      "audioBriefingScript": "Before comparative political scientists ever ask whether a nation is democratic or authoritarian, they ask a much more basic question: does a real state actually exist here? In 1919, Max Weber gave us the classic benchmark. A modern state is not merely a cabinet of politicians who come and go after elections. It is the permanent institutional backbone—courts, tax bureaus, police, and salaried civil servants—that successfully claims a monopoly on the legitimate use of physical force within a clear territory. How did those powerful bureaucracies arise in the first place? Sociologist Charles Tilly summarized centuries of European history in eight unforgettable words: war made the state, and the state made war. To finance costly armies, kings built censuses, standardized taxes, and eventually bargained with assemblies over representation. Today, scholars like Francis Fukuyama separate regime type from state capacity—also called infrastructural power. High-capacity democracies like Denmark deliver clean hospitals and fair courts reliably, while fragile states struggle regardless of ideology. Understanding state capacity explains why building honest, capable institutions is just as vital as writing an inspiring constitution.",
+      "causalDomino": {
+        "id": "comp_dom_1",
+        "catalystTitle": "How War & Taxation Forged the Modern State",
+        "catalystDate": "1648 – 1919 · Tilly & Weber",
+        "orderedChain": [
+          {
+            "id": "comp_d1_1",
+            "title": "Expensive Early Modern Gunpowder Warfare",
+            "role": "PRECONDITION",
+            "explanation": "Rising military costs after 1500–1648 outstripped medieval feudal levies and royal land rents, forcing European rulers to seek reliable nationwide revenue."
+          },
+          {
+            "id": "comp_d1_2",
+            "title": "Permanent Tax Bureaus & Population Censuses",
+            "role": "TRIGGER",
+            "explanation": "To tax commerce and land systematically, states built salaried, rational-legal bureaucracies and mapped every household across their territory."
+          },
+          {
+            "id": "comp_d1_3",
+            "title": "Fiscal-Military Bargaining with Assemblies",
+            "role": "RIPPLE",
+            "explanation": "Merchants and taxpayers demanded legal predictability, property rights, and parliamentary oversight in exchange for sustained wartime taxes."
+          },
+          {
+            "id": "comp_d1_4",
+            "title": "High-Capacity Rational-Legal States",
+            "role": "RIPPLE",
+            "explanation": "The administrative machinery forged for defense eventually expanded into civilian courts, roads, public health, and modern infrastructural state capacity."
+          }
+        ],
+        "socraticSynthesis": "Charles Tilly's chain shows why state capacity rarely appears by magic: durable administrative institutions grow out of concrete tax-and-accountability bargains between rulers and citizens."
+      },
+      "codexConceptTitle": "Weberian State Capacity & Fiscal-Military Formation",
+      "codexConceptSummary": "A permanent state's rational-legal monopoly on legitimate force and infrastructural capacity to tax, enforce law, and deliver services—distinct from temporary governments or regime type."
+    },
+    {
+      "lessonId": "comp_m1_polyarchy_dahl",
+      "masteryTier": 4,
+      "themeTags": ["Polyarchy", "Dahl", "Constitutional Liberalism", "Checks"],
+      "yearStart": 1788,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Press Freedom & Independent Referees Matter Between Elections",
+        "modernConnection": "Every modern democracy watch index—from V-Dem to Freedom House—scores countries not just on election day, but on whether journalists, opposition parties, and courts operate freely every single day between votes.",
+        "everydayExample": "When you read competing investigative reports from independent news outlets before deciding how to vote, you are exercising Dahl's sixth guarantee: access to alternative sources of information."
+      },
+      "audioBriefingScript": "If a government holds regularly scheduled elections with ninety-five percent turnout, yet jails rival candidates and owns every television network, is it actually a democracy? In 1971, Yale political scientist Robert Dahl ended that confusion forever by introducing the concept of polyarchy—rule by the many. Dahl argued that real-world democracy requires high marks on two completely independent axes: inclusive participation, meaning every adult can vote and run, and public contestation, meaning opposition voices can openly organize, criticize rulers, and genuinely win power. Backed by seven institutional guarantees—including free expression, independent information sources, and associational autonomy—Dahl's checklist exposed what scholars call the electoralist fallacy. Later, in 1997, Fareed Zakaria sharpened the warning further by contrasting electoral democracy with constitutional liberalism. Popular ballots decide who enters office, but independent courts, minority protections, and separation of powers limit what winners may do once inside. As James Madison warned in Federalist Number Fifty-One, depending on voters alone is essential, yet auxiliary constitutional precautions remain indispensable to keep majority power from consuming minority liberty.",
+      "forensicLab": {
+        "id": "comp_for_1",
+        "documentTitle": "James Madison · Federalist No. 51 (Checks Against Majoritarian Tyranny)",
+        "documentOrigin": "New York · 6 February 1788",
+        "fullExcerpt": "Ambition must be made to counteract ambition. A dependence on the people is, no doubt, the primary control on the government; but experience has taught mankind the necessity of auxiliary precautions. In a free government the security for civil rights must be the same as that for religious rights—guarding one part of the society against the injustice of the other part.",
+        "phrases": [
+          {
+            "id": "comp_f1_p1",
+            "phrase": "Ambition must be made to counteract ambition.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Madison states the core institutional principle of constitutional liberalism: structure rival offices so self-interest checks power automatically rather than relying on rulers' saintly virtue."
+          },
+          {
+            "id": "comp_f1_p2",
+            "phrase": "A dependence on the people is, no doubt, the primary control on the government; but experience has taught mankind the necessity of auxiliary precautions.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Addressing skeptical New York ratifiers who worried about either mob rule or central tyranny, Madison affirms democratic elections while insisting on institutional guardrails."
+          },
+          {
+            "id": "comp_f1_p3",
+            "phrase": "guarding one part of the society against the injustice of the other part.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Reveals Madison's central constitutional anxiety as a propertied Federalist: preventing an unchecked majority faction from trampling minority civil and economic rights—the exact tension Zakaria later termed illiberal democracy."
+          }
+        ],
+        "historianTakeaway": "Long before Dahl and Zakaria, Madison recognized that ballots ('dependence on the people') must be paired with institutional checks ('auxiliary precautions') to protect minority rights."
+      },
+      "codexConceptTitle": "Dahl's Polyarchy & Constitutional Liberalism",
+      "codexConceptSummary": "Empirical democracy requires both inclusive suffrage and free public contestation (independent media, opposition rights, and courts) so elections never collapse into illiberal majoritarianism."
+    },
+    {
+      "lessonId": "comp_m1_majoritarian_consensus",
+      "masteryTier": 4,
+      "themeTags": ["Lijphart", "Westminster", "Consensus", "Power-Sharing"],
+      "yearStart": 1945,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Decisive Action vs. Broad Buy-In in Polarized Democracies",
+        "modernConnection": "Every debate over whether to keep winner-take-all districts, empower regional states, or protect independent central banks is fundamentally a debate along Arend Lijphart's Majoritarian-versus-Consensus spectrum.",
+        "everydayExample": "Notice how Britain's single-party cabinet can pass a sweeping national budget in weeks, whereas Switzerland's multi-party council negotiates compromises slowly across cantons and referendums—two totally different definitions of democratic success."
+      },
+      "audioBriefingScript": "Every democracy insists that the people should govern, yet citizens almost never agree completely. When society splits fifty-two to forty-eight, who gets to steer the ship? Dutch-American political scientist Arend Lijphart examined thirty-six stable democracies across half a century and discovered two classic institutional designs. On one pole sits the Majoritarian or Westminster model, historically epitomized by the United Kingdom: single-member districts produce a single-party cabinet that rules decisively, passes its manifesto swiftly, and faces crystal-clear voter blame at the next election. On the opposite pole sits Consensus democracy—exemplified by Switzerland, Belgium, and Germany—which deliberately disperses power across multiparty coalitions, federal sub-units, proportional ballots, and independent courts so as many communities as possible share authority. Critics once assumed consensus coalitions would choke economic performance. Lijphart's data proved the opposite: consensus democracies matched or beat majoritarian states on inflation and stability while scoring higher on voter turnout and women's representation. Neither architecture is magical—each trades decisive speed against inclusive peace, especially in deeply diverse societies.",
+      "rashomon": {
+        "id": "comp_rash_1",
+        "eventTitle": "Majoritarian Decisiveness vs. Consensus Power-Sharing",
+        "dateLabel": "Comparative Constitutional Design Debate",
+        "accounts": [
+          {
+            "id": "comp_r1_a1",
+            "speakerRole": "Westminster Cabinet Minister",
+            "vantagePoint": "Majoritarian Accountability Model",
+            "accountText": "Voters deserve clarity, not backroom coalition deals made after election night. When one party wins a clear majority, we enact the exact manifesto voters backed—and if we fail, citizens know precisely whom to throw out next term."
+          },
+          {
+            "id": "comp_r1_a2",
+            "speakerRole": "Swiss Consensus Constitutionalist",
+            "vantagePoint": "Power-Sharing Model",
+            "accountText": "Winner-take-all rule turns 45% of voters into powerless bystanders for five years. By sharing executive seats across rival parties and cantons, policies take longer to draft—yet once enacted, they enjoy broad legitimacy and never whipsaw wildly after every election."
+          },
+          {
+            "id": "comp_r1_a3",
+            "speakerRole": "Plural-Society Minority Advocate",
+            "vantagePoint": "Segmented-Society Security Lens",
+            "accountText": "Alternation in power only works when today's losers can become tomorrow's majority. In a country divided along linguistic or religious lines, pure Westminster rule risks locking minorities out forever—unless federalism, courts, and power-sharing guarantee us a real stake."
+          }
+        ],
+        "factualConsensus": "All three voices agree that Westminster concentrates executive power for speed and clear blame, whereas Consensus institutions disperse power across coalitions, federal tiers, and independent courts.",
+        "valueDivergencePrompt": "What core democratic value divides the Westminster minister from the Swiss constitutionalist and minority advocate?",
+        "divergenceOptions": [
+          "Whether the country should abolish written laws and adopt hereditary monarchy",
+          "Whether democratic legitimacy prioritizes decisive single-party accountability or broad minority inclusion and long-term policy consensus",
+          "Whether central banks should print currency without parliamentary budgets"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Lijphart showed that Majoritarian and Consensus systems optimize different democratic virtues: clear retrospective accountability versus inclusive power-sharing—and the right balance depends heavily on how divided a society is."
+      },
+      "codexConceptTitle": "Lijphart's Majoritarian vs. Consensus Spectrum",
+      "codexConceptSummary": "Compares Westminster concentrated single-party rule (speed and sharp electoral blame) against Consensus power-sharing (coalitions, federalism, and courts protecting diverse societies)."
+    },
+    {
+      "lessonId": "comp_m1_authoritarian_hybrids",
+      "masteryTier": 3,
+      "themeTags": ["Hybrid Regimes", "Levitsky & Way", "Selectorate Theory", "Geddes"],
+      "yearStart": 1990,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Twenty-First-Century Democratic Erosion Happens Through Legalism",
+        "modernConnection": "Modern democratic backsliding rarely begins with tanks on television; comparativists track subtle tilts in state advertising funds, tax audits on independent media, and partisan capture of election referees.",
+        "everydayExample": "Notice why independent election commissions, transparent campaign-finance disclosures, and autonomous public broadcasters are treated as early-warning vital signs in every modern democracy."
+      },
+      "audioBriefingScript": "In the twentieth century, spotting a dictatorship was usually obvious: generals rolled tanks into the capital, banned rival parties, and suspended the constitution. In the twenty-first century, authoritarian survival has grown far subtler. Political scientists Steven Levitsky and Lucan Way named the dominant modern hybrid 'competitive authoritarianism.' In these regimes, opposition parties campaign legally and real elections still occur—yet incumbents weaponize state television, selective tax audits, pliant courts, and campaign-finance rules so the playing field tilts steeply in one direction. Why do non-democracies bother holding elections at all? Researchers like Barbara Geddes and Beatriz Magaloni uncovered the internal logic: dominant-party autocracies outlast personalist strongmen and military juntas because organized elections signal overwhelming strength, deter insider coups, and distribute patronage orderly. Finally, Bruce Bueno de Mesquita's Selectorate Theory captures the cold math of governance. When a ruler needs only a tiny inner circle to stay in power, private crony payoffs are cheap. When leaders need millions of voters, private bribes fail—making honest public goods the smartest path to political survival.",
+      "dilemma": {
+        "id": "comp_dil_1",
+        "roleTitle": "Lead Constitutional Reformer · Transitional Democracy",
+        "setting": "Post-Transition Reform Assembly · Competitive Hybrid Risk",
+        "scenario": "Your country just ended decades of dominant-party rule via a surprise opposition victory. Citizens demand fast anti-corruption results, yet your coalition warns that a future ruling party could legally recapture state media, courts, and election referees using the old executive statutes.",
+        "constraints": [
+          "Public impatience is high: citizens expect visible reforms within 18 months.",
+          "Your parliamentary majority is temporary—the rival party retains deep patronage networks.",
+          "International trade partners closely monitor judicial independence and election fairness."
+        ],
+        "options": [
+          {
+            "id": "comp_d1_opt1",
+            "label": "Use existing sweeping executive powers to purge rival loyalists and staff courts and state TV with your own allies",
+            "tradeOffSummary": "Delivers rapid short-term control at the cost of preserving the exact competitive-authoritarian toolkit for future incumbents.",
+            "consequence": "International monitors flag partisan capture; when your coalition eventually loses an election, the returning party uses the same unchecked machinery against you.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "comp_d1_opt2",
+            "label": "Entrench cross-party appointment rules for the Election Commission, independent public media, and courts—limiting your own majority's discretion",
+            "tradeOffSummary": "Slows down short-term unilateral executive action, yet builds durable mutual insurance that levels the electoral playing field for every future cycle.",
+            "consequence": "By binding your own hands while in office, you neutralize tilted referees and make competitive authoritarian backsliding far harder for any successor.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "comp_d1_opt3",
+            "label": "Leave old state media and electoral commission laws untouched and focus solely on lowering taxes",
+            "tradeOffSummary": "Avoids tough institutional fights now, but leaves intact legal loopholes ready for future incumbents to exploit.",
+            "consequence": "Within two electoral cycles, selective audits and biased state broadcasts resurface to tilt national campaigns again.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Comparative research by Levitsky & Way and Tom Ginsburg ('insurance theory') shows that democratic transitions survive longest when temporary winners voluntarily tie their own hands—insulating election commissions, courts, and public media from single-party capture."
+      },
+      "codexConceptTitle": "Competitive Authoritarianism & Selectorate Math",
+      "codexConceptSummary": "Hybrid regimes tilt media, courts, and referees without banning ballots; Selectorate Theory shows large winning coalitions incentivize broad public goods over elite cronyism."
+    },
+    {
+      "lessonId": "comp_m2_presidential_parliamentary",
+      "masteryTier": 4,
+      "themeTags": ["Presidentialism", "Parliamentarism", "Linz", "Cohabitation"],
+      "yearStart": 1787,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Budget Shutdowns Happen in Washington—Not in London or Berlin",
+        "modernConnection": "Every US government shutdown over a congressional budget standoff illustrates Juan Linz's dual democratic legitimacy live on screen, whereas parliamentary leaders who lose budget confidence are swiftly replaced or face snap elections.",
+        "everydayExample": "Compare how the UK swapped three Prime Ministers inside a single parliamentary term without a constitutional crisis, while France navigated a hung parliament in 2024 by pivoting toward semi-presidential negotiation."
+      },
+      "audioBriefingScript": "When a country drafts a democratic constitution, its biggest architectural fork is how the executive relates to the legislature. In 1787, the United States invented modern presidentialism: voters independently elect both President and Congress for separate, fixed terms. Yet when dozens of republics copied that blueprint, Yale scholar Juan Linz noticed a troubling pattern of constitutional crises. In his classic 1990 essay 'The Perils of Presidentialism,' Linz identified two structural hazards: dual democratic legitimacy—when President and legislature both claim direct popular mandates during deadlock—and temporal rigidity, leaving no smooth mid-term exit when a leader loses governing capacity. Parliamentary democracies take the opposite path: fusing executive survival to legislative confidence so deadlocks dissolve rapidly, reinforced in postwar Germany by the constructive vote of no confidence so lawmakers cannot topple a Chancellor without electing a successor simultaneously. Finally, France's 1958 Fifth Republic forged semi-presidentialism, pairing an elected President with a Parliament-backed Prime Minister—allowing power to shift quietly during 'cohabitation' rather than paralyzing the state.",
+      "forensicLab": {
+        "id": "comp_for_2",
+        "documentTitle": "Juan J. Linz · The Perils of Presidentialism",
+        "documentOrigin": "Journal of Democracy · Winter 1990",
+        "fullExcerpt": "Because both the president and the legislature derive their power from the vote of the people in a free competition among well-defined alternatives, a conflict is always latent and sometimes likely to erupt dramatically; there is no democratic principle to resolve it. The fixed term in office breaks the political process into discontinuous, rigidly demarcated periods, leaving no room for the continuous readjustments that events may demand.",
+        "phrases": [
+          {
+            "id": "comp_f2_p1",
+            "phrase": "both the president and the legislature derive their power from the vote of the people",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Pinpoints the exact structural definition of dual democratic legitimacy: independent popular elections give both branches rival claims to speak for the nation."
+          },
+          {
+            "id": "comp_f2_p2",
+            "phrase": "there is no democratic principle to resolve it.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Reflects Linz's strong parliamentary preference; defenders of presidentialism counter that judicial review, federalism, and voter compromise at midterm elections act as legitimate conflict-resolution mechanisms."
+          },
+          {
+            "id": "comp_f2_p3",
+            "phrase": "leaving no room for the continuous readjustments that events may demand.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Aimed squarely at 1990s constitutional drafters across Latin America and Eastern Europe—urging them to choose flexible parliamentary fusion over rigid fixed presidential calendars."
+          }
+        ],
+        "historianTakeaway": "Linz's classic critique explains why executive-legislative separation works best alongside disciplined moderation—and why parliamentary flexibility appeals to young or deeply polarized republics."
+      },
+      "codexConceptTitle": "Linz's Dual Legitimacy vs. Parliamentary Fusion",
+      "codexConceptSummary": "Contrasts fixed-term presidential separation (dual legitimacy and temporal rigidity) with parliamentary confidence fusion, German constructive no-confidence, and French semi-presidential cohabitation."
+    },
+    {
+      "lessonId": "comp_m2_fptp_duverger",
+      "masteryTier": 2,
+      "themeTags": ["FPTP", "Duverger's Law", "Gerrymandering", "Regional Parties"],
+      "yearStart": 1812,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Two Parties Dominate Washington While Regional Giants Thrive in Delhi & Ottawa",
+        "modernConnection": "Every election cycle in the US, UK, India, and Canada showcases Maurice Duverger's mathematical squeeze—showing how vote shares and seat shares can diverge dramatically depending on geographic concentration.",
+        "everydayExample": "Whenever you hear a voter say 'I really like the third-party candidate, but I'm voting for the frontrunner so my vote isn't wasted,' you are hearing Duverger's psychological effect spoken aloud."
+      },
+      "audioBriefingScript": "Most people treat voting rules like neutral referees merely counting citizens' preferences. Political science reveals something far more startling: the formula you pick actively manufactures how many political parties survive. Under First-Past-the-Post—used across the United States, Britain, India, and Canada—every local district elects a single winner by simple plurality, even with just thirty-four percent of the vote. In 1951, French sociologist Maurice Duverger identified a powerful law compressing such systems toward two parties through two reinforcing stages. First, the mechanical effect awards sweeping seat bonuses to plurality winners while starving dispersed third parties. Second, the psychological effect kicks in: voters abandon favorite small parties to avoid wasting their ballots, consolidating behind two frontrunners. Add partisan map-drawing—gerrymandering—and geography can flip entire parliaments. Yet why do India and Canada boast vibrant multiparty parliaments under the exact same rule? Because as Gary Cox proved, Duverger's Law operates district by district: geographically concentrated regional parties win local pluralities cleanly and bend the national two-party ceiling.",
+      "causalDomino": {
+        "id": "comp_dom_2",
+        "catalystTitle": "Duverger's Law: How FPTP Compresses Party Systems",
+        "catalystDate": "Maurice Duverger · 1951 & Gary Cox · 1997",
+        "orderedChain": [
+          {
+            "id": "comp_d2_1",
+            "title": "Single-Member Plurality (FPTP) District Rules",
+            "role": "PRECONDITION",
+            "explanation": "Each constituency awards 100% of its seat to the single candidate finishing first, giving zero seats to second or third place."
+          },
+          {
+            "id": "comp_d2_2",
+            "title": "Mechanical Under-Representation of Dispersed Third Parties",
+            "role": "TRIGGER",
+            "explanation": "A small party winning 14% evenly nationwide finishes third in almost every district and wins virtually zero seats—while the plurality leader captures a huge seat bonus."
+          },
+          {
+            "id": "comp_d2_3",
+            "title": "Wasted-Vote Strategic Psychology Among Voters & Donors",
+            "role": "RIPPLE",
+            "explanation": "Recognizing that dispersed third parties cannot win locally, pragmatic voters and campaign donors shift strategically toward the most viable of the top two contenders."
+          },
+          {
+            "id": "comp_d2_4",
+            "title": "Two-Party Consolidation (Unless Regional Parties Concentrate)",
+            "role": "RIPPLE",
+            "explanation": "Competition compresses toward two viable rivals inside each district—creating two-party systems nationally unless regionally clustered parties (as in India or Canada) dominate specific states."
+          }
+        ],
+        "socraticSynthesis": "Duverger's Law demonstrates that party systems aren't purely cultural accidents—mechanical seat math and strategic voter psychology predictably reshape political competition."
+      },
+      "codexConceptTitle": "Duverger's Law, Gerrymandering & District Concentration",
+      "codexConceptSummary": "FPTP squeezes dispersed minor parties mechanically and psychologically toward two district rivals—yet geographically concentrated regional parties in India and Canada bend national two-party limits."
+    },
+    {
+      "lessonId": "comp_m2_proportional_mixed",
+      "masteryTier": 4,
+      "themeTags": ["Proportional Representation", "MMP", "STV", "Electoral Threshold"],
+      "yearStart": 1919,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Electoral Reformers Worldwide Study Germany, New Zealand & Ireland",
+        "modernConnection": "From US states adopting ranked-choice voting (Maine, Alaska) to New Zealand's celebrated 1996 shift from Westminster FPTP to German-style MMP, electoral engineering remains one of democracy's most active design frontiers.",
+        "everydayExample": "On a German or New Zealand ballot, you get two distinct choices—backing your trusted neighborhood MP with Vote 1 while ensuring your preferred national party gets its fair parliamentary share with Vote 2."
+      },
+      "audioBriefingScript": "Can a democracy mirror voters' true preferences accurately without splintering parliament into twenty bickering micro-parties? That puzzle drove a century of comparative electoral engineering. Pure Proportional Representation, or PR, starts from basic fairness: twenty percent of votes should earn roughly twenty percent of seats, eliminating wasted ballots and partisan gerrymandering. Yet Germany's 1919 Weimar Republic taught an unforgettable cautionary lesson: pure PR with virtually zero entry bar fractured the legislature into tiny hostile factions that struggled to build stable cabinets. Postwar West Germany solved that dilemma brilliantly in 1949 by inventing Mixed-Member Proportional representation, or MMP—later embraced by New Zealand voters in 1996. Citizens cast two ballots: a local constituency vote preserving neighborhood accountability, and a decisive party-list vote filtered through a five-percent legal threshold to keep parliament cohesive. Meanwhile, Ireland and Australia pioneered ranked-choice ballots like Single Transferable Vote, letting voters number preferences freely without rigid party lists. As Kenneth Arrow proved mathematically, no voting rule is flawless—every ballot reflects a conscious choice between local ties, fairness, and stability.",
+      "rashomon": {
+        "id": "comp_rash_2",
+        "eventTitle": "FPTP Local Accountability vs. Proportional Fairness vs. Two-Vote MMP",
+        "dateLabel": "Global Electoral Reform Debate",
+        "accounts": [
+          {
+            "id": "comp_r2_a1",
+            "speakerRole": "Single-Member District MP",
+            "vantagePoint": "FPTP Constituency Accountability",
+            "accountText": "Every citizen in my district knows my name, visits my office, and can fire me personally on election day. Closed party-list PR hands power to party bosses who decide candidate rankings behind closed doors."
+          },
+          {
+            "id": "comp_r2_a2",
+            "speakerRole": "Proportional Representation Reformer",
+            "vantagePoint": "Equal Vote Value & Minority Voice",
+            "accountText": "Under FPTP, half the voters in safe constituencies cast ballots that never change a single seat. Proportional representation makes every vote count equally—eliminating gerrymandering and giving women and smaller policy movements fair parliamentary voice."
+          },
+          {
+            "id": "comp_r2_a3",
+            "speakerRole": "German & New Zealand MMP Architect",
+            "vantagePoint": "Threshold-Guarded Hybrid Engineering",
+            "accountText": "Why accept a false binary? Our two-vote MMP ballot keeps a directly accountable neighborhood MP while using compensatory party-list seats—guarded by a 5% threshold—so Parliament mirrors the nation fairly without Weimar-style fragmentation."
+          }
+        ],
+        "factualConsensus": "All three perspectives agree that FPTP maximizes single-member geographic links and majoritarian seat bonuses, PR maximizes vote-to-seat fairness, and MMP blends both tiers via compensatory seat allocation.",
+        "valueDivergencePrompt": "What fundamental design trade-off separates the FPTP MP from the PR reformer and MMP architect?",
+        "divergenceOptions": [
+          "Whether citizens should be allowed to vote by secret ballot",
+          "How to balance personal local-constituency accountability against nationwide vote proportionality and manageable party fragmentation",
+          "Whether elections should be replaced by random citizen lotteries"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Giovanni Sartori called electoral rules politics' sharpest engineering tool: FPTP, PR, STV, and MMP each prioritize a distinct mix of local accountability, proportional fairness, and coalition manageability."
+      },
+      "codexConceptTitle": "Proportional Representation, MMP & Ranked-Choice Math",
+      "codexConceptSummary": "Balances vote-to-seat fairness against party splintering via Party-List PR, Germany's threshold-guarded two-vote MMP hybrid, and Ireland/Australia's ranked STV ballots."
+    },
+    {
+      "lessonId": "comp_m2_coalitions_veto",
+      "masteryTier": 3,
+      "themeTags": ["Coalitions", "Veto Players", "Tsebelis", "Riker"],
+      "yearStart": 1962,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Kingmaker Parties & Veto Counts Explain Modern Legislative Standoffs",
+        "modernConnection": "Whether tracking a fragile European three-party coalition contract, India's state and national alliances, or a narrow US Senate filibuster margin, George Tsebelis's veto-player lens instantly predicts which reforms can pass and which will stall.",
+        "everydayExample": "Watch how a 6% pivotal coalition partner can secure the Finance or Foreign Ministry during post-election talks—pure William Riker minimum-winning coalition math in real life."
+      },
+      "audioBriefingScript": "Election night is only half the story in most democracies. Whenever no single party crosses fifty percent of parliamentary seats, governance becomes a strategic puzzle of coalition math and institutional gates. In 1962, game theorist William Riker formulated the 'minimum winning coalition' principle: office-seeking parties prefer building the smallest alliance needed to pass fifty percent so they don't dilute cabinet posts unnecessarily. Combine seat math with ideology, and a tiny centrist kingmaker party suddenly wields outsized bargaining clout. Yet in 2002, political scientist George Tsebelis zoomed out even further with one unifying breakthrough: Veto Player Theory. Instead of obsessing over labels like presidential versus parliamentary, simply count every actor whose signature is required to change the status quo—both institutional veto players like Presidents and Senates, and partisan veto players like coalition partners. As veto players multiply and move farther apart ideologically, radical policy swings vanish. That protects rights and long-term investor commitments—yet when crises hit, wide veto distance can trap democracies in painful gridlock.",
+      "dilemma": {
+        "id": "comp_dil_2",
+        "roleTitle": "Prime Minister-Designate · Hung Parliament Negotiations",
+        "setting": "Post-Election Coalition Talks · 41% Plurality Party",
+        "scenario": "Your center-left party finished first with 41% of parliamentary seats under MMP. To clear 50% and pass an urgent clean-energy and housing budget, you must forge a governing arrangement without alienating your core base or paralyzing cabinet with endless vetoes.",
+        "constraints": [
+          "The 12% centrist 'kingmaker' party demands the Finance Ministry and strict fiscal caps to join a minimum winning coalition.",
+          "An oversized 'grand coalition' with your 33% conservative rival guarantees huge stability but risks frustrating both parties' grassroots voters.",
+          "Running a 41% minority cabinet (Scandinavian style) lets you keep all ministries but requires negotiating every single bill on the floor."
+        ],
+        "options": [
+          {
+            "id": "comp_d2_opt1",
+            "label": "Form a minimum winning coalition with the 12% centrist kingmaker backed by a detailed public coalition contract",
+            "tradeOffSummary": "Surrenders the Finance Ministry and trims boldest spending pledges, yet secures a disciplined 53% majority with minimal extra veto players.",
+            "consequence": "Classic Riker/German coalition bargain: you lose unilateral fiscal control, yet deliver predictable four-year legislation anchored in clear written compromises.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "comp_d2_opt2",
+            "label": "Form a four-party oversized coalition including radical fringe factions to build a 68% supermajority",
+            "tradeOffSummary": "Looks numerically invincible on paper, yet multiplies ideologically distant partisan veto players inside cabinet.",
+            "consequence": "Every major housing and energy bill stalls in bitter internal cabinet vetoes—confirming Tsebelis's warning that wide ideological distance among veto players shrinks the reform winset.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "comp_d2_opt3",
+            "label": "Refuse all negotiations and govern unilaterally as a 41% minority without securing external supply agreements",
+            "tradeOffSummary": "Preserves ideological purity briefly, yet exposes your government to immediate defeat on the very first budget vote.",
+            "consequence": "Without Scandinavian-style pre-negotiated committee deals, opposition parties unite on a no-confidence motion—triggering snap elections within months.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Across postwar Germany, the Netherlands, and New Zealand, plurality winners routinely choose tight minimum-winning coalitions backed by transparent written policy contracts—balancing Riker's seat efficiency against Tsebelis's veto-player gridlock risks."
+      },
+      "codexConceptTitle": "Riker's Coalition Math & Tsebelis's Veto Players",
+      "codexConceptSummary": "Explains how minimum winning coalitions empower pivotal kingmakers and how the count and ideological spread of institutional and partisan veto players govern stability versus gridlock."
+    }
+  ]
+}

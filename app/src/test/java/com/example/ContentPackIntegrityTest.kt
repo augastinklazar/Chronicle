@@ -2,6 +2,7 @@ package com.example
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.example.data.curriculum.ComparativePolityCatalog
 import com.example.data.curriculum.ContentPackLoader
 import com.example.data.curriculum.CourseRegistry
 import com.example.data.curriculum.HistoricalGlossary
@@ -211,14 +212,15 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `course registry exposes live World History Indian History and Indian Polity courses with zero ID collisions`() {
+    fun `course registry exposes all 4 live courses with zero ID collisions`() {
         assertEquals(5, CourseRegistry.mainTopics.size)
-        assertEquals(3, CourseRegistry.liveCourses.size)
+        assertEquals(4, CourseRegistry.liveCourses.size)
         assertEquals(
             setOf(
                 CourseRegistry.COURSE_WORLD_HISTORY,
                 CourseRegistry.COURSE_INDIAN_HISTORY,
-                CourseRegistry.COURSE_INDIAN_POLITY
+                CourseRegistry.COURSE_INDIAN_POLITY,
+                CourseRegistry.COURSE_COMPARATIVE_POLITY
             ),
             CourseRegistry.liveCourses.map { it.id }.toSet()
         )
@@ -564,5 +566,147 @@ class ContentPackIntegrityTest {
             maxMatches = 6
         )
         assertTrue("Expected Module V–VI Polity glossary terms to match inline", module5And6Matches.size >= 6)
+    }
+
+    private fun loadComparativePolityPack() = ContentPackLoader.parseFromJsonString(
+        ApplicationProvider.getApplicationContext<Context>()
+            .assets
+            .open(ContentPackLoader.COMPARATIVE_POLITY_PACK_ASSET)
+            .bufferedReader()
+            .use { it.readText() }
+    )
+
+    @Test
+    fun `Comparative Political Systems catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+        val pack = loadComparativePolityPack()
+        val compLessonIds = ComparativePolityCatalog.allLessons.map { it.id }.toSet()
+        val compEraIds = ComparativePolityCatalog.eras.map { it.id }.toSet()
+        val compMilestoneIds = ComparativePolityCatalog.timelineMilestones.map { it.id }.toSet()
+
+        val otherLessonIds = WorldHistoryCatalog.allLessons.map { it.id }.toSet() +
+            IndianHistoryCatalog.allLessons.map { it.id }.toSet() +
+            IndianPolityCatalog.allLessons.map { it.id }.toSet()
+        val otherEraIds = WorldHistoryCatalog.eras.map { it.id }.toSet() +
+            IndianHistoryCatalog.eras.map { it.id }.toSet() +
+            IndianPolityCatalog.eras.map { it.id }.toSet()
+        val otherMilestoneIds = WorldHistoryCatalog.timelineMilestones.map { it.id }.toSet() +
+            IndianHistoryCatalog.timelineMilestones.map { it.id }.toSet() +
+            IndianPolityCatalog.timelineMilestones.map { it.id }.toSet()
+
+        assertTrue("Comparative Polity lesson IDs must not collide with other courses", compLessonIds.intersect(otherLessonIds).isEmpty())
+        assertTrue("Comparative Polity era IDs must not collide with other courses", compEraIds.intersect(otherEraIds).isEmpty())
+        assertTrue("Comparative Polity milestone IDs must not collide with other courses", compMilestoneIds.intersect(otherMilestoneIds).isEmpty())
+
+        assertEquals(2, ComparativePolityCatalog.eras.size)
+        assertEquals(8, ComparativePolityCatalog.allLessons.size)
+        assertEquals(24, ComparativePolityCatalog.allLessons.sumOf { it.storyCards.size })
+        assertEquals(compLessonIds, pack.enrichmentsByLessonId.keys)
+
+        // CourseRegistry exposes Comparative Political Systems live under Polity alongside Indian Polity + 2 upcoming tracks
+        val polityTopic = CourseRegistry.mainTopics.first { it.id == "polity" }
+        assertEquals(2, polityTopic.subtopics.count { it.isAvailable })
+        assertEquals(2, polityTopic.subtopics.count { !it.isAvailable })
+        val compSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_COMPARATIVE_POLITY)
+        assertNotNull("Expected comparative_political_systems in CourseRegistry", compSubtopic)
+        assertTrue(compSubtopic!!.isAvailable)
+        assertEquals(2, compSubtopic.eraCount)
+        assertEquals(8, compSubtopic.lessonCount)
+
+        // ContentPackLoader.loadAllLivePacks loads all 4 live packs cleanly
+        val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
+        assertEquals(4, allLoaded.size)
+        assertEquals(8, allLoaded[CourseRegistry.COURSE_COMPARATIVE_POLITY]?.enrichmentsByLessonId?.size)
+
+        ComparativePolityCatalog.eras.forEach { module ->
+            assertEquals("Module ${module.id} should have 4 lessons", 4, module.lessons.size)
+            assertEquals(
+                "Module ${module.id} lesson orderInEra must be sequential 1..4",
+                listOf(1, 2, 3, 4),
+                module.lessons.map { it.orderInEra }
+            )
+            val enrichments = module.lessons.mapNotNull { pack.enrichmentsByLessonId[it.id] }
+            assertTrue("Module ${module.id} missing Causal Domino", enrichments.any { it.causalDomino != null })
+            assertTrue("Module ${module.id} missing Forensic Lab", enrichments.any { it.forensicLab != null })
+            assertTrue("Module ${module.id} missing Constraint Dilemma", enrichments.any { it.dilemma != null })
+            assertTrue("Module ${module.id} missing Rashomon Briefing", enrichments.any { it.rashomon != null })
+
+            module.lessons.forEach { lesson ->
+                assertEquals("Comparative lesson ${lesson.id} must have 3 story cards", 3, lesson.storyCards.size)
+                assertEquals("Comparative lesson ${lesson.id} must have 3 challenges", 3, lesson.challenges.size)
+                assertTrue("Comparative lesson ${lesson.id} must have at least 1 mythBust", lesson.storyCards.any { it.mythBust != null })
+                assertTrue(
+                    "Comparative lesson ${lesson.id} must have >= 2 primarySourceQuotes",
+                    lesson.storyCards.count { !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank() } >= 2
+                )
+                lesson.storyCards.forEach { card ->
+                    assertTrue("Comparative card ${card.id} missing proScholarNote", !card.proScholarNote.isNullOrBlank())
+                    assertTrue("Comparative card ${card.id} missing globalContextNote", card.globalContextNote.isNotBlank())
+                }
+
+                val enrichment = pack.enrichmentsByLessonId[lesson.id]!!
+                assertTrue("Empty modernBridge.headline for ${lesson.id}", enrichment.modernBridge.headline.isNotBlank())
+                assertTrue("Empty codexConceptTitle for ${lesson.id}", enrichment.codexConceptTitle.isNotBlank())
+                val wordCount = enrichment.audioBriefingScript.trim().split(Regex("\\s+")).count { it.isNotBlank() }
+                assertTrue("Comparative lesson ${lesson.id} audio script has $wordCount words (expected >= 150)", wordCount >= 150)
+            }
+
+            val thesis = pack.thesisByEraId[module.id]
+            assertNotNull("Missing thesis defense for ${module.id}", thesis)
+            thesis!!
+            assertTrue(thesis.claims.size >= 4)
+            assertTrue(thesis.evidenceOptions.size >= 4)
+            assertTrue(thesis.rebuttalOptions.size >= 4)
+            thesis.evidenceOptions.forEach { ev ->
+                assertTrue("Invalid linkedLessonId ${ev.linkedLessonId}", ev.linkedLessonId in compLessonIds)
+            }
+        }
+
+        // Exact forensic substrings across both Forensic Labs
+        val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
+        assertEquals(2, forensicLabs.size)
+        forensicLabs.forEach { lab ->
+            assertTrue(lab.phrases.size >= 3)
+            lab.phrases.forEach { phrase ->
+                assertTrue(
+                    "Comparative forensic phrase '${phrase.phrase}' is not an exact substring of fullExcerpt in '${lab.id}'",
+                    lab.fullExcerpt.contains(phrase.phrase, ignoreCase = false)
+                )
+            }
+        }
+
+        // 6 chronological time slices covering all 3 Comparative tracks
+        assertEquals(6, pack.globalTimeSlices.size)
+        pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
+            assertTrue("Comparative slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
+        }
+        pack.globalTimeSlices.forEach { slice ->
+            ChronoRegionTrack.comparativePolityTracks.forEach { track ->
+                assertTrue("Comparative slice ${slice.id} missing track ${track.id}", !slice.trackEvents[track.id].isNullOrBlank())
+            }
+        }
+
+        // All 9 comparative milestones & 8 lesson regions map to exactly one Comparative track with zero orphans
+        assertEquals(9, ComparativePolityCatalog.timelineMilestones.size)
+        val allCompRegions = ChronoRegionTrack.comparativePolityTracks.flatMap { it.regions }.toSet()
+        ComparativePolityCatalog.timelineMilestones.forEach { m ->
+            assertTrue("Comparative milestone ${m.id} region ${m.region} unmapped", m.region in allCompRegions)
+            assertEquals(1, ChronoRegionTrack.comparativePolityTracks.count { m.region in it.regions })
+        }
+        ComparativePolityCatalog.allLessons.forEach { l ->
+            assertTrue("Comparative lesson ${l.id} region ${l.region} unmapped", l.region in allCompRegions)
+        }
+        val assignedCompMilestones = assignMilestonesToNearestSlices(
+            ComparativePolityCatalog.timelineMilestones,
+            pack.globalTimeSlices
+        ).values.flatten()
+        assertEquals(9, assignedCompMilestones.size)
+        assertEquals(9, assignedCompMilestones.map { it.id }.toSet().size)
+
+        // Comparative politics glossary terms are discoverable inline
+        val compMatches = HistoricalGlossary.findMatches(
+            "State Capacity, Polyarchy, Consensus Democracy, Duverger's Law, Mixed-Member Proportional, and Veto Players explain global governance.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Comparative Politics glossary terms to match inline", compMatches.size >= 6)
     }
 }
