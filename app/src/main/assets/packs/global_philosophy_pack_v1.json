@@ -1,0 +1,683 @@
+{
+  "packId": "chronicle-global-philosophy-v1",
+  "packVersion": "1.0.0",
+  "license": "CC-BY-SA-4.0 / Open Global Philosophical Traditions Curriculum",
+  "globalTimeSlices": [
+    {
+      "id": "phil_gp_slice_600bce",
+      "yearNumeric": -600,
+      "yearLabel": "c. 700 – 500 BCE",
+      "sliceTitle": "Upaniṣadic Dialogues & The Śramaṇa Intellectual Explosion",
+      "populationCenters": "Videha, Magadha, Vaiśālī, Kāśī, Taxila, Qufu, Miletus",
+      "dominantTechnologies": "Oral Vedic Mnemonics, Iron-Age Urbanization, Punch-Marked Silver Coinage",
+      "activeTradeCorridors": "Uttarāpatha Highway, Gangetic River Networks & Early Trans-Eurasian Caravan Routes",
+      "trackEvents": {
+        "phil_gp_south_asia": "Forest Upaniṣads turn Vedic inquiry inward toward Brahman and Ātman (Tat Tvam Asi), while heterodox Śramaṇas—the Buddha, Mahāvīra, Cārvāka materialists, and Makkhali Gosāla's Ājīvikas—challenge Vedic authority in public urban debates.",
+        "phil_gp_east_asia": "As Zhou feudal authority fragments during China's Spring and Autumn period, early ritual records and court histories lay the groundwork for Confucius and the Hundred Schools.",
+        "phil_gp_world": "Across West Asia, North Africa, and the Mediterranean, early Presocratic natural philosophers, Persian Zoroastrian thinkers, and Egyptian wisdom scribes debate cosmic order (asha, ma'at, and logos)."
+      }
+    },
+    {
+      "id": "phil_gp_slice_400bce",
+      "yearNumeric": -400,
+      "yearLabel": "c. 500 – 221 BCE",
+      "sliceTitle": "China's Hundred Schools: Kongzi, Mozi, Laozi, Zhuangzi & Han Feizi",
+      "populationCenters": "Qufu, Linzi (Jixia Academy), Xianyang, Pāṭaliputra, Athens",
+      "dominantTechnologies": "Bamboo-Slip Manuscripts, Iron Agriculture, Crossbow Siege Engineering, Standardized Weights",
+      "activeTradeCorridors": "Warring States River Canals, Northern Steppe Corridor & Mauryan Royal Highways",
+      "trackEvents": {
+        "phil_gp_south_asia": "Early Abhidharma analysts dissect reality into momentary dharmas while Kaṇāda's Vaiśeṣika atomism, Sāṃkhya categories, and Mauryan patronage of Ājīvika and Buddhist assemblies flourish.",
+        "phil_gp_east_asia": "Confucius, Mencius, and Xunzi debate moral cultivation; Mozi champions impartial care and early optics; Laozi and Zhuangzi celebrate wu wei and ziran; Shang Yang and Han Feizi forge Legalist Fa, Shu, and Shi.",
+        "phil_gp_world": "Classical Athens stages Plato's Academy and Aristotle's Lyceum while Hellenistic networks soon carry Greek, Egyptian, Persian, and Indian ideas across Alexandria and Bactria."
+      }
+    },
+    {
+      "id": "phil_gp_slice_200ce",
+      "yearNumeric": 200,
+      "yearLabel": "c. 150 – 450 CE",
+      "sliceTitle": "Nāgārjuna's Śūnyatā, Patañjali's Yoga & Wang Bi's Ontology of Wu",
+      "populationCenters": "Nāgārjunakoṇḍa, Puruṣapura, Luoyang, Chang'an, Alexandria",
+      "dominantTechnologies": "Papermaking (Han–Wei China), Birch-Bark & Palm-Leaf Codices, Monastic Translation Bureaus",
+      "activeTradeCorridors": "Silk Road Oasis Monasteries (Kucha, Dunhuang), Indian Ocean Monsoon Ports & Kushan–Han Exchanges",
+      "trackEvents": {
+        "phil_gp_south_asia": "Nāgārjuna's Mūlamadhyamakakārikā equates emptiness (Śūnyatā) with Dependent Origination, Vasubandhu systematizes Yogācāra consciousness-only, and Patañjali and Īśvarakṛṣṇa codify Yoga and Sāṃkhya.",
+        "phil_gp_east_asia": "Wei-dynasty prodigy Wang Bi creates Xuanxue (Neo-Daoist) metaphysics of Wu (nothingness), giving Kumārajīva's Chang'an translation bureau a rich conceptual bridge for Indian Mahāyāna.",
+        "phil_gp_world": "Neoplatonism in Alexandria (Plotinus), Aksumite literacy in Ethiopia, and Sasanian Persian academy exchanges prepare the classical heritage later inherited by Islamic Falsafa."
+      }
+    },
+    {
+      "id": "phil_gp_slice_800ce",
+      "yearNumeric": 800,
+      "yearLabel": "c. 675 – 1100 CE",
+      "sliceTitle": "Śaṅkara's Advaita, Rāmānuja's Critique & Tang Chan Awakening",
+      "populationCenters": "Kāñcī, Śṛṅgerī, Nālandā, Chang'an, Baghdad, Cordoba, Timbuktu",
+      "dominantTechnologies": "Woodblock Printing (Tang–Song), Paper Mills, Monastic Universities & Madrasa Libraries",
+      "activeTradeCorridors": "Maritime Spice & Buddhist Scholar Routes, Tang Silk Roads & Abbasid Translation Networks",
+      "trackEvents": {
+        "phil_gp_south_asia": "Ādi Śaṅkara systematizes Advaita Vedānta's non-dualism beyond Māyā, Kumārila Bhaṭṭa refines Mīmāṃsā language theory, and Rāmānuja answers with Viśiṣṭādvaita's intentional consciousness and real cosmos.",
+        "phil_gp_east_asia": "Huineng's Platform Sutra transforms Chinese Chan Buddhism around sudden awakening and everyday mindfulness, while Song masters compile classic kōan dialogues challenging conceptual fixation.",
+        "phil_gp_world": "Al-Kindī, al-Fārābī, and Ibn Sīnā (Avicenna) inaugurate classical Islamic Falsafa in Baghdad and Persia, synthesizing Greek logic, Indian mathematics, and original metaphysics of essence and existence."
+      }
+    },
+    {
+      "id": "phil_gp_slice_1200ce",
+      "yearNumeric": 1200,
+      "yearLabel": "1130 – 1529 CE",
+      "sliceTitle": "Zhu Xi's Li–Qi Synthesis, Dōgen's Being-Time & Wang Yangming",
+      "populationCenters": "Hangzhou, Kyoto, Eihei-ji, Udupi, Vijayanagara, Cordoba, Timbuktu",
+      "dominantTechnologies": "Movable-Type & Woodblock Classics, Civil-Service Examination Halls, Maritime Compasses",
+      "activeTradeCorridors": "East Asian Maritime Literary Circuit (Song–Joseon–Kamakura), Indian Ocean Guilds & Trans-Saharan Book Trade",
+      "trackEvents": {
+        "phil_gp_south_asia": "Madhva establishes Dvaita Vedānta's fivefold realism in Udupi, while Mādhava Vidyāraṇya compiles the Sarvadarśanasaṃgraha mapping sixteen rival orthodox and heterodox Indian systems.",
+        "phil_gp_east_asia": "Zhu Xi orders Neo-Confucian cosmology through Li and Qi, Eihei Dōgen composes Shōbōgenzō defining Uji (Being-Time), and Ming thinker Wang Yangming proclaims the Unity of Knowledge and Action.",
+        "phil_gp_world": "Ibn Rushd (Averroes) defends philosophical reason in Cordoba, Mullā Ṣadrā's Persian predecessors develop Illuminationist philosophy, and Timbuktu's Sankore scholars expand West African jurisprudence and logic."
+      }
+    },
+    {
+      "id": "phil_gp_slice_1926",
+      "yearNumeric": 1926,
+      "yearLabel": "1911 – Present",
+      "sliceTitle": "Nishida Kitarō's Kyoto School & Global Comparative Philosophy",
+      "populationCenters": "Kyoto, Tokyo, Calcutta, Varanasi, Freiburg, Accra, Mexico City",
+      "dominantTechnologies": "Global Academic Journals, Multilingual Critical Editions, Digital Text Corpora",
+      "activeTradeCorridors": "International Philosophy Congresses, Trans-Pacific Universities & Postcolonial Scholarly Networks",
+      "trackEvents": {
+        "phil_gp_south_asia": "Modern Indian thinkers—including Bimal Krishna Matilal, Jonardon Ganeri, and contemporary Vedānta and Buddhist scholars—bring Nyāya, Madhyamaka, and Jain logic into direct dialogue with analytic philosophy.",
+        "phil_gp_east_asia": "Nishida Kitarō and Kyoto School successors formulate Pure Experience and Basho (Absolute Nothingness), forging a rigorous two-way bridge between Zen Buddhism and Western phenomenology.",
+        "phil_gp_world": "African sage philosophy and Ubuntu thinkers, Latin American philosophy of liberation, and Indigenous relational ontologies reshape twenty-first-century world philosophy beyond Eurocentric boundaries."
+      }
+    }
+  ],
+  "eraThesisDefenses": [
+    {
+      "eraId": "phil_gp_mod1",
+      "debatePrompt": "Looking across two millennia of Classical Indian Darśanas—from Vedānta and Sāṃkhya to Madhyamaka Buddhism, Jainism, and Cārvāka—was India's defining philosophical genius rooted in a unified spiritual consensus, or in fierce, rule-governed rational debate across irreconcilable worldviews?",
+      "schoolsContext": "Weigh Śaṅkara's Advaita against Rāmānuja and Madhva, Sāṃkhya–Yoga dualism against Vaiśeṣika atomism, Nāgārjuna's Śūnyatā and Vasubandhu's Yogācāra against Jain Anekāntavāda and Cārvāka materialism.",
+      "claims": [
+        {
+          "id": "phil_gp_t1_c1",
+          "slot": "CLAIM",
+          "label": "Classical Indian philosophy's deepest achievement was an argumentative ecosystem (vāda) in which rival Āstika and Nāstika schools sharpened logic, ontology, and philosophy of mind precisely because they fundamentally disagreed about God, self, matter, and ultimate reality.",
+          "rigorPoints": 40,
+          "feedback": "High-rigor synthesis: captures both shared Sanskrit methodological rigor (pramāṇa debate norms) and genuine metaphysical pluralism across non-dualists, realists, Buddhists, Jains, and materialists."
+        },
+        {
+          "id": "phil_gp_t1_c2",
+          "slot": "CLAIM",
+          "label": "Every classical Indian school was ultimately repeating the exact same mystical teaching of non-dual Brahman using slightly different poetic metaphors.",
+          "rigorPoints": 15,
+          "feedback": "Too homogenizing: Madhva's Dvaita, Nāgārjuna's Śūnyatā, Jain Jīva pluralism, and Cārvāka materialism explicitly rejected Advaita's non-dual Brahman through fierce formal refutations."
+        },
+        {
+          "id": "phil_gp_t1_c3",
+          "slot": "CLAIM",
+          "label": "Only heterodox Śramaṇa schools practiced genuine rational philosophy, whereas all orthodox Āstika darśanas rejected empirical observation and logical proof.",
+          "rigorPoints": 20,
+          "feedback": "Overstates the divide: orthodox schools like Vaiśeṣika (atomism), Sāṃkhya (evolutionary dualism), and Mīmāṃsā (linguistic hermeneutics) pioneered formal analysis alongside Buddhist and Jain rivals."
+        },
+        {
+          "id": "phil_gp_t1_c4",
+          "slot": "CLAIM",
+          "label": "Classical Indian darśanas were purely academic logical puzzles with zero connection to human suffering, ethics, or practical self-transformation.",
+          "rigorPoints": 15,
+          "feedback": "Misses a defining feature: unlike purely detached scholasticism, schools from Yoga and Vedānta to Buddhism and Jainism linked rigorous metaphysics directly to overcoming confusion and suffering."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_gp_t1_e1",
+          "slot": "EVIDENCE",
+          "label": "Even within Vedānta alone, Śaṅkara's Advaita, Rāmānuja's Viśiṣṭādvaita, and Madhva's Dvaita read the exact same Upaniṣads into incompatible ontologies—debating intentional consciousness and the reality of Māyā with razor-sharp precision.",
+          "rigorPoints": 35,
+          "feedback": "Strong evidence proving radical doctrinal divergence existed even among schools sharing identical scriptural anchors.",
+          "linkedLessonId": "phil_gp_m1_upanishads_vedanta"
+        },
+        {
+          "id": "phil_gp_t1_e2",
+          "slot": "EVIDENCE",
+          "label": "Nāgārjuna's Mūlamadhyamakakārikā used the fourfold Catuṣkoṭi to dismantle intrinsic essence (svabhāva), while Cārvāka/Lokāyata materialists denied karma, soul, and afterlife altogether—forcing Mādhava's Sarvadarśanasaṃgraha to engage sixteen rival systems.",
+          "rigorPoints": 35,
+          "feedback": "Compelling cross-school evidence demonstrating India's astonishing philosophical breadth from Madhyamaka emptiness to emergent materialism.",
+          "linkedLessonId": "phil_gp_m1_jain_carvaka_heterodox"
+        },
+        {
+          "id": "phil_gp_t1_e3",
+          "slot": "EVIDENCE",
+          "label": "Sāṃkhya's Puruṣa–Prakṛti dualism, Patañjali's psychological Yoga Sūtras, Kaṇāda's Vaiśeṣika atomism, and Mīmāṃsā legal hermeneutics built distinct analytical toolkits that constantly cross-examined one another.",
+          "rigorPoints": 30,
+          "feedback": "Solid structural evidence illustrating analytical specialization across the orthodox matrix.",
+          "linkedLessonId": "phil_gp_m1_samkhya_yoga_nyaya"
+        },
+        {
+          "id": "phil_gp_t1_e4",
+          "slot": "EVIDENCE",
+          "label": "Vasubandhu's Yogācāra geometrical critique of indivisible atoms forced Vaiśeṣika and Nyāya realists to refine their physical and perceptual theories over centuries of rebuttal.",
+          "rigorPoints": 30,
+          "feedback": "Sharp dialectical evidence showing how cross-tradition critique drove mutual philosophical innovation.",
+          "linkedLessonId": "phil_gp_m1_buddhism_nagarjuna"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_gp_t1_r1",
+          "slot": "REBUTTAL",
+          "label": "Critics might note that most Indian schools shared key cultural concepts like saṃsāra and mokṣa—yet acknowledging shared vocabulary makes the radical clashes over Cārvāka materialism, Ājīvika determinism, and Nāgārjuna's emptiness even more philosophically striking.",
+          "rigorPoints": 35,
+          "feedback": "Nuanced rebuttal: distinguishes a shared argumentative arena from doctrinal uniformity."
+        },
+        {
+          "id": "phil_gp_t1_r2",
+          "slot": "REBUTTAL",
+          "label": "Because Cārvāka texts were lost, we should simply ignore materialist and skeptical voices when summarizing classical Indian philosophy.",
+          "rigorPoints": 10,
+          "feedback": "Methodologically flawed: extensive quotations in opponent works and Jayarāśi's surviving treatise prove skeptical materialism was a vibrant, enduring force."
+        },
+        {
+          "id": "phil_gp_t1_r3",
+          "slot": "REBUTTAL",
+          "label": "Every disagreement between Vedānta and Buddhism was purely political rivalry with zero genuine conceptual stakes.",
+          "rigorPoints": 15,
+          "feedback": "Overly reductive: patronage mattered, yet the logical debates over svabhāva, memory, perception, and universals remain philosophically live today."
+        },
+        {
+          "id": "phil_gp_t1_r4",
+          "slot": "REBUTTAL",
+          "label": "Indian darśanas never engaged in systematic logic because they relied exclusively on poetic intuition.",
+          "rigorPoints": 10,
+          "feedback": "Factually mistaken: formal debate rules, five-step syllogisms, sevenfold Jain predication, and Catuṣkoṭi dialectics rivaled any ancient logical tradition."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_gp_mod2",
+      "debatePrompt": "Across East Asian philosophy—from Warring States China to Song Neo-Confucianism, Dōgen's Zen, and Kyoto's Nishida Kitarō—does lasting human flourishing depend more on structured ethical institutions (Confucianism & Legalism) or on loosening rigid conceptual control (Daoism & Zen)?",
+      "schoolsContext": "Compare Kongzi, Mencius, Xunzi, Zhu Xi, and Wang Yangming with Mozi, Han Feizi, Laozi, Zhuangzi, Huineng, Dōgen's Being-Time (Uji), and Nishida's Basho.",
+      "claims": [
+        {
+          "id": "phil_gp_t2_c1",
+          "slot": "CLAIM",
+          "label": "East Asian civilization achieved its extraordinary philosophical resilience through creative polarity: Confucian cultivation and Legalist law built durable social order, while Daoism and Chan/Zen continually prevented institutions from ossifying into joyless rigidity.",
+          "rigorPoints": 40,
+          "feedback": "Masterful dialectical thesis: captures the historic 'Three Teachings' (Confucianism, Daoism, Buddhism) synergy alongside Legalist administrative realism."
+        },
+        {
+          "id": "phil_gp_t2_c2",
+          "slot": "CLAIM",
+          "label": "Han Feizi's pure Legalism proved sufficient on its own to guarantee centuries of stable, humane governance without any need for ethical cultivation.",
+          "rigorPoints": 15,
+          "feedback": "Refuted by history: Qin's purely Legalist empire collapsed in fifteen years, forcing the Han Dynasty to pair Confucian legitimacy with Legalist administration."
+        },
+        {
+          "id": "phil_gp_t2_c3",
+          "slot": "CLAIM",
+          "label": "Daoism and Zen demand abandoning all social responsibility, craft mastery, and community life to live in total isolation.",
+          "rigorPoints": 15,
+          "feedback": "Misreads both traditions: Daodejing addresses wise statecraft, Zhuangzi celebrates everyday artisans like Cook Ding, and Dōgen locates Zen awakening right inside communal monastery cooking and labor."
+        },
+        {
+          "id": "phil_gp_t2_c4",
+          "slot": "CLAIM",
+          "label": "East Asian philosophy remained sealed off from outside ideas until modern European textbooks arrived in the nineteenth century.",
+          "rigorPoints": 10,
+          "feedback": "Historically false: the centuries-long transmission of Indian Mahāyāna Buddhism across Silk Road translation hubs transformed Chinese metaphysics, Song Neo-Confucianism, and Japanese Zen."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_gp_t2_e1",
+          "slot": "EVIDENCE",
+          "label": "After Qin's rapid Legalist collapse, imperial China stabilized through a pragmatic synthesis—'Confucian on the outside, Legalist on the inside'—balancing moral legitimacy (ren and li) with impersonal administrative standards (fa and shu).",
+          "rigorPoints": 35,
+          "feedback": "Direct institutional evidence showing neither pure coercion nor pure virtue rhetoric sufficed alone at continental scale.",
+          "linkedLessonId": "phil_gp_m2_mohism_legalism"
+        },
+        {
+          "id": "phil_gp_t2_e2",
+          "slot": "EVIDENCE",
+          "label": "Zhuangzi's Cook Ding achieves nineteen years of effortless mastery only AFTER disciplined study of natural joints, while Wang Yangming's Unity of Knowledge and Action fuses Confucian ethics with immediate, unforced responsiveness.",
+          "rigorPoints": 35,
+          "feedback": "Insightful textual evidence bridging Daoist flow with Ming Neo-Confucian moral action.",
+          "linkedLessonId": "phil_gp_m2_daoism_laozi_zhuangzi"
+        },
+        {
+          "id": "phil_gp_t2_e3",
+          "slot": "EVIDENCE",
+          "label": "Song Neo-Confucians like Zhu Xi forged Li–Qi cosmology directly in response to Chan Buddhism and Daoism, while Nishida Kitarō's Kyoto School bridged Zen's non-dual experience with Western phenomenology via Basho.",
+          "rigorPoints": 35,
+          "feedback": "Shows how cross-pollination—both internal and global—repeatedly revitalized East Asian philosophy.",
+          "linkedLessonId": "phil_gp_m2_chan_zen_kyoto"
+        },
+        {
+          "id": "phil_gp_t2_e4",
+          "slot": "EVIDENCE",
+          "label": "The Mencius–Xunzi debate on innate moral sprouts versus disciplined ritual craft showed that even within Confucianism, thinkers wrestled deeply with balancing natural spontaneity against structured education.",
+          "rigorPoints": 30,
+          "feedback": "Strong textual evidence demonstrating internal dynamism inside classical Confucianism.",
+          "linkedLessonId": "phil_gp_m2_confucianism_mencius_xunzi"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_gp_t2_r1",
+          "slot": "REBUTTAL",
+          "label": "Critics rightly warn that blending traditions can sometimes mask power abuses—as seen when Legalist authoritarianism co-opted Daoist wu wei or when wartime nationalism tested Kyoto School thinkers—making Mozi's impartial accountability and Mencian remonstrance permanently vital.",
+          "rigorPoints": 35,
+          "feedback": "Outstanding scholarly nuance: acknowledges genuine historical blind spots while preserving the enduring philosophical value of each tradition."
+        },
+        {
+          "id": "phil_gp_t2_r2",
+          "slot": "REBUTTAL",
+          "label": "Because Confucius and Laozi disagreed on ritual, no person in East Asian history ever drew insight from both thinkers.",
+          "rigorPoints": 10,
+          "feedback": "Historically inaccurate: Wang Bi, Su Shi, and generations of scholar-officials famously practiced Confucian duty in public life and Daoist or Chan serenity in private reflection."
+        },
+        {
+          "id": "phil_gp_t2_r3",
+          "slot": "REBUTTAL",
+          "label": "Mozi's impartial care and logical Canons had zero philosophical merit because Legalism later dominated Qin politics.",
+          "rigorPoints": 10,
+          "feedback": "Confuses military victory with philosophical truth: Mohist universal welfare and scientific optics anticipated modern ethics and physics by millennia."
+        },
+        {
+          "id": "phil_gp_t2_r4",
+          "slot": "REBUTTAL",
+          "label": "Dōgen's Being-Time (Uji) and Nishida's Basho are untranslatable into analytic English and cannot be evaluated philosophically.",
+          "rigorPoints": 15,
+          "feedback": "Underestimates cross-cultural philosophy: both thinkers crafted rigorous phenomenological arguments actively studied in contemporary metaphysics and philosophy of mind."
+        }
+      ]
+    }
+  ],
+  "lessonEnrichments": [
+    {
+      "lessonId": "phil_gp_m1_upanishads_vedanta",
+      "masteryTier": 4,
+      "themeTags": ["Vedānta", "Upaniṣads", "Non-Dualism", "Consciousness"],
+      "yearStart": -700,
+      "yearEnd": 1317,
+      "modernBridge": {
+        "headline": "Consciousness-First Philosophy & Non-Dual Science Debates",
+        "modernConnection": "The Vedānta clash among Śaṅkara, Rāmānuja, and Madhva directly echoes today's analytic debates over cosmopsychism, intentionality of consciousness, and whether fundamental reality is unified awareness or irreducibly plural.",
+        "everydayExample": "Notice how stepping back from an anxious thought reveals a calm witnessing awareness observing the thought—the exact phenomenological starting point of the Upaniṣads."
+      },
+      "audioBriefingScript": "Picture a crowded royal hall in ancient northern India around 600 BCE. Priests once focused on external fire rituals, yet here in the Upaniṣadic dialogues, sages like Uddālaka, Yājñavalkya, and the fearless woman philosopher Gārgī ask a far bolder question: what is the hidden reality underneath everything that exists? Uddālaka dissolves a pinch of salt into a bowl of water. You can no longer point to a single crystal, yet every drop tastes salty. That unseen reality, he tells his son Śvetaketu, is Brahman—and it is inseparable from your own witnessing consciousness, Ātman. 'Tat Tvam Asi'—That Thou Art. Yet what does 'inseparable' actually mean? Over the next millennium, Vedānta erupted into one of world philosophy's greatest debates. In the eighth century, Ādi Śaṅkara forged Advaita—radical non-dualism—arguing that multiplicity is Māyā, provisionally real like mistaking a coiled rope in twilight for a snake. Three centuries later, Rāmānuja pushed back with razor-sharp precision: all consciousness is awareness OF something, and souls plus matter are genuinely real as the living body of a personal Supreme Reality—Viśiṣṭādvaita. Then Madhva went all the way to Dvaita, defending five eternal real differences between God, souls, and nature. Far from static dogma, Vedānta thrived on relentless logical inquiry into the nature of awareness itself.",
+      "rashomon": {
+        "id": "phil_gp_rash_1",
+        "eventTitle": "The Great Vedānta Debate Over 'Tat Tvam Asi' (That Thou Art)",
+        "dateLabel": "c. 800 – 1300 CE · Śṛṅgerī, Śrīraṅgam & Udupi",
+        "accounts": [
+          {
+            "id": "phil_gp_r1_a1",
+            "speakerRole": "Ādi Śaṅkara (Advaita Vedānta)",
+            "vantagePoint": "Radical non-dualist interpreting the Chāndogya Upaniṣad",
+            "accountText": "'Tat Tvam Asi' states literal identity once accidental limits are stripped away. Just as space inside a clay jar is not truly separate from the open sky outside, your witnessing consciousness is identical to qualityless Nirguṇa Brahman. Seeing separate individuals and objects is provisional twilight error (Māyā), valid for everyday commerce yet dissolved upon liberating insight."
+          },
+          {
+            "id": "phil_gp_r1_a2",
+            "speakerRole": "Rāmānuja (Viśiṣṭādvaita Vedānta)",
+            "vantagePoint": "Qualified non-dualist & devotional realist in Śrīraṅgam",
+            "accountText": "Identity statements never erase real attributes! When we say 'the blue lotus,' blueness and lotusness refer to one unified substance without canceling their real distinction. Finite souls and physical nature are genuinely real—never an illusion—constituting the living body (śarīra) indwelt and sustained by a personal, compassionate Brahman."
+          },
+          {
+            "id": "phil_gp_r1_a3",
+            "speakerRole": "Madhva (Dvaita Vedānta)",
+            "vantagePoint": "Strict realist dualist defending eternal distinction",
+            "accountText": "Direct perceptual experience unmistakably proves real difference everywhere we look—and scripture never contradicts clear perception! 'Tat Tvam Asi' expresses similarity and total dependence, not numerical identity. God, individual souls, and insentient matter remain eternally distinct; devotion requires two—a lover and a beloved."
+          }
+        ],
+        "factualConsensus": "All three Vedānta masters accepted the Upaniṣads, Brahma Sūtras, and Bhagavad Gītā as authoritative foundations and used formal Sanskrit logic to defend their readings.",
+        "valueDivergencePrompt": "What core philosophical disagreement divides Śaṅkara, Rāmānuja, and Madhva's interpretations of 'Tat Tvam Asi'?",
+        "divergenceOptions": [
+          "Whether ultimate reality admits real internal differentiation and intentional subject-object relations, or dissolves all plurality into pure qualityless unity.",
+          "Whether the Upaniṣads should be abandoned completely in favor of Cārvāka physical materialism.",
+          "Whether human beings possess any conscious experience at all during waking life.",
+          "Whether Sanskrit grammar forbids using metaphors in philosophical treatises."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Vedānta's three great schools prove that even thinkers sharing identical sacred texts can arrive at radically distinct metaphysics of unity, organic qualification, and pluralist realism."
+      },
+      "codexConceptTitle": "The Vedānta Spectrum (Advaita · Viśiṣṭādvaita · Dvaita)",
+      "codexConceptSummary": "Three rival Upaniṣadic ontologies debating whether consciousness and cosmos are strictly non-dual (Śaṅkara), organically unified yet real (Rāmānuja), or eternally distinct (Madhva)."
+    },
+    {
+      "lessonId": "phil_gp_m1_samkhya_yoga_nyaya",
+      "masteryTier": 2,
+      "themeTags": ["Sāṃkhya", "Yoga", "Vaiśeṣika", "Mīmāṃsā"],
+      "yearStart": -300,
+      "yearEnd": 700,
+      "modernBridge": {
+        "headline": "Mindfulness Neuroscience & Statutory Interpretation Law",
+        "modernConnection": "Patañjali's taxonomy of mental habits informs clinical mindfulness psychology, Sāṃkhya's non-Cartesian split between cognition and pure awareness shapes philosophy of mind, and Mīmāṃsā rules of interpretation are still cited in modern Indian constitutional courts.",
+        "everydayExample": "When you notice stress as a passing wave of restless energy (rajas) rather than your permanent identity, you are practicing Sāṃkhya–Yoga's distinction between Puruṣa and Prakṛti."
+      },
+      "audioBriefingScript": "When people hear the word 'yoga' today, they usually picture a fitness mat and acrobatic stretches. Yet in classical India, Yoga was one member of a breathtaking six-school analytical ecosystem known as the six Āstika darśanas—systems that respected the Vedic heritage while building wildly different theories of mind, matter, atoms, and language. Start with Sāṃkhya, India's oldest analytical dualism. Unlike René Descartes in Europe—who put all thoughts, feelings, and ego inside an immaterial soul—Sāṃkhya places intellect, memory, and personality squarely on the material side called Prakṛti, woven from three shifting energetic strands known as Guṇas: clarity (sattva), restless motion (rajas), and heavy inertia (tamas). Only pure, silent witnessing awareness—Puruṣa—stands apart. Patañjali's Yoga Sūtras turns that exact map into an eightfold empirical psychology: only three of its 195 aphorisms even mention posture, while the rest systematically trains attention to quiet mental ripples. Alongside them, Kaṇāda's Vaiśeṣika school argued independently of ancient Greece that the physical cosmos consists of eternal indivisible atoms organized into seven ontological categories, while Mīmāṃsā thinkers forged rigorous rules of language and legal interpretation still quoted by modern judges. Together, the orthodox matrix shows classical India analyzing reality with surgical precision.",
+      "causalDomino": {
+        "id": "phil_gp_dom_1",
+        "catalystTitle": "Codification of the Six Orthodox Āstika Darśanas",
+        "catalystDate": "c. 300 BCE – 700 CE",
+        "orderedChain": [
+          {
+            "id": "phil_gp_d1_c1",
+            "title": "Public Debates with Heterodox Śramaṇas Demand Systematic Proofs",
+            "role": "PRECONDITION",
+            "explanation": "Buddhist, Jain, and Cārvāka challenges in urban courts forced Vedic thinkers to replace unexamined tradition with tightly argued sūtra manuals and shared rules of evidence (pramāṇas)."
+          },
+          {
+            "id": "phil_gp_d1_c2",
+            "title": "Sāṃkhya & Vaiśeṣika Map Consciousness, Guṇas, Atoms & Categories",
+            "role": "TRIGGER",
+            "explanation": "Kapila's Sāṃkhya separated pure witness (Puruṣa) from material mind (Prakṛti), while Kaṇāda's Vaiśeṣika classified physical atoms and seven fundamental ontological padārthas."
+          },
+          {
+            "id": "phil_gp_d1_c3",
+            "title": "Patañjali's Yoga Sūtras Operationalizes Sāṃkhya as Eightfold Mind Training",
+            "role": "TRIGGER",
+            "explanation": "Translating metaphysics into disciplined mental observation, Patañjali linked ethics (yamas), breath, concentration, and meditative absorption to quieting cognitive turbulence."
+          },
+          {
+            "id": "phil_gp_d1_c4",
+            "title": "Mīmāṃsā & Nyāya Forge Enduring Indian Legal Hermeneutics & Logic",
+            "role": "RIPPLE",
+            "explanation": "Kumārila Bhaṭṭa and allied commentators crafted formal principles of sentence meaning and statutory harmony that shaped Indian jurisprudence for over a thousand years."
+          }
+        ],
+        "socraticSynthesis": "Rather than static theology, India's six orthodox darśanas evolved as an interlocking laboratory of dualist psychology, atomic physics, formal logic, and legal linguistics."
+      },
+      "codexConceptTitle": "The Six Āstika Darśanas",
+      "codexConceptSummary": "Classical India's three paired orthodox frameworks—Sāṃkhya–Yoga (mind/matter), Nyāya–Vaiśeṣika (logic/atoms), and Mīmāṃsā–Vedānta (language/ultimate reality)."
+    },
+    {
+      "lessonId": "phil_gp_m1_buddhism_nagarjuna",
+      "masteryTier": 4,
+      "themeTags": ["Buddhism", "Nāgārjuna", "Śūnyatā", "Yogācāra"],
+      "yearStart": -500,
+      "yearEnd": 500,
+      "modernBridge": {
+        "headline": "Relational Quantum Physics, Systems Science & Post-Foundationalism",
+        "modernConnection": "Physicist Carlo Rovelli explicitly cites Nāgārjuna's Mūlamadhyamakakārikā when explaining Relational Quantum Mechanics—where particles have no isolated intrinsic properties (svabhāva) apart from their interactions.",
+        "everydayExample": "Think of a 'wave' on the ocean: you can photograph it and surf it, yet you can never isolate it from water, wind, gravity, and shoreline—it is real conventionally yet completely empty of separate self-essence."
+      },
+      "audioBriefingScript": "What if nothing in the entire universe—not a diamond, not an atom, not even your own self—has an independent, stand-alone essence? That startling question stands at the heart of classical Buddhist philosophy. Early Buddhist teachings anchored everything in Pratītyasamutpāda, or Dependent Origination: whenever specific causes and conditions align, a phenomenon arises; when they dissolve, it ceases. Later Abhidharma analysts turned impermanence into momentariness, picturing reality like rapid frames of cinema flashing in and out of existence. Yet Abhidharma thinkers still assumed tiny ultimate building blocks possessed fixed intrinsic essence—svabhāva. Then, around 200 CE, second-century genius Nāgārjuna detonated that assumption in his Mūlamadhyamakakārikā. Using the four-cornered Catuṣkoṭi dialectic, Nāgārjuna argued that if anything possessed truly independent, unchanging svabhāva, it could never be caused, could never grow, and could never interact with anything else! Therefore everything is empty—Śūnya—of isolated essence. Crucially, critics misunderstood him as a grim nihilist saying nothing exists. Nāgārjuna fired back in Chapter 24: emptiness IS interdependence! Without emptiness, causation, learning, and compassion would freeze solid. Soon afterward, Vasubandhu's Yogācāra turned inward to show how our cognitive stream constructs the split between grasping ego and outer objects—transforming philosophy across India, Tibet, China, and Japan.",
+      "forensicLab": {
+        "id": "phil_gp_for_1",
+        "documentTitle": "Mūlamadhyamakakārikā · Chapter XXIV (Examination of the Four Noble Truths)",
+        "documentOrigin": "Nāgārjuna · Andhra / Classical India (c. 200 CE)",
+        "fullExcerpt": "For him to whom emptiness is clear, everything becomes clear. For him to whom emptiness is not clear, nothing becomes clear. Whatever is dependently co-arisen, that is explained to be emptiness. That, being a dependent designation, is itself the middle way. There does not exist anything that is not dependently arisen; therefore there does not exist anything that is not empty. If all this were not empty, there would be neither arising nor ceasing, and the Four Noble Truths would be destroyed.",
+        "phrases": [
+          {
+            "id": "phil_gp_f1_p1",
+            "phrase": "For him to whom emptiness is clear, everything becomes clear.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Nāgārjuna launches a rhetorical counteroffensive—flipping his opponents' accusation that Madhyamaka destroys ethics by insisting ONLY emptiness makes everyday flourishing intelligible."
+          },
+          {
+            "id": "phil_gp_f1_p2",
+            "phrase": "Whatever is dependently co-arisen, that is explained to be emptiness.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "States Madhyamaka's core definitional equivalence (verse XXIV.18): Śūnyatā does not mean blank non-existence, but exact identity with causal interdependence."
+          },
+          {
+            "id": "phil_gp_f1_p3",
+            "phrase": "There does not exist anything that is not dependently arisen",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Universalizes anti-essentialism—eliminating even the Abhidharma exception of supposedly self-existent ultimate atomic dharmas."
+          },
+          {
+            "id": "phil_gp_f1_p4",
+            "phrase": "the Four Noble Truths would be destroyed.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly addresses rival Buddhist Abhidharma scholars by proving that THEIR own essentialism—not Nāgārjuna's emptiness—would make overcoming suffering logically impossible."
+          }
+        ],
+        "historianTakeaway": "Nāgārjuna's Chapter 24 is one of world philosophy's cleanest reductio proofs: far from nihilism, emptiness of rigid self-essence is the exact precondition for change, ethics, and liberation."
+      },
+      "codexConceptTitle": "Nāgārjuna's Śūnyatā & The Middle Way",
+      "codexConceptSummary": "The logical proof that Dependent Origination and Emptiness are identical—steering cleanly between eternalist fixed essence (svabhāva) and destructive nihilism."
+    },
+    {
+      "lessonId": "phil_gp_m1_jain_carvaka_heterodox",
+      "masteryTier": 3,
+      "themeTags": ["Jainism", "Cārvāka", "Ājīvika", "Śramaṇa"],
+      "yearStart": -550,
+      "yearEnd": 1380,
+      "modernBridge": {
+        "headline": "Epistemic Humility & Secular Physicalism in Pluralistic Societies",
+        "modernConnection": "Jain Anekāntavāda provides a philosophical model for constructive disagreement in polarized democracies, while Cārvāka's fermentation analogy anticipates modern neuroscientific emergentism.",
+        "everydayExample": "Whenever two eyewitnesses honestly describe opposite sides of a complex event—and both hold partial truth—they illustrate Jain Anekāntavāda's warning against absolutist one-sidedness."
+      },
+      "audioBriefingScript": "One of the most stubborn stereotypes about ancient India is that every single philosopher there was a mystical spiritualist who blindly agreed on karma, reincarnation, and sacred scripture. Spend five minutes in the urban debate halls of sixth-century BCE Magadha, and that caricature shatters immediately. Alongside Buddhism, three fierce heterodox Śramaṇa schools rejected Vedic infallibility and argued with astonishing boldness. First stood Jainism: picturing an eternal, uncreated cosmos filled with infinitely many conscious souls—Jīvas—interacting with non-conscious matter, including subtle physical karma dust. Because every real object constantly combines endurance with transformation, Jain philosophers invented Anekāntavāda—non-one-sidedness—and Syādvāda, insisting every human claim holds only from a specific angle. Next came India's fearless ancient materialists, Cārvāka or Lokāyata. Trusting ONLY direct sensory perception, they exposed the problem of induction centuries before David Hume and argued that consciousness is no immortal ghost: it emerges naturally from combining earth, water, fire, and air, just as intoxicating wine ferments from plain grain and water. Finally, Makkhali Gosāla's Ājīvika determinists argued destiny—Niyati—unwinds every life like a tossed ball of string. Centuries later, Mādhava's Sarvadarśanasaṃgraha documented sixteen rival systems side by side—testimony to a vibrant culture of fearless debate.",
+      "dilemma": {
+        "id": "phil_gp_dil_1",
+        "roleTitle": "Royal Debate Arbiter of Magadha",
+        "setting": "Pāṭaliputra Assembly Hall · c. 3rd Century BCE",
+        "scenario": "A Mauryan ruler asks you to advise which philosophical framework should guide public academies and civic tolerance across a diverse empire containing Vedic ritualists, Buddhists, Jains, Cārvāka empiricists, and Ājīvika determinists.",
+        "constraints": [
+          "Public order requires encouraging honest civic responsibility rather than fatalistic apathy.",
+          "Suppressing heterodox debates by force risks driving merchants, guilds, and scholars into rebellion.",
+          "Your charter must explain how citizens with clashing metaphysical beliefs can debate peacefully."
+        ],
+        "options": [
+          {
+            "id": "phil_gp_dil1_o1",
+            "label": "Adopt Pluralist Debate Norms Inspired by Jain Anekāntavāda & Public Vāda",
+            "tradeOffSummary": "Protects open empirical and logical debate across rival schools while encouraging moral agency and epistemic humility.",
+            "consequence": "Mirrors historical Mauryan patronage (such as Aśoka's Rock Edict XII honoring rival sects and dedicating caves even to Ājīvikas), allowing orthodox and heterodox philosophy to flourish side by side.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_gp_dil1_o2",
+            "label": "Declare Ājīvika Niyati Determinism the Sole Official Imperial Doctrine",
+            "tradeOffSummary": "Offers radical cosmic serenity—yet denies that human moral effort or civic reform changes anything.",
+            "consequence": "Undermines the ethical motivation for fair courts, public charity, and disciplined administration, provoking united opposition from Buddhists, Jains, and Vedic jurists.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_gp_dil1_o3",
+            "label": "Outlaw Cārvāka Materialism & Confiscate All Skeptical Treatises",
+            "tradeOffSummary": "Shields traditional doctrines from sharp empirical criticism in the short term.",
+            "consequence": "Deprives Indian logic of its sharpest skeptical stress-test, weakening formal epistemology across all remaining schools.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Classical India's most creative centuries thrived under multi-sect patronage and formal debate rules (vāda), allowing orthodox Vedic, Buddhist, Jain, Cārvāka, and Ājīvika ideas to sharpen one another across public assemblies."
+      },
+      "codexConceptTitle": "Śramaṇa Pluralism & Lokāyata Empiricism",
+      "codexConceptSummary": "The heterodox spectrum stretching from Jain multi-perspectival ontology (Anekāntavāda) to Cārvāka emergent physicalism and Ājīvika cosmic determinism."
+    },
+    {
+      "lessonId": "phil_gp_m2_confucianism_mencius_xunzi",
+      "masteryTier": 4,
+      "themeTags": ["Confucianism", "Mencius", "Xunzi", "Neo-Confucianism"],
+      "yearStart": -551,
+      "yearEnd": 1529,
+      "modernBridge": {
+        "headline": "Role Ethics, Moral Psychology & Knowing-Doing Gaps",
+        "modernConnection": "Mencius versus Xunzi maps directly onto contemporary developmental psychology over innate infant empathy versus cultural scaffolding, while Wang Yangming's Unity of Knowledge and Action diagnoses modern 'knowing-doing gaps' in leadership and personal habits.",
+        "everydayExample": "You know scrolling late at night ruins your sleep, yet you keep doing it: Wang Yangming would say your intellectual agreement is not yet complete, embodied knowledge until your conduct changes."
+      },
+      "audioBriefingScript": "When Kongzi—known in the West as Confucius—walked between warring Chinese states in the fifth century BCE, noble birth still dictated who held power. Confucius quietly detonated that privilege by redefining the junzi, once literally 'the lord's son,' to mean an exemplary ethical person forged through lifelong cultivation. His twin engines were Ren—humane empathy anchored in reciprocity—and Li, embodied ritual practices that train awkward raw impulses into social grace, paired with Zhengming, the Rectification of Names, insisting titles match real moral conduct. Yet soon after his death, his two greatest heirs split over a perennial question of human psychology. Mencius pointed to a spontaneous flash of alarm anyone feels seeing a toddler stumble toward an open well: we carry innate 'moral sprouts' waiting to be tended gently. A century later, Xunzi disagreed bluntly: raw human appetite is unruly like crooked timber, requiring teachers, music, and ritual steam clamps to straighten it into nobility. Fast-forward a thousand years to Song China, where Zhu Xi built a grand Neo-Confucian cosmos of coherent pattern—Li—and vital energy—Qi—before Ming general-philosopher Wang Yangming revolted against dry book-learning with his electrifying Unity of Knowledge and Action: truly knowing the good ALREADY means living it.",
+      "rashomon": {
+        "id": "phil_gp_rash_2",
+        "eventTitle": "How Do Human Beings Become Truly Good? Three Confucian Voices",
+        "dateLabel": "c. 320 BCE – 1518 CE · Warring States to Ming China",
+        "accounts": [
+          {
+            "id": "phil_gp_r2_a1",
+            "speakerRole": "Mencius (Mengzi)",
+            "vantagePoint": "Classical Confucian defending innate moral sprouts (c. 320 BCE)",
+            "accountText": "Watch anyone see a child teetering on the edge of a well: instinctive compassion leaps out before calculation even starts. Morality is not an alien cage bolted onto human nature—it is four tender sprouts already rooted in every heart. Provide stable livelihoods, stop starving the people, and gently nurture those sprouts so they grow into towering virtue."
+          },
+          {
+            "id": "phil_gp_r2_a2",
+            "speakerRole": "Xunzi",
+            "vantagePoint": "Institutional Confucian realism (c. 260 BCE)",
+            "accountText": "Trusting unshaped spontaneous impulses is a recipe for chaos! Left alone, humans crave scarce goods and envy rivals. Goodness is noble artifice—deliberate craft created by ancient sages. Just as blunt iron needs a whetstone and crooked wood needs steam and clamps, only rigorous teachers, music, and shared ritual transform raw appetite into civilized flourishing."
+          },
+          {
+            "id": "phil_gp_r2_a3",
+            "speakerRole": "Wang Yangming",
+            "vantagePoint": "Ming Neo-Confucian champion of Liangzhi (c. 1518 CE)",
+            "accountText": "Both dry memorization of classics and endless textbook commentary miss the living heart of morality! You do not first study kindness in a library for twenty years and only later decide to practice it. True moral knowing—Liangzhi—is inherently active like seeing a vivid color and responding at once; knowledge and action are one indivisible pulse."
+          }
+        ],
+        "factualConsensus": "All three thinkers revered Confucius, prioritized moral self-cultivation over harsh Legalist intimidation, and believed ordinary human beings can achieve genuine ethical transformation.",
+        "valueDivergencePrompt": "Where do Mencius, Xunzi, and Wang Yangming fundamentally diverge in moral psychology?",
+        "divergenceOptions": [
+          "Whether moral excellence grows naturally out of innate compassionate impulses, must be painstakingly sculpted by external ritual craft, or manifests instantaneously through unified knowing-and-acting conscience.",
+          "Whether family loyalty and humane conduct have any relevance to political governance.",
+          "Whether human beings are completely incapable of moral improvement due to cosmic fatalism.",
+          "Whether written language should be banned from all Chinese academies."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Confucianism's internal rivalry—from Mencius's sprouts and Xunzi's craft to Zhu Xi's cosmic pattern and Wang Yangming's active conscience—kept East Asian ethics alive for twenty-five centuries."
+      },
+      "codexConceptTitle": "Confucian Moral Architecture (Ren · Li · Qi · Zhixing Heyi)",
+      "codexConceptSummary": "The evolution of Confucian self-cultivation from relational virtue and the Mencius–Xunzi debate to Song Li–Qi cosmology and Wang Yangming's Unity of Knowledge and Action."
+    },
+    {
+      "lessonId": "phil_gp_m2_daoism_laozi_zhuangzi",
+      "masteryTier": 4,
+      "themeTags": ["Daoism", "Wu Wei", "Zhuangzi", "Wang Bi"],
+      "yearStart": -400,
+      "yearEnd": 249,
+      "modernBridge": {
+        "headline": "Flow Psychology, Adaptive Design & Over-Optimization Warnings",
+        "modernConnection": "Zhuangzi's Cook Ding prefigures cognitive science's 'flow' state and embodied expertise, while the Daodejing's warning against micromanaging complex systems resonates in ecology, agile leadership, and complex-systems engineering.",
+        "everydayExample": "Try forcing yourself to fall asleep through sheer anxious willpower—the harder you try, the wider awake you stay. Daoism names that exact paradox and points toward unforced Wu Wei."
+      },
+      "audioBriefingScript": "Have you ever noticed how desperately trying to appear cool, force creativity, or micromanage a talented team usually ruins the very outcome you wanted? Over two thousand years ago, China's Daoist thinkers turned that everyday paradox into a profound philosophy of nature, mind, and power. The poetic Daodejing attributed to Laozi opens by warning that rigid words carve up living reality. Underneath every label flows the Dao—the generative rhythm of the cosmos—and when we stop wrestling against its grain, we discover Wu Wei: not lazy inaction, as myths claim, but effortless, zero-friction mastery that lets things flourish through Ziran, their spontaneous naturalness. Look at water: soft enough to cup in your palm, yet patient enough to carve solid granite canyons. A century later, Zhuangzi brought Daoism to life with unforgettable humor. After dreaming he was a butterfly, he questioned dogmatic certainty—and through Cook Ding, whose knife stays razor-sharp for nineteen years by gliding effortlessly through natural gaps between bones, Zhuangzi captured embodied flow mastery. Later still, twenty-three-year-old genius Wang Bi transformed Daoism into a systematic metaphysics of indeterminate nothingness—Wu—creating the very conceptual bridge that welcomed Indian Buddhist emptiness into East Asia.",
+      "forensicLab": {
+        "id": "phil_gp_for_2",
+        "documentTitle": "Daodejing · Chapters 2, 17, 60 & 78 (Synthesis Excerpt on Wu Wei & Ziran)",
+        "documentOrigin": "Laozi Tradition · Warring States China (c. 4th – 3rd Century BCE)",
+        "fullExcerpt": "Governing a great state is like cooking a small fish: poke it incessantly with restless decrees and it falls apart. Therefore the sage manages affairs through wu wei—non-coercive action—and teaches without verbose commands. Nothing in the world is softer or weaker than water, yet for attacking the hard and strong nothing can surpass it. When the ruler stops forcing artificial ambitions and lets the ten thousand things unfold in ziran, the people say, 'We did it naturally ourselves.'",
+        "phrases": [
+          {
+            "id": "phil_gp_f2_p1",
+            "phrase": "Governing a great state is like cooking a small fish",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly addresses anxious Warring States princes and ministers—proving early Daoism was a sharp manual of political restraint, not merely hermit poetry."
+          },
+          {
+            "id": "phil_gp_f2_p2",
+            "phrase": "manages affairs through wu wei—non-coercive action",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Clarifies that wu wei still 'manages affairs' actively—its hallmark is minimal friction and non-coercion, never passive laziness."
+          },
+          {
+            "id": "phil_gp_f2_p3",
+            "phrase": "Nothing in the world is softer or weaker than water, yet for attacking the hard and strong nothing can surpass it.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Uses a signature Daoist reversal metaphor to subvert aristocratic and Legalist admiration for rigid strength and brittle military force."
+          },
+          {
+            "id": "phil_gp_f2_p4",
+            "phrase": "the people say, 'We did it naturally ourselves.'",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Encapsulates Ziran ('self-so-ness'): the benchmark of the highest leadership is empowering organic self-organization so citizens thrive without feeling coerced."
+          }
+        ],
+        "historianTakeaway": "Early Daoism paired vivid ecological metaphors with razor-sharp political critique—warning that coercive micromanagement destroys the fragile natural harmony it claims to protect."
+      },
+      "codexConceptTitle": "Daoist Wu Wei, Ziran & Embodied Flow",
+      "codexConceptSummary": "Effortless alignment with nature's grain—from the Daodejing's water metaphor and Zhuangzi's Cook Ding to Wang Bi's Xuanxue ontology of indeterminate Wu."
+    },
+    {
+      "lessonId": "phil_gp_m2_mohism_legalism",
+      "masteryTier": 3,
+      "themeTags": ["Mohism", "Legalism", "Statecraft", "Logic"],
+      "yearStart": -470,
+      "yearEnd": -140,
+      "modernBridge": {
+        "headline": "Effective Altruism, Impartial Ethics & Institutional Accountability",
+        "modernConnection": "Mozi's impartial care (jian ai) directly anticipates modern effective altruism and universal welfare ethics, while Han Feizi's Fa/Shu/Shi illuminates the timeless boundary between impersonal bureaucratic efficiency and authoritarian 'rule by law.'",
+        "everydayExample": "Whenever a workplace debates whether to rely on informal team trust (Confucian li) or strict automated metrics and compliance audits (Legalist fa and shu), it is replaying a 2,300-year-old Warring States argument."
+      },
+      "audioBriefingScript": "Picture China around 350 BCE: seven heavily armed kingdoms locked in relentless total war. While Confucians preached gentle ritual and Daoists celebrated effortless harmony, two fiercely practical schools stepped forward with radically different blueprints for survival. First came the Mohists—disciplined artisans and engineers led by Mozi. Horrified by aristocratic waste and endless wars of conquest, Mozi pioneered universal consequentialism two millennia before Jeremy Bentham: Jian Ai, impartial care valuing a stranger's family equally with your own, backed by defensive siege engineers who raced across China to save bullied small states! Later Mohists even wrote rigorous manuals of formal logic, geometry, and pinhole-camera optics. Yet across the western border in Qin, realist statesmen Shang Yang and Han Feizi scoffed at both universal love and moral sermons. You cannot build a surviving empire waiting for saintly kings, Han Feizi argued. You need three impersonal levers: Fa—clear, public laws enforced equally on nobles and peasants; Shu—strict audits checking officials' actual results against their promises; and Shi—structural authority resting in the office itself. Legalism unified China in 221 BCE, yet its harsh coercion sparked rebellion within fifteen years—teaching the succeeding Han Dynasty to fuse Confucian moral legitimacy on the surface with Legalist administrative machinery underneath.",
+      "dilemma": {
+        "id": "phil_gp_dil_2",
+        "roleTitle": "Imperial Chancellor Rebuilding After Civil War",
+        "setting": "Chang'an Imperial Court · c. 190 – 140 BCE",
+        "scenario": "Qin's purely Legalist empire unified China swiftly through fearsome laws yet collapsed in fifteen years of revolt. Advising the new Han emperor, how will you architect a governing philosophy that keeps a vast empire both unified and durable?",
+        "constraints": [
+          "Relying solely on harsh penal coercion breeds underground rebellion whenever central vigilance slips.",
+          "Abandoning standardized tax codes and bureaucratic audits invites regional warlords to fracture the realm.",
+          "Your state ideology must command voluntary moral respect from educated officials and commoners alike."
+        ],
+        "options": [
+          {
+            "id": "phil_gp_dil2_o1",
+            "label": "Forge the Imperial Hybrid: Confucian Moral Legitimacy + Legalist Administration",
+            "tradeOffSummary": "Balances public ethical education and ritual legitimacy on the surface with uniform laws, meritocratic audits, and centralized capacity underneath.",
+            "consequence": "Matches the historical Han synthesis ('Confucian on the outside, Legalist on the inside') that sustained Chinese imperial governance for over two millennia.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_gp_dil2_o2",
+            "label": "Double Down on Pure Qin Legalism & Burn Rival Philosophical Scrolls",
+            "tradeOffSummary": "Maximizes rapid top-down mobilization and short-term compliance.",
+            "consequence": "Repeats Qin's exact fatal error—alienating scholars and peasants alike until the next succession crisis triggers total collapse.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_gp_dil2_o3",
+            "label": "Abolish Written Penal Codes & Rely Purely on Voluntary Mohist Guilds",
+            "tradeOffSummary": "Honors impartial solidarity and anti-aggression ideals without coercive bureaucracy.",
+            "consequence": "Leaves a continental empire vulnerable to noble tax evasion and border raiders without enforceable institutional capacity.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Following advisor Lu Jia's warning that an empire conquered on horseback cannot be governed from horseback, the Han Dynasty combined public Confucian ethics with Legalist administrative law and audit systems."
+      },
+      "codexConceptTitle": "Impartial Logic (Mozi) vs. Legalist Statecraft (Fa · Shu · Shi)",
+      "codexConceptSummary": "Warring States China's sharpest anti-Confucian clash—contrasting universal welfare and early scientific logic against impersonal administrative realism."
+    },
+    {
+      "lessonId": "phil_gp_m2_chan_zen_kyoto",
+      "masteryTier": 2,
+      "themeTags": ["Chan/Zen", "Dōgen", "Kyoto School", "Phenomenology"],
+      "yearStart": 675,
+      "yearEnd": 1945,
+      "modernBridge": {
+        "headline": "Embodied Mindfulness, Non-Dual Temporality & Global Philosophy",
+        "modernConnection": "Dōgen's Being-Time (Uji) and Nishida Kitarō's Pure Experience and Basho actively inform contemporary philosophy of mind, ecological ethics, and cross-cultural phenomenology alongside Heidegger and William James.",
+        "everydayExample": "Notice how anxiously treating every task as a mere stepping-stone to some future payoff drains the present moment of life—Dōgen's practice-realization unity invites treating each ordinary action as complete in itself."
+      },
+      "audioBriefingScript": "What happened when Nāgārjuna's subtle Indian logic of emptiness crossed the Silk Road and collided with Chinese Daoist naturalness? One of world history's most electrifying creative fusions: Chan Buddhism in Tang China, known across Japan and the world as Zen. In the famous Platform Sutra, senior monk Shenxiu urged wiping the mind's bright mirror clean every day so dust never sticks—only for illiterate kitchen worker Huineng to answer with a thunderbolt: 'Fundamentally not a single thing exists; where could dust alight?' Rather than drowning in scholastic definitions, Chan masters crafted Kōans—piercing encounters meant to snap the intellect out of rigid either-or traps into direct wakefulness. In thirteenth-century Japan, Sōtō Zen founder Eihei Dōgen pushed that insight into dazzling philosophy in his Shōbōgenzō. Rejecting the idea that time is an empty conveyor belt rolling past solid objects, Dōgen proclaimed Uji—Being-Time: a pine tree IS time, spring blossoms ARE time, your breath right now IS time unfolding! Seven centuries later, Kyoto University professor Nishida Kitarō fused Zen awareness with William James and German phenomenology into the Kyoto School's Logic of Place—Basho—turning non-dual East Asian thought into a genuinely global twentieth-century conversation.",
+      "causalDomino": {
+        "id": "phil_gp_dom_2",
+        "catalystTitle": "Silk Road Synthesis from Indian Madhyamaka to Zen & The Kyoto School",
+        "catalystDate": "c. 400 CE – 1945",
+        "orderedChain": [
+          {
+            "id": "phil_gp_d2_c1",
+            "title": "Indian Śūnyatā Meets Wang Bi's Neo-Daoist Wu in China",
+            "role": "PRECONDITION",
+            "explanation": "Kumārajīva's translations brought Nāgārjuna's emptiness into dialogue with Daoist naturalness (ziran), seeding distinctively Chinese schools of Mahāyāna thought."
+          },
+          {
+            "id": "phil_gp_d2_c2",
+            "title": "Huineng's Platform Sutra & Song Kōans Ground Sudden Everyday Awakening",
+            "role": "TRIGGER",
+            "explanation": "Tang–Song Chan rejected clinging to words or gradual mirror-polishing, using kōan dialectics to shatter conceptual dualisms right inside ordinary labor."
+          },
+          {
+            "id": "phil_gp_d2_c3",
+            "title": "Eihei Dōgen Composes Shōbōgenzō Defining Uji (Being-Time)",
+            "role": "TRIGGER",
+            "explanation": "Transmitting Sōtō Zen to Japan, Dōgen unified practice with realization and proved every phenomenon is lived temporality rather than an object sitting inside empty time."
+          },
+          {
+            "id": "phil_gp_d2_c4",
+            "title": "Nishida Kitarō's Kyoto School Bridges Zen & Western Phenomenology via Basho",
+            "role": "RIPPLE",
+            "explanation": "Formulating Pure Experience and the Logic of Place (Absolute Nothingness), twentieth-century Kyoto thinkers established modern comparative philosophy worldwide."
+          }
+        ],
+        "socraticSynthesis": "Chan, Zen, and the Kyoto School illustrate philosophy's true global history: Indian dialectic, Chinese naturalism, Japanese phenomenology, and modern Western thought mutually illuminating one another."
+      },
+      "codexConceptTitle": "Uji (Being-Time) & Basho (Logic of Place)",
+      "codexConceptSummary": "The East Asian non-dual arc from Huineng's sudden awakening and Dōgen's lived Being-Time to Nishida Kitarō's Absolute Nothingness."
+    }
+  ]
+}

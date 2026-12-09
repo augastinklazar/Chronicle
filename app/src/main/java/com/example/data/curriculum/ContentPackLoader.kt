@@ -40,6 +40,7 @@ object ContentPackLoader {
     const val LOGIC_EPISTEMOLOGY_PACK_ASSET = "packs/logic_epistemology_pack_v1.json"
     const val ETHICS_MORAL_PACK_ASSET = "packs/ethics_moral_pack_v1.json"
     const val METAPHYSICS_MIND_PACK_ASSET = "packs/metaphysics_mind_pack_v1.json"
+    const val GLOBAL_PHILOSOPHY_PACK_ASSET = "packs/global_philosophy_pack_v1.json"
 
     private val cacheByAssetPath = java.util.concurrent.ConcurrentHashMap<String, LoadedContentPack>()
 

@@ -179,6 +179,12 @@ object CatalogShaderPalettes {
         luminousColor = Color(0xFF67E8F9),
         template = GradientTemplateStyle.GOOGLE_PRISM
     )
+    val LotusEmeraldObsidian = ShaderPaletteSpec(
+        voidColor = Color(0xFF071612),
+        midColor = Color(0xFF047857),
+        luminousColor = Color(0xFFFCD34D),
+        template = GradientTemplateStyle.AURORA_SILK
+    )
 
     val allCurated: List<ShaderPaletteSpec> = listOf(
         ObsidianSapphire,
@@ -193,7 +199,8 @@ object CatalogShaderPalettes {
         ConstitutionalSapphireCrimson,
         RoyalAmethystViolet,
         BurnishedBronzeGold,
-        CosmicCyanObsidian
+        CosmicCyanObsidian,
+        LotusEmeraldObsidian
     )
 }
 
@@ -220,6 +227,7 @@ data class CatalogSessionPalettePlan(
                 CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY -> CatalogShaderPalettes.RoyalAmethystViolet
                 CourseRegistry.COURSE_ETHICS_MORAL -> CatalogShaderPalettes.BurnishedBronzeGold
                 CourseRegistry.COURSE_METAPHYSICS_MIND -> CatalogShaderPalettes.CosmicCyanObsidian
+                CourseRegistry.COURSE_GLOBAL_PHILOSOPHY -> CatalogShaderPalettes.LotusEmeraldObsidian
                 else -> CatalogShaderPalettes.AuroraEmerald
             },
             phaseOffset = 7.3f
@@ -328,6 +336,12 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
         slotSalt = 13
     )
 
+    // Global Philosophical Traditions (Philosophy): distinct Lotus Emerald-Saffron Obsidian (AURORA_SILK), guaranteed distinct from all 9 other live courses
+    val globalPhilosophyPalette = pickDistinct(
+        pool = listOf(CatalogShaderPalettes.LotusEmeraldObsidian),
+        slotSalt = 14
+    )
+
     // Discipline cards: vibe-matched pools from the remaining curated palettes
     val philosophyPalette = pickDistinct(
         pool = listOf(
@@ -366,7 +380,8 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
             CourseRegistry.COURSE_GOVERNANCE_GLOBAL to CatalogSlotAppearance(governanceGlobalPalette, phaseOffset = phaseBase + 43.5f),
             CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY to CatalogSlotAppearance(logicEpistemologyPalette, phaseOffset = phaseBase + 50.8f),
             CourseRegistry.COURSE_ETHICS_MORAL to CatalogSlotAppearance(ethicsMoralPalette, phaseOffset = phaseBase + 58.1f),
-            CourseRegistry.COURSE_METAPHYSICS_MIND to CatalogSlotAppearance(metaphysicsMindPalette, phaseOffset = phaseBase + 65.4f)
+            CourseRegistry.COURSE_METAPHYSICS_MIND to CatalogSlotAppearance(metaphysicsMindPalette, phaseOffset = phaseBase + 65.4f),
+            CourseRegistry.COURSE_GLOBAL_PHILOSOPHY to CatalogSlotAppearance(globalPhilosophyPalette, phaseOffset = phaseBase + 72.7f)
         ),
         topicAppearances = mapOf(
             "polity" to CatalogSlotAppearance(polityPalette, phaseOffset = phaseBase + 21.6f),
@@ -1142,6 +1157,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Charcoal-Plum Ember-Violet · Existential Meaning"
     )
 
+    // Module I (Global Philosophical Traditions): Classical Indian Darśanas — Deep Emerald-Saffron Obsidian with Luminous Lotus-Gold Glow (AURORA_SILK)
+    "phil_gp_mod1" -> EraAccentPalette(
+        primary = Color(0xFFFCD34D),
+        secondary = Color(0xFF34D399),
+        gradientStart = Color(0xFF071612),
+        gradientMid = Color(0xFF047857),
+        gradientEnd = Color(0xFF92400E),
+        voidColor = Color(0xFF071612),
+        midColor = Color(0xFF065F46),
+        luminousColor = Color(0xFFFCD34D),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleGreenDarkContainer,
+        onContainer = OnGoogleGreenDarkContainer,
+        folderStock = FolderStockSageDark,
+        paletteLabel = "Emerald-Saffron Lotus-Gold · Indian Darśanas"
+    )
+
+    // Module II (Global Philosophical Traditions): East Asian Philosophy — Deep Jade-Ink Obsidian with Misty Celadon-Amber Glow (GOOGLE_PRISM)
+    "phil_gp_mod2" -> EraAccentPalette(
+        primary = Color(0xFF6EE7B7),
+        secondary = Color(0xFFFDE68A),
+        gradientStart = Color(0xFF0A1414),
+        gradientMid = Color(0xFF0F766E),
+        gradientEnd = Color(0xFF1E3A3A),
+        voidColor = Color(0xFF0A1414),
+        midColor = Color(0xFF115E59),
+        luminousColor = Color(0xFF99F6E4),
+        preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        container = GoogleSkyDarkContainer,
+        onContainer = OnGoogleSkyDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Jade-Ink Celadon-Amber · East Asian Thought"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,
@@ -1340,6 +1389,19 @@ fun coursePaletteFor(courseId: String, @Suppress("UNUSED_PARAMETER") isDark: Boo
             preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
             container = GoogleSkyDarkContainer,
             onContainer = OnGoogleSkyDarkContainer
+        )
+        CourseRegistry.COURSE_GLOBAL_PHILOSOPHY -> ContextualGradientPalette(
+            label = "Emerald-Saffron Lotus-Gold · Global Philosophy",
+            primary = Color(0xFFFCD34D),
+            onAccent = Color.White,
+            colors = listOf(Color(0xFF071612), Color(0xFF047857), Color(0xFF92400E)),
+            ambientOrbs = listOf(Color(0xFF071612), Color(0xFF047857), Color(0xFFFCD34D)),
+            voidColor = Color(0xFF071612),
+            midColor = Color(0xFF047857),
+            luminousColor = Color(0xFFFCD34D),
+            preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+            container = GoogleGreenDarkContainer,
+            onContainer = OnGoogleGreenDarkContainer
         )
         else -> ContextualGradientPalette(
             label = "Aurora Silk · World History",

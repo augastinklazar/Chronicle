@@ -18,6 +18,7 @@ object CourseRegistry {
     const val COURSE_LOGIC_EPISTEMOLOGY = "logic_epistemology"
     const val COURSE_ETHICS_MORAL = "ethics_moral_philosophy"
     const val COURSE_METAPHYSICS_MIND = "metaphysics_mind"
+    const val COURSE_GLOBAL_PHILOSOPHY = "global_philosophy"
 
     val mainTopics: List<MainTopic> = listOf(
         MainTopic(
@@ -145,15 +146,15 @@ object CourseRegistry {
                     accentHex = 0xFF0E7490
                 ),
                 SubtopicCourse(
-                    id = "global_philosophy",
+                    id = COURSE_GLOBAL_PHILOSOPHY,
                     mainTopicId = "philosophy",
                     title = "Global Philosophical Traditions",
-                    subtitle = "Upanishads, Nyāya, Buddhism, Daoism, Stoicism, Islamic & African Thought",
-                    eraCount = 4,
-                    lessonCount = 16,
-                    packAssetPath = "",
-                    isAvailable = false,
-                    accentHex = 0xFF0F766E
+                    subtitle = "Upaniṣads, Vedānta, Sāṃkhya, Nāgārjuna, Confucianism, Daoism, Legalism & Zen",
+                    eraCount = GlobalPhilosophyCatalog.eras.size,
+                    lessonCount = GlobalPhilosophyCatalog.allLessons.size,
+                    packAssetPath = "packs/global_philosophy_pack_v1.json",
+                    isAvailable = true,
+                    accentHex = 0xFF047857
                 )
             )
         ),
@@ -230,7 +231,8 @@ object CourseRegistry {
         GovernanceGlobalCatalog,
         LogicEpistemologyCatalog,
         EthicsMoralCatalog,
-        MetaphysicsMindCatalog
+        MetaphysicsMindCatalog,
+        GlobalPhilosophyCatalog
     )
 
     val liveCourses: List<SubtopicCourse> = mainTopics

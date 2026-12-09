@@ -1,0 +1,166 @@
+package com.example.data.curriculum
+
+import com.example.model.ChronoRegionTrack
+import com.example.model.CourseCatalog
+import com.example.model.HistoricalEra
+import com.example.model.HistoryLesson
+import com.example.model.StoryCard
+import com.example.model.TimelineMilestone
+
+object GlobalPhilosophyCatalog : CourseCatalog {
+
+    override val courseId: String = CourseRegistry.COURSE_GLOBAL_PHILOSOPHY
+    override val title: String = "Global Philosophical Traditions"
+    override val subtitle: String = "Classical Indian Darśanas, Śramaṇa Challengers, Confucianism, Daoism, Legalism, Chan/Zen & The Kyoto School."
+    override val spanLabel: String = "700 BCE – PRESENT"
+
+    override val eras: List<HistoricalEra> = listOf(
+        GlobalPhilosophyModules1And2.module1,
+        GlobalPhilosophyModules1And2.module2
+    )
+
+    override val allLessons: List<HistoryLesson> = eras.flatMap { it.lessons }
+
+    override val timelineMilestones: List<TimelineMilestone> = listOf(
+        TimelineMilestone(
+            id = "phil_gp_tm_upanishads_700bce",
+            yearNumeric = -700,
+            yearLabel = "c. 700 – 500 BCE",
+            eraId = "phil_gp_mod1",
+            eraTitle = "Classical Indian Darśanas",
+            region = "Vedānta & Upaniṣads",
+            title = "Principal Upaniṣads Frame the Inquiry into Brahman & Ātman",
+            summary = "Dialogues like the Bṛhadāraṇyaka and Chāndogya Upaniṣads shift Indian thought from external Vedic sacrifice toward interior philosophical inquiry—identifying cosmic ground (Brahman) with witnessing consciousness (Ātman).",
+            parallelContext = "Emerges alongside early Śramaṇa ascetic movements and parallels Presocratic Greek inquiries into the underlying archē of nature.",
+            linkedLessonId = "phil_gp_m1_upanishads_vedanta"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_sramana_500bce",
+            yearNumeric = -500,
+            yearLabel = "c. 550 – 450 BCE",
+            eraId = "phil_gp_mod1",
+            eraTitle = "Classical Indian Darśanas",
+            region = "Śramaṇa & Buddhist Schools",
+            title = "The Śramaṇa Ferment: Mahāvīra, The Buddha, Cārvāka & Ājīvikas",
+            summary = "Across the Gangetic basin, heterodox Nāstika thinkers reject Vedic infallibility—launching Buddhist Dependent Origination, Jain non-one-sidedness (Anekāntavāda), Cārvāka materialism, and Ājīvika determinism.",
+            parallelContext = "Unfolds during the exact century Confucius teaches in Lu and early Daoist sayings circulate across China's Spring and Autumn period.",
+            linkedLessonId = "phil_gp_m1_jain_carvaka_heterodox"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_kongzi_laozi_479bce",
+            yearNumeric = -479,
+            yearLabel = "c. 551 – 350 BCE",
+            eraId = "phil_gp_mod2",
+            eraTitle = "East Asian Philosophy",
+            region = "Confucianism & Legalism",
+            title = "Kongzi, Mozi & Mencius Debate Moral Cultivation vs. Impartial Utility",
+            summary = "Confucius defines the exemplary person (junzi) through ritual (li) and benevolence (ren), Mozi challenges Confucian partiality with impartial care (jian ai), and Mencius argues human nature contains innate moral sprouts.",
+            parallelContext = "Sparks the Hundred Schools of Thought across Warring States China as rivals compete for court patronage.",
+            linkedLessonId = "phil_gp_m2_confucianism_mencius_xunzi"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_daoism_zhuangzi_300bce",
+            yearNumeric = -300,
+            yearLabel = "c. 400 – 280 BCE",
+            eraId = "phil_gp_mod2",
+            eraTitle = "East Asian Philosophy",
+            region = "Daoism & Naturalism",
+            title = "The Daodejing & Zhuangzi Articulate Wu Wei, Ziran & Perspectivism",
+            summary = "Early Daoist classics warn that coercive rule fractures natural harmony—celebrating effortless alignment (wu wei), spontaneous self-so-ness (ziran), and the skillful mastery of Cook Ding.",
+            parallelContext = "Provides a lasting naturalistic counterweight to both Confucian ritual hierarchy and Legalist penal codification.",
+            linkedLessonId = "phil_gp_m2_daoism_laozi_zhuangzi"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_hanfeizi_233bce",
+            yearNumeric = -233,
+            yearLabel = "c. 280 – 221 BCE",
+            eraId = "phil_gp_mod2",
+            eraTitle = "East Asian Philosophy",
+            region = "Confucianism & Legalism",
+            title = "Xunzi & Han Feizi Synthesize Institutional Realism & Legalist Statecraft",
+            summary = "Building on Xunzi's sober view of unruly human appetite, Han Feizi fuses public law (fa), administrative method (shu), and positional authority (shi) into the blueprint that unifies China under Qin.",
+            parallelContext = "Resonates structurally with Kautilya's Arthaśāstra in Mauryan India and later Machiavellian realism in Renaissance Italy.",
+            linkedLessonId = "phil_gp_m2_mohism_legalism"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_orthodox_sutras_150ce",
+            yearNumeric = 150,
+            yearLabel = "c. 200 BCE – 350 CE",
+            eraId = "phil_gp_mod1",
+            eraTitle = "Classical Indian Darśanas",
+            region = "Orthodox Systems",
+            title = "Codification of Sāṃkhya, Patañjali's Yoga Sūtras, Vaiśeṣika & Mīmāṃsā",
+            summary = "The six Āstika darśanas crystallize into rigorous sūtra manuals covering Puruṣa–Prakṛti dualism, eightfold contemplative psychology, atomic categories (padārtha), and Vedic linguistic hermeneutics.",
+            parallelContext = "Establishes a shared Sanskrit commentarial arena where orthodox and Buddhist logicians debate across monasteries and royal courts.",
+            linkedLessonId = "phil_gp_m1_samkhya_yoga_nyaya"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_nagarjuna_200ce",
+            yearNumeric = 200,
+            yearLabel = "c. 150 – 250 CE",
+            eraId = "phil_gp_mod1",
+            eraTitle = "Classical Indian Darśanas",
+            region = "Śramaṇa & Buddhist Schools",
+            title = "Nāgārjuna's Mūlamadhyamakakārikā Redefines Śūnyatā & Dependent Origination",
+            summary = "Using the fourfold Catuṣkoṭi dialectic, Nāgārjuna demonstrates that every phenomenon lacks independent self-essence (svabhāva) precisely because all things arise interdependently—founding Madhyamaka philosophy.",
+            parallelContext = "Later transmitted along Silk Road trade corridors by Kumārajīva into China, where it catalyses Tiantai, Huayan, and Chan Buddhism.",
+            linkedLessonId = "phil_gp_m1_buddhism_nagarjuna"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_shankara_ramanuja_800ce",
+            yearNumeric = 800,
+            yearLabel = "c. 788 – 1317 CE",
+            eraId = "phil_gp_mod1",
+            eraTitle = "Classical Indian Darśanas",
+            region = "Vedānta & Upaniṣads",
+            title = "Śaṅkara, Rāmānuja & Madhva Forge Vedānta's Great Metaphysical Debate",
+            summary = "Ādi Śaṅkara's Advaita proclaims radical non-dualism beyond Māyā, Rāmānuja's Viśiṣṭādvaita defends qualified unity of cosmos and divine, and Madhva's Dvaita insists on eternal difference between God, souls, and matter.",
+            parallelContext = "Coincides with Huineng's Platform Sutra transforming Chan Buddhism in Tang China and the rise of Baghdad's House of Wisdom.",
+            linkedLessonId = "phil_gp_m1_upanishads_vedanta"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_zhuxi_dogen_1230",
+            yearNumeric = 1230,
+            yearLabel = "1130 – 1529 CE",
+            eraId = "phil_gp_mod2",
+            eraTitle = "East Asian Philosophy",
+            region = "Zen & Kyoto School",
+            title = "Zhu Xi's Li–Qi Synthesis, Dōgen's Being-Time & Wang Yangming's Unity of Action",
+            summary = "Song Neo-Confucian Zhu Xi orders cosmos and ethics through principle (li) and vital energy (qi), Japanese Sōtō master Dōgen writes Shōbōgenzō on Being-Time (Uji), and Wang Yangming unites moral knowing with lived action.",
+            parallelContext = "Forms the classical intellectual architecture of East Asia across civil-service exams, Zen monasteries, and samurai aesthetics.",
+            linkedLessonId = "phil_gp_m2_chan_zen_kyoto"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_kyoto_school_1926",
+            yearNumeric = 1926,
+            yearLabel = "1911 – 1945",
+            eraId = "phil_gp_mod2",
+            eraTitle = "East Asian Philosophy",
+            region = "Zen & Kyoto School",
+            title = "Nishida Kitarō & The Kyoto School Formulate the Logic of Place (Basho)",
+            summary = "Drawing on Zen practice, William James, and German phenomenology, Nishida Kitarō develops the Logic of Place (Basho) and Absolute Nothingness—creating twentieth-century philosophy's boldest East-West bridge.",
+            parallelContext = "Sparks global dialogue with Martin Heidegger, continental phenomenology, and modern philosophy of mind and religion.",
+            linkedLessonId = "phil_gp_m2_chan_zen_kyoto"
+        )
+    ).sortedBy { it.yearNumeric }
+
+    override val regionTracks: List<ChronoRegionTrack> = ChronoRegionTrack.globalPhilosophyTracks
+
+    override val distinctRegions: List<String> = listOf("All Tracks") +
+        timelineMilestones.map { it.region }.distinct().sorted()
+
+    private val lessonsById: Map<String, HistoryLesson> = allLessons.associateBy { it.id }
+    private val erasById: Map<String, HistoricalEra> = eras.associateBy { it.id }
+
+    override fun lessonById(id: String): HistoryLesson? = lessonsById[id]
+
+    override fun eraById(id: String): HistoricalEra? = erasById[id]
+
+    override fun storyCardWithLesson(cardId: String): Pair<HistoryLesson, StoryCard>? {
+        for (lesson in allLessons) {
+            val card = lesson.storyCards.firstOrNull { it.id == cardId }
+            if (card != null) return lesson to card
+        }
+        return null
+    }
+}

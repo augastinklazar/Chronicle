@@ -2651,6 +2651,153 @@ object HistoricalGlossary {
             plainDefinition = "Thomas Nagel's phrase for the irreconcilable yet fruitful tension between our detached, objective scientific view of the universe and our irreducibly first-person subjective perspective—paired with Susan Wolf's Fitting Fulfillment view of meaning.",
             whyItMatters = "Synthesizes ontology, consciousness, agency, and existential purpose into a mature stereoscopic philosophy of life.",
             eraAnchor = "Nagel (1986) & Wolf (2010)"
+        ),
+        GlossaryEntry(
+            term = "Darśana",
+            aliases = listOf("darśanas"),
+            plainDefinition = "Sanskrit term ('vision' or 'philosophical viewpoint') denoting a systematic classical Indian school of philosophy integrating ontology, epistemology (pramāṇa), logic, and a path to human flourishing.",
+            whyItMatters = "Highlights that Indian philosophy treats rigorous rational inquiry as a transformative way of seeing reality.",
+            eraAnchor = "Classical Indian Philosophy"
+        ),
+        GlossaryEntry(
+            term = "Āstika vs. Nāstika",
+            aliases = listOf("Āstika", "Nāstika", "Śramaṇa"),
+            plainDefinition = "Classical India's primary philosophical division: Āstika ('affirming') orthodox schools accept the epistemic authority of the Vedas (Sāṃkhya, Yoga, Nyāya, Vaiśeṣika, Mīmāṃsā, Vedānta), whereas Nāstika heterodox Śramaṇa schools (Buddhism, Jainism, Cārvāka, Ājīvika) reject Vedic authority.",
+            whyItMatters = "Clarifies that 'orthodox' in India depended on Vedic authority rather than belief in a creator god—non-theistic Sāṃkhya is Āstika.",
+            eraAnchor = "c. 600 BCE – 1400 CE"
+        ),
+        GlossaryEntry(
+            term = "Brahman",
+            aliases = listOf("Nirguṇa Brahman", "Saguṇa Brahman", "Tat Tvam Asi"),
+            plainDefinition = "In the Upaniṣads and Vedānta, the ultimate, infinite ground of reality underlying the entire cosmos—debated as qualityless non-dual awareness (Nirguṇa Brahman in Advaita) versus personal supreme reality (Saguṇa Brahman in Viśiṣṭādvaita and Dvaita).",
+            whyItMatters = "Forms the centerpiece of two millennia of Upaniṣadic metaphysics and comparative philosophy of consciousness.",
+            eraAnchor = "Principal Upaniṣads · c. 700 BCE"
+        ),
+        GlossaryEntry(
+            term = "Ātman",
+            aliases = listOf("Atman"),
+            plainDefinition = "The innermost conscious witness or true self in Upaniṣadic and orthodox Indian philosophy—identified with Brahman in Advaita Vedānta and explicitly rejected by Buddhist Anattā (no-self).",
+            whyItMatters = "Anchors the great South Asian debate over whether conscious awareness has a permanent underlying subject.",
+            eraAnchor = "Upaniṣads & Vedānta"
+        ),
+        GlossaryEntry(
+            term = "Advaita Vedānta",
+            aliases = listOf("Advaita", "Māyā", "adhyāsa"),
+            plainDefinition = "Ādi Śaṅkara's radical non-dualist ('not-two') school of Vedānta holding that ultimate reality is undivided Nirguṇa Brahman, while everyday multiplicity is Māyā—provisionally real appearance projected by superimposition (adhyāsa), like mistaking a rope for a snake.",
+            whyItMatters = "Stands as one of history's most subtle non-dualist systems while still defending empirical realism in daily life.",
+            eraAnchor = "Ādi Śaṅkara · c. 788 – 820 CE"
+        ),
+        GlossaryEntry(
+            term = "Viśiṣṭādvaita",
+            aliases = listOf("Qualified Non-Dualism", "Dvaita"),
+            plainDefinition = "Rāmānuja's 'qualified non-dualism' holding that individual conscious souls and physical matter are genuinely real, forming the living body (śarīra) of a personal Brahman—later pushed further into eternal fivefold distinction by Madhva's Dvaita.",
+            whyItMatters = "Anticipated modern intentionality theories of consciousness while preserving realism and devotional ethics within Vedānta.",
+            eraAnchor = "Rāmānuja (c. 1100) & Madhva (13th c.)"
+        ),
+        GlossaryEntry(
+            term = "Puruṣa & Prakṛti",
+            aliases = listOf("Puruṣa", "Prakṛti", "Sāṃkhya"),
+            plainDefinition = "Sāṃkhya philosophy's foundational dualism dividing pure, inactive witnessing consciousness (Puruṣa) from dynamic, self-evolving material nature (Prakṛti)—crucially placing intellect, ego, and sensory mind on the material side.",
+            whyItMatters = "Offers a non-Cartesian philosophy of mind that distinguishes cognitive machinery from pure witness awareness.",
+            eraAnchor = "Kapila & Īśvarakṛṣṇa · c. 350 CE"
+        ),
+        GlossaryEntry(
+            term = "Guṇas",
+            aliases = listOf("Sattva", "Rajas", "Tamas"),
+            plainDefinition = "In Sāṃkhya and Yoga, the three fundamental energetic strands weaving all of material Prakṛti: Sattva (clarity and balance), Rajas (restless activity and passion), and Tamas (inertia and heaviness).",
+            whyItMatters = "Provides classical India's unified framework linking physical nature, emotional temperament, and contemplative psychology.",
+            eraAnchor = "Sāṃkhyakārikā & Yoga Sūtras"
+        ),
+        GlossaryEntry(
+            term = "Pratītyasamutpāda",
+            aliases = listOf("Dependent Origination", "Kṣaṇikavāda"),
+            plainDefinition = "The core Buddhist causal law ('when this exists, that arises; when this ceases, that ceases') holding that every phenomenon emerges solely through interdependent conditions—extended by Abhidharma into universal momentariness (Kṣaṇikavāda).",
+            whyItMatters = "Replaces static substance metaphysics with a dynamic, relational web of mutually conditioning processes.",
+            eraAnchor = "Early Buddhism · c. 500 BCE"
+        ),
+        GlossaryEntry(
+            term = "Śūnyatā",
+            aliases = listOf("Madhyamaka"),
+            plainDefinition = "Nāgārjuna's central Madhyamaka concept: not pessimistic nothingness, but every phenomenon's emptiness of independent, self-sufficient essence (svabhāva)—strictly equivalent to Dependent Origination and the Middle Way.",
+            whyItMatters = "Reshaped East Asian Buddhism and resonates today with relational physics and anti-essentialist philosophy of language.",
+            eraAnchor = "Nāgārjuna · c. 200 CE"
+        ),
+        GlossaryEntry(
+            term = "Svabhāva",
+            aliases = listOf("intrinsic essence"),
+            plainDefinition = "Literally 'own-being'—a fixed, permanent, self-caused intrinsic essence independent of external conditions; Nāgārjuna proved that if things possessed svabhāva, change and causation would be impossible.",
+            whyItMatters = "Pinpoints the exact metaphysical target of Buddhist Madhyamaka critique.",
+            eraAnchor = "Abhidharma & Madhyamaka · c. 200 CE"
+        ),
+        GlossaryEntry(
+            term = "Catuṣkoṭi",
+            aliases = listOf("tetralemma"),
+            plainDefinition = "Classical Indian four-cornered logical structure testing four exhaustive possibilities—(1) is, (2) is not, (3) both is and is not, (4) neither is nor is not—wielded by Nāgārjuna to dissolve dogmatic metaphysical extremes.",
+            whyItMatters = "Widely studied in contemporary non-classical and paraconsistent logic alongside Graham Priest's formal analyses.",
+            eraAnchor = "Early Buddhism & Nāgārjuna · c. 200 CE"
+        ),
+        GlossaryEntry(
+            term = "Cārvāka (Lokāyata)",
+            aliases = listOf("Cārvāka", "Lokāyata", "Niyati"),
+            plainDefinition = "Classical India's radical materialist and empiricist school trusting only direct sensory perception (pratyakṣa), denying souls, karma, and rebirth, and comparing emergent consciousness to alcohol fermenting from four physical elements.",
+            whyItMatters = "Refutes the myth of a monolithically spiritual ancient India and anticipates Humean induction skepticism and physicalism.",
+            eraAnchor = "c. 600 BCE – 1380 CE"
+        ),
+        GlossaryEntry(
+            term = "Junzi",
+            aliases = listOf("Zhengming", "Rectification of Names"),
+            plainDefinition = "Confucius's transformed ideal of the 'exemplary person'—redefining nobility from aristocratic birth to lifelong moral cultivation in benevolence (ren), ritual grace (li), and truthful alignment of roles (Zhengming).",
+            whyItMatters = "Established meritocratic character ethics at the center of East Asian political and educational culture.",
+            eraAnchor = "Confucius · Analects (c. 500 BCE)"
+        ),
+        GlossaryEntry(
+            term = "Li & Qi (Neo-Confucian)",
+            aliases = listOf("Li and Qi", "Zhixing Heyi", "Liangzhi"),
+            plainDefinition = "Song-dynasty thinker Zhu Xi's dual cosmological framework uniting coherent ordering principle (Li) with dynamic psychophysical vital energy (Qi)—later challenged by Ming philosopher Wang Yangming's Unity of Knowledge and Action (Zhixing Heyi).",
+            whyItMatters = "Anchored Chinese, Korean, and Japanese ethics, cosmology, and civil-service scholarship for over six centuries.",
+            eraAnchor = "Zhu Xi (12th c.) & Wang Yangming (16th c.)"
+        ),
+        GlossaryEntry(
+            term = "Wu Wei",
+            aliases = listOf("non-coercive action"),
+            plainDefinition = "Daoism's signature principle of 'effortless, non-coercive action'—not passive laziness, but zero-friction attunement to reality's natural grain, illustrated by water carving stone and Zhuangzi's Cook Ding.",
+            whyItMatters = "Offers a timeless counterweight to coercive micromanagement in statecraft, craft mastery, and cognitive flow.",
+            eraAnchor = "Daodejing & Zhuangzi · c. 400 – 300 BCE"
+        ),
+        GlossaryEntry(
+            term = "Ziran",
+            aliases = listOf("self-so-ness", "Xuanxue"),
+            plainDefinition = "Daoist 'spontaneous naturalness' or 'self-so-ness'—the flourishing of persons and ecosystems unfolding organically from their own inner rhythm without artificial forcing, later systematized in Wang Bi's Xuanxue metaphysics.",
+            whyItMatters = "Forms Daoism's normative benchmark for both personal authenticity and unforced ecological harmony.",
+            eraAnchor = "Laozi to Wang Bi · c. 400 BCE – 249 CE"
+        ),
+        GlossaryEntry(
+            term = "Fa / Shu / Shi (Legalism)",
+            aliases = listOf("Legalism", "Fajia"),
+            plainDefinition = "Han Feizi's realist triad of impersonal statecraft: publicly codified uniform law (Fa), bureaucratic performance audits (Shu), and structural positional power residing in the office (Shi).",
+            whyItMatters = "Forged China's first unified empire under Qin and shaped the enduring administrative backbone of East Asian governance.",
+            eraAnchor = "Shang Yang & Han Feizi · c. 350 – 233 BCE"
+        ),
+        GlossaryEntry(
+            term = "Kōan",
+            aliases = listOf("kōans", "Platform Sutra"),
+            plainDefinition = "A concise, paradoxical Chan/Zen encounter dialogue—rooted in Tang–Song masters after Huineng's Platform Sutra—designed as dialectical shock therapy to shatter clinging to rigid conceptual dualisms.",
+            whyItMatters = "Demonstrates how Zen trains direct wakeful insight rather than accumulating purely abstract textbook labels.",
+            eraAnchor = "Tang & Song Chan · c. 700 – 1228 CE"
+        ),
+        GlossaryEntry(
+            term = "Uji (Being-Time)",
+            aliases = listOf("Being-Time", "Uji", "Shōbōgenzō"),
+            plainDefinition = "Japanese Sōtō Zen master Eihei Dōgen's revolutionary concept in Shōbōgenzō (1240) rejecting time as an empty container flowing past static things—declaring that every phenomenon IS time itself unfolding.",
+            whyItMatters = "Anticipated twentieth-century phenomenology of lived temporality nearly seven centuries before Heidegger.",
+            eraAnchor = "Eihei Dōgen · 1240 CE"
+        ),
+        GlossaryEntry(
+            term = "Basho (Absolute Nothingness)",
+            aliases = listOf("Basho", "Logic of Place", "Absolute Nothingness"),
+            plainDefinition = "Kyoto School founder Nishida Kitarō's 'Logic of Place'—identifying the unobjectifiable experiential clearing (Absolute Nothingness / zettai mu) within which the split between knowing subject and known object appears.",
+            whyItMatters = "Built the twentieth century's premier philosophical bridge between East Asian Zen and Western phenomenology.",
+            eraAnchor = "Nishida Kitarō · 1911 – 1926"
         )
     )
 

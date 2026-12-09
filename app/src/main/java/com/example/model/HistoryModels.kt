@@ -528,6 +528,40 @@ data class ChronoRegionTrack(
             PHIL_MM_MIND,
             PHIL_MM_EXISTENCE
         )
+
+        val PHIL_GP_SOUTH_ASIA = ChronoRegionTrack(
+            id = "phil_gp_south_asia",
+            shortLabel = "Indian Darśanas",
+            regions = setOf(
+                "Vedānta & Upaniṣads",
+                "Orthodox Systems",
+                "Śramaṇa & Buddhist Schools"
+            )
+        )
+        val PHIL_GP_EAST_ASIA = ChronoRegionTrack(
+            id = "phil_gp_east_asia",
+            shortLabel = "East Asian Thought",
+            regions = setOf(
+                "Confucianism & Legalism",
+                "Daoism & Naturalism",
+                "Zen & Kyoto School"
+            )
+        )
+        val PHIL_GP_WORLD = ChronoRegionTrack(
+            id = "phil_gp_world",
+            shortLabel = "Islamic, African & Global",
+            regions = setOf(
+                "Islamic & Persian Falsafa",
+                "African & Africana Thought",
+                "Latin American & Indigenous"
+            )
+        )
+
+        val globalPhilosophyTracks: List<ChronoRegionTrack> = listOf(
+            PHIL_GP_SOUTH_ASIA,
+            PHIL_GP_EAST_ASIA,
+            PHIL_GP_WORLD
+        )
     }
 }
 
