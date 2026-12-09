@@ -55,7 +55,8 @@ object IndianHistoryEra1To3 {
                         primarySourceQuote = "Compartmented mud-brick storerooms and lapis lazuli beads reveal both planned food security and overland exchange across mountain passes.",
                         primarySourceAuthor = "Jean-François Jarrige · Mehrgarh Excavation Reports",
                         globalContextNote = "Mehrgarh's mud-brick villages rose around the same time as Çatalhöyük in Anatolia and early millet settlements along China's Yellow River.",
-                        proScholarNote = "Mehrgarh Period I (aceramic Neolithic, c. 7000–5500 BCE) also yields the earliest copper bead and cotton threads in the Old World, laying a continuous cultural foundation for the Indus urban boom."
+                        proScholarNote = "Mehrgarh Period I (aceramic Neolithic, c. 7000–5500 BCE) also yields the earliest copper bead and cotton threads in the Old World, laying a continuous cultural foundation for the Indus urban boom.",
+                        mythBust = "Prehistoric South Asian villages lived in total isolation until bronze-age empires built highways." to "Burials at Mehrgarh (c. 6500 BCE) already hold Arabian Sea shells, Iranian turquoise, and Afghan lapis lazuli—proving overland exchange networks predated cities by millennia."
                     ),
                     StoryCard(
                         id = "ind_c_pre_3",
@@ -90,16 +91,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_pre_3",
-                        prompt = "Why do archaeologists consider Mehrgarh's turquoise and shell ornaments so significant?",
+                        prompt = "Why do archaeologists consider Mehrgarh's turquoise, lapis lazuli, and marine-shell burials so significant?",
                         excerpt = "Excavated burials from c. 6500 BCE contain marine shells from the Arabian Sea alongside turquoise from Iran and lapis lazuli from northern Afghanistan.",
                         options = listOf(
-                            "They prove early Neolithic villagers already participated in long-distance overland trade networks",
-                            "They show Mehrgarh was conquered by a Roman army",
-                            "They confirm farming did not begin until 1000 BCE",
-                            "They prove ancient people only lived along the coast"
+                            "They suggest Mehrgarh was a coastal fishing harbor before tectonic uplift moved it inland",
+                            "They prove early Neolithic villagers already participated in long-distance overland exchange corridors",
+                            "They indicate Mehrgarh relied entirely on imported food rather than local barley farming",
+                            "They show centralized imperial tax collectors already governed Balochistan"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Exotic stones and coastal shells hundreds of kilometers from their sources show that peaceful exchange corridors predated cities by thousands of years."
+                        correctIndex = 1,
+                        historianExplanation = "Exotic stones and coastal shells hundreds of kilometers from their sources show that overland exchange corridors predated cities and empires by thousands of years.",
+                        distractorNudges = mapOf(
+                            0 to "Mehrgarh always sat inland at the Bolan Pass foothills—marine shells traveled over 500 km north via trade relays.",
+                            2 to "Excavated sickle blades, charred barley grains, and compartmentalized granaries prove Mehrgarh grew its own surplus food.",
+                            3 to "Organized empires lay four millennia in the future—this was village-to-village down-the-line trade."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -149,7 +155,8 @@ object IndianHistoryEra1To3 {
                         dateStamp = "c. 1900 – 1700 BCE",
                         narrative = "Forget the old textbook myth of a sudden foreign massacre. Modern paleoclimate cores and river geomorphology reveal a slower, subtler shift: a 200-year weakening of the Indian summer monsoon, the gradual drying of the Ghaggar-Hakra paleochannel, and the collapse of Mesopotamian trade demand around 1900 BCE. Families didn't vanish—they dispersed eastward into smaller farming villages across Haryana, Gujarat, and the Ganga doab.",
                         globalContextNote = "The same 4.2-kiloyear megadrought stressed Egypt's Old Kingdom and the Akkadian Empire simultaneously.",
-                        proScholarNote = "Late Harappan (Localization Era) sites show continuity in pottery, bangle craft, and agriculture even after civic writing, standardized weights, and grid-planned metropolises faded."
+                        proScholarNote = "Late Harappan (Localization Era) sites show continuity in pottery, bangle craft, and agriculture even after civic writing, standardized weights, and grid-planned metropolises faded.",
+                        mythBust = "Indus Valley cities vanished overnight in a violent foreign massacre around 1900 BCE." to "Paleoclimate cores and skeletal forensics find no citywide slaughter; weakening monsoons, drying riverbeds, and collapsing Mesopotamian demand led families to disperse gradually eastward into smaller towns."
                     )
                 ),
                 challenges = listOf(
@@ -175,16 +182,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_har_3",
-                        prompt = "What does the absence of grand royal tombs or battle murals in Harappan cities suggest to modern archaeologists?",
+                        prompt = "What does the absence of colossal royal tombs or victory stelae in Harappan cities suggest to archaeologists?",
                         excerpt = "Across Mohenjo-daro and Harappa, standardized civic infrastructure outweighs displays of individual monarchic vanity.",
                         options = listOf(
-                            "Power was likely coordinated by civic councils, merchant elites, or ritual authorities rather than absolute warlord kings",
-                            "Harappans had no knowledge of brick architecture",
-                            "Harappan cities were uninhabited ceremonial parks",
-                            "Mesopotamian kings directly ruled the Indus Valley"
+                            "Harappan cities lacked any wealth differences or social stratification whatsoever",
+                            "Mesopotamian kings in Akkad governed Mohenjo-daro directly through colonial governors",
+                            "Authority was likely coordinated by civic councils, merchant elites, or ritual institutions rather than autocratic warlord kings",
+                            "Harappan communities rejected urban planning in favor of temporary seasonal camps"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "The material record points toward decentralized, trade-and-civic authority rather than autocratic pharaonic monarchy."
+                        correctIndex = 2,
+                        historianExplanation = "The material record points toward decentralized civic, guild, or ritual coordination rather than autocratic pharaonic monarchy—even though house sizes still reveal wealth differences.",
+                        distractorNudges = mapOf(
+                            0 to "Careful! Smaller vs. multi-story courtyard houses and luxury carnelian/gold jewelry still show wealth hierarchy—just without colossal kingly tombs.",
+                            1 to "Akkadian records describe Meluhha as an independent trading partner whose ships visited Sumer, not a conquered province.",
+                            3 to "Kiln-fired 1:2:4 bricks and deep stone reservoirs at Dholavira represent some of the most permanent civic engineering of the Bronze Age."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -234,7 +246,8 @@ object IndianHistoryEra1To3 {
                         primarySourceQuote = "So long as the Vajjis hold full and frequent assemblies and meet in concord, they may be expected to prosper and not decline.",
                         primarySourceAuthor = "Mahaparinibbana Sutta (recording the Buddha on the Vajji Republic)",
                         globalContextNote = "The Vajji Gana-Sangha debated policy in council halls at the very same time Athens was experimenting with civic assemblies.",
-                        proScholarNote = "Meanwhile, the Upanishads began questioning elaborate animal sacrifices altogether, shifting spiritual inquiry inward toward Brahman (cosmic reality), Atman (self), and Karma."
+                        proScholarNote = "Meanwhile, the Upanishads began questioning elaborate animal sacrifices altogether, shifting spiritual inquiry inward toward Brahman (cosmic reality), Atman (self), and Karma.",
+                        mythBust = "Ancient India was ruled exclusively by hereditary kings from the very start of the Vedic age." to "Early Vedic clans deliberated in consultative Sabha and Samiti assemblies, and by 600 BCE non-monarchical republics (Gana-Sanghas) like the Vajjis and Shakyas voted on policy in council halls."
                     )
                 ),
                 challenges = listOf(
@@ -260,16 +273,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_ved_3",
-                        prompt = "Why did the center of political gravity shift eastward from Punjab to the Ganga basin after 1000 BCE?",
+                        prompt = "Why did the center of political and economic gravity shift eastward from Punjab to the Ganga basin after 1000 BCE?",
                         excerpt = "Heavy monsoon rains, fertile alluvial soil, and iron-tipped ploughshares unlocked massive rice surpluses.",
                         options = listOf(
-                            "Higher agricultural surplus in the Gangetic plains supported larger cities, taxes, and armies",
-                            "Punjab became completely underwater after 1000 BCE",
-                            "The Upanishads banned living near the Indus River",
-                            "Iron ore only existed in the Arabian Sea"
+                            "Higher wet-rice agricultural surpluses and access to eastern iron ore supported larger cities, tax bases, and standing armies",
+                            "Early Vedic clans abandoned cattle herding immediately after arriving in South Asia",
+                            "Persian imperial taxes forced northwestern kingdoms to abandon Punjab permanently",
+                            "Maritime spice ports along the Yamuna River drew all inland kingdoms eastward"
                         ),
                         correctIndex = 0,
-                        historianExplanation = "Ecological advantage—fertile alluvium plus nearby Bihar iron ore—made the eastern plains the economic engine of India's Second Urbanization."
+                        historianExplanation = "Ecological advantage—fertile Gangetic alluvium paired with iron metallurgy—made the eastern plains the economic engine of India's Second Urbanization.",
+                        distractorNudges = mapOf(
+                            1 to "Cattle remained central to Rigvedic wealth for centuries; the eastward shift unfolded gradually over 1000–600 BCE as farming intensified.",
+                            2 to "Achaemenid Persian satrapies did not reach Gandhara until c. 518 BCE—centuries after the Gangetic shift was already underway.",
+                            3 to "The Yamuna is an inland river, not a maritime coast—agricultural grain surplus and river transport drove this shift."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -319,7 +337,8 @@ object IndianHistoryEra1To3 {
                         primarySourceQuote = "Not by birth is one an outcast; not by birth is one a brahmin. By deeds alone is one an outcast; by deeds alone is one a brahmin.",
                         primarySourceAuthor = "Vasala Sutta · Sutta Nipata (Pali Canon)",
                         globalContextNote = "From this eastern Indian movement, Buddhism would travel along Silk Road caravans and ocean monsoons to shape Sri Lanka, Tibet, China, Korea, Japan, and Southeast Asia.",
-                        proScholarNote = "The Sangha modeled its voting quorum, consensus rules, and property-in-common directly on the parliamentary procedures of the ancient Gana-Sangha republics."
+                        proScholarNote = "The Sangha modeled its voting quorum, consensus rules, and property-in-common directly on the parliamentary procedures of the ancient Gana-Sangha republics.",
+                        mythBust = "Early Buddhist and Jain movements were purely otherworldly retreats disconnected from cities and trade." to "They emerged inside the booming urban markets of 6th-century BCE eastern India, preached in everyday Prakrits, and were heavily endowed by guild bankers (sreshthins) along caravan highways."
                     )
                 ),
                 challenges = listOf(
@@ -345,16 +364,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_shr_3",
-                        prompt = "Why did urban merchants (sreshthins) enthusiastically endow Buddhist and Jain monasteries?",
+                        prompt = "Why did urban guild merchants (sreshthins) enthusiastically endow Buddhist and Jain monasteries along trade routes?",
                         excerpt = "Merchants financed caves, stupas, and rest houses along caravan routes while embracing ethical codes that valued thrift, honesty, and non-violence.",
                         options = listOf(
-                            "Shramana ethics respected commerce, opposed costly cattle slaughter, and welcomed donors regardless of hereditary status",
-                            "Monasteries promised to abolish all currency and trade",
-                            "Only merchants were legally permitted to speak Pali",
-                            "Kings banned merchants from living inside cities"
+                            "Monasteries served as military forts that protected merchant caravans with armed guards",
+                            "Shramana ethics respected honest commerce, opposed costly cattle slaughter, and welcomed donors regardless of birth status",
+                            "Buddhist and Jain monks exempted merchants from paying any royal customs tolls",
+                            "Older Vedic schools had already disappeared across northern India by 600 BCE"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Buddhist and Jain ethics aligned closely with commercial trust, urban mobility, and agricultural preservation."
+                        correctIndex = 1,
+                        historianExplanation = "Buddhist and Jain ethics aligned closely with commercial trust, agricultural preservation, and urban mobility while recognizing merchants' civic dignity.",
+                        distractorNudges = mapOf(
+                            0 to "Monasteries offered peaceful lodging, literacy, and trust networks along trade routes—not armed mercenaries.",
+                            2 to "Kings still levied customs tolls on caravans; monasteries conferred moral legitimacy and community hospitality, not tax immunity.",
+                            3 to "Vedic traditions remained vibrant and influential—it was precisely the social friction with older birth-based ritual norms that drew merchants to Shramana orders."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -404,7 +428,8 @@ object IndianHistoryEra1To3 {
                         primarySourceQuote = "The battle with Porus depressed the spirits of the Macedonians and made them very unwilling to advance further into India.",
                         primarySourceAuthor = "Plutarch · Life of Alexander",
                         globalContextNote = "Alexander's brief Punjab campaign left behind Greek-speaking garrisons in Bactria and Gandhara, sparking centuries of Indo-Greek art, coinage, and astronomy exchange.",
-                        proScholarNote = "Notice the Rashomon contrast: Greek chroniclers treat 326 BCE as a world-altering triumph, while contemporary Indian Sanskrit and Pali texts barely mention Alexander—for India, the bigger shock was the Mauryan overthrow of the Nandas five years later."
+                        proScholarNote = "Notice the Rashomon contrast: Greek chroniclers treat 326 BCE as a world-altering triumph, while contemporary Indian Sanskrit and Pali texts barely mention Alexander—for India, the bigger shock was the Mauryan overthrow of the Nandas five years later.",
+                        mythBust = "Alexander the Great conquered India and permanently reshaped the Gangetic heartland." to "Alexander never crossed the Beas River into the Ganga plains—his exhausted troops mutinied in Punjab at reports of the massive Nanda army, and his northwestern satrapies collapsed within years of his death."
                     )
                 ),
                 challenges = listOf(
@@ -430,16 +455,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_mag_3",
-                        prompt = "Why did Alexander's campaign unintentionally accelerate the unification of India under the Mauryas?",
+                        prompt = "How did Alexander's brief Punjab campaign unintentionally accelerate Mauryan unification?",
                         excerpt = "By shattering the small independent republics and kingdoms of Punjab and then retreating, Alexander left a power vacuum across the northwest.",
                         options = listOf(
-                            "Weakening the northwest's small states made it easier for Chandragupta Maurya to unite Punjab and Magadha into one empire",
-                            "Alexander built the capital city of Pataliputra",
-                            "Alexander abolished iron mining in Bihar",
-                            "Porus conquered the Nanda Empire immediately after 326 BCE"
+                            "Alexander signed a permanent alliance handing the Nanda throne directly to Chandragupta",
+                            "Macedonian engineers built the royal highways connecting Pataliputra to Kalinga",
+                            "Weakening the northwest's small autonomous polities enabled Chandragupta Maurya to merge Punjab and Magadha into one empire",
+                            "Porus marched eastward after 326 BCE to conquer the Nanda capital"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Chandragupta Maurya swept up the fractured northwestern satrapies after Alexander's death and merged them with the Nanda heartland."
+                        correctIndex = 2,
+                        historianExplanation = "After Alexander retreated and died in 323 BCE, Chandragupta Maurya swept up the fractured northwestern satrapies and united them with the Nanda heartland.",
+                        distractorNudges = mapOf(
+                            0 to "Alexander never conquered or controlled the Nanda Empire—Chandragupta toppled Dhana Nanda himself around 321 BCE.",
+                            1 to "The Grand Royal Road (Uttarapatha) grew from indigenous Mauryan and earlier Gangetic trade arteries.",
+                            3 to "Porus remained a northwestern ruler in Punjab; it was Chandragupta Maurya and Kautilya who overthrew the Nandas."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -504,7 +534,8 @@ object IndianHistoryEra1To3 {
                         dateStamp = "232 – 185 BCE",
                         narrative = "After Ashoka's death in 232 BCE, holding together an empire stretching from Kandahar to Mysore without fast communications strained imperial finances. Provincial governors broke away, and in 185 BCE general Pushyamitra Shunga ended the dynasty. Yet Ashoka's visual grammar survived: in 1837, James Prinsep deciphered Brahmi script from his pillars, restoring the forgotten emperor to history—and in 1947, independent India placed his 24-spoke wheel at the heart of its national flag.",
                         globalContextNote = "Brahmi, standardized across Ashoka's inscriptions, became the ancestral mother script of Devanagari, Tamil, Bengali, Telugu, Tibetan, and Thai scripts.",
-                        proScholarNote = "Historian Romila Thapar stresses that Mauryan decline owed less to 'pacifist weakness' than to fiscal strain, uneven regional economies, and the challenge of maintaining a massive salaried bureaucracy."
+                        proScholarNote = "Historian Romila Thapar stresses that Mauryan decline owed less to 'pacifist weakness' than to fiscal strain, uneven regional economies, and the challenge of maintaining a massive salaried bureaucracy.",
+                        mythBust = "Ashoka's turn to non-violence destroyed the Mauryan military and caused the empire's collapse." to "Ashoka retained his standing army and ruled stably for nearly four decades; historians attribute later Mauryan decline to fiscal overextension across uneven regional economies rather than pacifism."
                     )
                 ),
                 challenges = listOf(
@@ -530,16 +561,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_mau_3",
-                        prompt = "Why did Ashoka carve Major Rock Edict XIII everywhere EXCEPT inside Kalinga itself?",
+                        prompt = "Why did Ashoka carve Major Rock Edict XIII across the empire EXCEPT inside Kalinga itself?",
                         excerpt = "In Kalinga (Dhauli and Jaugada), Ashoka replaced Edict XIII's battlefield remorse with Separate Edicts ordering judges to treat locals gently like their own children.",
                         options = listOf(
-                            "He practiced pragmatic political communication, tailoring messages to heal wounds in a newly conquered province",
-                            "Stone carvers in Kalinga ran out of chisels",
-                            "Kalinga never belonged to the Mauryan Empire",
-                            "Ashoka forgot the Kalinga War happened"
+                            "Kalinga remained an independent kingdom outside Mauryan provincial administration",
+                            "Ashoka practiced audience-aware statecraft, avoiding re-inflaming raw grief while instructing local judges to govern Kalinga fairly",
+                            "Brahmi script was not yet readable in coastal Odisha during Ashoka's reign",
+                            "Provincial governors in Kalinga quietly erased Edict XIII without Ashoka's approval"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Ashoka's Dhamma was both sincere moral reform and sophisticated imperial statecraft aimed at holding a diverse empire together without constant coercion."
+                        correctIndex = 1,
+                        historianExplanation = "Ashoka's Dhamma was both sincere moral reform and sophisticated political communication tailored to heal wounds and hold a diverse empire together.",
+                        distractorNudges = mapOf(
+                            0 to "Dhauli and Jaugada are both inside Kalinga and carry Ashoka's own Separate Kalinga Edicts—proving Kalinga was governed as a Mauryan province.",
+                            2 to "The Separate Kalinga Edicts at Dhauli and Jaugada are carved in crisp Brahmi script right on site.",
+                            3 to "The text at Dhauli was intentionally composed as bespoke Separate Edicts in Ashoka's own royal voice, not a vandalized replacement."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -589,7 +625,8 @@ object IndianHistoryEra1To3 {
                         primarySourceQuote = "There is no year in which India does not drain the Roman Empire of more than fifty million sesterces, sending back wares sold among us at a hundred times their prime cost.",
                         primarySourceAuthor = "Pliny the Elder · Natural History (77 CE)",
                         globalContextNote = "The anonymous Greek captain's handbook, Periplus of the Erythraean Sea, gives vivid port-by-port sailing notes for Gujarat, Konkan, and Kerala.",
-                        proScholarNote = "Roman coin hoards unearthed across Tamil Nadu, Kerala, and Andhra Pradesh materially confirm Pliny's lament about Rome's chronic trade deficit with ancient India."
+                        proScholarNote = "Roman coin hoards unearthed across Tamil Nadu, Kerala, and Andhra Pradesh materially confirm Pliny's lament about Rome's chronic trade deficit with ancient India.",
+                        mythBust = "The five centuries between the Mauryas and the Guptas were a chaotic 'Dark Age' of decline." to "185 BCE – 300 CE was ancient India's peak era of urban guild banking (shrenis), high-purity gold coinage, Indo-Roman monsoon commerce, and Gandhara-Mathura art."
                     )
                 ),
                 challenges = listOf(
@@ -615,16 +652,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_cro_3",
-                        prompt = "What does Pliny the Elder's complaint about 50 million sesterces tell us about ancient India's economy?",
+                        prompt = "What does Pliny the Elder's complaint about 50 million sesterces reveal about ancient India's position in global trade?",
                         excerpt = "India exports pepper, muslin, gems, and steel while importing Roman gold and silver coin.",
                         options = listOf(
-                            "India ran a massive manufacturing and spice export surplus with the Mediterranean world",
-                            "India depended on Rome for basic grain imports",
-                            "Monsoon winds prevented sailing between Egypt and India",
-                            "Gold coinage was illegal in the Kushana Empire"
+                            "Roman merchants paid tribute to Indian kings in exchange for military protection",
+                            "India's economy relied primarily on importing Roman wool and olive oil to balance trade",
+                            "India ran a massive manufacturing and spice export surplus that drew Mediterranean bullion eastward",
+                            "Overland Silk Road blockades forced India to sell raw gold directly to Alexandria"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "India was an ancient export powerhouse whose textiles, spices, and high-carbon steel drew global bullion for centuries."
+                        correctIndex = 2,
+                        historianExplanation = "India was an ancient export powerhouse whose textiles, black pepper, gems, and Wootz steel drew Roman gold and silver coins for centuries.",
+                        distractorNudges = mapOf(
+                            0 to "This was commercial trade driven by Roman consumer demand for pepper, ivory, and cotton—not diplomatic tribute.",
+                            1 to "Some Roman wine and glass did enter Indian ports, but far too little to offset India's massive exports—which is why bullion had to close the gap.",
+                            3 to "Gold flowed INTO India from Rome, not out of India—Pliny is complaining about Rome's bullion drain."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -674,7 +716,8 @@ object IndianHistoryEra1To3 {
                         dateStamp = "c. 200 – 450 CE",
                         narrative = "No single hero captures the civic spirit of early South India better than Kannagi in the Tamil epic Silappadikaram ('Tale of an Anklet'), composed by the Jain prince-monk Ilango Adigal. When the Pandya king of Madurai hastily executes her innocent merchant husband over a stolen royal anklet, Kannagi storms the court, breaks open her own gem-filled anklet to prove the king's fatal error, and reminds rulers that unjust power destroys itself.",
                         globalContextNote = "Alongside Hindu temples, early Tamilakam hosted thriving Jain, Buddhist, and later early Syrian Christian and Jewish communities along the Malabar coast.",
-                        proScholarNote = "Notice how Sangam literature separates interior personal emotion (Akam) from exterior civic/heroic life (Puram)—giving historians rare everyday evidence of fisherfolk, weavers, iron-smiths, and women's voices."
+                        proScholarNote = "Notice how Sangam literature separates interior personal emotion (Akam) from exterior civic/heroic life (Puram)—giving historians rare everyday evidence of fisherfolk, weavers, iron-smiths, and women's voices.",
+                        mythBust = "Urban literacy and classical civilization arrived in South India only centuries after northern empires." to "Keezhadi excavations near Madurai reveal brick urban drains and Tamil-Brahmi inscribed everyday pottery from the 6th century BCE—showing widespread literacy among ordinary artisans and merchants."
                     )
                 ),
                 challenges = listOf(
@@ -700,16 +743,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_san_3",
-                        prompt = "What makes Sangam poetry uniquely valuable compared to purely royal court chronicles?",
+                        prompt = "What makes the Sangam corpus uniquely valuable to social historians compared with purely royal court chronicles?",
                         excerpt = "Its 473 known poets included farmers, blacksmiths, goldsmiths, merchants, princes, and at least 30 women.",
                         options = listOf(
-                            "It captures ordinary daily life, diverse voices, and coastal trade rather than only praising kings",
-                            "It was written exclusively in Latin for Roman senators",
-                            "It avoids mentioning geography or ecology",
-                            "It only describes military battles"
+                            "It provides exact annual tax ledgers for every Chera, Chola, and Pandya district",
+                            "Its diverse non-royal authorship illuminates everyday labor, ecology, women's voices, and maritime ports alongside court politics",
+                            "It was composed strictly as religious scripture by temple priests in Sanskrit",
+                            "It focuses solely on foreign travelers' impressions of South Indian harbors"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "The breadth of Sangam authorship gives historians one of the richest social portraits anywhere in the ancient world."
+                        correctIndex = 1,
+                        historianExplanation = "The extraordinary social breadth of Sangam authorship gives historians one of the richest ground-level portraits anywhere in the ancient world.",
+                        distractorNudges = mapOf(
+                            0 to "Sangam poems are literary anthologies (Akam and Puram) rather than bureaucratic tax spreadsheets—their power lies in social and ecological detail.",
+                            2 to "Sangam verse is famously secular, composed in classical Tamil by poets across occupations rather than exclusively Sanskrit priests.",
+                            3 to "While Yavana merchants appear vividly in poems like Akananuru 149, the authors themselves were indigenous Tamil poets."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -759,7 +807,8 @@ object IndianHistoryEra1To3 {
                         primarySourceQuote = "Whenever they enter the gate of a city or market-place, they strike a piece of wood to make themselves known, that men may know and avoid them.",
                         primarySourceAuthor = "Faxian · A Record of Buddhistic Kingdoms (c. 405 CE)",
                         globalContextNote = "Just like Periclean Athens (brilliant philosophy alongside slavery), classical peaks often carried stark social inequalities.",
-                        proScholarNote = "Evaluating a 'Golden Age' requires testing who gained from cultural brilliance versus who bore the social cost—the exact skill tested in Chronicle's Rashomon Lab."
+                        proScholarNote = "Evaluating a 'Golden Age' requires testing who gained from cultural brilliance versus who bore the social cost—the exact skill tested in Chronicle's Rashomon Lab.",
+                        mythBust = "The Gupta 'Golden Age' brought equal prosperity and social freedom to every layer of society." to "While astronomy, mathematics, and Sanskrit drama soared at elite courts, eyewitness Faxian and inscriptions also record deepening untouchability, narrower women's rights, and growing local feudalism."
                     )
                 ),
                 challenges = listOf(
@@ -785,16 +834,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_gup_3",
-                        prompt = "Why do modern historians qualify the term 'Golden Age' for the Gupta period?",
+                        prompt = "Why do modern historians place 'Golden Age' in quotation marks when analyzing the Gupta period?",
                         excerpt = "Elite science, art, and Sanskrit drama peaked even as social hierarchies hardened and peripheral cities saw declining coin circulation.",
                         options = listOf(
-                            "Cultural and scientific brilliance coexisted with sharper caste exclusion, reduced women's rights, and rising local feudalism",
-                            "No scientific or literary works survived from the Gupta era",
-                            "The Guptas banned Sanskrit poetry and astronomy",
-                            "India was completely cut off from China and Central Asia"
+                            "Because historians discovered that Aryabhata and Kalidasa actually lived under the Mauryas",
+                            "Because Gupta rulers refused to mint gold coins or sponsor universities",
+                            "Because northern India suffered constant famine throughout the entire 4th and 5th centuries",
+                            "Because genuine scientific and artistic brilliance coexisted with sharper caste exclusion, narrower women's rights, and growing local feudalism"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Balanced historiography celebrates genuine intellectual genius while honestly measuring social inequalities on the ground."
+                        correctIndex = 3,
+                        historianExplanation = "Balanced historiography celebrates genuine intellectual genius while honestly measuring social inequalities and uneven regional prosperity on the ground.",
+                        distractorNudges = mapOf(
+                            0 to "Both Aryabhata (499 CE) and Kalidasa belong squarely to the Gupta age—their brilliance isn't disputed; who shared in it is.",
+                            1 to "The Guptas struck abundant gold dinaras and endowed Nalanda—yet elite patronage didn't automatically lift marginalized groups.",
+                            2 to "Faxian actually praised the prosperity and safety of Madhyadesha's towns—the critique centers on social inequality and feudal fragmentation."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -844,7 +898,8 @@ object IndianHistoryEra1To3 {
                         dateStamp = "c. 600 – 730 CE",
                         narrative = "Along the Coromandel coast, the Pallava kings of Kanchipuram—especially Mahendravarman I and Narasimhavarman I ('Mamalla', the Great Wrestler)—unleashed a sculptural revolution. At Mahabalipuram, artisans chiseled whole granite outcrops into monolithic chariots (Pancha Rathas), carved the colossal Descent of the Ganga relief, and raised the salt-sprayed Shore Temple—launching Dravida stone architecture and exporting Pallava script across Southeast Asia.",
                         globalContextNote = "Pallava Grantha script carried across the Bay of Bengal shaped the earliest stone inscriptions of Java, Cambodia, and Champa.",
-                        proScholarNote = "The bitter military rivalry between Badami Chalukyas and Kanchi Pallavas paradoxically stimulated cross-pollination—artisans moved between both courts, elevating South Indian temple design."
+                        proScholarNote = "The bitter military rivalry between Badami Chalukyas and Kanchi Pallavas paradoxically stimulated cross-pollination—artisans moved between both courts, elevating South Indian temple design.",
+                        mythBust = "Emperor Harsha ruled a unified subcontinental empire spanning all of India from Kashmir to Kanyakumari." to "Ravikirti's Aihole inscription confirms Chalukya King Pulakeshin II halted Harsha at the Narmada River—7th-century India was a multipolar world of Harsha, the Chalukyas, and the Pallavas."
                     )
                 ),
                 challenges = listOf(
@@ -873,13 +928,18 @@ object IndianHistoryEra1To3 {
                         prompt = "Why do historians read Banabhatta's Harshacharita alongside Xuanzang's travelogue AND Ravikirti's Aihole inscription?",
                         excerpt = "Court praise poems (prashastis) highlight victories while omitting defeats; rival inscriptions and foreign accounts expose the missing half.",
                         options = listOf(
-                            "Cross-checking competing regional sources prevents one court's propaganda from distorting the real balance of power",
-                            "Because all three texts were written by the same author",
-                            "Because inscriptions never mention political events",
-                            "Because Xuanzang never actually visited India"
+                            "Cross-checking competing regional sources prevents one court's praise-poetry from distorting the real balance of power",
+                            "Because Banabhatta's biography only survives in Chinese translation",
+                            "Because court prashastis were required by law to record every military defeat",
+                            "Because stone inscriptions are always completely free of political bias"
                         ),
                         correctIndex = 0,
-                        historianExplanation = "Triangulating northern court biography, Deccan epigraphy, and a Chinese eyewitness reveals a truly multipolar 7th-century India."
+                        historianExplanation = "Triangulating northern court biography, Deccan epigraphy, and a Chinese eyewitness reveals a truly multipolar 7th-century India.",
+                        distractorNudges = mapOf(
+                            1 to "Harshacharita survives in ornate Sanskrit—the reason to pair it with Xuanzang and Ravikirti is perspective bias, not missing translation.",
+                            2 to "Quite the opposite: royal eulogies (prashastis) celebrated conquests and omitted setbacks like Harsha's Narmada defeat.",
+                            3 to "Ravikirti's Aihole inscription is also a court prashasti! Historians cross-check rival biases against each other."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -971,13 +1031,18 @@ object IndianHistoryEra1To3 {
                         prompt = "What does the peaceful presence of Arab merchant guilds on the 9th-century Rashtrakuta coast reveal?",
                         excerpt = "Al-Masudi wrote that the Rashtrakuta king honored Muslim traders and protected their mosques along the Konkan ports.",
                         options = listOf(
-                            "India's earliest sustained encounters with the Islamic world were driven by mutually profitable maritime trade",
-                            "Rashtrakuta kings banned sea travel for foreign merchants",
-                            "Kannauj was located on the Arabian Sea coast",
-                            "Arab travelers never visited the Deccan"
+                            "Rashtrakuta rulers converted their entire Deccan kingdom to Islam in the 9th century",
+                            "India's earliest sustained encounters with the Islamic world were driven by mutually profitable maritime trade centuries before northern conquests",
+                            "Abbasid naval fleets occupied the Konkan coast through military treaties",
+                            "Maritime trade had already replaced Kannauj as the main goal of the Tripartite Struggle"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Maritime commerce fostered centuries of coastal cosmopolitanism across Gujarat, Konkan, and Malabar."
+                        correctIndex = 1,
+                        historianExplanation = "Maritime commerce fostered centuries of peaceful coastal cosmopolitanism across Gujarat, Konkan, and Malabar well before overland Sultanate armies arrived.",
+                        distractorNudges = mapOf(
+                            0 to "Rashtrakuta monarchs patronized Shaiva, Vaishnava, and Jain traditions—protecting Arab merchants reflected pragmatic commercial hospitality.",
+                            2 to "Al-Masudi notes the Rashtrakuta 'Balhara' king voluntarily protected traders to attract customs revenue and Arabian warhorses, not under occupation.",
+                            3 to "The Palas, Pratiharas, and Rashtrakutas still poured huge resources into contesting inland Kannauj simultaneously."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -1053,16 +1118,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_cho_3",
-                        prompt = "Why did Chola kings engrave financial audits, land grants, and committee rules directly onto temple walls?",
+                        prompt = "Why did Chola kings and assemblies engrave financial audits, land grants, and committee rules directly onto granite temple walls?",
                         excerpt = "Stone walls at Thanjavur and Uttaramerur recorded village land measurements, interest rates, and disqualifications for corrupt officials.",
                         options = listOf(
-                            "Public stone inscriptions acted as tamper-proof civic registries guaranteeing transparency across generations",
-                            "Paper and palm leaves did not exist in South India",
-                            "Only foreign merchants were allowed to read stone walls",
-                            "Temples were used solely as military fortresses"
+                            "Chola scribes preferred stone solely because palm-leaf manuscripts had not yet reached Tamil Nadu",
+                            "Inscribing laws on temples prevented royal tax collectors from entering villages",
+                            "Public granite inscriptions acted as durable, tamper-proof civic registries guaranteeing transparency across generations",
+                            "Temple inscriptions were purely decorative calligraphy never consulted in disputes"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Carving public records onto sacred walls deterred fraud and created one of medieval history's richest archival troves."
+                        correctIndex = 2,
+                        historianExplanation = "Carving public records onto sacred walls deterred fraud and created a permanent civic ledger verifiable by every generation.",
+                        distractorNudges = mapOf(
+                            0 to "Palm-leaf manuscripts were widely used across South India for poetry and accounts—stone walls were chosen specifically for permanent public legal visibility.",
+                            1 to "Royal revenue auditors worked alongside village Sabhas; inscriptions documented shared obligations rather than banning the crown.",
+                            3 to "Disqualification clauses like Uttaramerur's anti-corruption rules were practical constitutional bylaws enforced every election cycle."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -1138,16 +1208,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_sul_3",
-                        prompt = "Why did Alauddin Khalji impose strict market price ceilings in Delhi?",
+                        prompt = "What strategic dilemma drove Alauddin Khalji to impose strict market price ceilings in Delhi?",
                         excerpt = "Facing repeated Mongol invasions, Alauddin needed a massive permanent cavalry without bankrupting the imperial treasury.",
                         options = listOf(
-                            "Keeping food and equipment cheap allowed him to pay a giant standing army moderate cash salaries",
-                            "He wanted to end all trade between Delhi and Gujarat",
-                            "He abolished gold and silver coins permanently",
-                            "Mongol ambassadors demanded lower silk prices"
+                            "Fixing urban grain, horse, and cloth prices let him sustain a massive cash-paid standing army at moderate salaries",
+                            "He sought to encourage foreign merchants to import luxury silk from Venice at higher margins",
+                            "He wanted to replace cash salaries entirely with hereditary feudal land estates",
+                            "Urban artisans demanded price ceilings to double the cost of rural wheat"
                         ),
                         correctIndex = 0,
-                        historianExplanation = "Alauddin's market regulations were fundamentally a wartime logistics system designed to sustain India's anti-Mongol defense."
+                        historianExplanation = "Alauddin's market regulations were fundamentally a wartime fiscal system designed to fund India's anti-Mongol cavalry without triggering treasury bankruptcy.",
+                        distractorNudges = mapOf(
+                            1 to "Price ceilings squeezed merchant margins tightly to protect soldiers' purchasing power—not to boost luxury profits.",
+                            2 to "Alauddin actually centralized cash payments and curtailed hereditary noble grants to keep the army loyal directly to the crown.",
+                            3 to "Price controls kept urban grain CHEAP, financed by steep rural grain taxes in the Doab."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -1221,16 +1296,21 @@ object IndianHistoryEra1To3 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "ind_ch_vij_3",
-                        prompt = "Why did Vijayanagara kings call themselves 'Hindu-raya-suratrana' (Sultan among Hindu Kings) and build the arched Lotus Mahal?",
+                        prompt = "Why did Vijayanagara kings adopt the title 'Hindu-raya-suratrana' (Sultan among Hindu Kings) and build the arched Lotus Mahal?",
                         excerpt = "Krishnadevaraya's court adopted Persianate diplomatic titles, horse-cavalry tactics, and domed pavilions alongside towering Dravida temple gopurams.",
                         options = listOf(
-                            "They proudly participated in a shared cosmopolitan political culture across the Deccan while asserting supreme sovereignty",
-                            "They were direct vassals of the Ottoman Empire",
-                            "South Indian architects forgot how to carve granite pillars",
-                            "Portuguese governors wrote all Vijayanagara royal titles"
+                            "Because the Bahmani Sultanate forced Vijayanagara to adopt Islamic court law by treaty",
+                            "They participated confidently in a shared cosmopolitan Deccan political vocabulary while asserting supreme regional sovereignty",
+                            "Because Portuguese architects in Goa designed Hampi's royal quarter",
+                            "Because Vijayanagara rulers abandoned Dravida temple patronage in the 16th century"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Vijayanagara's hybrid art and diplomacy reveal a deeply interconnected, pragmatic medieval South India."
+                        correctIndex = 1,
+                        historianExplanation = "Vijayanagara's hybrid court dress, titles, and architecture reveal a deeply interconnected, pragmatic medieval Deccan rather than two hermetically sealed worlds.",
+                        distractorNudges = mapOf(
+                            0 to "Vijayanagara was a sovereign rival and peer of the Deccan Sultanates—adopting 'Suratrana' signaled equal international prestige, not submission.",
+                            2 to "The Lotus Mahal blends Deccan Indo-Islamic arches with South Indian stepped eaves long before Goa's architecture shaped inland courts.",
+                            3 to "Krishnadevaraya simultaneously financed towering Dravida gopurams at Hampi, Tirupati, and Kanchipuram."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -1311,13 +1391,18 @@ object IndianHistoryEra1To3 {
                         prompt = "What lasting cultural transformation did Bhakti and Sufi poets accomplish by composing in Tamil, Kannada, Marathi, Hindi, Bengali, and Punjabi?",
                         excerpt = "Ordinary weavers, potters, and farmers memorized and sang devotional poems without needing priestly translators.",
                         options = listOf(
+                            "They standardized a single pan-Indian court language to replace regional dialects",
+                            "They persuaded royal courts to abolish Sanskrit and Persian completely from administration",
                             "They elevated everyday spoken tongues into rich literary languages and broadened access to moral and philosophical life",
-                            "They abolished music and poetry inside temples and shrines",
-                            "They mandated that only kings could compose devotional songs",
-                            "They replaced all regional languages with Latin"
+                            "They confined devotional poetry strictly to written manuscripts inside monastic libraries"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "India's vibrant multilingual literary landscape today rests directly on the vernacular revolution ignited by Bhakti and Sufi poets."
+                        correctIndex = 2,
+                        historianExplanation = "India's vibrant multilingual literary landscape today rests directly on the vernacular revolution ignited by Bhakti and Sufi poets.",
+                        distractorNudges = mapOf(
+                            0 to "Far from imposing one single language, Bhakti and Sufi saints celebrated regional diversity—nurturing Tamil, Kannada, Marathi, Bengali, Punjabi, and Hindi alike.",
+                            1 to "Sanskrit and Persian continued to thrive in courts and academies; Bhakti and Sufi verse created a vibrant parallel public sphere for everyone.",
+                            3 to "Most verses spread orally through singing, bhajans, qawwali, and street gatherings—reaching non-literate artisans directly."
+                        )
                     )
                 ),
                 sources = listOf(

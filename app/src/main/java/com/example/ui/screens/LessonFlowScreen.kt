@@ -47,6 +47,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FormatQuote
 import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.School
@@ -58,7 +59,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -75,6 +75,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -83,30 +84,44 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.data.curriculum.CourseRegistry
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.data.curriculum.CourseRegistry
+import com.example.data.curriculum.GlossaryEntry
 import com.example.model.HistoryChallenge
+import com.example.model.HistoryLesson
+import com.example.model.LessonEnrichment
 import com.example.model.StoryCard
 import com.example.ui.components.AnimatedLivingPrismHero
 import com.example.ui.components.AudioBriefingPlayer
 import com.example.ui.components.CircularArchivalStamp
-import com.example.ui.components.EditorialSpecRuleRow
-import com.example.ui.components.ExhibitionTicketFooter
+import com.example.ui.components.DualLensModeSwitcher
+import com.example.ui.components.GlossaryGlassSheet
 import com.example.ui.components.GradientActionButton
 import com.example.ui.components.GradientProgressBar
 import com.example.ui.components.HairlineCenterDotDivider
+import com.example.ui.components.InPlainEnglishCallout
 import com.example.ui.components.InkHairlineCard
+import com.example.ui.components.InteractiveGlossaryNarrativeText
 import com.example.ui.components.KineticCounterText
 import com.example.ui.components.KineticDateBadge
 import com.example.ui.components.KineticHeadline
+import com.example.ui.components.LessonVisualExplainerCard
+import com.example.ui.components.MythRealityFlipCard
 import com.example.ui.components.TopographicContourCanvas
 import com.example.ui.components.WaxSealBadge
 import com.example.ui.components.multiColorGradientBorder
 import com.example.ui.components.premiumGradientTemplate
-import com.example.ui.theme.DeepExhibitionCharcoal
 import com.example.ui.theme.EraAccentPalette
+import com.example.ui.theme.FrauncesDisplayFamily
+import com.example.ui.theme.GoogleSansBodyFamily
+import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.LocalAtmosphereChoice
 import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.ObsidianContainer
+import com.example.ui.theme.ObsidianVoid
+import com.example.ui.theme.PlayfairDisplayFamily
+import com.example.ui.theme.PlusJakartaSansFamily
 import com.example.ui.theme.eraAccentFor
 import com.example.ui.theme.lessonBlockPaletteFor
 import com.example.viewmodel.LessonBlock
@@ -243,6 +258,8 @@ fun LessonFlowScreen(
                         onBeginStory = viewModel::advanceBlock
                     )
                     is LessonBlock.Narrative -> NarrativeBlockView(
+                        lesson = state.lesson,
+                        enrichment = state.enrichment,
                         card = block.card,
                         cardIndex = block.cardIndex,
                         totalCards = block.totalCards,
@@ -330,7 +347,11 @@ private fun PrologueBlockView(
     eraAccent: EraAccentPalette,
     onBeginStory: () -> Unit
 ) {
+    val haptic = LocalHapticFeedback.current
     var sourcesExpanded by remember { mutableStateOf(false) }
+    var audioExpanded by remember { mutableStateOf(false) }
+    val script = state.enrichment?.audioBriefingScript.orEmpty()
+    val hasMythCard = remember(state.lesson.id) { state.lesson.storyCards.any { it.mythBust != null } }
 
     Column(
         modifier = Modifier
@@ -347,17 +368,17 @@ private fun PrologueBlockView(
                     shape = RoundedCornerShape(24.dp),
                     alpha = 0.65f
                 ),
-            borderColor = androidx.compose.ui.graphics.Color.Transparent,
-            gradientOverlay = eraAccent.softWashBrush(alphaStart = 0.18f, alphaMid = 0.11f, alphaEnd = 0.04f)
+            borderColor = Color.Transparent,
+            gradientOverlay = eraAccent.softWashBrush(alphaStart = 0.18f, alphaMid = 0.10f, alphaEnd = 0.03f)
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 TopographicContourCanvas(
                     lineColor = eraAccent.primary,
-                    ridgeCount = 6,
-                    alphaBase = 0.14f,
+                    ridgeCount = 5,
+                    alphaBase = 0.12f,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(110.dp)
+                        .height(100.dp)
                         .align(Alignment.BottomCenter)
                 )
                 Column(modifier = Modifier.padding(20.dp)) {
@@ -368,108 +389,166 @@ private fun PrologueBlockView(
                     ) {
                         Text(
                             text = "ERA ${state.era.romanNumeral} · ${state.lesson.region.uppercase()}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = eraAccent.primary,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontFamily = JetBrainsMonoFamily,
+                                letterSpacing = 0.6.sp
+                            ),
+                            color = eraAccent.luminousColor,
                             fontWeight = FontWeight.Bold
                         )
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = eraAccent.folderStock
-                        ) {
-                            Text(
-                                text = state.masteryTier.identity,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                            )
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(10.dp))
-                    KineticHeadline(
-                        text = state.lesson.title,
-                        style = MaterialTheme.typography.headlineLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        staggerDelayMs = 34L
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
                         KineticDateBadge(
                             dateText = state.lesson.dateLabel,
-                            accentColor = eraAccent.primary,
+                            accentColor = eraAccent.luminousColor,
                             containerColor = eraAccent.container
-                        )
-                        Text(
-                            text = "${state.lesson.readMinutes} min · +${state.lesson.xpReward} XP",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
-                    val tags = state.enrichment?.themeTags.orEmpty()
-                    if (tags.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(10.dp))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            tags.forEach { tag ->
-                                Surface(
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = eraAccent.folderStock.copy(alpha = 0.72f)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    KineticHeadline(
+                        text = state.lesson.title,
+                        style = MaterialTheme.typography.headlineLarge.copy(
+                            fontFamily = FrauncesDisplayFamily,
+                            fontWeight = FontWeight.SemiBold
+                        ),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        staggerDelayMs = 30L
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = "${state.lesson.readMinutes} min · +${state.lesson.xpReward} XP · ${state.masteryTier.identity}",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontFamily = JetBrainsMonoFamily,
+                            fontFeatureSettings = "tnum"
+                        ),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+                    HairlineCenterDotDivider(
+                        lineColor = eraAccent.luminousColor.copy(alpha = 0.36f),
+                        dotColor = eraAccent.luminousColor
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // Curiosity-driven opening hook in expressive Fraunces serif
+                    Text(
+                        text = state.lesson.hookQuestion,
+                        style = MaterialTheme.typography.headlineSmall.copy(
+                            fontFamily = FrauncesDisplayFamily,
+                            fontSize = 21.sp,
+                            lineHeight = 28.sp,
+                            fontWeight = FontWeight.Medium
+                        ),
+                        color = eraAccent.luminousColor
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = state.lesson.overviewSummary,
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontFamily = GoogleSansBodyFamily,
+                            fontSize = 15.5.sp,
+                            lineHeight = 24.sp
+                        ),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.90f)
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+                    // Compact "What you'll unlock" chip row
+                    Text(
+                        text = "WHAT YOU'LL UNLOCK",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontFamily = JetBrainsMonoFamily,
+                            fontSize = 10.sp,
+                            letterSpacing = 0.7.sp
+                        ),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.dp)
+                    ) {
+                        val unlockPills = buildList {
+                            add("Story (${state.lesson.storyCards.size})")
+                            add("Visual Map")
+                            if (hasMythCard) add("Myth Check")
+                            add("Challenge")
+                        }
+                        unlockPills.forEach { pill ->
+                            Surface(
+                                shape = CircleShape,
+                                color = ObsidianVoid.copy(alpha = 0.56f),
+                                border = BorderStroke(1.dp, eraAccent.luminousColor.copy(alpha = 0.28f))
+                            ) {
+                                Text(
+                                    text = pill,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontFamily = PlusJakartaSansFamily,
+                                        fontWeight = FontWeight.Medium
+                                    ),
+                                    color = Color.White.copy(alpha = 0.90f),
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                )
+                            }
+                        }
+
+                        if (script.isNotBlank()) {
+                            Surface(
+                                shape = CircleShape,
+                                color = if (audioExpanded) eraAccent.primary.copy(alpha = 0.24f) else ObsidianContainer.copy(alpha = 0.90f),
+                                border = BorderStroke(
+                                    width = 1.dp,
+                                    color = if (audioExpanded) eraAccent.luminousColor else Color.White.copy(alpha = 0.20f)
+                                ),
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .clickable(role = Role.Button) {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        audioExpanded = !audioExpanded
+                                    }
+                                    .testTag("prologue_audio_toggle")
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                                 ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Headphones,
+                                        contentDescription = "Listen to audio briefing",
+                                        tint = eraAccent.luminousColor,
+                                        modifier = Modifier.size(13.dp)
+                                    )
                                     Text(
-                                        text = tag,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                        text = if (audioExpanded) "Hide audio" else "Listen (90s)",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontFamily = PlusJakartaSansFamily,
+                                            fontWeight = FontWeight.SemiBold
+                                        ),
+                                        color = eraAccent.luminousColor
                                     )
                                 }
                             }
                         }
                     }
-
-                    Spacer(modifier = Modifier.height(14.dp))
-                    HairlineCenterDotDivider(
-                        lineColor = eraAccent.primary.copy(alpha = 0.45f),
-                        dotColor = eraAccent.primary
-                    )
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    Text(
-                        text = state.lesson.hookQuestion,
-                        style = MaterialTheme.typography.titleMedium.copy(fontStyle = FontStyle.Italic),
-                        color = eraAccent.primary
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Text(
-                        text = state.lesson.overviewSummary,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(14.dp))
-                    EditorialSpecRuleRow(label = "Region", value = state.lesson.region)
-                    EditorialSpecRuleRow(
-                        label = "Mastery Tier",
-                        value = state.masteryTier.title,
-                        valueColor = eraAccent.primary
-                    )
                 }
             }
         }
 
-        // Offline 60s Commute Audio Briefing
-        val script = state.enrichment?.audioBriefingScript.orEmpty()
+        // Sleek collapsible 90s Audio Briefing player (hidden by default for visual readers)
         if (script.isNotBlank()) {
-            AudioBriefingPlayer(
-                title = state.lesson.title,
-                script = script,
-                accentColor = eraAccent.primary,
-                accentContainer = eraAccent.container
-            )
+            AnimatedVisibility(
+                visible = audioExpanded,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut()
+            ) {
+                AudioBriefingPlayer(
+                    title = state.lesson.title,
+                    script = script,
+                    accentColor = eraAccent.primary,
+                    accentContainer = eraAccent.container
+                )
+            }
         }
 
         // Verified Historian Sources accordion
@@ -487,6 +566,7 @@ private fun PrologueBlockView(
                     Text(
                         text = "Verified Historian Sources (${state.lesson.sources.size})",
                         style = MaterialTheme.typography.titleSmall,
+                        fontFamily = PlusJakartaSansFamily,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
@@ -518,14 +598,20 @@ private fun PrologueBlockView(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        ExhibitionTicketFooter(
-            catalogCode = "FOLIO CHAPTER · ERA ${state.era.romanNumeral}",
-            dateStamp = state.lesson.dateLabel,
-            ctaText = "Begin the Story",
+        GradientActionButton(
+            text = "Start Chapter",
+            gradientStart = eraAccent.gradientStart,
+            gradientEnd = eraAccent.gradientEnd,
             gradientColors = eraAccent.gradientColors,
-            inkColor = androidx.compose.ui.graphics.Color.White,
-            onClick = onBeginStory,
-            modifier = Modifier.testTag("begin_story_button")
+            trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onBeginStory()
+            },
+            height = 54.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("begin_story_button")
         )
         Spacer(modifier = Modifier.height(10.dp))
     }
@@ -533,6 +619,8 @@ private fun PrologueBlockView(
 
 @Composable
 private fun NarrativeBlockView(
+    lesson: HistoryLesson,
+    enrichment: LessonEnrichment?,
     card: StoryCard,
     cardIndex: Int,
     totalCards: Int,
@@ -548,6 +636,7 @@ private fun NarrativeBlockView(
     var showNoteDialog by remember { mutableStateOf(false) }
     var draftNote by remember { mutableStateOf("") }
     var showProScholarLens by remember(card.id) { mutableStateOf(false) }
+    var activeGlossaryEntry by remember(card.id) { mutableStateOf<GlossaryEntry?>(null) }
 
     if (showNoteDialog) {
         AlertDialog(
@@ -590,18 +679,40 @@ private fun NarrativeBlockView(
         )
     }
 
+    val openGlossary = activeGlossaryEntry
+    if (openGlossary != null) {
+        GlossaryGlassSheet(
+            entry = openGlossary,
+            eraAccent = eraAccent,
+            onDismiss = { activeGlossaryEntry = null }
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        // 1. Bespoke animated Canvas visual explainer header (148.dp dark glass)
+        LessonVisualExplainerCard(
+            lesson = lesson,
+            card = card,
+            enrichment = enrichment,
+            cardIndex = cardIndex,
+            eraAccent = eraAccent
+        )
+
+        // 2. Main Story Card with Scratch/Essentials ↔ Pro Scholar dual-lens toggle
         InkHairlineCard(
             modifier = Modifier.fillMaxWidth(),
-            borderColor = eraAccent.primary.copy(alpha = 0.30f),
+            borderColor = eraAccent.primary.copy(alpha = 0.28f),
             gradientOverlay = eraAccent.softWashBrush(alphaStart = 0.08f, alphaEnd = 0.01f)
         ) {
-            Column(modifier = Modifier.padding(20.dp)) {
+            Column(
+                modifier = Modifier.padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -610,12 +721,14 @@ private fun NarrativeBlockView(
                     Column {
                         Text(
                             text = card.chapterLabel.uppercase(),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = eraAccent.primary,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontFamily = JetBrainsMonoFamily,
+                                letterSpacing = 0.6.sp
+                            ),
+                            color = eraAccent.luminousColor,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(5.dp))
-                        // Subtle chapter pacing dots
                         Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                             repeat(totalCards) { dotIdx ->
                                 Box(
@@ -624,7 +737,7 @@ private fun NarrativeBlockView(
                                         .width(if (dotIdx == cardIndex) 20.dp else 6.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            if (dotIdx <= cardIndex) eraAccent.primary
+                                            if (dotIdx <= cardIndex) eraAccent.luminousColor
                                             else MaterialTheme.colorScheme.outlineVariant
                                         )
                                 )
@@ -633,49 +746,75 @@ private fun NarrativeBlockView(
                     }
                     KineticDateBadge(
                         dateText = card.dateStamp,
-                        accentColor = eraAccent.primary,
+                        accentColor = eraAccent.luminousColor,
                         containerColor = eraAccent.container
                     )
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                // Editorial Fraunces serif chapter heading
                 KineticHeadline(
                     text = card.heading,
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = MaterialTheme.typography.headlineMedium.copy(
+                        fontFamily = FrauncesDisplayFamily,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 24.sp,
+                        lineHeight = 30.sp
+                    ),
                     color = MaterialTheme.colorScheme.onSurface,
-                    staggerDelayMs = 30L
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                HairlineCenterDotDivider(
-                    lineColor = eraAccent.primary.copy(alpha = 0.35f),
-                    dotColor = eraAccent.primary
-                )
-                Spacer(modifier = Modifier.height(14.dp))
-                Text(
-                    text = card.narrative,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
+                    staggerDelayMs = 28L
                 )
 
+                // Compact Scratch (Essentials) / Pro Scholar segmented lens switcher
+                DualLensModeSwitcher(
+                    isProMode = showProScholarLens,
+                    hasProNote = !card.proScholarNote.isNullOrBlank(),
+                    eraAccent = eraAccent,
+                    onToggleProMode = { showProScholarLens = it }
+                )
+
+                // Essentials Mode: Crisp 1-sentence "In Plain English" mental model
+                AnimatedVisibility(
+                    visible = !showProScholarLens,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically() + fadeOut()
+                ) {
+                    InPlainEnglishCallout(card = card, eraAccent = eraAccent)
+                }
+
+                // Scannable DM Sans narrative with tappable inline glossary terms
+                InteractiveGlossaryNarrativeText(
+                    narrative = card.narrative,
+                    eraAccent = eraAccent,
+                    onGlossaryTermClicked = { entry -> activeGlossaryEntry = entry }
+                )
+
+                // Primary Source Quote in refined Playfair Display italic
                 val quote = card.primarySourceQuote
                 if (quote != null) {
-                    Spacer(modifier = Modifier.height(16.dp))
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = eraAccent.folderStock.copy(alpha = 0.65f),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.8f))
+                        shape = RoundedCornerShape(14.dp),
+                        color = eraAccent.folderStock.copy(alpha = 0.68f),
+                        border = BorderStroke(1.dp, eraAccent.luminousColor.copy(alpha = 0.28f))
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(Icons.Default.FormatQuote, contentDescription = null, tint = eraAccent.primary, modifier = Modifier.size(18.dp))
+                                Icon(
+                                    Icons.Default.FormatQuote,
+                                    contentDescription = null,
+                                    tint = eraAccent.luminousColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
                                     text = "PRIMARY SOURCE",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = eraAccent.primary,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontFamily = JetBrainsMonoFamily,
+                                        letterSpacing = 0.7.sp
+                                    ),
+                                    color = eraAccent.luminousColor,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.weight(1f)
                                 )
@@ -689,20 +828,27 @@ private fun NarrativeBlockView(
                                     Icon(
                                         imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                                         contentDescription = if (isBookmarked) "Remove quote bookmark" else "Save quote to Codex",
-                                        tint = eraAccent.primary
+                                        tint = eraAccent.luminousColor
                                     )
                                 }
                             }
                             Text(
                                 text = "“$quote”",
-                                style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    fontFamily = PlayfairDisplayFamily,
+                                    fontStyle = FontStyle.Italic,
+                                    fontSize = 15.5.sp,
+                                    lineHeight = 23.sp
+                                ),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             if (card.primarySourceAuthor != null) {
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     text = "— ${card.primarySourceAuthor}",
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontFamily = PlusJakartaSansFamily
+                                    ),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
@@ -710,103 +856,87 @@ private fun NarrativeBlockView(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Zero-to-Pro Depth Lens Toggle: Keep Story Essentials crisp & expand Pro Scholar Context on demand
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = if (showProScholarLens) eraAccent.container.copy(alpha = 0.55f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                    border = BorderStroke(1.dp, if (showProScholarLens) eraAccent.primary.copy(alpha = 0.45f) else MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(role = Role.Button) {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            showProScholarLens = !showProScholarLens
-                        }
-                        .testTag("pro_scholar_lens_toggle")
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 13.dp, vertical = 11.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Public,
-                            contentDescription = null,
-                            tint = eraAccent.secondary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = if (showProScholarLens) "PRO SCHOLAR LENS · EXPANDED" else "GO DEEPER · PRO SCHOLAR LENS",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = eraAccent.primary,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = "Global parallels, synchronicity & notebook annotations",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Icon(
-                            imageVector = if (showProScholarLens) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-
+                // Pro Scholar Lens Panel: Historiography & Mechanism + Global Synchronicity + Notebook
                 AnimatedVisibility(
                     visible = showProScholarLens,
                     enter = expandVertically(spring(stiffness = Spring.StiffnessMediumLow)) + fadeIn(),
                     exit = shrinkVertically() + fadeOut()
                 ) {
-                    Column(
-                        modifier = Modifier.padding(top = 10.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
+                    val goldBorder = Color(0xFFFDD663)
+                    val lavenderAccent = Color(0xFFD7AEFB)
+
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         val scholarNote = card.proScholarNote
                         if (!scholarNote.isNullOrBlank()) {
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = eraAccent.container.copy(alpha = 0.45f),
-                                border = BorderStroke(1.dp, eraAccent.primary.copy(alpha = 0.35f)),
-                                modifier = Modifier.fillMaxWidth()
+                                shape = RoundedCornerShape(14.dp),
+                                color = ObsidianVoid.copy(alpha = 0.72f),
+                                border = BorderStroke(1.1.dp, goldBorder.copy(alpha = 0.55f)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("pro_scholar_note_panel")
                             ) {
-                                Column(modifier = Modifier.padding(13.dp)) {
+                                Column(
+                                    modifier = Modifier.padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
                                     Text(
-                                        text = "PRO SCHOLAR SYNTHESIS",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = eraAccent.primary,
+                                        text = "HISTORIOGRAPHY & MECHANISM",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontFamily = JetBrainsMonoFamily,
+                                            letterSpacing = 0.7.sp
+                                        ),
+                                        color = goldBorder,
                                         fontWeight = FontWeight.Bold
                                     )
-                                    Spacer(modifier = Modifier.height(4.dp))
                                     Text(
                                         text = scholarNote,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurface
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            fontFamily = GoogleSansBodyFamily,
+                                            lineHeight = 22.sp
+                                        ),
+                                        color = Color.White.copy(alpha = 0.92f)
                                     )
                                 }
                             }
                         }
 
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                            shape = RoundedCornerShape(14.dp),
+                            color = ObsidianContainer.copy(alpha = 0.85f),
+                            border = BorderStroke(1.dp, lavenderAccent.copy(alpha = 0.40f)),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            Column(modifier = Modifier.padding(13.dp)) {
-                                Text(
-                                    text = "MEANWHILE AROUND THE WORLD",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = eraAccent.secondary,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Public,
+                                        contentDescription = null,
+                                        tint = lavenderAccent,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                    Text(
+                                        text = "GLOBAL SYNCHRONICITY",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontFamily = JetBrainsMonoFamily,
+                                            letterSpacing = 0.7.sp
+                                        ),
+                                        color = lavenderAccent,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
                                 Text(
                                     text = card.globalContextNote,
-                                    style = MaterialTheme.typography.bodySmall,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontFamily = GoogleSansBodyFamily,
+                                        lineHeight = 21.sp
+                                    ),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
@@ -821,9 +951,9 @@ private fun NarrativeBlockView(
                                 onClick = { showNoteDialog = true },
                                 modifier = Modifier.testTag("add_scholar_note_button")
                             ) {
-                                Icon(Icons.Default.EditNote, contentDescription = null, tint = eraAccent.primary, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Default.EditNote, contentDescription = null, tint = eraAccent.luminousColor, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Annotate to Notebook", color = eraAccent.primary)
+                                Text("Annotate to Notebook", color = eraAccent.luminousColor)
                             }
                             if (annotationSavedBanner != null) {
                                 Text(
@@ -839,6 +969,16 @@ private fun NarrativeBlockView(
             }
         }
 
+        // 3. Interactive 3D-Flipping Myth vs. Reality Micro-Card (when present on this card)
+        val mythPair = card.mythBust
+        if (mythPair != null) {
+            MythRealityFlipCard(
+                cardId = card.id,
+                myth = mythPair.first,
+                reality = mythPair.second
+            )
+        }
+
         Spacer(modifier = Modifier.weight(1f))
 
         Row(
@@ -851,7 +991,7 @@ private fun NarrativeBlockView(
                 modifier = Modifier
                     .height(52.dp)
                     .testTag("story_prev_button"),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(14.dp)
             ) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Previous", modifier = Modifier.size(18.dp))
             }
@@ -1035,13 +1175,18 @@ private fun ClassicCheckpointBlockView(
             is HistoryChallenge.SourceQuestion -> {
                 if (!challenge.excerpt.isNullOrBlank()) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                     ) {
                         Text(
                             text = "“${challenge.excerpt}”",
-                            style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontFamily = PlayfairDisplayFamily,
+                                fontStyle = FontStyle.Italic,
+                                fontSize = 15.5.sp,
+                                lineHeight = 23.sp
+                            ),
                             modifier = Modifier.padding(14.dp)
                         )
                     }
@@ -1049,6 +1194,7 @@ private fun ClassicCheckpointBlockView(
                 challenge.options.forEachIndexed { idx, opt ->
                     val selected = state.selectedOptionIndex == idx
                     val revealRight = state.isCurrentEvaluated && idx == challenge.correctIndex
+                    val showWrongSelected = state.isCurrentEvaluated && selected && idx != challenge.correctIndex
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1057,20 +1203,29 @@ private fun ClassicCheckpointBlockView(
                                 onSelectOption(idx)
                             }
                             .testTag("source_opt_$idx"),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(12.dp),
                         color = when {
                             revealRight -> MaterialTheme.colorScheme.tertiaryContainer
+                            showWrongSelected -> Color(0xFF422124)
                             selected -> eraAccent.container.copy(alpha = 0.65f)
                             else -> MaterialTheme.colorScheme.surface
                         },
                         border = BorderStroke(
                             width = if (selected || revealRight) 1.5.dp else 1.dp,
-                            color = if (revealRight) MaterialTheme.colorScheme.tertiary else if (selected) eraAccent.primary else MaterialTheme.colorScheme.outline
+                            color = when {
+                                revealRight -> MaterialTheme.colorScheme.tertiary
+                                showWrongSelected -> Color(0xFFF28B82)
+                                selected -> eraAccent.primary
+                                else -> MaterialTheme.colorScheme.outline
+                            }
                         )
                     ) {
                         Text(
                             text = opt,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontFamily = GoogleSansBodyFamily,
+                                lineHeight = 21.sp
+                            ),
                             modifier = Modifier.padding(14.dp)
                         )
                     }
@@ -1079,23 +1234,63 @@ private fun ClassicCheckpointBlockView(
         }
 
         AnimatedVisibility(visible = state.isCurrentEvaluated) {
+            val socraticNudge = if (!state.isCurrentCorrect && challenge is HistoryChallenge.SourceQuestion) {
+                val chosenIdx = state.selectedOptionIndex
+                chosenIdx?.let { idx ->
+                    challenge.distractorNudges[idx]
+                        ?: "Why this choice is tempting: it sounds intuitive at first glance, yet it overlooks the concrete material or institutional evidence from this period."
+                }
+            } else null
+
             InkHairlineCard(
                 modifier = Modifier.fillMaxWidth(),
                 containerColor = if (state.isCurrentCorrect) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.primaryContainer
             ) {
-                Column(modifier = Modifier.padding(14.dp)) {
-                    Text(
-                        text = if (state.isCurrentCorrect) "HISTORIAN'S NOTE" else "LOOK CLOSER",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = if (state.isCurrentCorrect) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = challenge.historianExplanation,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (state.isCurrentCorrect) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onPrimaryContainer
-                    )
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (socraticNudge != null) {
+                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                text = "SOCRATIC NUDGE",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontFamily = JetBrainsMonoFamily,
+                                    letterSpacing = 0.7.sp
+                                ),
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFFDD663)
+                            )
+                            Text(
+                                text = socraticNudge,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = GoogleSansBodyFamily,
+                                    lineHeight = 19.sp
+                                ),
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                        HorizontalDivider(color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.16f))
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = if (state.isCurrentCorrect) "HISTORIAN'S NOTE" else "EVIDENCE CHECK",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontFamily = JetBrainsMonoFamily,
+                                letterSpacing = 0.7.sp
+                            ),
+                            fontWeight = FontWeight.Bold,
+                            color = if (state.isCurrentCorrect) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        Text(
+                            text = challenge.historianExplanation,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = GoogleSansBodyFamily,
+                                lineHeight = 19.sp
+                            ),
+                            color = if (state.isCurrentCorrect) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
                 }
             }
         }
@@ -1265,29 +1460,51 @@ private fun CelebrationBlockView(
             }
         }
 
+        // Knowledge Unlocked summary card with 1-sentence core mental model
+        val coreMentalModel = state.enrichment?.codexConceptSummary?.takeIf { it.isNotBlank() }
+            ?: state.lesson.overviewSummary
+
         InkHairlineCard(
             modifier = Modifier.fillMaxWidth(),
             containerColor = eraAccent.container.copy(alpha = 0.45f),
-            borderColor = eraAccent.primary.copy(alpha = 0.45f)
+            borderColor = eraAccent.luminousColor.copy(alpha = 0.45f)
         ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 Text(
-                    text = "ADDED TO FSRS PERSONAL CODEX",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = eraAccent.primary,
+                    text = "KNOWLEDGE UNLOCKED",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontFamily = JetBrainsMonoFamily,
+                        letterSpacing = 0.7.sp
+                    ),
+                    color = eraAccent.luminousColor,
                     fontWeight = FontWeight.Bold
                 )
-                Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = celebration.codexConceptTitle,
-                    style = MaterialTheme.typography.titleMedium,
+                    fontFamily = FrauncesDisplayFamily,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 20.sp,
+                    lineHeight = 25.sp,
                     color = MaterialTheme.colorScheme.onSurface
                 )
+                Text(
+                    text = coreMentalModel,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontFamily = GoogleSansBodyFamily,
+                        lineHeight = 22.sp
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f)
+                )
                 if (celebration.completedProLabs.isNotEmpty()) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "Labs completed: ${celebration.completedProLabs.joinToString(" · ")}",
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontFamily = PlusJakartaSansFamily
+                        ),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -1323,14 +1540,17 @@ private fun CelebrationBlockView(
 
         if (nextSequentialLesson != null) {
             val nextEraAccent = eraAccentFor(nextSequentialLesson.eraId, LocalChronicleDarkMode.current)
-            ExhibitionTicketFooter(
-                catalogCode = "UP NEXT · ${nextSequentialLesson.dateLabel}",
-                dateStamp = "+${nextSequentialLesson.xpReward} XP",
-                ctaText = nextSequentialLesson.title,
+            GradientActionButton(
+                text = "Next Chapter · ${nextSequentialLesson.title}",
+                gradientStart = nextEraAccent.gradientStart,
+                gradientEnd = nextEraAccent.gradientEnd,
                 gradientColors = nextEraAccent.gradientColors,
-                inkColor = androidx.compose.ui.graphics.Color.White,
+                trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
                 onClick = { onOpenNextLesson(nextSequentialLesson.id) },
-                modifier = Modifier.testTag("celebration_binge_next_story")
+                height = 54.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("celebration_binge_next_story")
             )
         }
 

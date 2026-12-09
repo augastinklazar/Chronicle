@@ -42,7 +42,8 @@ internal object CurriculumEra3And4 {
                         heading = "Paper Mills Meet Global Libraries",
                         dateStamp = "c. 795 CE",
                         narrative = "After papermaking spread westward along Central Asian routes from China to Samarkand, Baghdad opened large water-powered paper mills. Books became dramatically cheaper than sheepskin parchment, fueling bustling bookbinder markets and the famed Bayt al-Hikma (House of Wisdom).",
-                        globalContextNote = "Meanwhile in Fez, Morocco (859 CE), Fatima al-Fihri founded al-Qarawiyyin, recognized by UNESCO as the oldest continually operating degree-granting institution."
+                        globalContextNote = "Meanwhile in Fez, Morocco (859 CE), Fatima al-Fihri founded al-Qarawiyyin, recognized by UNESCO as the oldest continually operating degree-granting institution.",
+                        proScholarNote = "Historian Dimitri Gutas demonstrates that the Graeco-Arabic translation movement was not merely passive preservation—Abbasid patrons, physicians, and astronomers funded translations to fuel active scientific research and debate."
                     ),
                     StoryCard(
                         id = "era3_baghdad_c2",
@@ -52,7 +53,9 @@ internal object CurriculumEra3And4 {
                         narrative = "Central Asian scholar Muhammad ibn Musa al-Khwarizmi worked in Baghdad synthesizing Indian positional numerals (0–9) with systematic problem-solving methods. His treatise 'Kitab al-Jabr' gave the world the word 'algebra,' while the Latin rendering of his own name gave us 'algorithm.'",
                         primarySourceQuote = "What is easiest and most useful in arithmetic, such as men constantly require in cases of inheritance, legacies, partition, lawsuits, and trade.",
                         primarySourceAuthor = "Al-Khwarizmi, The Compendious Book on Calculation by Completion and Balancing (c. 820 CE)",
-                        globalContextNote = "Hindu-Arabic numerals simplified calculation far beyond Roman numerals, later accelerating European banking and astronomy."
+                        globalContextNote = "Hindu-Arabic numerals simplified calculation far beyond Roman numerals, later accelerating European banking and astronomy.",
+                        proScholarNote = "Al-Khwarizmi's treatise explicitly bridged two scholarly worlds—combining Brahmagupta's Indian positional arithmetic with Greek geometric proofs to treat equations as an independent mathematical discipline.",
+                        mythBust = "Medieval Islamic scholars merely copied and stored Greek manuscripts until the European Renaissance." to "Thinkers like Al-Khwarizmi, Ibn al-Haytham, and Ibn Sina critically tested ancient Greek theories, refuted errors in optics and medicine, and invented algebra and experimental methodology."
                     ),
                     StoryCard(
                         id = "era3_baghdad_c3",
@@ -60,7 +63,8 @@ internal object CurriculumEra3And4 {
                         heading = "Ibn al-Haytham and the Camera Obscura",
                         dateStamp = "c. 1021 CE",
                         narrative = "In Cairo and Basra, physicist Ibn al-Haytham (Alhazen) challenged ancient Greek theories that eyes shoot rays outward. Through dark-room pinhole experiments in his Book of Optics, he proved light travels in straight lines into the eye—championing controlled experimentation as the test of truth.",
-                        globalContextNote = "Physician Ibn Sina (Avicenna) likewise wrote the Canon of Medicine (1025 CE), used as a standard medical textbook from Persia to European universities for five centuries."
+                        globalContextNote = "Physician Ibn Sina (Avicenna) likewise wrote the Canon of Medicine (1025 CE), used as a standard medical textbook from Persia to European universities for five centuries.",
+                        proScholarNote = "Ibn al-Haytham coined the principle of 'i'tibar' (controlled empirical verification), insisting that the seeker after truth must make themselves 'an enemy of all that they read' and test every claim by repeatable experiment."
                     )
                 ),
                 challenges = listOf(
@@ -76,15 +80,19 @@ internal object CurriculumEra3And4 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "era3_baghdad_q2",
-                        prompt = "What practical motivation did Al-Khwarizmi emphasize when introducing algebra?",
+                        prompt = "What practical motivation did Al-Khwarizmi highlight when introducing algebra in his treatise?",
                         excerpt = "\"...such as men constantly require in cases of inheritance, legacies, partition, lawsuits, and trade.\"",
                         options = listOf(
-                            "Solving everyday commercial, surveying, and legal calculation problems systematically",
-                            "Keeping mathematical formulas secret from merchants",
-                            "Replacing papermaking with carved stone tablets"
+                            "Calculating mystical astrological omens restricted to court astronomers",
+                            "Solving everyday legal, estate-division, surveying, and commercial problems systematically",
+                            "Replacing Indian decimal numerals with Roman accounting tallies"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Al-Khwarizmi framed algebra as an accessible, practical craft for surveying land, dividing estates, and conducting fair trade."
+                        correctIndex = 1,
+                        historianExplanation = "Al-Khwarizmi framed algebra as an accessible, practical toolkit for surveying land, dividing complex inheritances, and conducting fair trade.",
+                        distractorNudges = mapOf(
+                            0 to "Read the list of examples in his own preface: he points to lawsuits, legacies, and trade—everyday civic arithmetic rather than esoteric astrology.",
+                            2 to "Al-Khwarizmi actually championed Indian decimal numerals (0–9) precisely because they made commercial calculation far simpler than Roman numerals."
+                        )
                     ),
                     HistoryChallenge.ChronologyOrder(
                         id = "era3_baghdad_q3",
@@ -129,7 +137,9 @@ internal object CurriculumEra3And4 {
                         heading = "Woodblocks & Bi Sheng's Movable Type",
                         dateStamp = "868 – 1040 CE",
                         narrative = "The Diamond Sutra—printed in 868 CE and preserved in the desert caves of Dunhuang—is the world's oldest surviving dated printed book. Around 1040 CE, artisan Bi Sheng crafted reusable fired-clay movable type, enabling Song workshops to print poetry, agricultural manuals, and medical guides by the tens of thousands.",
-                        globalContextNote = "Affordable printed study guides broadened participation in China's merit-based civil service examinations."
+                        globalContextNote = "Affordable printed study guides broadened participation in China's merit-based civil service examinations.",
+                        proScholarNote = "Historians note that woodblock printing remained more economical than movable type for Chinese's thousands of characters because carved blocks could be stored and reprinted on demand for centuries.",
+                        mythBust = "Printing and paper money were first invented during Europe's early modern commercial boom." to "Tang China printed the Diamond Sutra in 868 CE, Bi Sheng invented movable type around 1040 CE, and Song China standardized state paper currency (Jiaozi) in 1024 CE—over four centuries before Gutenberg."
                     ),
                     StoryCard(
                         id = "era3_song_c2",
@@ -139,7 +149,8 @@ internal object CurriculumEra3And4 {
                         narrative = "Polymath Shen Kuo described magnetic needles pointing south in his 'Dream Pool Essays' (1088 CE), noting magnetic declination centuries before European navigators. Combined with sternpost rudders and watertight ship bulkheads, Song merchant junks sailed reliably across the South China Sea and Indian Ocean.",
                         primarySourceQuote = "Magicians rub the point of a needle with lodestone; then it is able to point to the south. Yet it always inclines slightly to the east.",
                         primarySourceAuthor = "Shen Kuo, Mengxi Bitan (Dream Pool Essays, 1088 CE)",
-                        globalContextNote = "Chinese mariners also carried detailed star-altitude charts linking Guangzhou and Quanzhou to ports in Java, Sri Lanka, and Arabia."
+                        globalContextNote = "Chinese mariners also carried detailed star-altitude charts linking Guangzhou and Quanzhou to ports in Java, Sri Lanka, and Arabia.",
+                        proScholarNote = "In the same work, Shen Kuo observed fossilized bamboo and seashells embedded in inland mountains, deducing both climate change and geological uplift over deep time—centuries before modern geology."
                     ),
                     StoryCard(
                         id = "era3_song_c3",
@@ -147,21 +158,26 @@ internal object CurriculumEra3And4 {
                         heading = "Jiaozi Paper Currency & Bustling Kaifeng",
                         dateStamp = "1024 CE",
                         narrative = "Heavy strings of bronze coins slowed thriving Silk and tea merchants in Sichuan. Merchants began issuing promissory receipts called Jiaozi, which the Song government standardized in 1024 CE as the world's first state-backed paper currency—complete with anti-counterfeiting woodblock stamps and red ink seals.",
-                        globalContextNote = "When Venetian traveler Marco Polo later visited Yuan-era China (built on Song foundations), Europeans barely believed his descriptions of paper money and coal-burning cities."
+                        globalContextNote = "When Venetian traveler Marco Polo later visited Yuan-era China (built on Song foundations), Europeans barely believed his descriptions of paper money and coal-burning cities.",
+                        proScholarNote = "Song China also experienced an early 'proto-industrial' boom: blast furnaces powered by coke and coal produced over 100,000 tons of iron annually—a volume Europe would not match until the 18th century."
                     )
                 ),
                 challenges = listOf(
                     HistoryChallenge.SourceQuestion(
                         id = "era3_song_q1",
-                        prompt = "What subtle geophysical phenomenon did Song scientist Shen Kuo document in 1088 CE?",
+                        prompt = "What subtle geophysical phenomenon did Song polymath Shen Kuo document in 1088 CE?",
                         excerpt = "\"...it is able to point to the south. Yet it always inclines slightly to the east.\"",
                         options = listOf(
-                            "Magnetic declination—the slight angle between magnetic poles and true geographic poles",
-                            "That compasses only functioned inside desert caves",
-                            "That lodestone needles pointed randomly toward nearby mountains"
+                            "That iron ships distorted lodestone needles unless hulls were built of bamboo",
+                            "That magnetic needles reversed polarity during winter monsoons",
+                            "Magnetic declination—the measurable offset between magnetic poles and true geographic poles"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Shen Kuo was the first writer in human history to record true magnetic declination, making open-ocean compass navigation far more accurate."
+                        correctIndex = 2,
+                        historianExplanation = "Shen Kuo was the first writer in human history to record true magnetic declination, making open-ocean compass navigation far more accurate.",
+                        distractorNudges = mapOf(
+                            0 to "Shen Kuo observed this eastward angle on land using suspended needles in silk thread—it is a property of Earth's magnetic field, not ship hulls.",
+                            1 to "Notice the word 'always' in his observation: the slight offset is steady by location rather than flipping every season."
+                        )
                     ),
                     HistoryChallenge.ConceptMatch(
                         id = "era3_song_q2",
@@ -216,7 +232,8 @@ internal object CurriculumEra3And4 {
                         heading = "Sundiata Keita & the Kouroukan Fouga",
                         dateStamp = "c. 1235 CE",
                         narrative = "United by the Mandinka leader Sundiata Keita, the Mali Empire governed diverse farming, fishing, and herding communities across West Africa. Griots (jali)—master oral historians—preserved the Kouroukan Fouga (Manden Charter), proclaiming social peace, respect for travelers, and mutual obligations across clans.",
-                        globalContextNote = "Salt mined at Saharan oases like Taghaza was traded nearly ounce-for-ounce for alluvial gold from Bambuk and Bure along the Niger."
+                        globalContextNote = "Salt mined at Saharan oases like Taghaza was traded nearly ounce-for-ounce for alluvial gold from Bambuk and Bure along the Niger.",
+                        proScholarNote = "Historians cross-check griot oral epics against medieval Arabic chronicles (Ibn Khaldun, Ibn Battuta) and archaeology at Niani and Djenné—showing oral traditions preserve durable institutional memory."
                     ),
                     StoryCard(
                         id = "era3_mali_c2",
@@ -226,7 +243,8 @@ internal object CurriculumEra3And4 {
                         narrative = "When Emperor Mansa Musa journeyed from Mali across the Sahara to Cairo and Mecca with thousands of attendants, scholars, and camels laden with gold dust, his generosity temporarily depressed gold prices in Cairo for a decade—placing Mali permanently on Mediterranean and European world maps.",
                         primarySourceQuote = "Here are great store of doctors, judges, priests, and other learned men... and hither are brought diverse manuscripts or written books out of Barbary, which are sold for more money than any other merchandise.",
                         primarySourceAuthor = "Leo Africanus, Description of Africa (describing Timbuktu, c. 1526)",
-                        globalContextNote = "On returning from Cairo, Mansa Musa brought architect Abu Ishaq al-Sahili to help build earthen mosques and centers of learning in Gao and Timbuktu."
+                        globalContextNote = "On returning from Cairo, Mansa Musa brought architect Abu Ishaq al-Sahili to help build earthen mosques and centers of learning in Gao and Timbuktu.",
+                        proScholarNote = "Modern economic historians note that Mansa Musa's pilgrimage was calculated statecraft: by showcasing Mali's vast gold supply directly in Mamluk Cairo, he attracted jurists, scholars, and direct Mediterranean trade partnerships."
                     ),
                     StoryCard(
                         id = "era3_mali_c3",
@@ -234,21 +252,27 @@ internal object CurriculumEra3And4 {
                         heading = "Sankore & Hundreds of Thousands of Manuscripts",
                         dateStamp = "c. 1400 – 1590 CE",
                         narrative = "Under Mali and its successor the Songhai Empire, Timbuktu's Sankore quarter housed dozens of scholar-led colleges and family libraries. Hundreds of thousands of surviving manuscripts—written in Arabic and West African Ajami scripts—cover astronomy, poetry, contract law, medicine, and conflict mediation.",
-                        globalContextNote = "In 2012–2013, brave Timbuktu librarians and families smuggled over 350,000 manuscripts in metal trunks to safety in Bamako."
+                        globalContextNote = "In 2012–2013, brave Timbuktu librarians and families smuggled over 350,000 manuscripts in metal trunks to safety in Bamako.",
+                        proScholarNote = "Timbuktu scholarship thrived through decentralized family libraries and master-student ijaza certificates—a horizontal university ecosystem rather than a single state-run campus.",
+                        mythBust = "Sub-Saharan Africa had no written historical archives before European colonial contact." to "Timbuktu, Djenné, and Gao alone preserve hundreds of thousands of medieval manuscripts in Arabic and local Ajami scripts spanning law, astronomy, medicine, and diplomacy."
                     )
                 ),
                 challenges = listOf(
                     HistoryChallenge.SourceQuestion(
                         id = "era3_mali_q1",
-                        prompt = "According to 16th-century traveler Leo Africanus, what was the most lucrative trade item in Timbuktu?",
+                        prompt = "According to 16th-century traveler Leo Africanus, what import commanded the highest prices in Timbuktu's markets?",
                         excerpt = "\"...diverse manuscripts or written books... are sold for more money than any other merchandise.\"",
                         options = listOf(
-                            "Scholarly books and hand-copied manuscripts",
-                            "European wool coats",
-                            "Porcelain teapots from Japan"
+                            "Saharan rock salt slabs hauled by camel from Taghaza",
+                            "Scholarly books and hand-copied legal, astronomical, and literary manuscripts",
+                            "Venetian glass beads and North African silk tapestries"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Far from being merely a gold trading post, Timbuktu's intellectual economy prized books and legal scholarship above luxury goods."
+                        correctIndex = 1,
+                        historianExplanation = "Far from being merely a gold-and-salt entrepôt, Timbuktu's intellectual economy prized scholarly manuscripts above every luxury commodity.",
+                        distractorNudges = mapOf(
+                            0 to "Salt was vital to the trans-Saharan economy, yet Leo Africanus specifically singles out another item that outsold every other merchandise in Timbuktu.",
+                            2 to "Luxury textiles and glass did cross the Sahara, but re-read the excerpt: Timbuktu's scholars drove prices highest for written knowledge itself."
+                        )
                     ),
                     HistoryChallenge.ConceptMatch(
                         id = "era3_mali_q2",
@@ -303,7 +327,8 @@ internal object CurriculumEra3And4 {
                         heading = "Terraces, Freeze-Dried Crops & Qullqa Warehouses",
                         dateStamp = "c. 1438 CE",
                         narrative = "Andean farmers turned steep mountain slopes into microclimate laboratories. Stone terraces (andenes) warmed frost-prone nights, enabling hundreds of varieties of potatoes, quinoa, and maize. Surpluses were freeze-dried into chuño and stored in thousands of ventilated hillside storehouses (qullqa) to feed communities during droughts.",
-                        globalContextNote = "Rather than using currency taxes, the Inca relied on mit'a—rotational community labor paid back with state feasts, textiles, and disaster insurance."
+                        globalContextNote = "Rather than using currency taxes, the Inca relied on mit'a—rotational community labor paid back with state feasts, textiles, and disaster insurance.",
+                        proScholarNote = "Anthropologist John Murra termed this Andean strategy the 'vertical archipelago': communities farmed stacked elevation zones from Pacific fisheries to high pastures so frost or drought in one zone never caused total starvation."
                     ),
                     StoryCard(
                         id = "era3_inca_c2",
@@ -313,7 +338,9 @@ internal object CurriculumEra3And4 {
                         narrative = "Trained accountants called quipucamayocs recorded censuses, tribute quotas, and storehouse inventories on quipus—clusters of dyed cotton or camelid cords tied in decimal knots, where knot style, color, and twist direction encoded exact numerical and administrative categories.",
                         primarySourceQuote = "They had such order and accuracy in their knotted cords that not a single pair of sandals or measure of grain went uncounted across the valleys.",
                         primarySourceAuthor = "Pedro Cieza de León, Crónica del Perú (1553), eyewitness Spanish chronicler",
-                        globalContextNote = "Modern anthropologists and data scientists are still deciphering narrative and calendrical patterns encoded inside surviving museum quipus."
+                        globalContextNote = "Modern anthropologists and data scientists are still deciphering narrative and calendrical patterns encoded inside surviving museum quipus.",
+                        proScholarNote = "Harvard's Khipu Database Project has shown that spin direction (S-ply vs. Z-ply) and knot handedness encoded binary administrative distinctions—making quipus a tactile three-dimensional database.",
+                        mythBust = "Empires cannot administer millions of citizens or audit taxes without ink, paper, and coined money." to "Tawantinsuyu governed 10 million people across 4,000 kilometers of Andes using base-10 knotted cotton quipus, freeze-dried qullqa reserves, and rotational mit'a labor."
                     ),
                     StoryCard(
                         id = "era3_inca_c3",
@@ -321,7 +348,8 @@ internal object CurriculumEra3And4 {
                         heading = "The Great Andean Road and Chasqui Runners",
                         dateStamp = "c. 1490 CE",
                         narrative = "Over 30,000 kilometers of paved stone paths, cliff-carved staircases, and woven grass suspension bridges—the Qhapaq Ñan—linked Quito to central Chile. Relay runners (chasquis) stationed every few kilometers sprinted messages and quipus over 240 kilometers per day across 4,000-meter passes.",
-                        globalContextNote = "Completing Era III unlocks Era IV: Oceans, Print & Revolutions (1450 – 1800)."
+                        globalContextNote = "Completing Era III unlocks Era IV: Oceans, Print & Revolutions (1450 – 1800).",
+                        proScholarNote = "Inca ashlar masonry fitted polygonal granite blocks without mortar so tightly that walls flex and settle back intact during major Andean earthquakes—outlasting Spanish colonial brick buildings built atop them."
                     )
                 ),
                 challenges = listOf(
@@ -337,15 +365,19 @@ internal object CurriculumEra3And4 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "era3_inca_q2",
-                        prompt = "How did the Inca state collect public contributions from provinces instead of using gold coins?",
+                        prompt = "How did the Inca state mobilize public infrastructure, military service, and grain reserves without coined currency?",
                         excerpt = null,
                         options = listOf(
-                            "Through mit'a—rotational labor service supported by state hospitality and grain reserves",
-                            "By importing paper bills from Song China",
-                            "By requiring coastal merchants to pay in silver euros"
+                            "By taxing merchant guilds in stamped gold ingots mined in Cusco",
+                            "By selling state-owned terraced farms to private noble estates",
+                            "Through mit'a—rotational community labor reciprocated with state feasts, textiles, and famine-relief reserves"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Andean political economy rested on reciprocity (ayni) and rotational public service (mit'a) rather than coined money."
+                        correctIndex = 2,
+                        historianExplanation = "Andean political economy rested on reciprocity (ayni) and rotational public service (mit'a) rather than coined currency or private land markets.",
+                        distractorNudges = mapOf(
+                            0 to "Although the Andes were rich in gold and silver, the Inca valued precious metals for sacred and ceremonial art rather than circulating market coins.",
+                            1 to "Inca land was divided communally among local ayllus, the Sun temple, and the state—not privatized to market landlords."
+                        )
                     ),
                     HistoryChallenge.ChronologyOrder(
                         id = "era3_inca_q3",
@@ -390,7 +422,8 @@ internal object CurriculumEra3And4 {
                         heading = "Composite Bows & Decimal Discipline",
                         dateStamp = "1206 – 1227 CE",
                         narrative = "Born into exile after rivals murdered his father, Temüjin unified rival steppe tribes by shattering aristocratic clan loyalty. He reorganized armies into decimal units of 10, 100, 1,000, and 10,000—promoting commanders strictly by talent rather than noble birth. Armed with recurve horn-and-sinew bows and rapid siege engineers recruited from conquered Chinese and Persian cities, Mongol armies outmaneuvered kingdoms ten times their population.",
-                        globalContextNote = "Under Mongol law (Yassa), looting before battle ended was punishable by death—keeping armies razor-focused while protecting skilled artisans, doctors, and scribes."
+                        globalContextNote = "Under Mongol law (Yassa), looting before battle ended was punishable by death—keeping armies razor-focused while protecting skilled artisans, doctors, and scribes.",
+                        proScholarNote = "Historian Thomas Allsen showed that Mongol courts acted as active 'cultural brokers'—deliberately relocating Persian astronomers to Beijing and Chinese cartographers and physicians to Tabriz."
                     ),
                     StoryCard(
                         id = "era3_mon_c2",
@@ -400,7 +433,9 @@ internal object CurriculumEra3And4 {
                         narrative = "Once borders stabilized under Kublai Khan in China and the Ilkhanate in Persia, the Mongols built the Yam: thousands of relay stations spaced a day's ride apart where couriers swapped fresh horses to deliver dispatches 300 kilometers a day. Merchants carrying inscribed metal passports (paiza) could travel safely from Venice to Hangzhou, while imperial courts hosted tax-exempt Buddhist monks, Muslim astronomers, Nestorian Christians, and Daoist scholars side by side.",
                         primarySourceQuote = "A maiden carrying a nugget of gold on her head could wander safely from the land of sunrise to the land of sunset without fear of harm.",
                         primarySourceAuthor = "Contemporary Eurasian chroniclers describing the security of Pax Mongolica trade corridors (c. 1300 CE)",
-                        globalContextNote = "Both Venetian traveler Marco Polo and Moroccan jurist Ibn Battuta relied on Mongol postal security and paper currency during their legendary journeys."
+                        globalContextNote = "Both Venetian traveler Marco Polo and Moroccan jurist Ibn Battuta relied on Mongol postal security and paper currency during their legendary journeys.",
+                        proScholarNote = "Mongol religious tolerance was both spiritual and pragmatic: exempting clergy of every faith from taxation secured local prayers and administrative legitimacy across conquered multi-confessional societies.",
+                        mythBust = "The Mongols were purely destructive raiders who left behind nothing but ruins and closed trade routes." to "Their conquests were brutally devastating, yet once Mongol khanates stabilized, Pax Mongolica postal relays (Yam), paiza passports, and merchant partnerships created the safest trans-Eurasian trade corridor in pre-modern history."
                     ),
                     StoryCard(
                         id = "era3_mon_c3",
@@ -408,7 +443,8 @@ internal object CurriculumEra3And4 {
                         heading = "Global Connectivity & The Black Death",
                         dateStamp = "1346 – 1353 CE",
                         narrative = "Hyper-connectivity carried a terrifying hidden price. Alongside silk, compasses, and block-printing manuals, the same caravan relays and Black Sea ships transported Yersinia pestis fleas from Central Asian marmot populations into Crimea, Egypt, and Italy. The resulting Black Death killed roughly 30% to 50% of populations across Europe and the Middle East—shattering feudal serfdom, raising survivors' wages, and accelerating early modern social change.",
-                        globalContextNote = "History's tightest networks always amplify both breakthroughs and shocks—a lesson linking 14th-century Silk Road caravans directly to modern global pandemics."
+                        globalContextNote = "History's tightest networks always amplify both breakthroughs and shocks—a lesson linking 14th-century Silk Road caravans directly to modern global pandemics.",
+                        proScholarNote = "Ancient DNA retrieved from 1338–1339 gravestones near Lake Issyk-Kul in Kyrgyzstan (published 2022) pinpointed the exact Central Asian origin of the Black Death's 'Big Bang' strain along Mongol trade paths."
                     )
                 ),
                 challenges = listOf(
@@ -434,15 +470,19 @@ internal object CurriculumEra3And4 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "era3_mon_q3",
-                        prompt = "Why do world historians view the Mongol Empire as a paradox of destruction and global integration?",
+                        prompt = "Why do world historians treat the Mongol Empire as a profound paradox?",
                         excerpt = "\"A maiden carrying a nugget of gold on her head could wander safely from the land of sunrise to the land of sunset.\"",
                         options = listOf(
-                            "Brutal conquests devastated cities like Baghdad, yet subsequent Pax Mongolica trade corridors united Eurasian science, commerce, and diplomacy as never before",
-                            "The Mongols closed the Silk Road and outlawed all foreign merchants",
-                            "The Mongol Empire existed exclusively on islands in the Pacific"
+                            "Devastating conquests leveled major cities, yet subsequent Pax Mongolica security unified Eurasian trade, science, and diplomacy as never before",
+                            "Mongol khans imposed a single mandatory state religion across China, Persia, and Russia to eliminate border wars",
+                            "Mongol armies conquered cities solely by naval fleets while refusing to govern overland caravan routes"
                         ),
                         correctIndex = 0,
-                        historianExplanation = "Balanced historiography holds both truths at once: immense human suffering during conquest alongside unprecedented transcontinental exchange afterward."
+                        historianExplanation = "Balanced historiography holds both truths at once: immense human suffering during conquest alongside unprecedented transcontinental exchange afterward.",
+                        distractorNudges = mapOf(
+                            1 to "Mongol rulers actually practiced pragmatic religious pluralism, granting tax exemptions to Buddhist, Muslim, Christian, and Daoist clergy alike.",
+                            2 to "The Mongols were the premier continental steppe power—their Yam horse-relay system specifically guarded overland Eurasian caravans."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -492,7 +532,9 @@ internal object CurriculumEra3And4 {
                         heading = "Korea's Jikji and Mainz's Workshop",
                         dateStamp = "1377 – 1455",
                         narrative = "Nearly eighty years before Gutenberg, Korean artisans of the Goryeo dynasty cast bronze movable type to print the Buddhist anthology 'Jikji' in 1377—the oldest extant book printed with metal movable type. In Mainz around 1450, Johannes Gutenberg adapted screw presses and an alloy of lead, tin, and antimony ideal for Europe's 26-letter alphabet.",
-                        globalContextNote = "Because alphabetic languages needed only a few dozen reusable letter punches, mechanical typesetting scaled dramatically across European cities."
+                        globalContextNote = "Because alphabetic languages needed only a few dozen reusable letter punches, mechanical typesetting scaled dramatically across European cities.",
+                        proScholarNote = "Printing was a global convergence: Chinese rag paper (via Samarkand, Damascus, and Spain), Korean metal-type precedent, and Gutenberg's precision adjustable hand-mold and oil-based ink.",
+                        mythBust = "Johannes Gutenberg invented the first metal movable type in human history in 1455." to "Korean Goryeo artisans printed the Buddhist text Jikji with cast metal movable type in 1377—78 years before Gutenberg's Bible—while Gutenberg fused precision type-casting molds with a mechanical screw press suited to Europe's phonetic alphabet."
                     ),
                     StoryCard(
                         id = "era4_gut_c2",
@@ -502,7 +544,8 @@ internal object CurriculumEra3And4 {
                         narrative = "Before printing, copying a single Bible by hand took a monastic scribe over a year. By 1500, more than 250 European towns ran printing shops that had produced roughly 20 million books—anatomical atlases, star tables, vernacular translations, and civic pamphlets.",
                         primarySourceQuote = "It is a press, certainly, but a press from which shall flow in inexhaustible streams the most abundant and most marvelous liquor that has ever flowed to relieve the thirst of men.",
                         primarySourceAuthor = "Early Renaissance praise of printing, echoing humanist circles in Venice and Basel (c. 1500)",
-                        globalContextNote = "Exact reproducible diagrams meant astronomers like Copernicus and anatomists like Vesalius could compare identical charts and correct errors collaboratively."
+                        globalContextNote = "Exact reproducible diagrams meant astronomers like Copernicus and anatomists like Vesalius could compare identical charts and correct errors collaboratively.",
+                        proScholarNote = "Historian Elizabeth Eisenstein argued that print's deepest effect wasn't merely cheapness, but 'typographical fixity': every reader saw identical page numbers, maps, and errata sheets, making cumulative scientific correction possible."
                     ),
                     StoryCard(
                         id = "era4_gut_c3",
@@ -510,7 +553,8 @@ internal object CurriculumEra3And4 {
                         heading = "Journals, Peer Debate & Vernacular Literacy",
                         dateStamp = "c. 1665",
                         narrative = "Printed books gradually shifted from elite Latin into everyday local languages, broadening literacy among artisans and women. By 1665, the Royal Society launched 'Philosophical Transactions,' establishing published scientific peer review.",
-                        globalContextNote = "Print also fueled intense religious debates during the Reformation, proving information revolutions transform politics as deeply as science."
+                        globalContextNote = "Print also fueled intense religious debates during the Reformation, proving information revolutions transform politics as deeply as science.",
+                        proScholarNote = "Because European power was politically fragmented into hundreds of competing principalities and free cities, censors in one jurisdiction could rarely suppress pamphlets printed across a nearby border."
                     )
                 ),
                 challenges = listOf(
@@ -536,15 +580,19 @@ internal object CurriculumEra3And4 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "era4_gut_q3",
-                        prompt = "Why did Gutenberg's mechanical press scale so rapidly across 15th-century Europe?",
+                        prompt = "Why did mechanical movable-type printing scale explosively in 15th-century Europe compared with earlier eras?",
                         excerpt = null,
                         options = listOf(
-                            "Combining durable alloy molds, oil-based ink, and a small phonetic alphabet enabled rapid mass production",
-                            "European rulers outlawed handwritten letters in 1455",
-                            "Papermaking had not yet reached Asia"
+                            "Monastic scriptoria had already shut down across Europe before 1450, leaving zero bookmakers",
+                            "Combining durable alloy hand-molds, oil-based ink, cheap rag paper, and a small phonetic alphabet created huge economies of scale",
+                            "A single unified European empire subsidized free printing presses in every parish"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Paper (originating in Han China and spreading via the Islamic world) plus Gutenberg's alloy mold and phonetic alphabet created an unprecedented production multiplier."
+                        correctIndex = 1,
+                        historianExplanation = "Paper (originating in Han China and spreading via the Islamic world) plus Gutenberg's alloy mold and phonetic alphabet created an unprecedented production multiplier.",
+                        distractorNudges = mapOf(
+                            0 to "Hand-copying workshops actually thrived in 15th-century university towns—and initially competed directly with printed editions.",
+                            2 to "Europe was politically fractured into hundreds of rival kingdoms and free cities; competitive commercial demand—not a single empire—drove the boom."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -579,7 +627,8 @@ internal object CurriculumEra3And4 {
                         heading = "Old World Pathogens & Indigenous Resilience",
                         dateStamp = "1492 – 1600",
                         narrative = "Because Afro-Eurasian populations had lived for millennia beside domesticated cattle, pigs, and sheep, they carried endemic viruses like smallpox and measles. When European expeditions arrived in the Americas, virgin-soil epidemics alongside colonial warfare caused catastrophic Indigenous population losses—estimated by historians at 70% to 90% in many regions within a century.",
-                        globalContextNote = "Despite immense devastation, Indigenous nations across the Americas preserved languages, botanical knowledge, and political agency that shape the hemisphere today."
+                        globalContextNote = "Despite immense devastation, Indigenous nations across the Americas preserved languages, botanical knowledge, and political agency that shape the hemisphere today.",
+                        proScholarNote = "Historians like Andrés Reséndez emphasize that pathogens did not act in a vacuum: forced labor, land dispossession, and disrupted food harvests dramatically multiplied mortality during epidemics."
                     ),
                     StoryCard(
                         id = "era4_col_c2",
@@ -589,7 +638,9 @@ internal object CurriculumEra3And4 {
                         narrative = "Domesticated by Indigenous American farmers over thousands of years, maize, potatoes, cassava, sweet potatoes, tomatoes, cacao, and chili peppers spread worldwide. High-calorie potatoes transformed northern European harvests, cassava bolstered West African food security, and sweet potatoes fed booming Ming and Qing China.",
                         primarySourceQuote = "The potato has become the bread of the poor and the shield against famine in cold climates where wheat fails.",
                         primarySourceAuthor = "18th-century European agricultural commentary on Andean Solanum tuberosum",
-                        globalContextNote = "In return, horses, cattle, wheat, coffee, and sugarcane crossed westward into the Americas, reshaping Great Plains cultures and plantation economies."
+                        globalContextNote = "In return, horses, cattle, wheat, coffee, and sugarcane crossed westward into the Americas, reshaping Great Plains cultures and plantation economies.",
+                        proScholarNote = "Climate researchers estimate that the catastrophic collapse of Indigenous American farming allowed vast forests to regrow across the Americas, measurably dipping atmospheric CO2 during the 'Little Ice Age' around 1610.",
+                        mythBust = "Iconic 'traditional' dishes like Italian tomato pasta, spicy Indian chili curries, and Irish potatoes existed for millennia." to "Tomatoes, chili peppers, potatoes, maize, and cacao were all domesticated in the Americas and only entered European, African, and Asian cuisines after 1492."
                     ),
                     StoryCard(
                         id = "era4_col_c3",
@@ -597,7 +648,8 @@ internal object CurriculumEra3And4 {
                         heading = "Potosí Silver & the Manila Galleons",
                         dateStamp = "1571",
                         narrative = "Silver mined under brutal coerced labor at Potosí (Bolivia) and Zacatecas (Mexico) flowed eastward to Europe and westward across the Pacific via Manila Galleons directly to Ming China—creating the first truly planetary trade circuit, tragically intertwined with the transatlantic enslavement of over 12 million Africans.",
-                        globalContextNote = "Historian Alfred Crosby coined the term 'Columbian Exchange' in 1972 to show how ecology and biology shaped modern world history as powerfully as kings."
+                        globalContextNote = "Historian Alfred Crosby coined the term 'Columbian Exchange' in 1972 to show how ecology and biology shaped modern world history as powerfully as kings.",
+                        proScholarNote = "Ming China's 'Single Whip' tax reform (requiring taxes paid in silver) created insatiable Asian demand for Potosí silver—meaning Asian fiscal policy directly fueled Atlantic and Pacific commerce."
                     )
                 ),
                 challenges = listOf(
@@ -613,15 +665,19 @@ internal object CurriculumEra3And4 {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "era4_col_q2",
-                        prompt = "Why did the arrival of Afro-Eurasian diseases prove so devastating in the Americas after 1492?",
+                        prompt = "Why did Afro-Eurasian diseases inflict catastrophic mortality across the Americas after 1492?",
                         excerpt = null,
                         options = listOf(
-                            "Millennia of geographic separation meant Indigenous peoples lacked prior immunity to livestock-borne Old World pathogens",
-                            "The Americas had no cities or agricultural settlements before 1492",
-                            "European doctors carried antibiotics that cured every illness"
+                            "Indigenous American societies lacked herbal medicine or public sanitation in cities like Tenochtitlan",
+                            "Millennia of geographic separation meant Indigenous peoples lacked prior exposure to livestock-borne Old World pathogens, compounded by colonial disruption",
+                            "Tropical climates in the Americas prevented European diseases from mutating into milder strains"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Immunological isolation—compounded by colonial displacement and forced labor—caused the sharpest demographic crisis in recorded human history."
+                        correctIndex = 1,
+                        historianExplanation = "Immunological isolation—compounded by colonial displacement, warfare, and forced labor—caused the sharpest demographic crisis in recorded human history.",
+                        distractorNudges = mapOf(
+                            0 to "Spanish eyewitnesses actually marveled at Tenochtitlan's botanical gardens, aqueducts, and street sanitation—medical ignorance wasn't the driver.",
+                            2 to "Smallpox and measles devastated highland Andean and temperate North American populations just as severely as tropical regions."
+                        )
                     ),
                     HistoryChallenge.ChronologyOrder(
                         id = "era4_col_q3",
@@ -668,7 +724,8 @@ internal object CurriculumEra3And4 {
                         narrative = "Between 1405 and 1433, Muslim court admiral Zheng He commanded massive Ming Chinese fleets carrying up to 27,000 sailors, diplomats, and physicians across Southeast Asia, Calicut (India), Hormuz, Aden, and Malindi in East Africa—exchanging silk and porcelain for spices, pearls, and even a giraffe.",
                         primarySourceQuote = "We have traversed more than one hundred thousand li of immense water spaces... and behold the distant peoples of the oceans in peace.",
                         primarySourceAuthor = "Zheng He's Changle Stone Tablet Inscription (1431)",
-                        globalContextNote = "After 1433, Ming officials redirected treasury funds toward northern frontier defenses and rebuilding the Grand Canal rather than overseas colonies."
+                        globalContextNote = "After 1433, Ming officials redirected treasury funds toward northern frontier defenses and rebuilding the Grand Canal rather than overseas colonies.",
+                        proScholarNote = "Historians note Zheng He's voyages were state tribute diplomacy—not colonial conquest—yet the fleets still projected decisive naval force, notably suppressing Palembang piracy and intervening in Sri Lankan succession."
                     ),
                     StoryCard(
                         id = "era4_asia_c2",
@@ -676,7 +733,9 @@ internal object CurriculumEra3And4 {
                         heading = "Woodblock Prints, Literacy & Ecological Forestry",
                         dateStamp = "1603 – 1800",
                         narrative = "Following decades of civil war, the Tokugawa shogunate ushered in over 250 years of peace in Japan. Edo (modern Tokyo) swelled past one million residents—larger than London or Paris—powered by high literacy, lending bookstores, Kabuki theater, and Ukiyo-e woodblock prints.",
-                        globalContextNote = "Rather than total 'isolation,' Tokugawa Japan maintained active diplomatic and commercial gateways with Korea, the Ryukyu Kingdom, Chinese merchants, and Dutch traders at Nagasaki's Dejima island."
+                        globalContextNote = "Rather than total 'isolation,' Tokugawa Japan maintained active diplomatic and commercial gateways with Korea, the Ryukyu Kingdom, Chinese merchants, and Dutch traders at Nagasaki's Dejima island.",
+                        proScholarNote = "The 'sankin-kotai' (alternate attendance) system required regional lords (daimyo) to travel regularly to Edo, inadvertently weaving a national highway network, postal service, and unified commercial market.",
+                        mythBust = "Tokugawa Japan sealed itself off completely from the outside world for 250 years ('Sakoku')." to "Historians call the policy 'kaikin' (maritime restrictions): Japan actively conducted trade and diplomacy through four regulated gateways—Nagasaki (Chinese & Dutch), Tsushima (Korea), Satsuma (Ryukyu), and Matsumae (Ainu)."
                     ),
                     StoryCard(
                         id = "era4_asia_c3",
@@ -684,21 +743,26 @@ internal object CurriculumEra3And4 {
                         heading = "Sustainable Silviculture in Tokugawa Japan",
                         dateStamp = "c. 1680",
                         narrative = "When rapid urban castle-building depleted Japan's mountain timber in the 1600s, Tokugawa administrators pioneered strict reforestation laws, cedar-sapling plantations, and community forestry manuals—turning an ecological crisis into lush regrown forests.",
-                        globalContextNote = "Edo's dense recycling networks—for paper, ash, scrap iron, and organic fertilizer—made it one of pre-industrial history's most resource-efficient cities."
+                        globalContextNote = "Edo's dense recycling networks—for paper, ash, scrap iron, and organic fertilizer—made it one of pre-industrial history's most resource-efficient cities.",
+                        proScholarNote = "Environmental historian Conrad Totman contrasts Tokugawa Japan's closed-loop silviculture with contemporary Europe's reliance on overseas colonial timber—proving early ecological policy could avert deforestation."
                     )
                 ),
                 challenges = listOf(
                     HistoryChallenge.SourceQuestion(
                         id = "era4_asia_q1",
-                        prompt = "How do modern historians characterize Tokugawa Japan's foreign policy (often simplified as 'isolation')?",
+                        prompt = "How do modern historians characterize Tokugawa Japan's foreign policy (often oversimplified as 'isolation')?",
                         excerpt = null,
                         options = listOf(
-                            "Controlled maritime gateways maintaining selective trade with Korea, China, Ryukyu, and the Dutch at Nagasaki",
-                            "Zero contact or trade with any non-Japanese person for 250 years",
-                            "Continuous naval invasions across the Indian Ocean"
+                            "Total closure of all ports and diplomacy with every Asian and European state until 1853",
+                            "State-controlled maritime gateways maintaining selective diplomacy and trade with Korea, China, Ryukyu, and the Dutch at Nagasaki",
+                            "An aggressive colonial doctrine seizing spice islands across Southeast Asia"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Historians now prefer 'maritime restrictions' (kaikin) over total isolation, noting vibrant scholarship ('Dutch Studies' / Rangaku) and regional Asian diplomacy."
+                        correctIndex = 1,
+                        historianExplanation = "Historians prefer 'maritime restrictions' (kaikin) over total isolation, highlighting vibrant 'Dutch Studies' (Rangaku) and active regional Asian diplomacy.",
+                        distractorNudges = mapOf(
+                            0 to "The term 'sakoku' (closed country) was actually coined much later—Korea, Ryukyu, China, and Dutch traders at Dejima all engaged in regulated exchange.",
+                            2 to "Unlike European chartered companies, Tokugawa shoguns prioritized domestic peace and tightly regulated overseas voyages rather than building overseas colonies."
+                        )
                     ),
                     HistoryChallenge.ConceptMatch(
                         id = "era4_asia_q2",
@@ -753,7 +817,8 @@ internal object CurriculumEra3And4 {
                         heading = "Social Contracts & Separation of Powers",
                         dateStamp = "1689 – 1762",
                         narrative = "Thinkers such as John Locke, Montesquieu, Voltaire, and Jean-Jacques Rousseau argued that legitimate governments rest on the consent of the governed rather than royal birthright, and that dividing executive, legislative, and judicial powers guards against tyranny.",
-                        globalContextNote = "Women hosted intellectual salons across Paris and London, while Olympe de Gouges (1791) and Mary Wollstonecraft (1792) argued boldly that universal rights must include women."
+                        globalContextNote = "Women hosted intellectual salons across Paris and London, while Olympe de Gouges (1791) and Mary Wollstonecraft (1792) argued boldly that universal rights must include women.",
+                        proScholarNote = "Recent Atlantic historiography highlights that Enlightenment debates were not purely European armchair ideas: Indigenous critiques of European inequality and Caribbean anti-slavery resistance actively pushed thinkers to confront the meaning of natural rights."
                     ),
                     StoryCard(
                         id = "era4_enl_c2",
@@ -763,7 +828,8 @@ internal object CurriculumEra3And4 {
                         narrative = "The American Revolution (1776) and French Revolution (1789) enshrined written bills of rights and representative republics. Yet stark contradictions persisted: both republics initially excluded women from voting and tolerated slavery in their economies.",
                         primarySourceQuote = "Woman is born free and remains equal to man in rights. Social distinctions may be based only on common utility.",
                         primarySourceAuthor = "Olympe de Gouges, Declaration of the Rights of Woman and of the Female Citizen (1791)",
-                        globalContextNote = "Across the Spanish Americas, figures like Simón Bolívar and José de San Martín soon drew on Enlightenment and local constitutional traditions to forge independent republics."
+                        globalContextNote = "Across the Spanish Americas, figures like Simón Bolívar and José de San Martín soon drew on Enlightenment and local constitutional traditions to forge independent republics.",
+                        proScholarNote = "Olympe de Gouges mirrored the 1789 Declaration article-by-article to prove its contradictions—and was guillotined during the 1793 Terror, illustrating the steep personal risk of demanding truly universal citizenship."
                     ),
                     StoryCard(
                         id = "era4_enl_c3",
@@ -771,21 +837,27 @@ internal object CurriculumEra3And4 {
                         heading = "The Haitian Revolution (1791–1804)",
                         dateStamp = "1791 – 1804",
                         narrative = "In Saint-Domingue—France's wealthiest Caribbean colony—enslaved Africans led by Toussaint Louverture and Jean-Jacques Dessalines took the promise of universal liberty literally. Overcoming French, Spanish, and British armies, they proclaimed Haiti in 1804: the first independent Black republic and the first nation in the modern Atlantic to abolish slavery permanently.",
-                        globalContextNote = "Completing Era IV unlocks Era V: Industrialization to Interconnected Earth (1800 – Present)."
+                        globalContextNote = "Completing Era IV unlocks Era V: Industrialization to Interconnected Earth (1800 – Present).",
+                        proScholarNote = "Historian Michel-Rolph Trouillot noted that Haiti's victory terrified slaveholding empires so deeply that France forced Haiti to pay a crippling 'indemnity' in 1825 for lost plantation property—a debt that burdened Haiti's economy for over a century.",
+                        mythBust = "The American and French Revolutions were the only revolutions that truly defined modern universal human rights." to "Both the US and France initially kept slavery intact; it was the Haitian Revolution (1791–1804) that first applied universal emancipation without racial exception."
                     )
                 ),
                 challenges = listOf(
                     HistoryChallenge.SourceQuestion(
                         id = "era4_enl_q1",
-                        prompt = "Why did Olympe de Gouges publish her 1791 Declaration during the French Revolution?",
+                        prompt = "Why did Olympe de Gouges model her 1791 Declaration directly on the National Assembly's 1789 text?",
                         excerpt = "\"Woman is born free and remains equal to man in rights.\"",
                         options = listOf(
-                            "To challenge the exclusion of women from the French Revolution's promises of universal citizenship",
-                            "To restore absolute hereditary monarchy in France",
-                            "To oppose written constitutions across Europe"
+                            "To argue that France should return to aristocratic guild privileges under the Bourbon king",
+                            "To defend excluding overseas colonies from the French National Assembly's laws",
+                            "To expose the hypocrisy of proclaiming 'universal rights' while barring half the population from citizenship"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "De Gouges exposed the gap between revolutionary rhetoric of 'universal rights' and laws restricting civic participation to men."
+                        correctIndex = 2,
+                        historianExplanation = "De Gouges exposed the gap between revolutionary rhetoric of 'universal rights' and laws restricting civic participation, property, and voting to men.",
+                        distractorNudges = mapOf(
+                            0 to "Her language directly adopts revolutionary rights vocabulary ('born free and equal') to expand civic equality, not restore feudal privilege.",
+                            1 to "De Gouges was actually an outspoken abolitionist too—her goal was widening universal rights, not narrowing them."
+                        )
                     ),
                     HistoryChallenge.ConceptMatch(
                         id = "era4_enl_q2",

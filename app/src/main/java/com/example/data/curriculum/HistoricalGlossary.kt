@@ -1,0 +1,506 @@
+package com.example.data.curriculum
+
+data class GlossaryEntry(
+    val term: String,
+    val aliases: List<String> = emptyList(),
+    val plainDefinition: String,
+    val whyItMatters: String,
+    val eraAnchor: String
+)
+
+data class GlossaryTextMatch(
+    val start: Int,
+    val end: Int,
+    val matchedText: String,
+    val entry: GlossaryEntry
+)
+
+/**
+ * Curated dictionary of 66+ foundational World & Indian History concepts for instant inline
+ * lookup inside StoryCards. Designed to eliminate beginner friction without leaving the lesson.
+ */
+object HistoricalGlossary {
+
+    val entries: List<GlossaryEntry> = listOf(
+        GlossaryEntry(
+            term = "Holocene",
+            plainDefinition = "The warm, unusually stable climate epoch that began around 9700 BCE after the last Ice Age melted.",
+            whyItMatters = "Predictable rainfall and milder seasons made planting wild grains reliable enough for permanent villages.",
+            eraAnchor = "c. 9700 BCE – Present"
+        ),
+        GlossaryEntry(
+            term = "Neolithic",
+            aliases = listOf("Neolithic Revolution", "New Stone Age"),
+            plainDefinition = "The transition from mobile hunting-and-gathering to settled agriculture, pottery, and domesticated livestock.",
+            whyItMatters = "Stored food surpluses unlocked population booms, craft specialization, property, and eventually cities.",
+            eraAnchor = "c. 10,000 – 4000 BCE"
+        ),
+        GlossaryEntry(
+            term = "Domestication",
+            aliases = listOf("domesticated"),
+            plainDefinition = "Generations of selective planting or breeding that reshape wild plants and animals to depend on human care.",
+            whyItMatters = "Wild grains that stayed on the stalk instead of shattering made mass harvesting possible across seven independent world regions.",
+            eraAnchor = "c. 10,000 – 3000 BCE"
+        ),
+        GlossaryEntry(
+            term = "Microliths",
+            aliases = listOf("microlithic"),
+            plainDefinition = "Tiny, razor-sharp geometric stone blades hafted into wooden handles to create sickles, arrows, and spears.",
+            whyItMatters = "Composite microlith tools let Mesolithic communities harvest wild grasses and hunt agile game far more efficiently.",
+            eraAnchor = "c. 35,000 – 6000 BCE"
+        ),
+        GlossaryEntry(
+            term = "Chalcolithic",
+            plainDefinition = "The 'Copper-Stone' transition period when farming villages began smelting copper while still using stone tools.",
+            whyItMatters = "Metallurgy spurred long-distance trade for ores and paved the way for Bronze Age urban civilizations.",
+            eraAnchor = "c. 5000 – 2000 BCE"
+        ),
+        GlossaryEntry(
+            term = "Paleochannel",
+            aliases = listOf("paleochannels"),
+            plainDefinition = "The buried bed of an ancient river that has since dried up or shifted its course due to tectonics or climate change.",
+            whyItMatters = "Satellite mapping of the Ghaggar-Hakra paleochannel explains why hundreds of Harappan towns stood along a now-dry corridor.",
+            eraAnchor = "c. 3000 – 1900 BCE"
+        ),
+        GlossaryEntry(
+            term = "Paleoclimate",
+            plainDefinition = "The scientific reconstruction of ancient weather and rainfall patterns using lake sediments, stalagmites, and ice cores.",
+            whyItMatters = "Paleoclimate records reveal how multi-decade droughts reshaped the Indus Valley and Classic Maya cities.",
+            eraAnchor = "Archaeological Science"
+        ),
+        GlossaryEntry(
+            term = "Cuneiform",
+            aliases = listOf("proto-cuneiform"),
+            plainDefinition = "The world's earliest writing system, formed by pressing a beveled reed stylus into damp clay to create wedge-shaped signs.",
+            whyItMatters = "Born from barley ration ledgers in Uruk, cuneiform proved writing evolved from economic administration before poetry.",
+            eraAnchor = "c. 3200 BCE · Mesopotamia"
+        ),
+        GlossaryEntry(
+            term = "Alluvial",
+            plainDefinition = "Rich mineral silt deposited across flat riverbanks whenever seasonal floodwaters overflow and recede.",
+            whyItMatters = "Alluvial floodplains along the Tigris, Euphrates, Nile, Indus, and Yellow rivers yielded the grain surpluses that fed early cities.",
+            eraAnchor = "River Valley Civilizations"
+        ),
+        GlossaryEntry(
+            term = "Stele",
+            aliases = listOf("stela", "stelae"),
+            plainDefinition = "An upright carved stone slab or pillar erected in public view to announce laws, royal victories, or treaties.",
+            whyItMatters = "Public stelae like Hammurabi's Code or Maya dynastic pillars projected authority and fixed records in durable stone.",
+            eraAnchor = "c. 2500 BCE – 900 CE"
+        ),
+        GlossaryEntry(
+            term = "Maat",
+            plainDefinition = "The ancient Egyptian principle of cosmic balance, truth, justice, and orderly harmony between nature and society.",
+            whyItMatters = "Pharaohs justified their rule not merely by military force, but by claiming to uphold Maat—keeping floods, justice, and harvests steady.",
+            eraAnchor = "c. 3100 – 30 BCE · Egypt"
+        ),
+        GlossaryEntry(
+            term = "Papyrus",
+            aliases = listOf("papyri"),
+            plainDefinition = "A lightweight writing sheet made by pressing cross-layered strips of Nile marsh reeds together.",
+            whyItMatters = "Unlike heavy clay tablets, portable papyrus scrolls enabled sprawling administrative logs, literature, and Mediterranean diplomacy.",
+            eraAnchor = "c. 2600 BCE · Egypt"
+        ),
+        GlossaryEntry(
+            term = "Steatite",
+            plainDefinition = "Soft soapstone easily carved into miniature intricate seals and then kiln-fired to become diamond-hard.",
+            whyItMatters = "Over 4,000 Harappan steatite seals stamped clay tags on cargo bales, proving sophisticated brand identity and trade verification.",
+            eraAnchor = "c. 2600 – 1900 BCE · Indus"
+        ),
+        GlossaryEntry(
+            term = "Meluhha",
+            plainDefinition = "The Sumerian and Akkadian name for a distant maritime trading partner widely identified by historians as the Indus Valley.",
+            whyItMatters = "Mesopotamian tablets listing Meluhha ships carrying carnelian and ivory prove direct Bronze Age Arabian Sea commerce.",
+            eraAnchor = "c. 2350 – 1900 BCE"
+        ),
+        GlossaryEntry(
+            term = "Oracle Bones",
+            aliases = listOf("oracle bone"),
+            plainDefinition = "Ox shoulder blades and turtle plastrons heated to crack during Shang divination rituals and then inscribed with dates and questions.",
+            whyItMatters = "They preserve the earliest surviving Chinese writing and confirmed the historical reality of the Shang dynasty.",
+            eraAnchor = "c. 1250 BCE · Shang China"
+        ),
+        GlossaryEntry(
+            term = "Mandate of Heaven",
+            aliases = listOf("Tianming"),
+            plainDefinition = "The Zhou political doctrine that Heaven grants a dynasty the right to rule only so long as it governs justly and cares for the people.",
+            whyItMatters = "It introduced a conditional moral test for rulership that shaped Chinese political legitimacy for three millennia.",
+            eraAnchor = "c. 1046 BCE · Zhou China"
+        ),
+        GlossaryEntry(
+            term = "Logographic",
+            plainDefinition = "A writing system in which each written character represents a word or unit of meaning rather than an individual spoken sound.",
+            whyItMatters = "Logographic Chinese script allowed speakers of mutually unintelligible regional dialects to read the same laws and classics.",
+            eraAnchor = "c. 1250 BCE – Present"
+        ),
+        GlossaryEntry(
+            term = "Axial Age",
+            plainDefinition = "A remarkable mid-first-millennium BCE window when thinkers across Greece, India, China, and West Asia independently questioned ritual tradition through ethics and reason.",
+            whyItMatters = "Socrates, the Buddha, Mahavira, Confucius, and Laozi all emerged within generations of one another as cities and literacy spread.",
+            eraAnchor = "c. 800 – 200 BCE"
+        ),
+        GlossaryEntry(
+            term = "Polis",
+            aliases = listOf("poleis"),
+            plainDefinition = "An independent ancient Greek city-state comprising an urban center, surrounding farmland, and a self-governing body of citizens.",
+            whyItMatters = "Rivalry among hundreds of poleis—like Athens and Sparta—turned Greece into a laboratory of political constitutions.",
+            eraAnchor = "c. 800 – 323 BCE · Greece"
+        ),
+        GlossaryEntry(
+            term = "Sortition",
+            aliases = listOf("kleroterion"),
+            plainDefinition = "Selecting public officials and jurors by random lottery rather than competitive elections.",
+            whyItMatters = "Classical Athenians viewed sortition as the purest safeguard against wealthy oligarchs buying routine offices.",
+            eraAnchor = "5th Century BCE · Athens"
+        ),
+        GlossaryEntry(
+            term = "Demokratia",
+            plainDefinition = "Literally 'rule by the people (demos)'—the Athenian system of direct citizen voting in open hillside assemblies.",
+            whyItMatters = "It proved ordinary citizens could debate and pass laws directly, even though citizenship excluded women, foreigners, and enslaved people.",
+            eraAnchor = "508 BCE · Athens"
+        ),
+        GlossaryEntry(
+            term = "Historiography",
+            aliases = listOf("historiographical"),
+            plainDefinition = "The study of how history is written—how different historians select sources, interpret causes, and revise past conclusions.",
+            whyItMatters = "Thinking historiographically moves you from memorizing dates to asking *how* we know what we know and whose voices are missing.",
+            eraAnchor = "Historian's Craft"
+        ),
+        GlossaryEntry(
+            term = "Primary Source",
+            aliases = listOf("primary sources"),
+            plainDefinition = "Direct firsthand evidence created during the period being studied—such as inscriptions, letters, tax ledgers, or artifacts.",
+            whyItMatters = "Historians interrogate primary sources for bias and audience rather than accepting them at face value.",
+            eraAnchor = "Historian's Craft"
+        ),
+        GlossaryEntry(
+            term = "Hellenistic",
+            plainDefinition = "The cosmopolitan era following Alexander's conquests when Greek language, science, and art blended with Egyptian, Persian, and Indian cultures.",
+            whyItMatters = "Hellenistic centers like Alexandria and Gandhara fused Mediterranean geometry with Asian astronomy and Buddhist sculpture.",
+            eraAnchor = "323 – 31 BCE"
+        ),
+        GlossaryEntry(
+            term = "Satrapy",
+            aliases = listOf("satrap", "satrapies"),
+            plainDefinition = "A semi-autonomous imperial province governed by a royal official (satrap) responsible for collecting tribute and keeping order.",
+            whyItMatters = "Pioneered by Achaemenid Persia, the satrapy system let vast multi-ethnic empires govern locally without crushing regional customs.",
+            eraAnchor = "c. 550 – 330 BCE · Persia"
+        ),
+        GlossaryEntry(
+            term = "Dhamma",
+            aliases = listOf("Dharma"),
+            plainDefinition = "In Ashoka's edicts, an inclusive civic ethic of compassion, truthfulness, religious respect, and non-violence across all communities.",
+            whyItMatters = "Ashoka used Dhamma as a unifying moral language to hold a vast, religiously diverse empire together without constant coercion.",
+            eraAnchor = "c. 260 BCE · Maurya India"
+        ),
+        GlossaryEntry(
+            term = "Arthashastra",
+            plainDefinition = "An ancient Indian treatise on statecraft, economics, taxation, intelligence, and diplomacy attributed to Kautilya.",
+            whyItMatters = "It reveals how early South Asian states approached fiscal administration, guild regulation, and pragmatic diplomacy.",
+            eraAnchor = "c. 3rd Century BCE – 3rd Century CE"
+        ),
+        GlossaryEntry(
+            term = "Brahmi",
+            plainDefinition = "The foundational ancient Indian phonetic script used in Ashoka's rock and pillar edicts.",
+            whyItMatters = "Brahmi became the ancestor of almost every modern South and Southeast Asian writing system, from Devanagari to Tamil and Thai.",
+            eraAnchor = "c. 3rd Century BCE · India"
+        ),
+        GlossaryEntry(
+            term = "Silk Roads",
+            aliases = listOf("Silk Road"),
+            plainDefinition = "An interconnected relay network of Central Asian oasis caravan routes and Indian Ocean sea lanes linking East Asia, India, Persia, and the Mediterranean.",
+            whyItMatters = "Far more than silk moved along these corridors: paper, zero, Buddhism, Islam, glass, and crops transformed Eurasia.",
+            eraAnchor = "c. 130 BCE – 1453 CE"
+        ),
+        GlossaryEntry(
+            term = "Pozzolana",
+            plainDefinition = "Volcanic ash mixed with lime and seawater by Roman builders to create concrete that chemically self-heals cracks over centuries.",
+            whyItMatters = "Pozzolana concrete made unreinforced domes like the Pantheon and saltwater harbor piers possible across the Mediterranean.",
+            eraAnchor = "c. 200 BCE – 400 CE · Rome"
+        ),
+        GlossaryEntry(
+            term = "Byzantium",
+            aliases = listOf("Byzantine", "Byzantine Empire"),
+            plainDefinition = "The Greek-speaking eastern half of the Roman Empire, centered at Constantinople, which endured a thousand years after Rome's western fall.",
+            whyItMatters = "Byzantine jurists preserved Roman civil law (Corpus Juris Civilis) and classical manuscripts that later fueled the Renaissance.",
+            eraAnchor = "330 – 1453 CE"
+        ),
+        GlossaryEntry(
+            term = "Long Count",
+            plainDefinition = "The Maya base-20 positional calendar counting exact days elapsed since a mythical creation anchor in 3114 BCE.",
+            whyItMatters = "Paired with the shell-glyph zero, the Long Count allowed Maya astronomers to date royal reigns and planetary cycles with pinpoint precision.",
+            eraAnchor = "c. 36 BCE – 900 CE · Mesoamerica"
+        ),
+        GlossaryEntry(
+            term = "LiDAR",
+            plainDefinition = "Airborne laser-scanning technology that penetrates dense forest canopies to map buried ruins, roads, and terraced fields.",
+            whyItMatters = "LiDAR transformed Maya archaeology by proving rainforest capitals were dense, engineered garden-cities rather than empty ceremonial temples.",
+            eraAnchor = "Modern Archaeological Tech"
+        ),
+        GlossaryEntry(
+            term = "Feudalism",
+            aliases = listOf("feudal"),
+            plainDefinition = "A decentralized political and economic order in which regional lords held land grants in exchange for military service and local governance.",
+            whyItMatters = "When central empires fragmented, land-grant networks kept local order while reducing royal cash taxation and urban coin circulation.",
+            eraAnchor = "c. 500 – 1500 CE"
+        ),
+        GlossaryEntry(
+            term = "Pax Mongolica",
+            plainDefinition = "The era of relative overland peace, diplomatic passports (paiza), and secure relay stations across Eurasia under unified Mongol rule.",
+            whyItMatters = "It lowered long-distance trade costs so dramatically that scholars, merchants, gunpowder, and printing circulated from China to Europe.",
+            eraAnchor = "c. 1250 – 1350 CE"
+        ),
+        GlossaryEntry(
+            term = "Mit'a",
+            plainDefinition = "The Inca system of rotational public labor service owed by households to build roads, terraces, and state storehouses instead of paying coined taxes.",
+            whyItMatters = "Mit'a built 40,000 km of Andean mountain roads without currency—though Spanish colonizers later twisted it into brutal forced silver mining.",
+            eraAnchor = "c. 1438 – 1533 CE · Andes"
+        ),
+        GlossaryEntry(
+            term = "Mercantilism",
+            aliases = listOf("mercantilist"),
+            plainDefinition = "An early modern economic doctrine treating global wealth as a fixed pie—pushing empires to hoard silver, charter monopolies, and control colonies.",
+            whyItMatters = "Mercantilist rivalries fueled chartered joint-stock companies like the East India Company and reshaped global trade into colonial extraction.",
+            eraAnchor = "c. 1500 – 1800 CE"
+        ),
+        GlossaryEntry(
+            term = "Columbian Exchange",
+            plainDefinition = "The permanent biological transfer of crops, livestock, people, and pathogens between Afro-Eurasia and the Americas after 1492.",
+            whyItMatters = "Potatoes, maize, and chilies boosted Old World populations, while Afro-Eurasian diseases devastated Indigenous American societies.",
+            eraAnchor = "Post-1492 CE"
+        ),
+        GlossaryEntry(
+            term = "Kaikin",
+            plainDefinition = "Tokugawa Japan's policy of 'maritime restrictions' controlling foreign trade through designated gateways like Nagasaki, Tsushima, and Satsuma.",
+            whyItMatters = "Modern historians use kaikin instead of 'total isolation' because Japan stayed actively connected to Asian diplomacy and Dutch scientific texts.",
+            eraAnchor = "1639 – 1853 CE · Japan"
+        ),
+        GlossaryEntry(
+            term = "Rangaku",
+            plainDefinition = "'Dutch Studies'—Japanese scholars' systematic translation of European anatomy, astronomy, and physics books imported via Nagasaki.",
+            whyItMatters = "Rangaku built an internal scientific literacy that helped Japan industrialize rapidly during the 19th-century Meiji era.",
+            eraAnchor = "17th – 19th Century · Japan"
+        ),
+        GlossaryEntry(
+            term = "Magnetic Declination",
+            plainDefinition = "The slight angle between magnetic north/south shown by a compass needle and true geographic poles.",
+            whyItMatters = "First documented by Song scientist Shen Kuo in 1088 CE, correcting for declination made open-ocean navigation reliably accurate.",
+            eraAnchor = "1088 CE · Song China"
+        ),
+        GlossaryEntry(
+            term = "Sovereignty",
+            plainDefinition = "The supreme, independent authority of a people or state to govern itself without external colonial or imperial control.",
+            whyItMatters = "Popular sovereignty shifted legitimacy from monarchs to citizens—becoming the rallying cry of both Enlightenment revolutions and anti-colonial movements.",
+            eraAnchor = "Early Modern – Present"
+        ),
+        GlossaryEntry(
+            term = "Decolonization",
+            plainDefinition = "The 20th-century wave in which dozens of Asian, African, and Caribbean nations dismantled European empires to claim political independence.",
+            whyItMatters = "It tripled the number of independent states in the UN and gave rise to the Non-Aligned Movement of the Global South.",
+            eraAnchor = "1945 – 1975 CE"
+        ),
+        GlossaryEntry(
+            term = "Shramana",
+            plainDefinition = "Ancient Indian ascetic and philosophical movements—including Buddhism, Jainism, and Ajivikas—that questioned hereditary Vedic ritualism.",
+            whyItMatters = "Shramana thinkers elevated personal ethics, non-violence (ahimsa), and karma, resonating deeply with urban merchants and artisans.",
+            eraAnchor = "c. 6th Century BCE · India"
+        ),
+        GlossaryEntry(
+            term = "Sreshthins",
+            aliases = listOf("sreshthin", "shreni", "shrenis"),
+            plainDefinition = "Wealthy urban merchant-bankers and craft guild leaders in ancient India who financed caravans, credit, and public endowments.",
+            whyItMatters = "Guilds acted as self-governing banks and patrons of Buddhist stupas, rock-cut caves, and coastal trade networks.",
+            eraAnchor = "c. 600 BCE – 600 CE · India"
+        ),
+        GlossaryEntry(
+            term = "Janapada",
+            aliases = listOf("Janapadas", "Mahajanapada", "Mahajanapadas"),
+            plainDefinition = "Early territorial states and republics ('footholds of a people') that coalesced across northern India into sixteen major kingdoms.",
+            whyItMatters = "Competition among the sixteen Mahajanapadas—especially resource-rich Magadha—birthed India's first standing armies and empires.",
+            eraAnchor = "c. 600 – 320 BCE · India"
+        ),
+        GlossaryEntry(
+            term = "Upanishads",
+            plainDefinition = "Philosophical dialogues composed in late Vedic India exploring consciousness (Atman), cosmic unity (Brahman), and inner ethical realization.",
+            whyItMatters = "They shifted religious focus from expensive fire sacrifices toward inward inquiry, laying core foundations of Indian philosophy.",
+            eraAnchor = "c. 800 – 400 BCE · India"
+        ),
+        GlossaryEntry(
+            term = "Sangam",
+            plainDefinition = "Classical Tamil literary assemblies in southern India whose anthologies preserve poems by 473 diverse poets—including farmers, merchants, and women.",
+            whyItMatters = "Unlike purely royal eulogies, Sangam poetry documents everyday ecology, maritime Roman trade, and lived social texture.",
+            eraAnchor = "c. 300 BCE – 300 CE · South India"
+        ),
+        GlossaryEntry(
+            term = "Prashasti",
+            aliases = listOf("prashastis"),
+            plainDefinition = "A formal Sanskrit court eulogy inscribed on stone pillars or copper plates praising a king's lineage and military triumphs.",
+            whyItMatters = "Historians read prashastis critically—celebrating their chronology while cross-checking rival inscriptions for omitted defeats.",
+            eraAnchor = "c. 300 – 1200 CE · India"
+        ),
+        GlossaryEntry(
+            term = "Epigraphy",
+            aliases = listOf("epigraphic"),
+            plainDefinition = "The historical study and decipherment of ancient inscriptions carved onto stone, metal plates, coins, and temple walls.",
+            whyItMatters = "Because paper decays in tropical climates, tens of thousands of Indian stone and copper-plate inscriptions form our bedrock evidence.",
+            eraAnchor = "Historian's Craft"
+        ),
+        GlossaryEntry(
+            term = "Monsoon",
+            aliases = listOf("monsoons"),
+            plainDefinition = "Reversing seasonal wind systems across the Indian Ocean that blow northeast in winter and southwest in summer.",
+            whyItMatters = "Mastering monsoon wind timing turned the Indian Ocean into a predictable round-trip maritime highway linking Africa, Arabia, India, and China.",
+            eraAnchor = "Indian Ocean World"
+        ),
+        GlossaryEntry(
+            term = "Iqta",
+            plainDefinition = "A transferable revenue-collection assignment granted by Delhi Sultans to military commanders in lieu of cash salaries.",
+            whyItMatters = "Because iqtas were periodically rotated rather than hereditary, sultans initially kept provincial nobles accountable to the center.",
+            eraAnchor = "c. 1206 – 1526 CE · Delhi Sultanate"
+        ),
+        GlossaryEntry(
+            term = "Mansabdari",
+            aliases = listOf("mansabdar", "mansabdars"),
+            plainDefinition = "Akbar's graded Mughal civil-military ranking system assigning every imperial officer a numerical status (zat) and cavalry quota (sawar).",
+            whyItMatters = "It integrated Rajput, Persian, Turani, and Indian nobles into one merit-audited imperial bureaucracy tied directly to the crown.",
+            eraAnchor = "c. 1571 – 1707 CE · Mughal India"
+        ),
+        GlossaryEntry(
+            term = "Sulh-i-Kul",
+            plainDefinition = "'Universal Peace'—Emperor Akbar's state policy of impartial justice and open theological dialogue across all faiths.",
+            whyItMatters = "Abolishing discriminatory taxes and convening interfaith debates helped stabilize a diverse empire of over 100 million people.",
+            eraAnchor = "Late 16th Century · Mughal India"
+        ),
+        GlossaryEntry(
+            term = "Bhakti",
+            plainDefinition = "Devotional spiritual movements across India emphasizing direct personal love for the divine in vernacular everyday languages rather than elite priestly ritual.",
+            whyItMatters = "Poet-saints like Kabir, Mirabai, Tukaram, and Andal democratized literature, challenged caste barriers, and shaped regional Indian languages.",
+            eraAnchor = "c. 600 – 1700 CE · India"
+        ),
+        GlossaryEntry(
+            term = "Sufi",
+            aliases = listOf("Sufism"),
+            plainDefinition = "The mystical dimension of Islam emphasizing inner devotion, poetry, music, charity (langar), and shared human compassion.",
+            whyItMatters = "Sufi hospices (khanqahs) became cultural bridges across South Asia, blending Persian and local vernacular idioms.",
+            eraAnchor = "c. 1100 – 1800 CE"
+        ),
+        GlossaryEntry(
+            term = "Zamindari",
+            aliases = listOf("zamindar", "zamindars"),
+            plainDefinition = "A land-revenue arrangement formalized under British Permanent Settlement (1793) that made tax collectors hereditary landlords over peasant cultivators.",
+            whyItMatters = "Fixed colonial tax demands drove rural indebtedness and famines, fueling agrarian movements and post-independence land reform.",
+            eraAnchor = "1793 – 1951 CE · Colonial India"
+        ),
+        GlossaryEntry(
+            term = "Drain of Wealth",
+            plainDefinition = "Economist Dadabhai Naoroji's empirical demonstration that colonial taxes, home charges, and trade terms transferred Indian capital to Britain without equivalent return.",
+            whyItMatters = "Economic nationalism armed the Indian independence movement with hard fiscal data rather than merely moral appeals.",
+            eraAnchor = "Late 19th Century · Colonial India"
+        ),
+        GlossaryEntry(
+            term = "Swaraj",
+            plainDefinition = "Literally 'self-rule'—both political independence from colonial empire and ethical self-mastery grounded in local civic empowerment.",
+            whyItMatters = "Swaraj united diverse strands of India's freedom struggle around the principle that governance belongs to the people themselves.",
+            eraAnchor = "1906 – 1947 CE · Indian Freedom Movement"
+        ),
+        GlossaryEntry(
+            term = "Satyagraha",
+            plainDefinition = "'Truth-force'—Mahatma Gandhi's disciplined method of mass non-violent civil resistance against unjust laws.",
+            whyItMatters = "From Champaran and the Salt March to global civil rights movements, Satyagraha transformed unarmed moral pressure into political power.",
+            eraAnchor = "1906 – 1947 CE"
+        ),
+        GlossaryEntry(
+            term = "Secularism",
+            plainDefinition = "A constitutional framework guaranteeing equal freedom of conscience and state impartiality toward all religions and non-believers.",
+            whyItMatters = "In India's 1950 Constitution, principled secularism protected pluralism across a continent-sized democracy of dozens of faiths and languages.",
+            eraAnchor = "Modern Constitutionalism"
+        ),
+        GlossaryEntry(
+            term = "Non-Aligned",
+            aliases = listOf("Non-Alignment", "Bandung"),
+            plainDefinition = "The post-1955 diplomatic strategy of newly independent Asian and African nations choosing cooperation without joining either Cold War superpower military bloc.",
+            whyItMatters = "It preserved independent foreign policy space for the Global South while championing anti-colonial solidarity.",
+            eraAnchor = "1955 – Present"
+        ),
+        GlossaryEntry(
+            term = "Panchayat",
+            aliases = listOf("Panchayati Raj", "Sabha", "Ur"),
+            plainDefinition = "Local village or civic assembly traditions—from Chola stone-inscribed assemblies to modern constitutional local self-government.",
+            whyItMatters = "Demonstrates a deep subcontinental heritage of grassroots irrigation, dispute resolution, and participatory governance.",
+            eraAnchor = "Ancient – Modern India"
+        ),
+        GlossaryEntry(
+            term = "Universal Adult Franchise",
+            aliases = listOf("universal suffrage"),
+            plainDefinition = "The right of every adult citizen to vote regardless of gender, wealth, literacy, caste, or religion.",
+            whyItMatters = "India's 1951–52 election was the largest democratic experiment in history, granting full suffrage on day one rather than after decades of restriction.",
+            eraAnchor = "1950 – Present"
+        ),
+        GlossaryEntry(
+            term = "Bureaucracy",
+            aliases = listOf("civil exams", "merit recruitment"),
+            plainDefinition = "A structured body of salaried, record-keeping officials administering taxes, justice, and public works according to written rules.",
+            whyItMatters = "From Han civil exams to Maurya municipal boards, professional bureaucracies let states outlast individual monarchs.",
+            eraAnchor = "Classical – Modern"
+        ),
+        GlossaryEntry(
+            term = "Beringia",
+            plainDefinition = "The wide Ice Age land bridge connecting Siberia and Alaska when lower sea levels exposed the Bering Strait seafloor.",
+            whyItMatters = "Coastal and inland routes across Beringia enabled Homo sapiens to settle North and South America over 15,000 years ago.",
+            eraAnchor = "c. 20,000 – 13,000 BCE"
+        )
+    )
+
+    private data class CompiledPattern(
+        val regex: Regex,
+        val entry: GlossaryEntry
+    )
+
+    private val compiledPatterns: List<CompiledPattern> by lazy {
+        entries
+            .flatMap { entry ->
+                (listOf(entry.term) + entry.aliases).map { variant -> variant to entry }
+            }
+            .sortedByDescending { it.first.length }
+            .map { (variant, entry) ->
+                CompiledPattern(
+                    regex = Regex("(?i)\\b${Regex.escape(variant)}\\b"),
+                    entry = entry
+                )
+            }
+    }
+
+    /**
+     * Finds non-overlapping glossary matches in [text], returning at most one match per distinct
+     * concept (up to [maxMatches]) so the reading experience stays calm and uncluttered.
+     */
+    fun findMatches(text: String, maxMatches: Int = 5): List<GlossaryTextMatch> {
+        if (text.isBlank()) return emptyList()
+        val found = mutableListOf<GlossaryTextMatch>()
+        val usedEntries = mutableSetOf<String>()
+        val occupiedRanges = mutableListOf<IntRange>()
+
+        for (pattern in compiledPatterns) {
+            if (found.size >= maxMatches) break
+            if (pattern.entry.term in usedEntries) continue
+            val match = pattern.regex.find(text) ?: continue
+            val range = match.range
+            val overlaps = occupiedRanges.any { existing ->
+                range.first <= existing.last && existing.first <= range.last
+            }
+            if (!overlaps) {
+                usedEntries.add(pattern.entry.term)
+                occupiedRanges.add(range)
+                found.add(
+                    GlossaryTextMatch(
+                        start = range.first,
+                        end = range.last + 1,
+                        matchedText = match.value,
+                        entry = pattern.entry
+                    )
+                )
+            }
+        }
+        return found.sortedBy { it.start }
+    }
+}

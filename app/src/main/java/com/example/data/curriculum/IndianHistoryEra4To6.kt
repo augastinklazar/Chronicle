@@ -91,13 +91,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why do historians call Sher Shah Suri 'the administrative forerunner of Akbar'?",
                         excerpt = "Sher Shah replaced erratic tribute demands with surveyed fields, cash crop rates, uniform silver coins, and protected trade highways.",
                         options = listOf(
+                            "Sher Shah signed a formal dynastic treaty willing his Suri throne directly to Akbar's regent Bairam Khan",
                             "Akbar directly adopted and scaled Sher Shah's land measurement, currency, and highway systems across the Mughal Empire",
-                            "Sher Shah was Akbar's biological grandfather",
-                            "Sher Shah abolished taxation across northern India",
-                            "Sher Shah invited European companies to run Delhi's mints"
+                            "Sher Shah pioneered the Mansabdari Zat-and-Sawar cavalry ranks that Akbar later renamed",
+                            "Sher Shah built Fatehpur Sikri and established the Ibadat Khana interfaith court that Akbar inherited"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Institutional continuity—not just battlefield conquest—made the Mughal state durable for generations."
+                        correctIndex = 1,
+                        historianExplanation = "Institutional continuity—not just battlefield conquest—made the Mughal state durable for generations.",
+                        distractorNudges = mapOf(
+                            0 to "The Suris and Mughals were bitter rivals who fought at Panipat II (1556)—continuity came from copying working institutions, not a dynastic treaty.",
+                            2 to "The Mansabdari Zat-and-Sawar hierarchy was Akbar's own later innovation; Sher Shah's blueprint was land survey, silver Rupiya, and sarai highways.",
+                            3 to "Fatehpur Sikri and the Ibadat Khana were built by Akbar in the 1570s, three decades after Sher Shah's death."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -174,13 +179,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why was paying taxes in cash under Todar Mal's Dahsala system so transformative for India's economy?",
                         excerpt = "Peasants sold a share of their harvest in local qasba towns to obtain silver rupees for the revenue collector.",
                         options = listOf(
+                            "It let villagers bypass merchant middlemen entirely by shipping raw grain straight to Delhi's imperial granaries",
+                            "It replaced silver coinage with copper token bills backed by the Imperial Bank of Agra",
                             "It monetized rural villages, stimulated town markets, and drew massive inflows of global silver into India",
-                            "It ended all farming across northern India",
-                            "It forced peasants to pay taxes in European gold bars",
-                            "It abolished weekly village markets"
+                            "It shifted the tax burden entirely off agriculture onto coastal European trading factories"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Cash revenue demand knit villages, artisan towns, bankers (sarrafs), and global silver flows into a single dynamic economy."
+                        correctIndex = 2,
+                        historianExplanation = "Cash revenue demand knit villages, artisan towns, bankers (sarrafs), and global silver flows into a single dynamic economy.",
+                        distractorNudges = mapOf(
+                            0 to "Look closely at the excerpt: peasants sold crops in local qasba markets to convert produce into silver coin rather than hauling grain to Delhi.",
+                            1 to "Copper token currency was Muhammad bin Tughlaq's failed 14th-century experiment; Dahsala relied on pure silver rupees.",
+                            3 to "Land revenue remained the backbone of Mughal state finance—commercializing rural harvests into cash."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -259,13 +269,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why did European traveler François Bernier call India a 'sink' for the world's gold and silver?",
                         excerpt = "European merchants found few Western goods Indians wanted to buy, so they had to pay for spices and textiles in precious bullion.",
                         options = listOf(
-                            "India's textiles, spices, and crafts outcompeted European goods, creating a massive global trade surplus paid in bullion",
-                            "Mughal emperors banned all foreign ships from Indian ports",
-                            "India had no domestic currency of its own",
-                            "Silver was worthless in 17th-century Europe"
+                            "Mughal customs law required European companies to deposit half their ships' bullion as a permanent bond at Surat",
+                            "European silver mines produced metal too impure for Amsterdam's banks, so merchants offloaded it in Asian ports",
+                            "India lacked domestic iron and timber, forcing emperors to melt imported bullion into royal artillery",
+                            "India's textiles, spices, and crafts outcompeted European goods, creating a massive global trade surplus paid in bullion"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Until British colonial rule inverted trade flows in the late 18th century, India was the magnet of global precious metals."
+                        correctIndex = 3,
+                        historianExplanation = "Until British colonial rule inverted trade flows in the late 18th century, India was the magnet of global precious metals.",
+                        distractorNudges = mapOf(
+                            0 to "Bullion flowed in because of market demand, not a mandatory 50% customs deposit—European woolens simply couldn't compete in India.",
+                            1 to "New World silver from Potosí and Mexico was prized worldwide; Europe exported it to India out of trade necessity, not low quality.",
+                            2 to "India had abundant iron and timber—its trade surplus came from unmatched textile and spice manufacturing."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -343,12 +358,17 @@ object IndianHistoryEra4To6 {
                         excerpt = "As historians quipped, Panipat did not decide who WOULD rule India—it decided who would NOT immediately unite it.",
                         options = listOf(
                             "It halted Maratha pan-Indian consolidation at the exact moment the British East India Company was entrenching itself in Bengal",
-                            "It handed Delhi directly to Ahmad Shah Abdali forever",
-                            "It ended all textile trade in Bengal",
-                            "It united the Marathas and the British into a permanent federation"
+                            "It permanently dissolved the Peshwa office in Pune and ended Maratha rule across Maharashtra",
+                            "It forged a lasting military alliance between Ahmad Shah Abdali and the British Company in Calcutta",
+                            "It restored full centralized Mughal sovereignty from Kabul to Mysore under Shah Alam II"
                         ),
                         correctIndex = 0,
-                        historianExplanation = "Panipat drained Maratha leadership at a critical juncture, giving the British Company breathing room to turn Bengal into an imperial launchpad."
+                        historianExplanation = "Panipat drained Maratha leadership at a critical juncture, giving the British Company breathing room to turn Bengal into an imperial launchpad.",
+                        distractorNudges = mapOf(
+                            1 to "The Marathas actually rebounded within a decade under Peshwa Madhavrao I and Mahadji Scindia—Panipat delayed pan-Indian unity rather than erasing Maharashtra.",
+                            2 to "Abdali withdrew to Kandahar after Panipat; he never allied with Calcutta to govern India.",
+                            3 to "Shah Alam II remained politically weak and was soon forced to grant Bengal's Diwani to the East India Company in 1765."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -425,13 +445,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why did winning the Diwani of Bengal in 1765 completely invert India's centuries-old trade balance?",
                         excerpt = "Before 1765, the East India Company shipped tons of silver bullion from London to buy Indian textiles. After 1765, silver imports stopped.",
                         options = listOf(
+                            "Parliament prohibited the export of silver from Britain under the Regulating Act of 1765",
                             "The Company used Bengal's own land-tax revenue to purchase Indian exports for Britain, draining wealth outward instead of bringing bullion in",
-                            "Bengal suddenly discovered the world's largest silver mine",
-                            "Britain stopped buying Indian cotton and silk",
-                            "Mughal emperors doubled customs tariffs on British goods"
+                            "Bengali weavers switched to accepting British woolen broadcloth in direct barter for Dhaka muslin",
+                            "The Jagat Seth banking house forgave all Company debts in exchange for a monopoly on opium shipping"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Self-funded colonial extraction ended millennia of bullion inflows into India and bankrolled Britain's conquest of the rest of the subcontinent."
+                        correctIndex = 1,
+                        historianExplanation = "Self-funded colonial extraction ended millennia of bullion inflows into India and bankrolled Britain's conquest of the rest of the subcontinent.",
+                        distractorNudges = mapOf(
+                            0 to "The Regulating Act came later (1773) and didn't cause the silver halt—the Company stopped shipping silver because it now collected Bengal's land taxes.",
+                            2 to "British woolens still didn't sell in tropical Bengal; what changed was who paid for the cotton and silk.",
+                            3 to "The Jagat Seths actually lost their financial autonomy once the Company took direct control of Bengal's treasury."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -523,13 +548,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why did early Indian nationalists argue that colonial railways were NOT primarily built for Indian industrial growth?",
                         excerpt = "Freight tariffs charged far less to haul raw cotton to Bombay port than to move finished cloth between two inland Indian cities.",
                         options = listOf(
+                            "Railway companies refused to hire Indian stationmasters or ticket collectors anywhere outside Calcutta",
+                            "Track gauges were intentionally varied in every district so Indian passengers could never cross provincial borders",
                             "Guaranteed profits went to British investors, locomotives were imported from Britain, and routes prioritized troop movement and raw-material export",
-                            "Indians were permanently banned from riding trains",
-                            "Railways only existed inside London",
-                            "Indian cotton could not fit inside railway wagons"
+                            "Rail lines were funded exclusively by British parliamentary grants rather than Indian tax revenues"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "While railways unintentionally helped knit Indian nationalists together later, their financial and geographical design originally served imperial extraction."
+                        correctIndex = 2,
+                        historianExplanation = "While railways unintentionally helped knit Indian nationalists together later, their financial and geographical design originally served imperial extraction.",
+                        distractorNudges = mapOf(
+                            0 to "Indians were hired in lower railway grades; Naoroji's critique targeted capital drain, imported machinery, and port-bound freight pricing.",
+                            1 to "Gauge variations came from cost-cutting on branch lines, not a ban on passenger travel—notice the freight-tariff evidence in the excerpt.",
+                            3 to "Quite the opposite! Indian taxpayers guaranteed a 5% annual return to private London railway investors even when lines ran at a loss."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -606,13 +636,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why does the Azamgarh Proclamation (August 1857) disprove the claim that 1857 was purely a narrow military mutiny?",
                         excerpt = "Its five sections explicitly address zamindars, merchants, public servants, weavers/artisans, and scholars ruined by British tariffs and policies.",
                         options = listOf(
-                            "It shows rebels articulated broad economic and civic grievances uniting civilians and soldiers alike",
-                            "It only discusses rifle-loading drill manuals",
-                            "It was written in London by Queen Victoria's ministers",
-                            "It praised British cotton tariffs"
+                            "It was drafted by elected village panchayats across Madras and Bombay before the Meerut uprising began",
+                            "It promised to establish a parliamentary republic modeled on the 1789 French Constitution",
+                            "It demanded that the East India Company double sepoy pensions while leaving colonial tariffs intact",
+                            "It shows rebels articulated broad economic and civic grievances uniting civilians and soldiers alike"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Primary rebel documents demonstrate how military mutiny swiftly fused with widespread civilian economic revolt, especially in Awadh."
+                        correctIndex = 3,
+                        historianExplanation = "Primary rebel documents demonstrate how military mutiny swiftly fused with widespread civilian economic revolt, especially in Awadh.",
+                        distractorNudges = mapOf(
+                            0 to "The proclamation came from the Awadh/northern rebel camp in August 1857—Madras and Bombay remained largely quiet during the uprising.",
+                            1 to "Rebels rallied around the symbolic authority of Emperor Bahadur Shah Zafar rather than a French-style republic.",
+                            2 to "Re-read the excerpt: it explicitly protested colonial tariffs ruining weavers, merchants, and landlords—not just military pay."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -692,12 +727,17 @@ object IndianHistoryEra4To6 {
                         excerpt = "Home Secretary Risley wrote privately: 'Bengal united is a power. Bengal divided will pull in several different ways.'",
                         options = listOf(
                             "Instead of quieting dissent, it radicalized students, women, and artisans into India's first mass boycott and indigenous enterprise wave",
-                            "It ended the Indian National Congress permanently",
-                            "It lowered taxes on British textiles to zero",
-                            "It convinced Bengali nationalists to cancel all newspapers"
+                            "It prompted the British Parliament to immediately grant Dominion Status to Bengal in 1906",
+                            "It triggered an armed mutiny inside the Calcutta garrison that forced Curzon to flee to Simla",
+                            "It united the Moderate and Extremist wings of Congress into a permanent, conflict-free alliance"
                         ),
                         correctIndex = 0,
-                        historianExplanation = "Curzon's openly political carve-up turned polite elite petitioning into fiery public mobilization across India."
+                        historianExplanation = "Curzon's openly political carve-up turned polite elite petitioning into fiery public mobilization across India.",
+                        distractorNudges = mapOf(
+                            1 to "Britain did not grant Dominion Status in 1906; it annulled the partition only in 1911 while shifting the capital to Delhi.",
+                            2 to "Swadeshi's main shockwave was mass civilian boycott, national schools, and indigenous enterprise—not a barracks mutiny.",
+                            3 to "Actually, debates over how far to push the boycott led to the famous Surat Split between Moderates and Extremists in 1907!"
+                        )
                     )
                 ),
                 sources = listOf(
@@ -778,13 +818,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why did choosing SALT as the target of Civil Disobedience in 1930 prove far smarter than protesting a complex tariff or constitutional clause?",
                         excerpt = "Every human being and farm animal needed salt daily, yet British law made it illegal for Indians to evaporate seawater on their own coastline.",
                         options = listOf(
+                            "Salt taxes generated over 80% of the Raj's entire annual budget, so boycotting salt bankrupted Delhi within weeks",
                             "It united every class, gender, and community around an unmistakable, deeply felt everyday injustice anyone could peacefully defy",
-                            "Salt was India's only luxury export to Europe",
-                            "British officers refused to eat salt",
-                            "Salt could only be found inside Parliament"
+                            "British courts had already ruled the salt monopoly unconstitutional, guaranteeing Gandhi an automatic legal victory",
+                            "Coastal salt marches avoided drawing attention from foreign journalists while mobilizing only maritime provinces"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Gandhi's genius lay in choosing simple, tactile symbols—khadi cloth and coastal salt—that allowed millions to participate personally in resistance."
+                        correctIndex = 1,
+                        historianExplanation = "Gandhi's genius lay in choosing simple, tactile symbols—khadi cloth and coastal salt—that allowed millions to participate personally in resistance.",
+                        distractorNudges = mapOf(
+                            0 to "Salt tax was actually a small fraction (~4%) of imperial revenue—its power was moral and universal, not instant fiscal bankruptcy.",
+                            2 to "The salt monopoly was strictly enforced colonial law; over 60,000 peaceful resisters were jailed for defying it.",
+                            3 to "Dandi did the exact opposite: it galvanized inland provinces too and became a global front-page media spectacle."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -863,13 +908,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why did the British decision to try three INA officers (Sahgal, Shah Nawaz, and Dhillon) together at the Red Fort backfire?",
                         excerpt = "Defended by lawyers including Bhulabhai Desai and Jawaharlal Nehru, the Red Fort trials triggered massive inter-communal solidarity rallies.",
                         options = listOf(
+                            "The military tribunal acquitted all three officers on opening day, embarrassing Viceroy Wavell",
+                            "Public outrage convinced the Muslim League and Congress to permanently merge their election manifestos in 1946",
                             "Trying a Hindu, Muslim, and Sikh officer together united Indians across religious lines and shook loyalty within the British Indian armed forces",
-                            "Nobody outside Delhi heard about the trial",
-                            "The INA officers were immediately appointed Viceroys",
-                            "It convinced the Royal Indian Navy to stay loyal forever"
+                            "The trials forced Britain to recall all British officers from the Royal Indian Navy immediately"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "The Red Fort trials became a dramatic turning point that stripped away Britain's final pillar of coercive control—its Indian troops."
+                        correctIndex = 2,
+                        historianExplanation = "The Red Fort trials became a dramatic turning point that stripped away Britain's final pillar of coercive control—its Indian troops.",
+                        distractorNudges = mapOf(
+                            0 to "The court-martial actually convicted them, but massive public backlash forced Commander-in-Chief Auchinleck to remit their sentences.",
+                            1 to "Despite astonishing street solidarity during the trials, Congress and the Muslim League still contested the 1945–46 elections on rival platforms.",
+                            3 to "British officers remained in command of the RIN—which is precisely why ratings rose up in the February 1946 mutiny across 78 ships."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -963,13 +1013,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why was persuading princely rulers to cede just three powers (Defense, Foreign Affairs, Communications) in 1947 such a smart negotiating strategy?",
                         excerpt = "Patel reassured hesitant princes that they weren't losing dignity overnight, asking first only for the three powers the British Crown had already exercised.",
                         options = listOf(
-                            "It lowered immediate resistance and secured rapid accession before rival states could declare independence or fracture the country",
-                            "It allowed princes to keep separate foreign armies forever",
-                            "It abolished the Indian Parliament",
-                            "It handed princely states back to Britain"
+                            "The Indian Independence Act legally prohibited New Delhi from ever assuming any fourth power over former princely territories",
+                            "It enabled princely states to retain separate international embassies while joining India's customs union",
+                            "It allowed the British Crown to keep collecting land revenue inside those states until 1950",
+                            "It lowered immediate resistance and secured rapid accession before rival states could declare independence or fracture the country"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Incremental, respectful diplomacy secured territorial unity first, paving the way for full democratic merger soon after."
+                        correctIndex = 3,
+                        historianExplanation = "Incremental, respectful diplomacy secured territorial unity first, paving the way for full democratic merger soon after.",
+                        distractorNudges = mapOf(
+                            0 to "No such permanent ban existed—once territorial unity was secured, princely states merged democratically into Indian provinces by 1950.",
+                            1 to "Foreign Affairs was one of the exact three powers ceded to the Indian Union—princes could not run separate embassies.",
+                            2 to "British paramountcy lapsed on August 15, 1947; Patel and Menon were replacing that void swiftly before fragmentation set in."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -1047,12 +1102,17 @@ object IndianHistoryEra4To6 {
                         excerpt = "Citizens could read laws, petition officials, and educate children in Tamil, Marathi, Telugu, Bengali, or Kannada while sharing one Indian citizenship.",
                         options = listOf(
                             "Respecting regional languages removed cultural resentment and let citizens feel simultaneously proud of their state and their country",
-                            "It banned citizens from moving between states",
-                            "It replaced all regional languages with one single tongue",
-                            "It ended state-level elections permanently"
+                            "It granted each linguistic state its own separate citizenship and passport alongside federal taxation",
+                            "It ended the need for a central Parliament by transferring defense and foreign policy to state assemblies",
+                            "It automatically standardized every Indian language into a single shared script within ten years"
                         ),
                         correctIndex = 0,
-                        historianExplanation = "Accommodative federalism—channeling diversity into democratic representation—proved far more resilient than forced uniformity."
+                        historianExplanation = "Accommodative federalism—channeling diversity into democratic representation—proved far more resilient than forced uniformity.",
+                        distractorNudges = mapOf(
+                            1 to "India maintained single national citizenship—citizens didn't get separate state passports, yet still gained cultural autonomy.",
+                            2 to "Defense, foreign policy, and currency remained firmly Union powers; linguistic states governed local schools, courts, and administration.",
+                            3 to "Each regional language kept its own rich script and literary heritage—unity grew from respecting difference, not erasing it."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -1129,13 +1189,18 @@ object IndianHistoryEra4To6 {
                         prompt = "What key ecological and economic trade-off do historians highlight when evaluating India's Green Revolution?",
                         excerpt = "While Punjab and Haryana saw soaring wheat yields that ended national grain imports, heavy chemical inputs and electric pumps strained water tables.",
                         options = listOf(
+                            "It boosted coarse millets and rainfed pulses across dryland central India while causing wheat harvests in Punjab to stagnate",
                             "It permanently ended famine vulnerability, but concentrated early gains in irrigated northwestern states and depleted groundwater",
-                            "It reduced India's total grain harvest by half",
-                            "It eliminated dairy farming across Gujarat",
-                            "It forced India to keep importing all wheat from abroad"
+                            "It replaced smallholder family farms with state-owned collective farms modeled on Soviet kolkhozes",
+                            "It achieved food surplus exclusively through organic composting without any synthetic fertilizers or tube wells"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Mature historical analysis holds two truths at once: celebrating lifesaving food sovereignty while diagnosing long-term ecological costs."
+                        correctIndex = 1,
+                        historianExplanation = "Mature historical analysis holds two truths at once: celebrating lifesaving food sovereignty while diagnosing long-term ecological costs.",
+                        distractorNudges = mapOf(
+                            0 to "Actually the reverse happened: HYV wheat and rice soared in irrigated northwest belts while dryland millets and pulses lagged behind.",
+                            2 to "India's Green Revolution worked through private family farms supported by public MSP procurement and credit, not Soviet collective farms.",
+                            3 to "Re-read the excerpt: high-yielding dwarf seeds relied heavily on synthetic fertilizers and electric groundwater pumping."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -1212,13 +1277,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why did the 1977 general election astonish political scientists around the world?",
                         excerpt = "Many Cold War theorists claimed poor, rural voters did not care about abstract civil liberties like press freedom or habeas corpus.",
                         options = listOf(
+                            "The Supreme Court directly appointed the incoming Janata cabinet after annulling the 1977 ballot counts",
+                            "Urban English-speaking metros alone swung the result while rural northern districts voted overwhelmingly to extend the Emergency",
                             "Millions of ordinary rural voters decisively rejected authoritarian rule at the ballot box, proving democratic values had taken deep root",
-                            "Only university professors were allowed to vote in 1977",
-                            "The election was canceled before votes were counted",
-                            "Foreign troops supervised every Indian polling booth"
+                            "It produced India's first permanent two-party system that prevented regional parties from ever entering Parliament"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "The 1977 verdict remains one of modern history's most powerful refutations of the myth that democracy is a luxury only for wealthy nations."
+                        correctIndex = 2,
+                        historianExplanation = "The 1977 verdict remains one of modern history's most powerful refutations of the myth that democracy is a luxury only for wealthy nations.",
+                        distractorNudges = mapOf(
+                            0 to "Power changed hands cleanly through the ballot box—the Election Commission and ordinary voters delivered the peaceful turnover.",
+                            1 to "In fact, rural voters across the northern plains delivered the most dramatic rebuke to Emergency excesses!",
+                            3 to "Rather than blocking regional parties, post-1977 politics paved the way for vibrant multi-party coalition federalism."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -1295,13 +1365,18 @@ object IndianHistoryEra4To6 {
                         prompt = "Why do economists point out that India's 1990s software boom depended on BOTH 1950s public policy AND 1991 liberalization?",
                         excerpt = "Decades of public investment in IITs and engineering colleges created skilled talent, while 1991 telecom and export reforms let private firms scale globally.",
                         options = listOf(
-                            "Early public science-and-education institutions built human capital that 1991's open markets unlocked at global scale",
-                            "India had zero engineers before 1991",
-                            "1991 reforms shut down all Indian universities",
-                            "Software exports were banned after 1991"
+                            "The 1991 budget nationalized private software firms into a single state-run IIT consortium",
+                            "Early 1950s Five-Year Plans had already eliminated all import tariffs on personal computers and satellites",
+                            "Private IT companies funded and constructed the original IIT campuses in exchange for tax exemptions in 1991",
+                            "Early public science-and-education institutions built human capital that 1991's open markets unlocked at global scale"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Great history avoids simplistic either/or myths—modern breakthroughs almost always layer new reforms atop earlier institutional foundations."
+                        correctIndex = 3,
+                        historianExplanation = "Great history avoids simplistic either/or myths—modern breakthroughs almost always layer new reforms atop earlier institutional foundations.",
+                        distractorNudges = mapOf(
+                            0 to "1991 did the opposite of nationalization—it dismantled licensing controls so private firms could compete and export globally.",
+                            1 to "Pre-1991 India kept steep tariffs and tight import quotas; it was 1991 reform that opened satellite links and hardware imports.",
+                            2 to "The IITs were founded by the public state in the 1950s–60s, decades before private IT exporters scaled up in the 1990s."
+                        )
                     )
                 ),
                 sources = listOf(

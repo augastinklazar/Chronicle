@@ -42,7 +42,9 @@ internal object CurriculumEra5AndTimeline {
                         heading = "James Watt's Condenser & Factory Towns",
                         dateStamp = "1769 – 1830",
                         narrative = "James Watt's separate-condenser steam engine dramatically increased fuel efficiency, allowing factories to move away from riverbanks into sprawling urban hubs like Manchester, Osaka, and Pittsburgh. Mechanized spinning and weaving slashed textile costs while transforming artisan home workshops into timed factory shifts.",
-                        globalContextNote = "Industrialization also spurred rapid urbanization, prompting workers to organize unions for 8-hour workdays, child labor bans, and clean municipal water."
+                        globalContextNote = "Industrialization also spurred rapid urbanization, prompting workers to organize unions for 8-hour workdays, child labor bans, and clean municipal water.",
+                        proScholarNote = "Economic historian Kenneth Pomeranz ('The Great Divergence') argues Britain's industrial takeoff relied not only on coal seams near factories but also on colonial cotton and New World land relieving ecological bottlenecks.",
+                        mythBust = "James Watt invented the very first steam engine from scratch in 1769." to "Thomas Newcomen's atmospheric steam pumps had drained British mines since 1712; Watt's breakthrough was adding a separate condenser that slashed coal consumption by over 60% and made rotary factory power practical."
                     ),
                     StoryCard(
                         id = "era5_ind_c2",
@@ -52,7 +54,8 @@ internal object CurriculumEra5AndTimeline {
                         narrative = "Before railways, every town set its clock by its own local solar noon. High-speed trains on single tracks made conflicting local clocks dangerous, prompting railway networks—and the 1884 International Meridian Conference—to divide Earth into 24 coordinated time zones while undersea telegraph cables carried news across oceans in minutes.",
                         primarySourceQuote = "Time and space are no longer what they were: messages cross the Atlantic faster than a letter once crossed a single county.",
                         primarySourceAuthor = "19th-century press reflection following the 1866 transatlantic telegraph cable",
-                        globalContextNote = "During Japan's Meiji Restoration (1868), engineers combined rapid railway, shipyard, and universal school building to industrialize within a single generation."
+                        globalContextNote = "During Japan's Meiji Restoration (1868), engineers combined rapid railway, shipyard, and universal school building to industrialize within a single generation.",
+                        proScholarNote = "Historian E. P. Thompson famously traced how factory whistles and railway timetables shifted human life from 'task-orientation' (working by daylight and harvest seasons) to disciplined 'clock-time.'"
                     ),
                     StoryCard(
                         id = "era5_ind_c3",
@@ -60,7 +63,8 @@ internal object CurriculumEra5AndTimeline {
                         heading = "Clean Water, Vaccines & the Anthropocene",
                         dateStamp = "1854 – 1900",
                         narrative = "In 1854, physician John Snow mapped London's Broad Street cholera outbreak to a contaminated water pump, launching modern epidemiology. Alongside Louis Pasteur's germ theory, sanitation doubled global life expectancy over the next century—even as rising coal and oil combustion began altering Earth's atmospheric carbon balance.",
-                        globalContextNote = "Atmospheric scientist Eunice Newton Foote demonstrated in 1856 that carbon dioxide traps solar heat—the earliest experimental note of the greenhouse effect."
+                        globalContextNote = "Atmospheric scientist Eunice Newton Foote demonstrated in 1856 that carbon dioxide traps solar heat—the earliest experimental note of the greenhouse effect.",
+                        proScholarNote = "Environmental historians identify the mid-19th-century fossil-fuel transition as the hinge of the Anthropocene—unlocking unprecedented caloric and medical gains while initiating cumulative atmospheric warming."
                     )
                 ),
                 challenges = listOf(
@@ -76,15 +80,19 @@ internal object CurriculumEra5AndTimeline {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "era5_ind_q2",
-                        prompt = "What practical problem forced nations to adopt standardized global time zones in the late 1800s?",
+                        prompt = "What practical crisis pushed nations to adopt 24 standardized global time zones in the late 1800s?",
                         excerpt = null,
                         options = listOf(
-                            "Coordinating fast railway timetables safely across towns that previously kept separate solar noon times",
-                            "Replacing mechanical clocks with sundials",
-                            "Limiting telegraph cables to daytime hours"
+                            "Agricultural guilds wanted sunrise harvests to occur at the same clock hour across continents",
+                            "High-speed railways on shared tracks faced deadly scheduling errors when neighboring towns kept distinct solar noon times",
+                            "Maritime steamships could no longer measure latitude without synchronized shore clocks"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Local solar times differed by minutes between neighboring towns, making coordinated rail safety impossible without standardized time zones."
+                        correctIndex = 1,
+                        historianExplanation = "Local solar times differed by minutes between neighboring towns, making coordinated rail safety and transcontinental schedules impossible without standardized time zones.",
+                        distractorNudges = mapOf(
+                            0 to "Farms still followed natural sunrise regardless of clock labels; the urgent collision hazard lay on high-speed iron tracks.",
+                            2 to "Marine chronometers already solved longitude at sea a century earlier—it was land-based railway timetables that forced regional towns onto unified zones."
+                        )
                     ),
                     HistoryChallenge.ChronologyOrder(
                         id = "era5_ind_q3",
@@ -131,7 +139,8 @@ internal object CurriculumEra5AndTimeline {
                         narrative = "Abolition was driven powerfully by Black writers and organizers—including Olaudah Equiano, Frederick Douglass, Sojourner Truth, and Harriet Tubman—alongside mass consumer boycotts of slave-grown sugar and petitions signed by hundreds of thousands. Legal emancipation progressed from Haiti (1804) and Britain's colonies (1833) to the United States (1865) and Brazil's Golden Law (1888).",
                         primarySourceQuote = "Power concedes nothing without a demand. It never did and it never will.",
                         primarySourceAuthor = "Frederick Douglass, West India Emancipation Speech (1857)",
-                        globalContextNote = "Even after legal abolition, former enslaved communities had to organize for generations to secure land, schooling, and equal voting rights."
+                        globalContextNote = "Even after legal abolition, former enslaved communities had to organize for generations to secure land, schooling, and equal voting rights.",
+                        proScholarNote = "Historians emphasize that enslaved people's own resistance—from Haitian liberation to Jamaican uprisings and the Underground Railroad—forced imperial parliaments to treat abolition as an urgent political necessity rather than pure philanthropy."
                     ),
                     StoryCard(
                         id = "era5_rig_c2",
@@ -139,7 +148,8 @@ internal object CurriculumEra5AndTimeline {
                         heading = "From New Zealand's Petition to Global Suffrage",
                         dateStamp = "1893 – 1950",
                         narrative = "Led by Kate Sheppard and Māori and Pākehā campaigners who glued together a 270-meter petition bearing nearly 32,000 signatures, New Zealand granted women parliamentary voting rights in 1893—followed by Finland (1906), Norway (1913), the UK & US (1918–1920), Turkey (1934), and India's universal adult franchise at independence (1950).",
-                        globalContextNote = "Indian constitutional drafter B. R. Ambedkar insisted on universal suffrage from Day One regardless of gender, caste, or literacy—a bold democratic leap for 173 million voters in 1951."
+                        globalContextNote = "Indian constitutional drafter B. R. Ambedkar insisted on universal suffrage from Day One regardless of gender, caste, or literacy—a bold democratic leap for 173 million voters in 1951.",
+                        proScholarNote = "Suffrage unfolded unevenly within nations too: white women in several settler democracies won the ballot decades before Indigenous or racial-minority women secured full voting protections."
                     ),
                     StoryCard(
                         id = "era5_rig_c3",
@@ -147,21 +157,27 @@ internal object CurriculumEra5AndTimeline {
                         heading = "The 1948 Declaration of Human Rights",
                         dateStamp = "1948",
                         narrative = "In the aftermath of World War II and the Holocaust, a remarkably diverse UN drafting committee—including Eleanor Roosevelt (USA), Hansa Mehta (India), Peng Chun Chang (China), and Charles Malik (Lebanon)—authored the Universal Declaration of Human Rights. At Hansa Mehta's insistence, Article 1 was revised from 'All men' to 'All human beings are born free and equal.'",
-                        globalContextNote = "The UDHR has been translated into more than 500 languages—the most translated document in human history."
+                        globalContextNote = "The UDHR has been translated into more than 500 languages—the most translated document in human history.",
+                        proScholarNote = "Scholar Mary Ann Glendon documents how Peng Chun Chang wove Confucian concepts of relational dignity (ren) and Hansa Mehta embedded gender equality into the UDHR—refuting claims that human rights were solely a Western invention.",
+                        mythBust = "The 1948 Universal Declaration of Human Rights was drafted exclusively by Western powers." to "Key articles were reshaped by non-Western delegates—including India's Hansa Mehta (gender-inclusive Article 1), China's Peng Chun Chang, and Lebanon's Charles Malik."
                     )
                 ),
                 challenges = listOf(
                     HistoryChallenge.SourceQuestion(
                         id = "era5_rig_q1",
-                        prompt = "What pivotal change did Indian delegate Hansa Mehta champion while drafting Article 1 of the 1948 Universal Declaration of Human Rights?",
+                        prompt = "Why did Indian delegate Hansa Mehta insist on revising the opening phrase of Article 1 of the 1948 Universal Declaration of Human Rights?",
                         excerpt = null,
                         options = listOf(
-                            "Changing 'All men' to 'All human beings are born free and equal in dignity and rights'",
-                            "Restricting voting rights to property owners",
-                            "Removing freedom of education from the charter"
+                            "To replace national citizenship with a single world passport",
+                            "To ensure the word 'men' could not be interpreted legally to exclude women, changing it to 'All human beings'",
+                            "To shift enforcement authority from the UN General Assembly to national monarchs"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Hansa Mehta warned that 'all men' had historically been used to exclude women—her revision embedded gender-inclusive language into international human rights law."
+                        correctIndex = 1,
+                        historianExplanation = "Hansa Mehta warned that 'all men' had historically been used to exclude women—her revision embedded gender-inclusive language into international human rights law.",
+                        distractorNudges = mapOf(
+                            0 to "The UDHR affirmed the right to a nationality rather than abolishing sovereign nations—focus on Mehta's linguistic change to 'All men.'",
+                            2 to "Mehta was a committed feminist and Indian constitutional framer expanding equality, not restoring monarchical authority."
+                        )
                     ),
                     HistoryChallenge.ConceptMatch(
                         id = "era5_rig_q2",
@@ -216,7 +232,9 @@ internal object CurriculumEra5AndTimeline {
                         heading = "Alliances, Industrial Trenches & A Global War",
                         dateStamp = "1914 – 1918",
                         narrative = "When an assassin's bullet struck Archduke Franz Ferdinand in Sarajevo in June 1914, rigid European military alliances pulled continent after continent into industrialized slaughter. Machine guns, poison gas, and artillery froze the Western Front into mud trenches, while over four million colonial soldiers from India, Africa, Indochina, and the Caribbean fought across Europe, Mesopotamia, and East Africa. By 1918, four giant empires—Russian, Austro-Hungarian, Ottoman, and German—had shattered.",
-                        globalContextNote = "The 1918 influenza pandemic rode troopships home across every continent, infecting a third of humanity and exposing how tightly war had wired the globe."
+                        globalContextNote = "The 1918 influenza pandemic rode troopships home across every continent, infecting a third of humanity and exposing how tightly war had wired the globe.",
+                        proScholarNote = "Modern global histories reject treating WWI as a purely European trench war: over 1.3 million Indian soldiers served from Flanders to Gallipoli, and colonial mobilization fueled post-1918 anti-colonial demands across Asia and Africa.",
+                        mythBust = "World War I was fought almost entirely by European armies in French and Belgian trenches." to "Over four million soldiers and laborers from India, Africa, the Caribbean, and Asia fought across Europe, the Middle East, East Africa, and the Pacific—making 1914–1918 a genuinely global war of empires."
                     ),
                     StoryCard(
                         id = "era5_ww_c2",
@@ -226,7 +244,8 @@ internal object CurriculumEra5AndTimeline {
                         narrative = "The 1929 Great Depression shattered fragile democracies and fueled militant ultranationalism in Germany, Italy, and Imperial Japan. From Japan's invasion of China in 1937 and Germany's assault on Poland in 1939 to Stalingrad, Normandy, and the Pacific, World War II became history's deadliest conflict—claiming over 70 million lives, including six million Jews and millions of others systematically murdered by the Nazi regime in the Holocaust.",
                         primarySourceQuote = "We the peoples of the United Nations, determined to save succeeding generations from the scourge of war, which twice in our lifetime has brought untold sorrow to mankind...",
                         primarySourceAuthor = "Preamble to the Charter of the United Nations, signed in San Francisco (June 26, 1945)",
-                        globalContextNote = "Women stepped into factories, intelligence codebreaking at Bletchley Park, and field medicine worldwide—permanently transforming post-war labor and civic life."
+                        globalContextNote = "Women stepped into factories, intelligence codebreaking at Bletchley Park, and field medicine worldwide—permanently transforming post-war labor and civic life.",
+                        proScholarNote = "Historians increasingly date WWII's Asian theater to 1937 (or 1931 in Manchuria) rather than exclusively September 1939—highlighting China's massive eight-year resistance that tied down over a million Imperial Japanese troops."
                     ),
                     StoryCard(
                         id = "era5_ww_c3",
@@ -234,7 +253,8 @@ internal object CurriculumEra5AndTimeline {
                         heading = "Hiroshima, The UN & The Cold War Hinge",
                         dateStamp = "1945 – 1949",
                         narrative = "In August 1945, atomic bombs destroyed Hiroshima and Nagasaki, proving science had crossed a threshold where human conflict could threaten civilization itself. Exhausted European powers could no longer hold distant colonies, opening the door to global decolonization—while the United States and Soviet Union entered a four-decade Cold War standoff, bounded by new institutions like the United Nations and Geneva Conventions.",
-                        globalContextNote = "Understanding 1914–1949 explains the modern world map: NATO, the UN Security Council, nuclear deterrence, and post-colonial independence all began here."
+                        globalContextNote = "Understanding 1914–1949 explains the modern world map: NATO, the UN Security Council, nuclear deterrence, and post-colonial independence all began here.",
+                        proScholarNote = "Historiography around August 1945 continues to weigh two simultaneous shocks that ended the Pacific War: the atomic bombings of Hiroshima and Nagasaki alongside the Soviet Union's rapid August 9 invasion of Manchuria."
                     )
                 ),
                 challenges = listOf(
@@ -260,15 +280,19 @@ internal object CurriculumEra5AndTimeline {
                     ),
                     HistoryChallenge.SourceQuestion(
                         id = "era5_ww_q3",
-                        prompt = "Why does the 1945 United Nations Charter begin with the words 'We the peoples' rather than 'We the kings'?",
+                        prompt = "Why did the framers of the 1945 UN Charter open with 'We the peoples' instead of the traditional treaty language 'The High Contracting Governments'?",
                         excerpt = "\"We the peoples of the United Nations, determined to save succeeding generations from the scourge of war...\"",
                         options = listOf(
-                            "To ground international law and peace in shared human dignity and popular sovereignty after two catastrophic wars",
-                            "Because all national governments had been permanently dissolved in 1945",
-                            "To exclude Asian and African nations from future membership"
+                            "To signal that the UN would dissolve sovereign member states into one federal cabinet",
+                            "To restrict Security Council membership to republics without constitutional monarchs",
+                            "To root post-war international law in human dignity and popular accountability after states committed mass atrocities"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Drafted amid the rubble of 1945, the Charter linked lasting peace directly to fundamental human rights and self-determination."
+                        correctIndex = 2,
+                        historianExplanation = "Drafted amid the rubble of 1945, the Charter linked lasting peace directly to fundamental human rights and popular sovereignty rather than purely dynastic bargains.",
+                        distractorNudges = mapOf(
+                            0 to "Article 2 of the Charter explicitly affirms sovereign equality of member states—'We the peoples' elevated human rights without abolishing nations.",
+                            1 to "Constitutional monarchies like the United Kingdom, Norway, and the Netherlands were founding UN members in 1945."
+                        )
                     )
                 ),
                 sources = listOf(
@@ -303,7 +327,9 @@ internal object CurriculumEra5AndTimeline {
                         heading = "Satyagraha, Sovereignty & Partition's Lessons",
                         dateStamp = "1945 – 1949",
                         narrative = "Mass movements in Indonesia (proclaimed 1945), the Philippines (1946), and British India (1947) ended centuries of European imperial rule in Asia. Mohandas Gandhi's strategy of satyagraha (nonviolent mass civil disobedience) inspired freedom movements worldwide, even as the tragic human upheaval of Partition underscored the deep wounds left by colonial borders.",
-                        globalContextNote = "Between 1945 and 1970, United Nations membership more than doubled as newly independent states claimed seats as sovereign equals."
+                        globalContextNote = "Between 1945 and 1970, United Nations membership more than doubled as newly independent states claimed seats as sovereign equals.",
+                        proScholarNote = "Comparative historians stress that decolonization followed no single template—ranging from mass civil disobedience and constitutional negotiations in India and Ghana to protracted armed wars of liberation in Algeria, Vietnam, and Angola.",
+                        mythBust = "European empires voluntarily 'gifted' independence after 1945 once they decided colonies were ready." to "Imperial retreat was forced by decades of organized anti-colonial mass movements, wartime imperial exhaustion, mutinies, and the prohibitive military cost of holding defiant populations."
                     ),
                     StoryCard(
                         id = "era5_dec_c2",
@@ -313,7 +339,8 @@ internal object CurriculumEra5AndTimeline {
                         narrative = "In April 1955, leaders of 29 Asian and African nations—representing more than half the world's population—convened in Bandung, Indonesia. Rejecting both colonialism and automatic Cold War alignment, they affirmed self-determination, cultural exchange, and peaceful coexistence, sowing seeds for the Non-Aligned Movement.",
                         primarySourceQuote = "This is the first intercontinental conference of coloured peoples in the history of mankind... Let a new Asia and a new Africa be born!",
                         primarySourceAuthor = "President Sukarno, Opening Address at the Bandung Conference (April 18, 1955)",
-                        globalContextNote = "Delegates at Bandung included Jawaharlal Nehru, Zhou Enlai, Gamal Abdel Nasser, and observers from African liberation movements."
+                        globalContextNote = "Delegates at Bandung included Jawaharlal Nehru, Zhou Enlai, Gamal Abdel Nasser, and observers from African liberation movements.",
+                        proScholarNote = "Bandung's Ten Principles (Dasasila Bandung) codified non-interference, racial equality, and peaceful dispute settlement—setting the diplomatic blueprint for the formal Non-Aligned Movement launched in Belgrade in 1961."
                     ),
                     StoryCard(
                         id = "era5_dec_c3",
@@ -321,21 +348,26 @@ internal object CurriculumEra5AndTimeline {
                         heading = "Ghana 1957 to Africa's 1960 Turning Point",
                         dateStamp = "1957 – 1960",
                         narrative = "In 1957, Kwame Nkrumah led Ghana to become the first sub-Saharan African colony to achieve independence. Just three years later—celebrated as the 'Year of Africa' (1960)—seventeen African nations achieved sovereignty, launching ambitious campaigns in public schools, universities, music, and pan-African cooperation.",
-                        globalContextNote = "The long struggle against racial apartheid finally concluded in 1994 when Nelson Mandela became South Africa's first democratically elected president."
+                        globalContextNote = "The long struggle against racial apartheid finally concluded in 1994 when Nelson Mandela became South Africa's first democratically elected president.",
+                        proScholarNote = "Post-colonial African leaders inherited arbitrarily drawn Berlin Conference (1884–85) borders that split ethnic communities and left export railways pointing only toward coastal ports—making pan-African cooperation and infrastructure integration urgent priorities."
                     )
                 ),
                 challenges = listOf(
                     HistoryChallenge.SourceQuestion(
                         id = "era5_dec_q1",
-                        prompt = "What shared diplomatic vision united the 29 Asian and African nations meeting at Bandung in 1955?",
+                        prompt = "What shared diplomatic vision united the 29 Asian and African nations convening at Bandung in 1955?",
                         excerpt = "\"This is the first intercontinental conference of coloured peoples... Let a new Asia and a new Africa be born!\"",
                         options = listOf(
-                            "Ending colonialism, affirming national sovereignty, and cooperating outside Cold War military blocs",
-                            "Restoring European imperial trade monopolies",
-                            "Dissolving the United Nations General Assembly"
+                            "Forming a unified military alliance to join the Warsaw Pact against NATO",
+                            "Ending colonialism, affirming national sovereignty, and asserting an independent voice outside Cold War blocs",
+                            "Establishing a single currency and common parliament governing Asia and Africa"
                         ),
-                        correctIndex = 0,
-                        historianExplanation = "Bandung gave political voice to the newly independent Global South, articulating non-alignment and anti-colonial solidarity."
+                        correctIndex = 1,
+                        historianExplanation = "Bandung gave political voice to the newly independent Global South, articulating anti-colonial solidarity and strategic independence from superpower blocs.",
+                        distractorNudges = mapOf(
+                            0 to "Bandung leaders like Nehru and Nasser sought to stay outside BOTH superpower military alliances, not enlist in the Warsaw Pact.",
+                            2 to "Delegates fiercely guarded their newly won national sovereignty—they pursued diplomatic solidarity and cultural exchange, not a single merged state."
+                        )
                     ),
                     HistoryChallenge.ConceptMatch(
                         id = "era5_dec_q2",
@@ -390,7 +422,8 @@ internal object CurriculumEra5AndTimeline {
                         heading = "Eradicating Smallpox Together",
                         dateStamp = "1967 – 1980",
                         narrative = "For thousands of years, smallpox claimed hundreds of millions of lives. Even at the height of the Cold War, scientists and health workers from the Soviet Union, United States, India, Ethiopia, and dozens of nations collaborated through the World Health Organization—using ring vaccination to declare smallpox officially eradicated in 1980, the first human disease wiped off Earth.",
-                        globalContextNote = "Cooperative global science also produced the 1987 Montreal Protocol, successfully healing Earth's protective ozone layer."
+                        globalContextNote = "Cooperative global science also produced the 1987 Montreal Protocol, successfully healing Earth's protective ozone layer.",
+                        proScholarNote = "Public-health historians credit 'surveillance-containment' (ring vaccination pioneered in eastern Nigeria by William Foege) alongside Soviet freeze-dried vaccine production for succeeding where brute mass vaccination had stalled."
                     ),
                     StoryCard(
                         id = "era5_dig_c2",
@@ -400,7 +433,8 @@ internal object CurriculumEra5AndTimeline {
                         narrative = "When Apollo 8 rounded the Moon on December 24, 1968, astronaut William Anders photographed a fragile blue-and-white Earth rising above stark gray lunar dust—a borderless image that galvanized the modern environmental movement. Nine years later, Voyager carried humanity's music and greetings toward interstellar space.",
                         primarySourceQuote = "We came all this way to explore the Moon, and the most important thing is that we discovered the Earth.",
                         primarySourceAuthor = "William Anders, Apollo 8 Astronaut (reflecting on the 1968 Earthrise photograph)",
-                        globalContextNote = "Orbital navigation and calculation depended on trailblazing mathematicians including Katherine Johnson, Dorothy Vaughan, and Mary Jackson at NASA."
+                        globalContextNote = "Orbital navigation and calculation depended on trailblazing mathematicians including Katherine Johnson, Dorothy Vaughan, and Mary Jackson at NASA.",
+                        proScholarNote = "Visual culture scholars link the 1968 Earthrise and 1972 Blue Marble images directly to the rapid rise of the first Earth Day (1970) and planetary-systems ecology."
                     ),
                     StoryCard(
                         id = "era5_dig_c3",
@@ -408,21 +442,27 @@ internal object CurriculumEra5AndTimeline {
                         heading = "Transistors, Open Protocols & Shared Learning",
                         dateStamp = "1989 – Present",
                         narrative = "From Ada Lovelace's 1843 algorithm and Alan Turing's logic to silicon microchips, computing transformed daily life. In 1989 at CERN, Tim Berners-Lee invented the World Wide Web—and crucially persuaded CERN in 1993 to release its protocols royalty-free to all humanity, enabling open-source software, free encyclopedias, and global classrooms.",
-                        globalContextNote = "You have reached the final chapter of Chronicle's five-era journey—a living story still written every day by learners around the world."
+                        globalContextNote = "You have reached the final chapter of Chronicle's five-era journey—a living story still written every day by learners around the world.",
+                        proScholarNote = "The Web built atop packet-switched ARPANET and TCP/IP protocols (Vint Cerf & Bob Kahn), demonstrating how publicly funded open standards catalyze far larger innovation ecosystems than closed proprietary networks.",
+                        mythBust = "The Internet and the World Wide Web are the exact same invention created at CERN in 1989." to "The Internet (the global network of computers linked by TCP/IP) emerged from 1960s–70s research networks, while Tim Berners-Lee's 1989 World Wide Web was the open hypertext information layer (HTTP, HTML, URLs) running on top of it."
                     )
                 ),
                 challenges = listOf(
                     HistoryChallenge.SourceQuestion(
                         id = "era5_dig_q1",
-                        prompt = "What decision by Tim Berners-Lee and CERN in 1993 allowed the World Wide Web to grow into a universal public commons?",
+                        prompt = "What pivotal institutional choice by Tim Berners-Lee and CERN in 1993 enabled the World Wide Web to scale globally?",
                         excerpt = null,
                         options = listOf(
-                            "Releasing Web protocols into the public domain royalty-free for anyone to build upon",
-                            "Restricting hypertext exclusively to lunar spacecraft",
-                            "Charging per-word license fees to universities"
+                            "Releasing HTTP and HTML protocols royalty-free into the public domain so anyone could build compatible software",
+                            "Licensing Web browsers exclusively to national telecommunications monopolies to guarantee quality",
+                            "Patenting hypertext links so European universities could fund particle physics from royalties"
                         ),
                         correctIndex = 0,
-                        historianExplanation = "Making HTTP and HTML open and royalty-free prevented proprietary lock-in and sparked open-source education worldwide."
+                        historianExplanation = "Making HTTP and HTML open and royalty-free prevented proprietary lock-in and sparked open-source education and publishing worldwide.",
+                        distractorNudges = mapOf(
+                            1 to "Competing proprietary online services (like Minitel or early dial-up walled gardens) stayed regional—openness is what let the Web go universal.",
+                            2 to "Competing hypertext system Gopher tried licensing fees in 1993 and swiftly lost adoption to CERN's royalty-free Web."
+                        )
                     ),
                     HistoryChallenge.ConceptMatch(
                         id = "era5_dig_q2",

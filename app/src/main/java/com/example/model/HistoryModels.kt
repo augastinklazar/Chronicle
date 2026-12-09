@@ -330,6 +330,14 @@ data class HistoryLesson(
     val sources: List<HistorianSource>
 )
 
+enum class StoryVisualKind {
+    MIGRATION_TRADE_ARC,
+    CAUSAL_RIPPLE,
+    TIMELINE_SCALE,
+    CIVILIZATION_COMPARISON,
+    PRIMARY_ARTIFACT
+}
+
 data class StoryCard(
     val id: String,
     val chapterLabel: String,
@@ -339,7 +347,10 @@ data class StoryCard(
     val primarySourceQuote: String? = null,
     val primarySourceAuthor: String? = null,
     val globalContextNote: String,
-    val proScholarNote: String? = null
+    val proScholarNote: String? = null,
+    val visualKind: StoryVisualKind? = null,
+    val mythBust: Pair<String, String>? = null,
+    val plainEnglishTakeaway: String? = null
 )
 
 sealed interface HistoryChallenge {
@@ -367,7 +378,8 @@ sealed interface HistoryChallenge {
         val excerpt: String?,
         val options: List<String>,
         val correctIndex: Int,
-        override val historianExplanation: String
+        override val historianExplanation: String,
+        val distractorNudges: Map<Int, String> = emptyMap()
     ) : HistoryChallenge
 }
 
