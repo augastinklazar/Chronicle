@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Science
@@ -219,6 +220,7 @@ internal fun FlagshipExhibitionPosterCard(
         .coerceIn(0f, 1f)
     val interactionSource = remember { MutableInteractionSource() }
     val isIndianHistory = course.id == CourseRegistry.COURSE_INDIAN_HISTORY
+    val isIndianPolity = course.id == CourseRegistry.COURSE_INDIAN_POLITY
 
     PremiumTemplateHeroCard(
         style = resolvedTemplate,
@@ -243,15 +245,20 @@ internal fun FlagshipExhibitionPosterCard(
             .testTag("catalog_course_${course.id}")
     ) {
         // Subtle procedural editorial motif (0.14f alpha) anchored in the top-right corner
-        if (isIndianHistory) {
-            MonsoonMandalaCompassMotif(
+        when {
+            isIndianPolity -> ConstitutionalPillarSealMotif(
                 modifier = Modifier
                     .size(164.dp)
                     .align(Alignment.TopEnd)
                     .padding(top = 6.dp, end = 6.dp)
             )
-        } else {
-            OrbitalMeridianAstrolabeMotif(
+            isIndianHistory -> MonsoonMandalaCompassMotif(
+                modifier = Modifier
+                    .size(164.dp)
+                    .align(Alignment.TopEnd)
+                    .padding(top = 6.dp, end = 6.dp)
+            )
+            else -> OrbitalMeridianAstrolabeMotif(
                 modifier = Modifier
                     .size(164.dp)
                     .align(Alignment.TopEnd)
@@ -265,7 +272,7 @@ internal fun FlagshipExhibitionPosterCard(
                 .padding(horizontal = 20.dp, vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Top row: Era/Chapter count pill + optional Active indicator
+            // Top row: Era/Module + Chapter count pill + optional Active indicator
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -276,8 +283,9 @@ internal fun FlagshipExhibitionPosterCard(
                     color = ObsidianVoid.copy(alpha = 0.44f),
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.20f))
                 ) {
+                    val unitLabel = if (course.mainTopicId == "polity") "modules" else "eras"
                     Text(
-                        text = "${course.eraCount} eras · ${course.lessonCount} chapters",
+                        text = "${course.eraCount} $unitLabel · ${course.lessonCount} chapters",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontFamily = JetBrainsMonoFamily,
                             fontFeatureSettings = "tnum"
@@ -577,6 +585,62 @@ private fun MonsoonMandalaCompassMotif(modifier: Modifier = Modifier) {
 }
 
 /**
+ * Procedural Indian Polity motif: balanced constitutional triad, three architectural pillars,
+ * and a concentric Ashokan-inspired ring at subtle 0.14f alpha.
+ */
+@Composable
+private fun ConstitutionalPillarSealMotif(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val cx = size.width * 0.62f
+        val cy = size.height * 0.38f
+        val r = size.minDimension * 0.42f
+        val ink = Color.White.copy(alpha = 0.15f)
+        val softInk = Color.White.copy(alpha = 0.10f)
+
+        // Concentric constitutional seal rings
+        drawCircle(color = ink, radius = r, center = Offset(cx, cy), style = Stroke(width = 1.15.dp.toPx()))
+        drawCircle(
+            color = softInk,
+            radius = r * 0.72f,
+            center = Offset(cx, cy),
+            style = Stroke(width = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 5f)))
+        )
+
+        // Architectural pediment & balanced triad triangle
+        val triad = Path().apply {
+            moveTo(cx, cy - r * 0.64f)
+            lineTo(cx + r * 0.62f, cy + r * 0.34f)
+            lineTo(cx - r * 0.62f, cy + r * 0.34f)
+            close()
+        }
+        drawPath(path = triad, color = ink, style = Stroke(width = 1.15.dp.toPx()))
+
+        // Three vertical pillars beneath the architrave
+        val pillarOffsets = listOf(-0.34f, 0f, 0.34f)
+        pillarOffsets.forEach { ox ->
+            val px = cx + r * ox
+            drawLine(
+                color = softInk,
+                start = Offset(px, cy - r * 0.12f),
+                end = Offset(px, cy + r * 0.34f),
+                strokeWidth = 1.2.dp.toPx(),
+                cap = StrokeCap.Round
+            )
+        }
+        // Base plinth line
+        drawLine(
+            color = ink,
+            start = Offset(cx - r * 0.68f, cy + r * 0.44f),
+            end = Offset(cx + r * 0.68f, cy + r * 0.44f),
+            strokeWidth = 1.2.dp.toPx(),
+            cap = StrokeCap.Round
+        )
+        drawCircle(color = Color.White.copy(alpha = 0.24f), radius = 3.dp.toPx(), center = Offset(cx, cy - r * 0.64f))
+        drawCircle(color = Color.White.copy(alpha = 0.18f), radius = 2.4.dp.toPx(), center = Offset(cx, cy))
+    }
+}
+
+/**
  * Tier 4: Compact horizontal shelf card for upcoming subjects with bespoke parameterized gradient glow
  * and Cormorant Garamond folio numerals.
  */
@@ -849,8 +913,10 @@ internal fun UpcomingSyllabusPreviewSheet(
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
 
+            val plannedTracks = topic.subtopics.filter { !it.isAvailable }.ifEmpty { topic.subtopics }
+            val unitLabel = if (topic.id == "polity") "modules" else "eras"
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                topic.subtopics.forEach { planned ->
+                plannedTracks.forEach { planned ->
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = ObsidianContainer.copy(alpha = 0.88f),
@@ -879,7 +945,7 @@ internal fun UpcomingSyllabusPreviewSheet(
                                     color = spec.midColor.copy(alpha = 0.26f)
                                 ) {
                                     Text(
-                                        text = "${planned.eraCount} eras · ${planned.lessonCount} ch",
+                                        text = "${planned.eraCount} $unitLabel · ${planned.lessonCount} ch",
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontFamily = JetBrainsMonoFamily,
                                             fontFeatureSettings = "tnum"
@@ -926,6 +992,7 @@ internal fun UpcomingSyllabusPreviewSheet(
 
 internal fun iconForTopic(iconKey: String): ImageVector = when (iconKey) {
     "history" -> Icons.Default.Public
+    "polity" -> Icons.Default.Gavel
     "philosophy" -> Icons.Default.AccountBalance
     "economics" -> Icons.Default.TrendingUp
     "science" -> Icons.Default.Science

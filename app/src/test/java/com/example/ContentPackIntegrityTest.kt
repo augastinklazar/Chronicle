@@ -4,7 +4,9 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.ContentPackLoader
 import com.example.data.curriculum.CourseRegistry
+import com.example.data.curriculum.HistoricalGlossary
 import com.example.data.curriculum.IndianHistoryCatalog
+import com.example.data.curriculum.IndianPolityCatalog
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.model.ChronoRegionTrack
 import com.example.ui.screens.assignMilestonesToNearestSlices
@@ -209,11 +211,15 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `course registry exposes live World and Indian History courses with zero ID collisions`() {
-        assertEquals(4, CourseRegistry.mainTopics.size)
-        assertEquals(2, CourseRegistry.liveCourses.size)
+    fun `course registry exposes live World History Indian History and Indian Polity courses with zero ID collisions`() {
+        assertEquals(5, CourseRegistry.mainTopics.size)
+        assertEquals(3, CourseRegistry.liveCourses.size)
         assertEquals(
-            setOf(CourseRegistry.COURSE_WORLD_HISTORY, CourseRegistry.COURSE_INDIAN_HISTORY),
+            setOf(
+                CourseRegistry.COURSE_WORLD_HISTORY,
+                CourseRegistry.COURSE_INDIAN_HISTORY,
+                CourseRegistry.COURSE_INDIAN_POLITY
+            ),
             CourseRegistry.liveCourses.map { it.id }.toSet()
         )
 
@@ -415,5 +421,114 @@ class ContentPackIntegrityTest {
 
         assertEquals("Every Indian milestone must be assigned to exactly 1 slice", 36, flattened.size)
         assertEquals("All 36 assigned Indian milestones must have distinct IDs", 36, distinctIds.size)
+    }
+
+    private fun loadPolityPack() = ContentPackLoader.parseFromJsonString(
+        ApplicationProvider.getApplicationContext<Context>()
+            .assets
+            .open(ContentPackLoader.INDIAN_POLITY_PACK_ASSET)
+            .bufferedReader()
+            .use { it.readText() }
+    )
+
+    @Test
+    fun `Indian Polity catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+        val pack = loadPolityPack()
+        val polityLessonIds = IndianPolityCatalog.allLessons.map { it.id }.toSet()
+        val polityEraIds = IndianPolityCatalog.eras.map { it.id }.toSet()
+        val polityMilestoneIds = IndianPolityCatalog.timelineMilestones.map { it.id }.toSet()
+
+        val existingLessonIds = WorldHistoryCatalog.allLessons.map { it.id }.toSet() +
+            IndianHistoryCatalog.allLessons.map { it.id }.toSet()
+        val existingEraIds = WorldHistoryCatalog.eras.map { it.id }.toSet() +
+            IndianHistoryCatalog.eras.map { it.id }.toSet()
+        val existingMilestoneIds = WorldHistoryCatalog.timelineMilestones.map { it.id }.toSet() +
+            IndianHistoryCatalog.timelineMilestones.map { it.id }.toSet()
+
+        assertTrue("Polity lesson IDs must not collide with History", polityLessonIds.intersect(existingLessonIds).isEmpty())
+        assertTrue("Polity era IDs must not collide with History", polityEraIds.intersect(existingEraIds).isEmpty())
+        assertTrue("Polity milestone IDs must not collide with History", polityMilestoneIds.intersect(existingMilestoneIds).isEmpty())
+
+        assertEquals(2, IndianPolityCatalog.eras.size)
+        assertEquals(8, IndianPolityCatalog.allLessons.size)
+        assertEquals(polityLessonIds, pack.enrichmentsByLessonId.keys)
+
+        IndianPolityCatalog.eras.forEach { module ->
+            assertEquals("Module ${module.id} should have 4 lessons", 4, module.lessons.size)
+            val enrichments = module.lessons.mapNotNull { pack.enrichmentsByLessonId[it.id] }
+            assertTrue("Module ${module.id} missing Causal Domino", enrichments.any { it.causalDomino != null })
+            assertTrue("Module ${module.id} missing Forensic Lab", enrichments.any { it.forensicLab != null })
+            assertTrue("Module ${module.id} missing Constraint Dilemma", enrichments.any { it.dilemma != null })
+            assertTrue("Module ${module.id} missing Rashomon Briefing", enrichments.any { it.rashomon != null })
+
+            module.lessons.forEach { lesson ->
+                assertTrue("Polity lesson ${lesson.id} must have >= 3 story cards", lesson.storyCards.size >= 3)
+                assertTrue("Polity lesson ${lesson.id} must have at least 1 mythBust", lesson.storyCards.any { it.mythBust != null })
+                assertTrue(
+                    "Polity lesson ${lesson.id} must have >= 2 primarySourceQuotes",
+                    lesson.storyCards.count { !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank() } >= 2
+                )
+                lesson.storyCards.forEach { card ->
+                    assertTrue("Polity card ${card.id} missing proScholarNote", !card.proScholarNote.isNullOrBlank())
+                    assertTrue("Polity card ${card.id} missing globalContextNote", card.globalContextNote.isNotBlank())
+                }
+
+                val enrichment = pack.enrichmentsByLessonId[lesson.id]!!
+                val wordCount = enrichment.audioBriefingScript.trim().split(Regex("\\s+")).count { it.isNotBlank() }
+                assertTrue("Polity lesson ${lesson.id} audio script has $wordCount words (expected >= 150)", wordCount >= 150)
+            }
+
+            // Thesis defense per module
+            val thesis = pack.thesisByEraId[module.id]
+            assertNotNull("Missing thesis defense for ${module.id}", thesis)
+            thesis!!
+            assertTrue(thesis.claims.size >= 4)
+            assertTrue(thesis.evidenceOptions.size >= 4)
+            assertTrue(thesis.rebuttalOptions.size >= 4)
+            thesis.evidenceOptions.forEach { ev ->
+                assertTrue("Invalid linkedLessonId ${ev.linkedLessonId}", ev.linkedLessonId in polityLessonIds)
+            }
+        }
+
+        // Exact forensic substrings
+        val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
+        assertEquals(2, forensicLabs.size)
+        forensicLabs.forEach { lab ->
+            assertTrue(lab.phrases.size >= 3)
+            lab.phrases.forEach { phrase ->
+                assertTrue(
+                    "Polity forensic phrase '${phrase.phrase}' is not an exact substring of fullExcerpt in '${lab.id}'",
+                    lab.fullExcerpt.contains(phrase.phrase, ignoreCase = false)
+                )
+            }
+        }
+
+        // 6 chronological time slices covering all 3 Polity tracks
+        assertEquals(6, pack.globalTimeSlices.size)
+        pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
+            assertTrue("Polity slices not strictly chronological", a.yearNumeric < b.yearNumeric)
+        }
+        pack.globalTimeSlices.forEach { slice ->
+            ChronoRegionTrack.polityTracks.forEach { track ->
+                assertTrue("Polity slice ${slice.id} missing track ${track.id}", !slice.trackEvents[track.id].isNullOrBlank())
+            }
+        }
+
+        // Every Polity milestone & lesson region maps to exactly one Polity track
+        val allPolityRegions = ChronoRegionTrack.polityTracks.flatMap { it.regions }.toSet()
+        IndianPolityCatalog.timelineMilestones.forEach { m ->
+            assertTrue("Polity milestone ${m.id} region ${m.region} unmapped", m.region in allPolityRegions)
+            assertEquals(1, ChronoRegionTrack.polityTracks.count { m.region in it.regions })
+        }
+        IndianPolityCatalog.allLessons.forEach { l ->
+            assertTrue("Polity lesson ${l.id} region ${l.region} unmapped", l.region in allPolityRegions)
+        }
+
+        // Polity glossary terms are discoverable inline
+        val sampleMatches = HistoricalGlossary.findMatches(
+            "Constitutionalism, Entrenchment, Habeas Corpus, Mandamus, and Basic Structure protect Fundamental Rights.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Polity glossary terms to match inline", sampleMatches.size >= 5)
     }
 }

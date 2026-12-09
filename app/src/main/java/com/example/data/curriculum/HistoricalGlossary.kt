@@ -289,8 +289,9 @@ object HistoricalGlossary {
         ),
         GlossaryEntry(
             term = "Sovereignty",
+            aliases = listOf("Sovereign", "Popular Sovereignty"),
             plainDefinition = "The supreme, independent authority of a people or state to govern itself without external colonial or imperial control.",
-            whyItMatters = "Popular sovereignty shifted legitimacy from monarchs to citizens—becoming the rallying cry of both Enlightenment revolutions and anti-colonial movements.",
+            whyItMatters = "Popular sovereignty shifted legitimacy from monarchs to citizens—becoming the rallying cry of both Enlightenment revolutions and India's 'We, the People' Preamble.",
             eraAnchor = "Early Modern – Present"
         ),
         GlossaryEntry(
@@ -411,8 +412,9 @@ object HistoricalGlossary {
         ),
         GlossaryEntry(
             term = "Secularism",
+            aliases = listOf("Secular"),
             plainDefinition = "A constitutional framework guaranteeing equal freedom of conscience and state impartiality toward all religions and non-believers.",
-            whyItMatters = "In India's 1950 Constitution, principled secularism protected pluralism across a continent-sized democracy of dozens of faiths and languages.",
+            whyItMatters = "In India's 1950 Constitution, principled secularism protected pluralism across a continent-sized democracy—affirmed as Basic Structure in S. R. Bommai (1994).",
             eraAnchor = "Modern Constitutionalism"
         ),
         GlossaryEntry(
@@ -448,6 +450,178 @@ object HistoricalGlossary {
             plainDefinition = "The wide Ice Age land bridge connecting Siberia and Alaska when lower sea levels exposed the Bering Strait seafloor.",
             whyItMatters = "Coastal and inland routes across Beringia enabled Homo sapiens to settle North and South America over 15,000 years ago.",
             eraAnchor = "c. 20,000 – 13,000 BCE"
+        ),
+        // ─── Polity & Constitutional Law Glossary ───────────────────────────
+        GlossaryEntry(
+            term = "Constitutionalism",
+            plainDefinition = "The principle that government power is not unlimited—it must operate strictly inside enforceable higher-law boundaries protecting citizens.",
+            whyItMatters = "Having a paper constitution isn't enough; constitutionalism is what separates limited democratic rule from authoritarian 'rule by law.'",
+            eraAnchor = "Constitutional Architecture"
+        ),
+        GlossaryEntry(
+            term = "Entrenchment",
+            aliases = listOf("entrenched"),
+            plainDefinition = "Protecting core constitutional rules behind higher amendment thresholds—like supermajorities or state ratification—than ordinary statutes.",
+            whyItMatters = "Entrenchment under Article 368 ensures passing political majorities cannot impulsively erase fundamental liberties or federal balance.",
+            eraAnchor = "Article 368 · Polity"
+        ),
+        GlossaryEntry(
+            term = "Basic Structure",
+            aliases = listOf("Basic Structure Doctrine"),
+            plainDefinition = "The Supreme Court doctrine (Kesavananda Bharati, 1973) that Parliament may amend the Constitution, but can never destroy its core identity—such as democracy, secularism, federalism, and judicial review.",
+            whyItMatters = "It acts as India's ultimate constitutional firewall against abusive amendments that would hollow out democracy from within.",
+            eraAnchor = "1973 · Kesavananda Bharati"
+        ),
+        GlossaryEntry(
+            term = "Constituent Assembly",
+            plainDefinition = "The 299-member deliberative body (1946–1949) elected to draft, debate, and adopt the Constitution of independent India.",
+            whyItMatters = "Its 165 days of open, verbatim debates remain a primary window into the framers' democratic and social-justice intentions.",
+            eraAnchor = "1946 – 1949 · New Delhi"
+        ),
+        GlossaryEntry(
+            term = "Constitutional Morality",
+            plainDefinition = "A civic commitment—invoked by Dr. Ambedkar—to uphold constitutional norms, peaceful procedures, and minority dignity even when majoritarian passions run hot.",
+            whyItMatters = "Courts today cite constitutional morality to test laws against equal dignity rather than popular prejudice.",
+            eraAnchor = "4 Nov 1948 · CAD Vol. VII"
+        ),
+        GlossaryEntry(
+            term = "Preamble",
+            plainDefinition = "The opening charter statement declaring 'We, the People of India' as sovereign and setting out the Republic's core values: Justice, Liberty, Equality, and Fraternity.",
+            whyItMatters = "Recognized in Kesavananda Bharati (1973) as an integral part of the Constitution, it guides how judges interpret ambiguous Articles.",
+            eraAnchor = "Adopted 26 Nov 1949"
+        ),
+        GlossaryEntry(
+            term = "Republic",
+            plainDefinition = "A state whose head of state (the President) is elected directly or indirectly by the people rather than inheriting office by monarchy.",
+            whyItMatters = "In a republic, every public office is open to every citizen without hereditary privilege.",
+            eraAnchor = "26 Jan 1950 · India"
+        ),
+        GlossaryEntry(
+            term = "Fraternity",
+            plainDefinition = "Civic solidarity and mutual respect among diverse citizens—paired in India's Preamble with individual dignity and national unity.",
+            whyItMatters = "Dr. Ambedkar warned that without fraternity, liberty and equality remain fragile abstractions rather than lived democracy.",
+            eraAnchor = "Preamble · 1949"
+        ),
+        GlossaryEntry(
+            term = "Union of States",
+            plainDefinition = "Article 1's deliberate description of India as an indestructible federal union formed without a treaty among sovereign states—and therefore carrying zero right of secession.",
+            whyItMatters = "It balances genuine state legislative autonomy with strong safeguards for national territorial integrity.",
+            eraAnchor = "Article 1 · Constitution"
+        ),
+        GlossaryEntry(
+            term = "Quasi-Federal",
+            plainDefinition = "Constitutional scholar K. C. Wheare's term for a federal system like India's that divides powers between Union and states yet tilts toward the center during emergencies and state reorganization.",
+            whyItMatters = "Understanding India's union-tilted federalism explains why Article 3, All-India Services, and central emergency powers coexist with state assemblies.",
+            eraAnchor = "Indian Federalism"
+        ),
+        GlossaryEntry(
+            term = "Single Citizenship",
+            plainDefinition = "A citizenship design where every resident holds one national Indian citizenship rather than separate national and state citizenships as in the United States.",
+            whyItMatters = "It guarantees uniform political and civil mobility from Kashmir to Kanyakumari regardless of a citizen's state of birth.",
+            eraAnchor = "Part II · Articles 5–11"
+        ),
+        GlossaryEntry(
+            term = "Rule of Law",
+            plainDefinition = "A. V. Dicey's principle that law—not arbitrary official whim—rules supreme, and every official and citizen answers before the same ordinary courts.",
+            whyItMatters = "Embedded in Article 14, Rule of Law prevents governments from inventing special legal immunity for the powerful.",
+            eraAnchor = "Article 14 · Polity"
+        ),
+        GlossaryEntry(
+            term = "Substantive Equality",
+            aliases = listOf("Equal Protection"),
+            plainDefinition = "The principle that real fairness requires addressing deep historical and social disadvantages rather than treating unequal people identically on paper.",
+            whyItMatters = "It anchors affirmative action under Articles 15 and 16 as a core expression of equality—not an exception to it.",
+            eraAnchor = "Articles 14 – 16"
+        ),
+        GlossaryEntry(
+            term = "Fundamental Rights",
+            aliases = listOf("Part III"),
+            plainDefinition = "The core enforceable liberties guaranteed to citizens and persons in Part III (Articles 12–35) of the Constitution, shielded directly by constitutional courts.",
+            whyItMatters = "Any law inconsistent with Fundamental Rights is void under Article 13—turning liberties into hard legal checks on Parliament and executives.",
+            eraAnchor = "Part III · Articles 12–35"
+        ),
+        GlossaryEntry(
+            term = "Reasonable Restrictions",
+            aliases = listOf("reasonable restriction"),
+            plainDefinition = "Explicit, narrow, judicially reviewable grounds—like public order, sovereignty, or incitement—on which Parliament may proportionately bound Article 19 freedoms.",
+            whyItMatters = "Because courts test whether every restriction is proportionate, the state cannot censor speech merely because criticism feels uncomfortable.",
+            eraAnchor = "Article 19(2)–(6)"
+        ),
+        GlossaryEntry(
+            term = "Procedure Established by Law",
+            plainDefinition = "The textual phrase in Article 21 originally read narrowly in A. K. Gopalan (1950) to mean courts only checked whether a statute was properly enacted—not whether it was fair.",
+            whyItMatters = "Its 1978 transformation in Maneka Gandhi is the single biggest turning point in Indian liberty jurisprudence.",
+            eraAnchor = "Article 21 · 1950"
+        ),
+        GlossaryEntry(
+            term = "Due Process",
+            aliases = listOf("Golden Triangle"),
+            plainDefinition = "The constitutional safeguard—imported into Article 21 by Maneka Gandhi (1978)—demanding that any law depriving life or liberty must be substantively fair, just, and non-arbitrary.",
+            whyItMatters = "Uniting Articles 14, 19, and 21 into a 'Golden Triangle,' due process prevents harsh laws from hiding behind formal procedure.",
+            eraAnchor = "1978 · Maneka Gandhi"
+        ),
+        GlossaryEntry(
+            term = "Proportionality",
+            aliases = listOf("Proportionality Test"),
+            plainDefinition = "The four-step judicial ruler formalized in Puttaswamy (2017) testing whether a rights-limiting law is legal, serves a legitimate aim, is the least intrusive option, and balances liberty against harm.",
+            whyItMatters = "It gives judges a disciplined, transparent method to police surveillance, internet shutdowns, and executive overreach.",
+            eraAnchor = "2017 · Puttaswamy"
+        ),
+        GlossaryEntry(
+            term = "Judicial Review",
+            plainDefinition = "The constitutional power of the Supreme Court and High Courts to examine legislative Acts and executive orders and strike them down if they violate the Constitution.",
+            whyItMatters = "Affirmed as Basic Structure in Minerva Mills (1980) and L. Chandra Kumar (1997), judicial review keeps every branch inside its constitutional boundaries.",
+            eraAnchor = "Articles 13, 32 & 226"
+        ),
+        GlossaryEntry(
+            term = "Separation of Powers",
+            plainDefinition = "Dividing state authority across three distinct branches—Legislature (lawmaking), Executive (enforcement), and Judiciary (adjudication)—so no single branch monopolizes power.",
+            whyItMatters = "India blends executive-legislative accountability in Parliament while insulating an independent judiciary to check both.",
+            eraAnchor = "Constitutional Design"
+        ),
+        GlossaryEntry(
+            term = "Writ",
+            aliases = listOf("Writs", "Article 32"),
+            plainDefinition = "A formal, fast-track written command issued by the Supreme Court (Art. 32) or a High Court (Art. 226) enforcing Fundamental Rights and restraining unlawful state action.",
+            whyItMatters = "Dr. Ambedkar called Article 32 the Constitution's 'heart and soul' because rights without an enforceable writ are mere paper promises.",
+            eraAnchor = "Articles 32 & 226"
+        ),
+        GlossaryEntry(
+            term = "Habeas Corpus",
+            plainDefinition = "Literally 'to have the body'—a writ ordering authorities or private captors to produce a detained person in court immediately so judges can test whether the detention is lawful.",
+            whyItMatters = "It is personal liberty's fastest shield against illegal arrest or secret detention.",
+            eraAnchor = "Prerogative Writ I"
+        ),
+        GlossaryEntry(
+            term = "Mandamus",
+            plainDefinition = "Literally 'we command'—a writ directing a public official, agency, or lower tribunal to perform a mandatory legal duty they have wrongfully refused or neglected.",
+            whyItMatters = "Mandamus stops bureaucratic stonewalling by legally compelling public authorities to execute statutory duties.",
+            eraAnchor = "Prerogative Writ II"
+        ),
+        GlossaryEntry(
+            term = "Prohibition",
+            plainDefinition = "A preventive writ issued by a higher court forbidding a lower court or tribunal from continuing a proceeding beyond its legal jurisdiction.",
+            whyItMatters = "It halts jurisdictional overreach BEFORE an unlawful decision is finalized.",
+            eraAnchor = "Prerogative Writ III"
+        ),
+        GlossaryEntry(
+            term = "Certiorari",
+            plainDefinition = "Literally 'to be certified'—a curative writ quashing a completed order of a lower court or tribunal that acted without jurisdiction or violated natural justice.",
+            whyItMatters = "While Prohibition prevents an ongoing overstep, Certiorari erases an unlawful tribunal order after it has been passed.",
+            eraAnchor = "Prerogative Writ IV"
+        ),
+        GlossaryEntry(
+            term = "Quo Warranto",
+            plainDefinition = "Literally 'by what authority?'—a writ requiring the holder of a public office to prove they legally qualify to occupy it.",
+            whyItMatters = "Any interested citizen can invoke Quo Warranto to remove an unlawful usurper from a statutory or constitutional post.",
+            eraAnchor = "Prerogative Writ V"
+        ),
+        GlossaryEntry(
+            term = "Directive Principles",
+            aliases = listOf("DPSP", "Directive Principles of State Policy", "Part IV"),
+            plainDefinition = "Non-justiciable socio-economic and civic goals in Part IV (Articles 36–51) instructing governments to pursue welfare, fair wages, legal aid, and environmental stewardship.",
+            whyItMatters = "Minerva Mills (1980) held that harmony between Part III Rights and Part IV Directives is one of the twin wheels of India's constitutional chariot.",
+            eraAnchor = "Part IV · Articles 36–51"
         )
     )
 

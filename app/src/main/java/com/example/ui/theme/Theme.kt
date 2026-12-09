@@ -149,6 +149,18 @@ object CatalogShaderPalettes {
         luminousColor = Color(0xFFD7AEFB),
         template = GradientTemplateStyle.AURORA_SILK
     )
+    val VelvetIndigoGold = ShaderPaletteSpec(
+        voidColor = Color(0xFF100E22),
+        midColor = Color(0xFF4338CA),
+        luminousColor = Color(0xFFF3C969),
+        template = GradientTemplateStyle.COBALT_STIPPLE
+    )
+    val ConstitutionalSapphireCrimson = ShaderPaletteSpec(
+        voidColor = Color(0xFF140D1E),
+        midColor = Color(0xFF881D40),
+        luminousColor = Color(0xFF93C5FD),
+        template = GradientTemplateStyle.COBALT_STIPPLE
+    )
 
     val allCurated: List<ShaderPaletteSpec> = listOf(
         ObsidianSapphire,
@@ -158,7 +170,9 @@ object CatalogShaderPalettes {
         ImperialJadeGold,
         ArcticCyanIndigo,
         VelvetPlumRose,
-        MidnightAmethyst
+        MidnightAmethyst,
+        VelvetIndigoGold,
+        ConstitutionalSapphireCrimson
     )
 }
 
@@ -176,17 +190,21 @@ data class CatalogSessionPalettePlan(
 ) {
     fun forCourse(courseId: String): CatalogSlotAppearance =
         courseAppearances[courseId] ?: CatalogSlotAppearance(
-            palette = if (courseId == CourseRegistry.COURSE_INDIAN_HISTORY) {
-                CatalogShaderPalettes.ThermalEmberTeal
-            } else {
-                CatalogShaderPalettes.AuroraEmerald
+            palette = when (courseId) {
+                CourseRegistry.COURSE_INDIAN_HISTORY -> CatalogShaderPalettes.ThermalEmberTeal
+                CourseRegistry.COURSE_INDIAN_POLITY -> CatalogShaderPalettes.VelvetIndigoGold
+                else -> CatalogShaderPalettes.AuroraEmerald
             },
             phaseOffset = 7.3f
         )
 
     fun forTopic(topicId: String): CatalogSlotAppearance =
         topicAppearances[topicId] ?: CatalogSlotAppearance(
-            palette = CatalogShaderPalettes.MidnightAmethyst,
+            palette = if (topicId == "polity") {
+                CatalogShaderPalettes.VelvetIndigoGold
+            } else {
+                CatalogShaderPalettes.MidnightAmethyst
+            },
             phaseOffset = 29.4f
         )
 }
@@ -242,6 +260,13 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
     )
     val indiaPalette = pickDistinct(indiaPool, slotSalt = 3, avoidTemplate = worldPalette.template)
 
+    // Indian Polity: distinct Velvet Indigo-Gold or Constitutional Sapphire-Crimson (COBALT_STIPPLE)
+    val polityPool = listOf(
+        CatalogShaderPalettes.VelvetIndigoGold,
+        CatalogShaderPalettes.ConstitutionalSapphireCrimson
+    )
+    val polityPalette = pickDistinct(polityPool, slotSalt = 4, avoidTemplate = indiaPalette.template)
+
     // Upcoming disciplines: vibe-matched pools from the remaining curated palettes
     val philosophyPalette = pickDistinct(
         pool = listOf(
@@ -273,9 +298,11 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
         header = CatalogSlotAppearance(headerPalette, phaseOffset = phaseBase + 0.0f),
         courseAppearances = mapOf(
             CourseRegistry.COURSE_WORLD_HISTORY to CatalogSlotAppearance(worldPalette, phaseOffset = phaseBase + 6.8f),
-            CourseRegistry.COURSE_INDIAN_HISTORY to CatalogSlotAppearance(indiaPalette, phaseOffset = phaseBase + 15.4f)
+            CourseRegistry.COURSE_INDIAN_HISTORY to CatalogSlotAppearance(indiaPalette, phaseOffset = phaseBase + 15.4f),
+            CourseRegistry.COURSE_INDIAN_POLITY to CatalogSlotAppearance(polityPalette, phaseOffset = phaseBase + 21.6f)
         ),
         topicAppearances = mapOf(
+            "polity" to CatalogSlotAppearance(polityPalette, phaseOffset = phaseBase + 21.6f),
             "philosophy" to CatalogSlotAppearance(philosophyPalette, phaseOffset = phaseBase + 23.1f),
             "economics" to CatalogSlotAppearance(economicsPalette, phaseOffset = phaseBase + 31.7f),
             "science" to CatalogSlotAppearance(sciencePalette, phaseOffset = phaseBase + 41.3f)
@@ -538,6 +565,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Google Prism · Republic"
     )
 
+    // Module I (Polity): The Constitutional Compact — Velvet Indigo-Gold (COBALT_STIPPLE)
+    "pol_mod1" -> EraAccentPalette(
+        primary = Color(0xFFF3C969),
+        secondary = GoogleSkyDark,
+        gradientStart = Color(0xFF141230),
+        gradientMid = Color(0xFF4338CA),
+        gradientEnd = Color(0xFF7A5618),
+        voidColor = Color(0xFF100E22),
+        midColor = Color(0xFF4338CA),
+        luminousColor = Color(0xFFF3C969),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleSkyDarkContainer,
+        onContainer = OnGoogleSkyDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Cobalt Noir · Constitutional Gold"
+    )
+
+    // Module II (Polity): Rights, Writs & Conscience — Constitutional Sapphire-Crimson (COBALT_STIPPLE)
+    "pol_mod2" -> EraAccentPalette(
+        primary = Color(0xFF93C5FD),
+        secondary = GoogleCoralDark,
+        gradientStart = Color(0xFF171026),
+        gradientMid = Color(0xFF881D40),
+        gradientEnd = Color(0xFF2B468B),
+        voidColor = Color(0xFF140D1E),
+        midColor = Color(0xFF881D40),
+        luminousColor = Color(0xFF93C5FD),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer,
+        folderStock = FolderStockRoseDark,
+        paletteLabel = "Cobalt Noir · Rights & Writs"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,
@@ -572,6 +633,19 @@ fun topicPaletteFor(topicId: String, @Suppress("UNUSED_PARAMETER") isDark: Boole
         preferredTemplate = GradientTemplateStyle.AURORA_SILK,
         container = GoogleBlueDarkContainer,
         onContainer = OnGoogleBlueDarkContainer
+    )
+    "polity" -> ContextualGradientPalette(
+        label = "Cobalt Noir · Polity",
+        primary = Color(0xFFF3C969),
+        onAccent = Color.White,
+        colors = listOf(Color(0xFF100E22), Color(0xFF4338CA), Color(0xFF7A5618)),
+        ambientOrbs = listOf(Color(0xFF100E22), Color(0xFF4338CA), Color(0xFFF3C969)),
+        voidColor = Color(0xFF100E22),
+        midColor = Color(0xFF4338CA),
+        luminousColor = Color(0xFFF3C969),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleSkyDarkContainer,
+        onContainer = OnGoogleSkyDarkContainer
     )
     "philosophy" -> ContextualGradientPalette(
         label = "Cobalt Noir · Philosophy",
@@ -615,11 +689,12 @@ fun topicPaletteFor(topicId: String, @Suppress("UNUSED_PARAMETER") isDark: Boole
 }
 
 /**
- * Course palettes mapping World History -> AURORA_SILK and Indian History -> EMBER_RIBBON.
+ * Course palettes mapping World History -> AURORA_SILK, Indian History -> EMBER_RIBBON,
+ * and Indian Polity -> COBALT_STIPPLE (Velvet Indigo-Gold).
  */
 fun coursePaletteFor(courseId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = true): ContextualGradientPalette =
-    if (courseId == CourseRegistry.COURSE_INDIAN_HISTORY) {
-        ContextualGradientPalette(
+    when (courseId) {
+        CourseRegistry.COURSE_INDIAN_HISTORY -> ContextualGradientPalette(
             label = "Ember Ribbon · Indian History",
             primary = GoogleAmberDark,
             onAccent = Color.White,
@@ -632,8 +707,20 @@ fun coursePaletteFor(courseId: String, @Suppress("UNUSED_PARAMETER") isDark: Boo
             container = GoogleAmberDarkContainer,
             onContainer = OnGoogleAmberDarkContainer
         )
-    } else {
-        ContextualGradientPalette(
+        CourseRegistry.COURSE_INDIAN_POLITY -> ContextualGradientPalette(
+            label = "Cobalt Noir · Indian Polity",
+            primary = Color(0xFFF3C969),
+            onAccent = Color.White,
+            colors = listOf(Color(0xFF141230), Color(0xFF4338CA), Color(0xFF7A5618)),
+            ambientOrbs = listOf(Color(0xFF100E22), Color(0xFF4338CA), Color(0xFFF3C969)),
+            voidColor = Color(0xFF100E22),
+            midColor = Color(0xFF4338CA),
+            luminousColor = Color(0xFFF3C969),
+            preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+            container = GoogleSkyDarkContainer,
+            onContainer = OnGoogleSkyDarkContainer
+        )
+        else -> ContextualGradientPalette(
             label = "Aurora Silk · World History",
             primary = GoogleBlueDark,
             onAccent = Color.White,

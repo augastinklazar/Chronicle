@@ -296,6 +296,39 @@ data class ChronoRegionTrack(
             IND_DECCAN_SOUTH,
             IND_EAST_OCEAN
         )
+
+        val POL_CONSTITUENT = ChronoRegionTrack(
+            id = "pol_constituent",
+            shortLabel = "Founding & Parliament",
+            regions = setOf(
+                "Constituent Assembly & Parliament",
+                "Constitutional Architecture",
+                "Preamble & Philosophy"
+            )
+        )
+        val POL_JUDICIARY = ChronoRegionTrack(
+            id = "pol_judiciary",
+            shortLabel = "Courts & Rights",
+            regions = setOf(
+                "Fundamental Rights & Courts",
+                "Supreme Court & Writs",
+                "Rights & Directive Principles"
+            )
+        )
+        val POL_FEDERALISM = ChronoRegionTrack(
+            id = "pol_federalism",
+            shortLabel = "Union & Federalism",
+            regions = setOf(
+                "Union, States & Citizenship",
+                "Federal Structure & States"
+            )
+        )
+
+        val polityTracks: List<ChronoRegionTrack> = listOf(
+            POL_CONSTITUENT,
+            POL_JUDICIARY,
+            POL_FEDERALISM
+        )
     }
 }
 
@@ -335,7 +368,8 @@ enum class StoryVisualKind {
     CAUSAL_RIPPLE,
     TIMELINE_SCALE,
     CIVILIZATION_COMPARISON,
-    PRIMARY_ARTIFACT
+    PRIMARY_ARTIFACT,
+    INSTITUTIONAL_BALANCE
 }
 
 data class StoryCard(

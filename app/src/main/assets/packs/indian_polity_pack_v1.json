@@ -1,0 +1,647 @@
+{
+  "packId": "chronicle-indian-polity-v1",
+  "packVersion": "1.0.0",
+  "license": "CC-BY-SA-4.0 / Open Constitutional Education",
+  "globalTimeSlices": [
+    {
+      "id": "pol_slice_1946",
+      "yearNumeric": 1946,
+      "yearLabel": "1946 – 1947",
+      "sliceTitle": "The Constituent Assembly Convenes",
+      "populationCenters": "New Delhi Constitution Hall · 299 Delegates from Provinces & States",
+      "dominantTechnologies": "Verbatim stenography, comparative constitutional research & open press galleries",
+      "activeTradeCorridors": "Constitutional idea exchange across New Delhi, Washington, London, Dublin & Ottawa",
+      "trackEvents": {
+        "pol_constituent": "Assembly opens (Dec 1946); Nehru moves Objectives Resolution; Dr. Ambedkar appointed Drafting Committee Chair (Aug 1947).",
+        "pol_judiciary": "Advisory Committee on Fundamental Rights led by Sardar Patel drafts enforceable rights & Article 32 writ remedies.",
+        "pol_federalism": "Partition reshapes the Assembly from 389 to 299 members; Sardar Patel & V. P. Menon negotiate princely state accessions."
+      }
+    },
+    {
+      "id": "pol_slice_1950",
+      "yearNumeric": 1950,
+      "yearLabel": "1950 – 1951",
+      "sliceTitle": "The Republic Enters Into Force",
+      "populationCenters": "New Delhi Supreme Court & Provisional Parliament · 360M Citizens",
+      "dominantTechnologies": "Entrenched 395-Article Charter, Article 32 Writs & Universal Adult Franchise",
+      "activeTradeCorridors": "First Constitutional Amendment debates balancing land reform with free speech",
+      "trackEvents": {
+        "pol_constituent": "Constitution enters into force (26 Jan 1950); First Amendment (1951) adds 'reasonable' restrictions to Art. 19(2) and Art. 15(4).",
+        "pol_judiciary": "Supreme Court opens (28 Jan 1950); A. K. Gopalan reads Art. 21 narrowly while Romesh Thappar defends press freedom.",
+        "pol_federalism": "Article 1 establishes a Union of States with single national citizenship across Part A, B, and C states."
+      }
+    },
+    {
+      "id": "pol_slice_1960",
+      "yearNumeric": 1960,
+      "yearLabel": "1955 – 1960",
+      "sliceTitle": "Linguistic Map & Territorial Law",
+      "populationCenters": "Reorganized Linguistic State Capitals · Parliament & Supreme Court",
+      "dominantTechnologies": "Article 3 internal reorganization statutes & Citizenship Act framework",
+      "activeTradeCorridors": "Inter-state commerce and mobility unified under single Indian citizenship",
+      "trackEvents": {
+        "pol_constituent": "Parliament passes the Citizenship Act (1955) under Article 11 and completes major linguistic reorganization.",
+        "pol_judiciary": "In Re Berubari Union (1960) treats the Preamble as an interpretive key and bars ceding territory without Art. 368.",
+        "pol_federalism": "States Reorganisation Act (1956) creates linguistic states via Article 3, strengthening federal cohesion."
+      }
+    },
+    {
+      "id": "pol_slice_1973",
+      "yearNumeric": 1973,
+      "yearLabel": "1973 – 1976",
+      "sliceTitle": "Basic Structure & The Emergency Test",
+      "populationCenters": "Supreme Court 13-Judge Bench & Parliament House, New Delhi",
+      "dominantTechnologies": "Constitutional review of amendments under Article 368",
+      "activeTradeCorridors": "Global constitutional scholars study India's Basic Structure innovation",
+      "trackEvents": {
+        "pol_constituent": "42nd Amendment (1976) inserts 'Socialist', 'Secular', 'Integrity' into Preamble and adds Part IVA Fundamental Duties.",
+        "pol_judiciary": "Kesavananda Bharati (1973) limits Parliament's amending power via Basic Structure; ADM Jabalpur (1976) marks liberty's darkest hour.",
+        "pol_federalism": "Emergency centralization strains Union–State balance, setting the stage for the 1977 democratic rebound."
+      }
+    },
+    {
+      "id": "pol_slice_1978",
+      "yearNumeric": 1978,
+      "yearLabel": "1978 – 1981",
+      "sliceTitle": "The Golden Triangle & Constitutional Harmony",
+      "populationCenters": "Supreme Court of India & High Courts Nationwide",
+      "dominantTechnologies": "Substantive due process, Public Interest Litigation (PIL) & epistolary writs",
+      "activeTradeCorridors": "Post-Emergency constitutional safeguards shared across Commonwealth courts",
+      "trackEvents": {
+        "pol_constituent": "44th Amendment (1978) insulates Articles 20–21 during Emergencies and tightens Article 352 safeguards.",
+        "pol_judiciary": "Maneka Gandhi (1978) builds the Golden Triangle; Minerva Mills (1980) balances Part III & IV; S. P. Gupta (1981) widens PIL.",
+        "pol_federalism": "Multi-party competition deepens federal negotiation between New Delhi and state governments."
+      }
+    },
+    {
+      "id": "pol_slice_2017",
+      "yearNumeric": 2017,
+      "yearLabel": "2015 – Present",
+      "sliceTitle": "Digital Speech, Privacy & Proportionality",
+      "populationCenters": "9-Judge Constitutional Bench · Digital Republic of 1.4B Citizens",
+      "dominantTechnologies": "Four-part Proportionality review, digital public infrastructure & data rights",
+      "activeTradeCorridors": "Indian jurisprudence joins global benchmarks on privacy, free speech & autonomy",
+      "trackEvents": {
+        "pol_constituent": "100th Constitutional Amendment (2015) settles India–Bangladesh enclave borders via Article 368.",
+        "pol_judiciary": "Shreya Singhal (2015) strikes down Sec. 66A; Puttaswamy (2017) makes Privacy a Fundamental Right under Art. 21.",
+        "pol_federalism": "Single citizenship and cooperative federalism anchor nationwide digital public rails and interstate mobility."
+      }
+    }
+  ],
+  "eraThesisDefenses": [
+    {
+      "eraId": "pol_mod1",
+      "debatePrompt": "Was India's 1950 Constitution an unoriginal colonial carryover, or an audacious exercise in transformative constitutional engineering?",
+      "schoolsContext": "Compare critics who point to the Government of India Act 1935 and Western borrowings against scholars like Granville Austin and Madhav Khosla who highlight India's unprecedented synthesis of universal suffrage, social revolution, and federal accommodation.",
+      "claims": [
+        {
+          "id": "pol_t1_c1",
+          "slot": "CLAIM",
+          "label": "India's framers deliberately adapted global and administrative structures into a genuinely original transformative charter uniting democracy, unity, and social revolution.",
+          "rigorPoints": 40,
+          "feedback": "Strong, balanced thesis: acknowledges institutional borrowing while centering the framers' radical democratic and social-justice design."
+        },
+        {
+          "id": "pol_t1_c2",
+          "slot": "CLAIM",
+          "label": "The Constitution was primarily a copy-paste of the 1935 Act and British laws with minor cosmetic additions in the Preamble.",
+          "rigorPoints": 15,
+          "feedback": "Overstates continuity: misses universal adult franchise, enforceable Part III rights, Article 17 abolition of untouchability, and judicial review."
+        },
+        {
+          "id": "pol_t1_c3",
+          "slot": "CLAIM",
+          "label": "The framers rejected all foreign legal ideas and invented every clause purely from ancient scriptures without comparative study.",
+          "rigorPoints": 10,
+          "feedback": "Historically inaccurate: Sir B. N. Rau and Dr. Ambedkar openly studied US, Irish, Canadian, and British models to avoid their flaws."
+        },
+        {
+          "id": "pol_t1_c4",
+          "slot": "CLAIM",
+          "label": "While retaining 1935 administrative scaffolding for stability, the Assembly subordinated that state machinery to sovereign popular legitimacy and entrenched rights.",
+          "rigorPoints": 35,
+          "feedback": "Nuanced institutional thesis showing how pragmatic stability served revolutionary democratic ends."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "pol_t1_e1",
+          "slot": "EVIDENCE",
+          "label": "Dr. Ambedkar's Nov 1948 defense of codifying detailed administrative safeguards to cultivate 'constitutional morality' in a new republic.",
+          "rigorPoints": 30,
+          "feedback": "Directly explains WHY administrative provisions were intentionally entrenched rather than lazily copied.",
+          "linkedLessonId": "pol_m1_constitutionalism"
+        },
+        {
+          "id": "pol_t1_e2",
+          "slot": "EVIDENCE",
+          "label": "165 days of open Constituent Assembly deliberation across 2,473 debated amendments weaving Granville Austin's 'seamless web.'",
+          "rigorPoints": 30,
+          "feedback": "Powerful primary evidence of consensus-based, self-authored constitutionalism.",
+          "linkedLessonId": "pol_m1_assembly"
+        },
+        {
+          "id": "pol_t1_e3",
+          "slot": "EVIDENCE",
+          "label": "Article 1's 'Union of States' paired with Article 3 internal reorganization and single national citizenship defusing post-Partition fragmentation.",
+          "rigorPoints": 25,
+          "feedback": "Demonstrates tailored federal engineering built specifically for India's linguistic and princely complexity.",
+          "linkedLessonId": "pol_m1_citizenship_union"
+        },
+        {
+          "id": "pol_t1_e4",
+          "slot": "EVIDENCE",
+          "label": "The Preamble placing 'We, the People' and Justice–Liberty–Equality–Fraternity at the core later protected by Kesavananda Bharati (1973).",
+          "rigorPoints": 25,
+          "feedback": "Anchors the charter's transformative philosophy in popular sovereignty.",
+          "linkedLessonId": "pol_m1_preamble"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "pol_t1_r1",
+          "slot": "REBUTTAL",
+          "label": "Critics who dismiss borrowed clauses overlook that constitutional engineering is judged by how adapted parts work together—here fusing parliamentary accountability with judicial review and universal suffrage.",
+          "rigorPoints": 30,
+          "feedback": "Incisive rebuttal directly dismantling the 'copy-paste' critique with institutional reasoning."
+        },
+        {
+          "id": "pol_t1_r2",
+          "slot": "REBUTTAL",
+          "label": "Even if the 1935 Act supplied administrative vocabulary, flipping sovereignty from the British Crown to 'We, the People' and abolishing restricted franchise revolutionized the entire state.",
+          "rigorPoints": 28,
+          "feedback": "Highlights the decisive legal rupture between colonial rule and republican citizenship."
+        },
+        {
+          "id": "pol_t1_r3",
+          "slot": "REBUTTAL",
+          "label": "Because the Constitution was drafted by indirectly elected members in 1946, no scholar can evaluate its legitimacy today.",
+          "rigorPoints": 10,
+          "feedback": "Weak rebuttal: overlooks immediate ratification in practice by 173 million voters in the 1951–52 general election."
+        },
+        {
+          "id": "pol_t1_r4",
+          "slot": "REBUTTAL",
+          "label": "A shorter constitution like America's is always automatically superior regardless of a nation's social diversity.",
+          "rigorPoints": 12,
+          "feedback": "Ignores context: the US left state charters separate and faced a civil war over ambiguities India explicitly settled in text."
+        }
+      ]
+    },
+    {
+      "eraId": "pol_mod2",
+      "debatePrompt": "Has an assertive Supreme Court strengthened Indian constitutional democracy—or overstepped elected legislatures in balancing Rights against Directive Principles?",
+      "schoolsContext": "Weigh the tension between parliamentary majoritarianism pursuing Part IV welfare reforms and judicial review expanding Article 21, Article 32 writs, and the Minerva Mills Basic Structure balance.",
+      "claims": [
+        {
+          "id": "pol_t2_c1",
+          "slot": "CLAIM",
+          "label": "Judicial review and rights expansion rescued Indian constitutionalism from majoritarian overreach, achieving a durable equilibrium in Minerva Mills and Puttaswamy.",
+          "rigorPoints": 40,
+          "feedback": "High-rigor synthesis capturing both the protective triumph of judicial review and the importance of structured proportionality."
+        },
+        {
+          "id": "pol_t2_c2",
+          "slot": "CLAIM",
+          "label": "Courts have no legitimate role questioning any statute passed by an elected Parliament, even when Fundamental Rights are curtailed.",
+          "rigorPoints": 12,
+          "feedback": "Contradicts Articles 13 and 32—which explicitly task courts with striking down unconstitutional laws."
+        },
+        {
+          "id": "pol_t2_c3",
+          "slot": "CLAIM",
+          "label": "Judges have been flawless guardians of liberty since 1950 without ever faltering during political crises.",
+          "rigorPoints": 15,
+          "feedback": "Uncritical: forgets early literalism in A. K. Gopalan (1950) and the grave failure in ADM Jabalpur (1976)."
+        },
+        {
+          "id": "pol_t2_c4",
+          "slot": "CLAIM",
+          "label": "Although courts stumbled during A. K. Gopalan and the Emergency, post-1978 doctrine transformed Part III into a living shield while requiring disciplined proportionality so judges don't usurp policy.",
+          "rigorPoints": 38,
+          "feedback": "Exceptionally nuanced jurist-grade claim balancing institutional history with constitutional boundaries."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "pol_t2_e1",
+          "slot": "EVIDENCE",
+          "label": "Maneka Gandhi (1978) uniting Articles 14, 19, and 21 into the Golden Triangle, followed by Puttaswamy's (2017) four-part Proportionality Test.",
+          "rigorPoints": 30,
+          "feedback": "Shows both liberty expansion and disciplined judicial standards replacing ad-hoc activism.",
+          "linkedLessonId": "pol_m2_life_liberty"
+        },
+        {
+          "id": "pol_t2_e2",
+          "slot": "EVIDENCE",
+          "label": "Minerva Mills (1980) striking down the 42nd Amendment's blanket Part IV override to preserve the twin wheels of Rights and Directives.",
+          "rigorPoints": 30,
+          "feedback": "Directly demonstrates how courts protected constitutional harmony without blocking legitimate welfare goals.",
+          "linkedLessonId": "pol_m2_dpsp_tension"
+        },
+        {
+          "id": "pol_t2_e3",
+          "slot": "EVIDENCE",
+          "label": "Dr. Ambedkar naming Article 32 the Constitution's 'heart and soul' and empowering five precision writs alongside High Courts under Article 226.",
+          "rigorPoints": 25,
+          "feedback": "Proves enforceable judicial remedies were the framers' deliberate foundation, not a judicial invention.",
+          "linkedLessonId": "pol_m2_writs_remedies"
+        },
+        {
+          "id": "pol_t2_e4",
+          "slot": "EVIDENCE",
+          "label": "Shreya Singhal (2015) invalidating vague Section 66A speech curbs while honoring narrow Article 19(2) incitement limits.",
+          "rigorPoints": 25,
+          "feedback": "Illustrates calibrated judicial review protecting digital democracy without granting absolute license to incite violence.",
+          "linkedLessonId": "pol_m2_equality_freedom"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "pol_t2_r1",
+          "slot": "REBUTTAL",
+          "label": "Critics who accuse courts of 'undemocratic' intervention miss that democracy requires counter-majoritarian guardrails—yet courts earn that trust only by applying transparent tests like Puttaswamy's proportionality.",
+          "rigorPoints": 30,
+          "feedback": "Masterful rebuttal acknowledging valid separation-of-powers concerns while defending disciplined constitutional review."
+        },
+        {
+          "id": "pol_t2_r2",
+          "slot": "REBUTTAL",
+          "label": "Far from blocking social justice, reading Part IV values harmoniously with Part III helped courts recognize livelihood, legal aid, and elementary education (Art. 21A) as enforceable human dignity.",
+          "rigorPoints": 28,
+          "feedback": "Refutes the false dichotomy between individual liberty and socio-economic uplift."
+        },
+        {
+          "id": "pol_t2_r3",
+          "slot": "REBUTTAL",
+          "label": "Because Directive Principles are non-justiciable under Article 37, Parliament should simply repeal Part IV altogether.",
+          "rigorPoints": 10,
+          "feedback": "Misses the transformative role of Part IV in guiding welfare statutes and constitutional interpretation."
+        },
+        {
+          "id": "pol_t2_r4",
+          "slot": "REBUTTAL",
+          "label": "Since judges aren't elected, Article 32 writs should only be issued after Parliament votes to approve each petition.",
+          "rigorPoints": 8,
+          "feedback": "Would destroy independent judicial review—a majority cannot be the sole judge of whether it violated minority rights."
+        }
+      ]
+    }
+  ],
+  "lessonEnrichments": [
+    {
+      "lessonId": "pol_m1_constitutionalism",
+      "masteryTier": 1,
+      "themeTags": ["constitutionalism", "entrenchment", "article-368", "constitutional-morality"],
+      "yearStart": 1946,
+      "yearEnd": 1950,
+      "modernBridge": {
+        "headline": "Why Every Headline Debate Over 'Amending the Rules' Hinges on Entrenchment",
+        "modernConnection": "Whenever governments propose sweeping electoral, tax, or federal reforms—like introducing GST via the 101st Amendment—Article 368's supermajority and state-ratification locks force cross-party negotiation.",
+        "everydayExample": "Notice the difference between Parliament changing an income-tax slab in an annual Budget (simple majority) versus altering federal GST powers (two-thirds special majority plus half the states)."
+      },
+      "audioBriefingScript": "Picture two countries. Both have thick, leather-bound books titled 'The Constitution.' In the first country, the ruling party can jail critics or rewrite election rules overnight with a simple vote because the book exists only to authorize the rulers. In the second country, a single citizen can walk into court and stop Parliament itself if a law crosses a constitutional red line. That difference is constitutionalism—not merely rule by law, where power wears legal clothing, but rule under higher law that binds the state itself. When India's framers gathered after Independence, they faced a delicate engineering puzzle: how do you lock core freedoms safely behind supermajorities under Article 368 without freezing the country in 1950? And why write 395 detailed Articles when America wrote just seven? Dr. B. R. Ambedkar gave a remarkably honest answer in November 1948: 'Constitutional morality is not a natural sentiment; it has to be cultivated.' Rather than gamble a young, diverse republic on unwritten gentlemen's conventions, the framers spelled out the rules for both the Union and every state, embedding independent elections, courts, and tiered amendment gates right into the bedrock.",
+      "dilemma": {
+        "id": "pol_dil_1",
+        "roleTitle": "Member of the Constitutional Drafting Committee",
+        "setting": "Constitution Hall, New Delhi · 1948",
+        "scenario": "You must choose the core executive architecture for independent India: should the new Republic adopt an American-style Presidential system for decisive stability, or a British-style Parliamentary system where the executive answers daily to the legislature?",
+        "constraints": [
+          "India is vast, multilingual, and recovering from Partition—executive paralysis could threaten national unity.",
+          "Yet unchecked executive power risks sliding into dictatorship in a new democracy with no history of republican self-rule.",
+          "Indian political leaders already have decades of working familiarity with parliamentary questioning and legislative debates."
+        ],
+        "options": [
+          {
+            "id": "pol_dil_1_a",
+            "label": "Adopt a Parliamentary Executive with Collective Responsibility",
+            "tradeOffSummary": "Prioritizes daily democratic accountability over fixed-term executive stability.",
+            "consequence": "The Prime Minister and Cabinet must command Lok Sabha confidence every day, keeping power responsive to diverse regions—even though coalitions can occasionally fall.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "pol_dil_1_b",
+            "label": "Adopt a Directly Elected Fixed-Term President",
+            "tradeOffSummary": "Prioritizes four-year executive stability over daily legislative accountability.",
+            "consequence": "Insulates the executive from sudden floor votes, yet risks gridlock with Parliament or dangerously concentrating power in one personality in a diverse society.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "pol_dil_1_c",
+            "label": "Eliminate Judicial Review and Make Parliament Absolutely Sovereign (Pure UK Model)",
+            "tradeOffSummary": "Maximizes legislative speed at the expense of enforceable constitutional limits.",
+            "consequence": "Allows swift lawmaking, but leaves minority rights and state powers completely vulnerable to any temporary 51% majority.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Dr. Ambedkar famously explained in CAD Vol. VII that while the American model offers more stability, the Draft Constitution deliberately preferred more responsibility—choosing a Parliamentary Executive paired with an independent judiciary and written Fundamental Rights."
+      },
+      "codexConceptTitle": "Constitutionalism & Entrenchment",
+      "codexConceptSummary": "True constitutionalism legally constrains state power under higher law; Article 368's tiered entrenchment balances stability with adaptability while encoding safeguards for a diverse democracy."
+    },
+    {
+      "lessonId": "pol_m1_assembly",
+      "masteryTier": 2,
+      "themeTags": ["constituent-assembly", "ambedkar", "bn-rau", "seamless-web"],
+      "yearStart": 1946,
+      "yearEnd": 1949,
+      "modernBridge": {
+        "headline": "Why Supreme Court Benches Still Read 1948 Speeches to Decide Modern Cases",
+        "modernConnection": "Every time the Supreme Court interprets privacy, federalism, or minority rights, justices open the digitized Constituent Assembly Debates to trace why specific words were chosen—or deliberately rejected.",
+        "everydayExample": "During the 2017 Puttaswamy Privacy hearings and 2023 federalism cases, lawyers quoted Ambedkar, K. M. Munshi, and Hansa Mehta verbatim from the 1946–49 floor transcripts."
+      },
+      "audioBriefingScript": "Close your eyes and step into the circular Central Hall of Parliament in New Delhi in December 1946. Outside, the subcontinent stands on the razor's edge of Partition. Inside, 299 delegates—including fifteen trailblazing women, tribal leaders like Jaipal Singh Munda, minority representatives, and brilliant jurists—sit down with the doors open to the press to write the rules for a brand-new nation of 360 million people. Unlike America's 1787 Philadelphia Convention, which locked its shutters in secrecy, India's Constituent Assembly debated 2,473 amendments in full public view over nearly three years. Constitutional Adviser Sir B. N. Rau first traveled across four democracies to study what worked and what failed. Then, in a remarkable gesture of statesmanship, Congress leaders invited their sharpest longtime critic—Dr. B. R. Ambedkar—to chair the seven-member Drafting Committee. Historian Granville Austin called what they produced a 'seamless web' of three interlocking strands: national unity, representative democracy, and a bold social revolution to dismantle caste and poverty. Pull any single strand without the others, and the web unravels—which is why their debates still echo in every Indian courtroom today.",
+      "forensicLab": {
+        "id": "pol_for_1",
+        "documentTitle": "Dr. B. R. Ambedkar's Closing Address ('Grammar of Anarchy')",
+        "documentOrigin": "Constituent Assembly Debates, Vol. XI · 25 November 1949",
+        "fullExcerpt": "On the 26th of January 1950, we are going to enter into a life of contradictions. In politics we will have equality and in social and economic life we will have inequality. We must remove this contradiction at the earliest possible moment or else those who suffer from inequality will blow up the structure of political democracy which this Assembly has so laboriously built up.",
+        "phrases": [
+          {
+            "id": "pol_for_1_p1",
+            "phrase": "On the 26th of January 1950",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Anchors the exact commencement date when the Constitution and universal adult suffrage took legal effect across India."
+          },
+          {
+            "id": "pol_for_1_p2",
+            "phrase": "in social and economic life we will have inequality",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Highlights the stark material and caste-based economic disparities threatening formal political equality."
+          },
+          {
+            "id": "pol_for_1_p3",
+            "phrase": "We must remove this contradiction at the earliest possible moment",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly charges future lawmakers, citizens, and the Constituent Assembly itself with treating social justice as an urgent constitutional duty."
+          }
+        ],
+        "historianTakeaway": "Ambedkar's closing speech proves the framers held zero illusions: political democracy ('one person, one vote') can survive long-term only when paired with genuine social and economic dignity."
+      },
+      "codexConceptTitle": "Constituent Assembly & Seamless Web",
+      "codexConceptSummary": "Drafted openly over 165 days through accommodation and comparative research, India's Constitution weaves national unity, democracy, and social revolution into one interdependent fabric."
+    },
+    {
+      "lessonId": "pol_m1_preamble",
+      "masteryTier": 3,
+      "themeTags": ["preamble", "basic-structure", "kesavananda", "secularism"],
+      "yearStart": 1946,
+      "yearEnd": 1976,
+      "modernBridge": {
+        "headline": "The One-Page Compass Printed Inside Every School Textbook",
+        "modernConnection": "When citizens gather for civic protests or judges weigh contentious laws on secularism, equality, or federalism, the Preamble serves as India's shared moral baseline.",
+        "everydayExample": "Whenever a court cites 'constitutional fraternity' to strike down hate-based exclusion or affirm equal dignity, it is drawing directly on the Preamble's closing promise."
+      },
+      "audioBriefingScript": "Open any Indian textbook and you will see one crisp paragraph framed on the opening page: the Preamble. Most people skim past it as ceremonial poetry—yet constitutional lawyers have fought historic thirteen-judge battles over those eighty-five words! Look closely at the architecture. It begins 'We, the People of India,' establishing popular sovereignty: neither Parliament nor the President created the people; the people created them. Next come five load-bearing adjectives—Sovereign, Socialist, Secular, Democratic, Republic—defining what kind of state India must remain. Then come four objectives: Justice, Liberty, Equality, and Fraternity, which Dr. Ambedkar called an inseparable trinity where losing any one leg topples the others. For thirteen years after 1950, the Supreme Court's Berubari opinion insisted the Preamble wasn't legally part of the Constitution. Everything changed in April 1973, when a thirteen-judge bench in Kesavananda Bharati declared the Preamble an integral part of the Constitution whose core ideals belong to the untouchable Basic Structure—giving India's opening page permanent constitutional steel.",
+      "rashomon": {
+        "id": "pol_rash_1",
+        "eventTitle": "Parliamentary Supremacy vs. Basic Structure Review (1973)",
+        "dateLabel": "24 April 1973",
+        "accounts": [
+          {
+            "id": "pol_r1_a1",
+            "speakerRole": "Parliamentary Sovereignty Advocate (1973)",
+            "vantagePoint": "Elected Legislative Majority",
+            "accountText": "Article 368 grants elected representatives the power to amend any part of the Constitution to fulfill the people's mandate for rapid land and economic reform. Unelected judges should not invent unwritten limits called 'Basic Structure' to block the living generation."
+          },
+          {
+            "id": "pol_r1_a2",
+            "speakerRole": "Constitutional Guardian (Kesavananda Majority)",
+            "vantagePoint": "Supreme Court Constitutional Bench",
+            "accountText": "The word 'amend' means to improve or adapt—never to destroy or replace the Constitution's identity. A temporary parliamentary majority is a creature of the Constitution, not its owner; without Basic Structure limits, a single supermajority could abolish elections or secularism permanently."
+          }
+        ],
+        "factualConsensus": "Both sides agree Parliament holds broad power under Article 368 to amend constitutional clauses, including the Preamble, to meet evolving social needs.",
+        "valueDivergencePrompt": "What core constitutional trade-off divides these two perspectives?",
+        "divergenceOptions": [
+          "Whether the Constituent Assembly met in 1946 or 1950",
+          "Whether ultimate constitutional custody rests with an elected supermajority's unrestricted amending power or with judicially enforced limits preserving core democratic identity",
+          "Whether India should switch from a Republic back to a hereditary monarchy",
+          "Whether the Preamble contains the words Justice and Liberty"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Kesavananda Bharati forged a middle path: Parliament retains wide flexibility to amend the Constitution, yet cannot use Article 368 to dismantle the democratic, secular, federal framework described in the Preamble."
+      },
+      "codexConceptTitle": "The Preamble & Basic Structure",
+      "codexConceptSummary": "Grounded in popular sovereignty and the trinity of Liberty, Equality, and Fraternity, the Preamble is an integral interpretive compass whose core values anchor the Basic Structure."
+    },
+    {
+      "lessonId": "pol_m1_citizenship_union",
+      "masteryTier": 2,
+      "themeTags": ["union-of-states", "article-1", "article-3", "citizenship", "federalism"],
+      "yearStart": 1948,
+      "yearEnd": 2015,
+      "modernBridge": {
+        "headline": "Why You Need Zero State Visas to Move From Bengaluru to Guwahati",
+        "modernConnection": "India's combination of single national citizenship and flexible linguistic states lets millions of students and workers relocate across state lines seamlessly while enjoying vibrant local self-government.",
+        "everydayExample": "When Telangana became India's 29th state in 2014 under Article 3, residents didn't need a new passport or dual state citizenship—their single Indian citizenship remained seamless."
+      },
+      "audioBriefingScript": "Read the very first sentence of the Indian Constitution: 'India, that is Bharat, shall be a Union of States.' Notice what word is missing? Federation! Why would a federal country with twenty-eight state assemblies avoid calling itself a federation in Article 1? Dr. Ambedkar laid out two crisp reasons in November 1948. Unlike the United States—where thirteen independent colonies signed a voluntary compact—Indian provinces did not pre-exist as sovereign nations bargaining to join. And precisely because it was not a voluntary contract, no state holds a legal right to walk out or secede. Paired with that iron unity came astonishing flexibility under Article 3: Parliament can create new states or adjust internal borders by simple majority—allowing India to reorganize along linguistic lines in 1956 and defuse regional resentment before it boiled into separatism. Yet remember the Berubari Union catch: Article 3 only redraws internal borders; ceding land abroad requires a formal Article 368 amendment. Top it off with single Indian citizenship, and you have a resilient continental union.",
+      "causalDomino": {
+        "id": "pol_dom_1",
+        "catalystTitle": "Engineering an Indestructible Yet Flexible Union",
+        "catalystDate": "1947 – 1956",
+        "orderedChain": [
+          {
+            "id": "pol_dom_1_c1",
+            "title": "Partition Trauma & 565 Princely Patchwork",
+            "role": "PRECONDITION",
+            "explanation": "Inherited colonial provinces cut arbitrarily across languages, while 565 princely realms threatened territorial fragmentation."
+          },
+          {
+            "id": "pol_dom_1_c2",
+            "title": "Art. 1 'Union of States' + Art. 3 Simple-Majority Power",
+            "role": "TRIGGER",
+            "explanation": "Framers barred secession while giving Parliament a low-friction mechanism to redraw internal borders without constitutional gridlock."
+          },
+          {
+            "id": "pol_dom_1_c3",
+            "title": "1956 Linguistic Federalism & Unified Single Citizenship",
+            "role": "RIPPLE",
+            "explanation": "Accommodating mother-tongue states inside one national citizenship defused separatism and stabilized Indian democracy."
+          }
+        ],
+        "socraticSynthesis": "India's federal survival came from combining non-negotiable territorial unity (Article 1) with peaceful internal adaptability (Article 3) and uniform civic belonging (Part II)."
+      },
+      "codexConceptTitle": "Union of States & Single Citizenship",
+      "codexConceptSummary": "Article 1's indestructible union, Article 3's internal reorganization flexibility (distinguished from Art. 368 external cession in Berubari), and single citizenship knit diversity into one republic."
+    },
+    {
+      "lessonId": "pol_m2_equality_freedom",
+      "masteryTier": 2,
+      "themeTags": ["article-14", "article-19", "equality", "free-speech", "shreya-singhal"],
+      "yearStart": 1950,
+      "yearEnd": 2015,
+      "modernBridge": {
+        "headline": "Why Criticizing Policy Online Is Protected—And Where Courts Draw the Line",
+        "modernConnection": "Every debate over social-media moderation, protest permits, and affirmative action plays out directly inside Articles 14, 15, and 19's doctrinal tests.",
+        "everydayExample": "Because of Shreya Singhal (2015), police cannot arrest someone merely for a sharp or sarcastic social-media post—speech crosses the legal line only at direct incitement or narrow listed harms."
+      },
+      "audioBriefingScript": "Two questions lie at the heart of every modern democracy: what does equality really mean, and where does my free speech end? India's Constitution answers both with surgical precision in Articles 14 through 19. Start with Article 14: it merges the British Rule of Law—nobody is above the law—with American Equal Protection, which recognizes that treating deeply unequal starting lines identically only freezes injustice. That is why Articles 15 and 16 enable affirmative uplift as an expression of substantive equality, while Article 17 outlaws untouchability outright. Next comes Article 19, guaranteeing citizens six democratic freedoms—from speech and peaceful assembly to free movement and trade. Rather than pretending speech has zero limits, the framers listed exact grounds for restriction in Article 19(2), and the 1951 First Amendment added one priceless guardrail: every restriction must be 'reasonable.' In 2015, the Supreme Court used that exact word in Shreya Singhal to strike down Section 66A—drawing a bright line between protected discussion or advocacy and punishable incitement.",
+      "dilemma": {
+        "id": "pol_dil_2",
+        "roleTitle": "Constitutional Lawmaker During the 1951 First Amendment Debate",
+        "setting": "Provisional Parliament, New Delhi · May 1951",
+        "scenario": "In Romesh Thappar (1950), the Supreme Court struck down a state press ban because 'public order' was not listed in original Article 19(2). As Parliament debates amending Article 19(2), how should you calibrate state authority against press and speech liberty?",
+        "constraints": [
+          "Communal riots and violent incitement pose real threats to fragile post-Partition peace.",
+          "Yet giving ministers unchecked discretion to silence critics would strangle opposition newspapers and democracy.",
+          "Courts need a clear textual standard to distinguish genuine public-order threats from political dissent."
+        ],
+        "options": [
+          {
+            "id": "pol_dil_2_a",
+            "label": "Add 'Public Order' Strictly Bounded by the Word 'Reasonable'",
+            "tradeOffSummary": "Permits targeted laws against genuine disorder while subjecting every curb to objective judicial review.",
+            "consequence": "Prevents violent incitement while giving courts the exact textual anchor later used in Lohia (1960) and Shreya Singhal (2015) to strike down overbroad censorship.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "pol_dil_2_b",
+            "label": "Empower Parliament to Restrict Speech on Any Ground Deemed 'Expedient'",
+            "tradeOffSummary": "Maximizes executive speed in crises while eliminating judicial checks on censorship.",
+            "consequence": "Allows governments to ban peaceful political newspapers simply by labeling criticism 'inconvenient' to public morale.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "pol_dil_2_c",
+            "label": "Delete All Restrictions in Article 19(2) and Make Speech Unconditionally Absolute",
+            "tradeOffSummary": "Eliminates any statutory curb even against direct calls for communal violence.",
+            "consequence": "Leaves the state powerless to halt direct incitement to riot or defamation until violence has already occurred.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Parliament added 'public order' and 'friendly relations with foreign states' via the First Amendment (1951), while inserting the crucial qualifier 'reasonable'—ensuring courts always remain the final umpire of free-speech curbs."
+      },
+      "codexConceptTitle": "Substantive Equality & Reasonable Restrictions",
+      "codexConceptSummary": "Article 14 pairs Rule of Law with substantive non-arbitrariness, while Article 19(2)'s judicially reviewable 'reasonable restrictions' shield advocacy and dissent from overbroad censorship."
+    },
+    {
+      "lessonId": "pol_m2_life_liberty",
+      "masteryTier": 3,
+      "themeTags": ["article-21", "due-process", "maneka-gandhi", "puttaswamy", "privacy"],
+      "yearStart": 1950,
+      "yearEnd": 2017,
+      "modernBridge": {
+        "headline": "Why Your Smartphone Data, Clean Air & Passport Rights All Live Inside 22 Words",
+        "modernConnection": "Every modern court battle over biometric privacy, digital surveillance, pollution, or arbitrary arrest invokes Maneka Gandhi's Golden Triangle and Puttaswamy's four-part proportionality test.",
+        "everydayExample": "Whenever a court checks whether a surveillance rule or internet ban is the 'least intrusive measure' available, it is applying Puttaswamy's 2017 Article 21 proportionality ruler."
+      },
+      "audioBriefingScript": "Few sentences in world law have traveled as astonishing a distance as Article 21's twenty-two words: 'No person shall be deprived of his life or personal liberty except according to procedure established by law.' In May 1950, in A. K. Gopalan, the Supreme Court read those words with chilling literalism: if Parliament passed a detention law in proper form, judges wouldn't ask whether the law itself was fair. That narrow reading reached its tragic low during the 1975–77 Emergency in ADM Jabalpur, where only Justice H. R. Khanna dissented to defend personal liberty. Shocked into constitutional renewal, a seven-judge bench in Maneka Gandhi (1978) shattered Gopalan's walls forever—uniting Articles 14, 19, and 21 into a single 'Golden Triangle.' From that day on, any procedure limiting liberty had to be right, just, and fair, effectively bringing substantive due process to India. Four decades later, nine unanimous judges in K. S. Puttaswamy (2017) crowned that arc—recognizing Privacy as the core of human dignity and installing the four-step Proportionality Test for the digital age.",
+      "causalDomino": {
+        "id": "pol_dom_2",
+        "catalystTitle": "How Article 21 Evolved From Literal Procedure to Human Dignity",
+        "catalystDate": "1950 – 2017",
+        "orderedChain": [
+          {
+            "id": "pol_dom_2_c1",
+            "title": "A. K. Gopalan (1950) & ADM Jabalpur (1976) Literalism",
+            "role": "PRECONDITION",
+            "explanation": "Treating Article 21 as a watertight silo left personal liberty defenseless whenever a harsh statute followed formal enactment steps."
+          },
+          {
+            "id": "pol_dom_2_c2",
+            "title": "Maneka Gandhi (1978) Forges the Golden Triangle",
+            "role": "TRIGGER",
+            "explanation": "Linking Articles 14, 19, and 21 required every liberty-restricting law and procedure to be 'fair, just, and reasonable.'"
+          },
+          {
+            "id": "pol_dom_2_c3",
+            "title": "Dignity Jurisprudence & Puttaswamy Privacy (2017)",
+            "role": "RIPPLE",
+            "explanation": "Article 21 expanded to shield livelihood, clean environment, autonomy, and informational privacy under a 4-step Proportionality Test."
+          }
+        ],
+        "socraticSynthesis": "Constitutional law is never static: learning from the Emergency's trauma, the Court turned Article 21 from a thin procedural check into India's most vibrant charter of human dignity."
+      },
+      "codexConceptTitle": "Article 21: Golden Triangle & Privacy",
+      "codexConceptSummary": "Transformed from Gopalan's literalism via Maneka Gandhi (1978) and Puttaswamy (2017), Article 21 requires fair, non-arbitrary, and proportionate justification for any intrusion on life, liberty, or privacy."
+    },
+    {
+      "lessonId": "pol_m2_writs_remedies",
+      "masteryTier": 3,
+      "themeTags": ["article-32", "article-226", "writs", "habeas-corpus", "judicial-review"],
+      "yearStart": 1948,
+      "yearEnd": 1997,
+      "modernBridge": {
+        "headline": "The Constitutional Emergency Button Open to Every Citizen",
+        "modernConnection": "Every day across India's High Courts and Supreme Court, Habeas Corpus, Mandamus, and Certiorari petitions compel missing-person releases, clean-water action, and fair hearings.",
+        "everydayExample": "If a local authority unlawfully refuses a legally mandatory pension or license—or a tribunal penalizes someone without a hearing—an Article 226 writ can deliver fast relief without years of civil litigation."
+      },
+      "audioBriefingScript": "Imagine someone hands you a golden voucher promising free speech, equality, and liberty—but when an official tears it up, there is no judge allowed to hear your complaint. That voucher would be worthless paper. Which is exactly why, on December 9, 1948, Dr. B. R. Ambedkar told the Constituent Assembly that Article 32—not any single speech or equality clause—was 'the very soul of the Constitution and the very heart of it.' Article 32 makes the right to petition the Supreme Court itself a Fundamental Right, while Article 226 gives High Courts an even wider writ mandate covering both Fundamental Rights and ordinary legal rights. Five sharp legal tools power those courts: Habeas Corpus frees anyone unlawfully detained; Mandamus commands a reluctant public official to do a mandatory legal duty; Prohibition stops a tribunal mid-trial before it oversteps; Certiorari quashes an unlawful order after it is passed; and Quo Warranto challenges an unqualified person occupying public office. Together, they turn rights into enforceable reality.",
+      "forensicLab": {
+        "id": "pol_for_2",
+        "documentTitle": "Dr. B. R. Ambedkar on Draft Article 25 (Now Article 32)",
+        "documentOrigin": "Constituent Assembly Debates, Vol. VII · 9 December 1948",
+        "fullExcerpt": "If I was asked to name any particular article in this Constitution as the most important—an article without which this Constitution would be a nullity—I could not refer to any other article except this one. It is the very soul of the Constitution and the very heart of it and I am glad that the House has realised its importance. The Constitution has invested the Supreme Court with these rights and these writs could not be taken away unless and until the Constitution itself is amended.",
+        "phrases": [
+          {
+            "id": "pol_for_2_p1",
+            "phrase": "an article without which this Constitution would be a nullity",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Emphatic rhetorical framing by Ambedkar underscoring that declarative rights without enforceable court remedies collapse into empty promises."
+          },
+          {
+            "id": "pol_for_2_p2",
+            "phrase": "I am glad that the House has realised its importance",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly addresses the Constituent Assembly delegates to consolidate consensus behind insulating writ remedies from ordinary legislative interference."
+          },
+          {
+            "id": "pol_for_2_p3",
+            "phrase": "these writs could not be taken away unless and until the Constitution itself is amended",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "States the concrete constitutional architecture: ordinary statutes cannot strip Supreme Court writ jurisdiction—later strengthened further as Basic Structure in L. Chandra Kumar (1997)."
+          }
+        ],
+        "historianTakeaway": "By elevating courtroom remedies into Part III itself, the framers guaranteed that constitutional enforcement never depends on the goodwill of the branch being challenged."
+      },
+      "codexConceptTitle": "Article 32 & The Five Writs",
+      "codexConceptSummary": "Article 32 (Fundamental Rights) and the wider Article 226 (High Courts) arm citizens with Habeas Corpus, Mandamus, Prohibition, Certiorari, and Quo Warranto to keep power accountable."
+    },
+    {
+      "lessonId": "pol_m2_dpsp_tension",
+      "masteryTier": 4,
+      "themeTags": ["dpsp", "part-iii", "part-iv", "minerva-mills", "basic-structure"],
+      "yearStart": 1951,
+      "yearEnd": 1980,
+      "modernBridge": {
+        "headline": "Why India's Best Welfare Programs Still Answer to Equality and Liberty",
+        "modernConnection": "From the Right to Education (Article 21A, born out of Part IV Article 45) to legal-aid services (Article 39A) and Panchayati Raj (Article 40), Directive Principles quietly shape everyday Indian law without overriding Fundamental Rights.",
+        "everydayExample": "When a state crafts a welfare scheme or environmental regulation under Part IV, Minerva Mills ensures it must still respect Article 14 non-arbitrariness and Article 19 freedoms."
+      },
+      "audioBriefingScript": "Every young republic dreams big—universal schooling, fair wages, free legal aid, village self-government—yet inherits an empty treasury. How do you put ambitious social-justice promises into a Constitution without setting courts up to bankrupt the state on day one? Borrowing from Ireland's 1937 charter, India's framers split their vision into two companion parts: Part III Fundamental Rights, immediately enforceable in court, and Part IV Directive Principles of State Policy—non-justiciable under Article 37, yet declared 'fundamental in the governance of the country.' Almost immediately, the two parts collided. In Champakam Dorairajan (1951), the Supreme Court placed Directives strictly below Rights. Over the next twenty-five years, Parliament pushed back through the First, Twenty-Fifth, and finally the sweeping 1976 Forty-Second Amendment, which tried to put ALL Directive Principles above Articles 14 and 19. In 1980, Chief Justice Y. V. Chandrachud settled the thirty-year tug-of-war in Minerva Mills: Part III and Part IV are the two wheels of one chariot—smash either wheel, and the Constitution stops moving.",
+      "rashomon": {
+        "id": "pol_rash_2",
+        "eventTitle": "The Part III vs. Part IV Showdown (Minerva Mills, 1980)",
+        "dateLabel": "31 July 1980",
+        "accounts": [
+          {
+            "id": "pol_r2_a1",
+            "speakerRole": "42nd Amendment Defender (1976–1980)",
+            "vantagePoint": "Socio-Economic Transformation School",
+            "accountText": "Millions of landless citizens cannot eat abstract legal liberties. Unless Parliament can shield sweeping Part IV welfare and redistribution laws from challenges under Articles 14 and 19, privileged litigants will use Fundamental Rights to stall social justice indefinitely."
+          },
+          {
+            "id": "pol_r2_a2",
+            "speakerRole": "Minerva Mills Constitutional Bench (1980)",
+            "vantagePoint": "Harmonious Constitutionalism School",
+            "accountText": "Welfare goals can NEVER justify extinguishing equality and free speech. If every Part IV law automatically overrides Articles 14 and 19, a government could abolish dissent simply by attaching a welfare label to any statute—destroying the Constitution's twin-wheel balance."
+          }
+        ],
+        "factualConsensus": "Both sides agree the Indian Constitution commits the state simultaneously to individual civil liberties (Part III) and sweeping socio-economic justice (Part IV).",
+        "valueDivergencePrompt": "What fundamental constitutional disagreement separates these two readings?",
+        "divergenceOptions": [
+          "Whether Directive Principles appear in Part IV or Part I of the Constitution",
+          "Whether pursuing Part IV socio-economic goals justifies immunizing laws from Part III equality and freedom review, or whether ends and democratic means must stay in strict Basic Structure harmony",
+          "Whether the Supreme Court has power to issue Habeas Corpus writs under Article 32",
+          "Whether India adopted a parliamentary or presidential cabinet in 1950"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Minerva Mills resolved thirty years of conflict by ruling that Part III and Part IV are complementary wheels of one chariot—neither may erase the other, and limited amending power itself belongs to the Basic Structure."
+      },
+      "codexConceptTitle": "Rights–Directives Harmony (Minerva Mills)",
+      "codexConceptSummary": "Part III (enforceable liberties) and Part IV (Directive Principles of governance) must operate in balanced harmony—a Basic Structure principle alongside Parliament's limited amending power."
+    }
+  ]
+}

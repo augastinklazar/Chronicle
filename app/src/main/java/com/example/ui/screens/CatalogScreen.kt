@@ -110,8 +110,7 @@ fun CatalogScreen(
     val sessionSeed = rememberSaveable { (System.nanoTime() and 0x7FFFFFFFL).toInt() }
     val sessionPalettes = remember(sessionSeed) { selectCatalogSessionPalettes(sessionSeed) }
 
-    val historyTopic = remember { CourseRegistry.mainTopics.firstOrNull { it.isAvailable } }
-    val liveCourses = remember(historyTopic) { historyTopic?.subtopics.orEmpty().filter { it.isAvailable } }
+    val liveTopics = remember { CourseRegistry.mainTopics.filter { it.isAvailable } }
     val upcomingTopics = remember { CourseRegistry.mainTopics.filter { !it.isAvailable } }
 
     val activeCourseTitle = remember(uiState.activeCourseId, uiState.activeCourseTitle) {
@@ -200,61 +199,204 @@ fun CatalogScreen(
                 )
             }
 
-            // Tier 3B: Live Courses — Visually Distinct Parameterized Shader Poster Cards
+            // Tier 3B: Live Disciplines grouped cleanly under their Main Topic headers (History, Polity)
             item(key = "live_flagship_courses") {
                 AnimatedVisibility(
-                    visible = activeFilter != CatalogFilter.UPCOMING && liveCourses.isNotEmpty(),
+                    visible = activeFilter != CatalogFilter.UPCOMING && liveTopics.isNotEmpty(),
                     enter = fadeIn() + expandVertically(),
                     exit = fadeOut() + shrinkVertically()
                 ) {
-                    val containerModifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("catalog_topic_${historyTopic?.id ?: "history"}")
-
-                    if (isExpandedLayout && liveCourses.size >= 2) {
-                        Row(
-                            modifier = containerModifier,
-                            horizontalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            liveCourses.forEachIndexed { idx, course ->
-                                val progressPair = uiState.courseProgressByCourseId[course.id]
-                                    ?: (0 to course.lessonCount)
-                                FlagshipExhibitionPosterCard(
-                                    course = course,
-                                    completedLessons = progressPair.first,
-                                    totalLessons = progressPair.second.coerceAtLeast(1),
-                                    isCurrentlyActive = course.id == uiState.activeCourseId,
-                                    slotAppearance = sessionPalettes.forCourse(course.id),
-                                    onClick = {
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        onSelectCourse(course.id)
-                                    },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .staggeredMotionReveal(index = idx + 4, key = course.id)
-                                )
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(22.dp)
+                    ) {
+                        liveTopics.forEachIndexed { topicIdx, topic ->
+                            val topicLiveCourses = remember(topic) {
+                                topic.subtopics.filter { it.isAvailable }
                             }
-                        }
-                    } else {
-                        Column(
-                            modifier = containerModifier,
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            liveCourses.forEachIndexed { idx, course ->
-                                val progressPair = uiState.courseProgressByCourseId[course.id]
-                                    ?: (0 to course.lessonCount)
-                                FlagshipExhibitionPosterCard(
-                                    course = course,
-                                    completedLessons = progressPair.first,
-                                    totalLessons = progressPair.second.coerceAtLeast(1),
-                                    isCurrentlyActive = course.id == uiState.activeCourseId,
-                                    slotAppearance = sessionPalettes.forCourse(course.id),
-                                    onClick = {
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        onSelectCourse(course.id)
-                                    },
-                                    modifier = Modifier.staggeredMotionReveal(index = idx + 4, key = course.id)
-                                )
+                            val topicUpcomingSubtopics = remember(topic) {
+                                topic.subtopics.filter { !it.isAvailable }
+                            }
+                            val topicSlot = sessionPalettes.forTopic(topic.id)
+
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("catalog_topic_${topic.id}"),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                // Main Topic Discipline Header
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 4.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Surface(
+                                            shape = CircleShape,
+                                            color = topicSlot.palette.midColor.copy(alpha = 0.28f),
+                                            border = BorderStroke(
+                                                1.dp,
+                                                topicSlot.palette.luminousColor.copy(alpha = 0.42f)
+                                            ),
+                                            modifier = Modifier.size(28.dp)
+                                        ) {
+                                            Box(contentAlignment = Alignment.Center) {
+                                                Icon(
+                                                    imageVector = iconForTopic(topic.iconKey),
+                                                    contentDescription = topic.title,
+                                                    tint = topicSlot.palette.luminousColor,
+                                                    modifier = Modifier.size(15.dp)
+                                                )
+                                            }
+                                        }
+                                        Text(
+                                            text = topic.title,
+                                            style = MaterialTheme.typography.titleMedium.copy(
+                                                fontFamily = FrauncesDisplayFamily,
+                                                fontWeight = FontWeight.SemiBold,
+                                                fontSize = 19.sp
+                                            ),
+                                            color = MaterialTheme.colorScheme.onBackground,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+
+                                    Text(
+                                        text = if (topicLiveCourses.size == 1) {
+                                            "1 live course"
+                                        } else {
+                                            "${topicLiveCourses.size} live courses"
+                                        },
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontFamily = JetBrainsMonoFamily,
+                                            fontFeatureSettings = "tnum"
+                                        ),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+
+                                // Live Course Poster Cards for this Main Topic
+                                if (isExpandedLayout && topicLiveCourses.size >= 2) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                                    ) {
+                                        topicLiveCourses.forEachIndexed { idx, course ->
+                                            val progressPair = uiState.courseProgressByCourseId[course.id]
+                                                ?: (0 to course.lessonCount)
+                                            FlagshipExhibitionPosterCard(
+                                                course = course,
+                                                completedLessons = progressPair.first,
+                                                totalLessons = progressPair.second.coerceAtLeast(1),
+                                                isCurrentlyActive = course.id == uiState.activeCourseId,
+                                                slotAppearance = sessionPalettes.forCourse(course.id),
+                                                onClick = {
+                                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                    onSelectCourse(course.id)
+                                                },
+                                                modifier = Modifier
+                                                    .weight(1f)
+                                                    .staggeredMotionReveal(index = topicIdx * 3 + idx + 4, key = course.id)
+                                            )
+                                        }
+                                    }
+                                } else {
+                                    Column(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                                    ) {
+                                        topicLiveCourses.forEachIndexed { idx, course ->
+                                            val progressPair = uiState.courseProgressByCourseId[course.id]
+                                                ?: (0 to course.lessonCount)
+                                            FlagshipExhibitionPosterCard(
+                                                course = course,
+                                                completedLessons = progressPair.first,
+                                                totalLessons = progressPair.second.coerceAtLeast(1),
+                                                isCurrentlyActive = course.id == uiState.activeCourseId,
+                                                slotAppearance = sessionPalettes.forCourse(course.id),
+                                                onClick = {
+                                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                    onSelectCourse(course.id)
+                                                },
+                                                modifier = Modifier.staggeredMotionReveal(
+                                                    index = topicIdx * 3 + idx + 4,
+                                                    key = course.id
+                                                )
+                                            )
+                                        }
+                                    }
+                                }
+
+                                // Compact upcoming subtopic chips for live topics with planned tracks (e.g., Polity)
+                                if (topicUpcomingSubtopics.isNotEmpty() && activeFilter != CatalogFilter.LIVE) {
+                                    LazyRow(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("catalog_upcoming_subtopics_${topic.id}"),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        items(topicUpcomingSubtopics, key = { it.id }) { subtopic ->
+                                            Box(
+                                                modifier = Modifier
+                                                    .heightIn(min = 48.dp)
+                                                    .clickable(role = Role.Button) {
+                                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                        onComingSoonClicked(subtopic.title)
+                                                        previewedUpcomingTopic = topic
+                                                    }
+                                                    .testTag("catalog_upcoming_course_${subtopic.id}"),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Surface(
+                                                    shape = CircleShape,
+                                                    color = ObsidianContainer.copy(alpha = 0.86f),
+                                                    border = BorderStroke(
+                                                        1.dp,
+                                                        topicSlot.palette.luminousColor.copy(alpha = 0.28f)
+                                                    )
+                                                ) {
+                                                    Row(
+                                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.spacedBy(7.dp)
+                                                    ) {
+                                                        Box(
+                                                            modifier = Modifier
+                                                                .size(6.dp)
+                                                                .clip(CircleShape)
+                                                                .background(topicSlot.palette.luminousColor.copy(alpha = 0.78f))
+                                                        )
+                                                        Text(
+                                                            text = subtopic.title,
+                                                            style = MaterialTheme.typography.labelMedium,
+                                                            fontFamily = PlusJakartaSansFamily,
+                                                            color = MaterialTheme.colorScheme.onSurface,
+                                                            fontWeight = FontWeight.Medium,
+                                                            maxLines = 1
+                                                        )
+                                                        Text(
+                                                            text = "Soon",
+                                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                                fontFamily = JetBrainsMonoFamily,
+                                                                fontSize = 10.sp
+                                                            ),
+                                                            color = topicSlot.palette.luminousColor.copy(alpha = 0.85f)
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -307,7 +449,7 @@ fun CatalogScreen(
                                 items = upcomingTopics,
                                 key = { _, topic -> topic.id }
                             ) { idx, topic ->
-                                val folioNumeral = (idx + 2).toString().padStart(2, '0')
+                                val folioNumeral = (idx + liveTopics.size + 1).toString().padStart(2, '0')
                                 UpcomingDisciplineShelfCard(
                                     folioNumeral = folioNumeral,
                                     topic = topic,

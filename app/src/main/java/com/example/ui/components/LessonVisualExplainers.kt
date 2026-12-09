@@ -181,6 +181,12 @@ fun LessonVisualExplainerCard(
                     eraAccent = eraAccent,
                     phaseState = pulsePhase
                 )
+                StoryVisualKind.INSTITUTIONAL_BALANCE -> InstitutionalBalanceDiagram(
+                    spec = spec,
+                    eraAccent = eraAccent,
+                    phaseState = pulsePhase,
+                    cardId = card.id
+                )
             }
         }
     }
@@ -938,6 +944,205 @@ private fun DrawScope.drawArtifactSchematic(
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
+// Archetype 6: Polity Institutional Balance Diagram (Checks & Balances Triad)
+// ──────────────────────────────────────────────────────────────────────────────
+
+@Composable
+private fun InstitutionalBalanceDiagram(
+    spec: StoryVisualSpec,
+    eraAccent: EraAccentPalette,
+    phaseState: State<Float>,
+    cardId: String
+) {
+    val haptic = LocalHapticFeedback.current
+    val pillars = remember(spec.nodes) {
+        val list = spec.nodes.take(3)
+        listOf(
+            list.getOrElse(0) { "Legislature" },
+            list.getOrElse(1) { "Executive" },
+            list.getOrElse(2) { "Judiciary" }
+        )
+    }
+    var focusedPillar by remember(cardId) { mutableIntStateOf(0) }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .clickable(role = Role.Button) {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                focusedPillar = (focusedPillar + 1) % 3
+            }
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+            val t = phaseState.value
+
+            drawSubtleCoordGrid(w, h, Color.White.copy(alpha = 0.045f))
+
+            val apex = Offset(w * 0.50f, h * 0.27f)
+            val leftBase = Offset(w * 0.22f, h * 0.74f)
+            val rightBase = Offset(w * 0.78f, h * 0.74f)
+            val centroid = Offset(w * 0.50f, h * 0.56f)
+
+            // Concentric constitutional seal ring at centroid
+            drawCircle(
+                color = eraAccent.luminousColor.copy(alpha = 0.14f),
+                radius = 22.dp.toPx(),
+                center = centroid,
+                style = Stroke(width = 1.dp.toPx())
+            )
+            drawCircle(
+                color = eraAccent.luminousColor.copy(alpha = 0.22f + 0.10f * sin(t * 2f * PI.toFloat())),
+                radius = 12.dp.toPx(),
+                center = centroid,
+                style = Stroke(
+                    width = 1.2.dp.toPx(),
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 5f), t * 28f)
+                )
+            )
+
+            // Triangle check-and-balance edges
+            val edges = listOf(apex to leftBase, leftBase to rightBase, rightBase to apex)
+            edges.forEachIndexed { idx, (a, b) ->
+                val isEdgeActive = idx == focusedPillar || ((idx + 1) % 3 == focusedPillar)
+                drawLine(
+                    color = if (isEdgeActive) eraAccent.luminousColor.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.20f),
+                    start = a,
+                    end = b,
+                    strokeWidth = if (isEdgeActive) 1.8.dp.toPx() else 1.1.dp.toPx(),
+                    cap = StrokeCap.Round
+                )
+                // Animated check-and-balance equilibrium pulse traveling along each edge
+                val edgeT = (t + idx * 0.33f) % 1f
+                val px = a.x + (b.x - a.x) * edgeT
+                val py = a.y + (b.y - a.y) * edgeT
+                drawGlowingNode(
+                    center = Offset(px, py),
+                    color = if (idx == 1) eraAccent.primary else eraAccent.luminousColor,
+                    radiusPx = 2.8.dp.toPx()
+                )
+            }
+
+            // Vertex rings behind pillar chips
+            listOf(apex, leftBase, rightBase).forEachIndexed { idx, pt ->
+                val isFocused = idx == focusedPillar
+                if (isFocused) {
+                    drawCircle(
+                        color = eraAccent.luminousColor.copy(alpha = 0.22f),
+                        radius = 16.dp.toPx(),
+                        center = pt
+                    )
+                }
+                drawCircle(
+                    color = if (isFocused) eraAccent.luminousColor else Color.White.copy(alpha = 0.50f),
+                    radius = 3.2.dp.toPx(),
+                    center = pt
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.TopCenter)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            ExplainerCornerBadge(label = spec.badgeLabel, accent = eraAccent.luminousColor)
+            Text(
+                text = "Checks ↔ Balance",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontFamily = JetBrainsMonoFamily,
+                    fontSize = 9.5.sp
+                ),
+                color = Color.White.copy(alpha = 0.62f)
+            )
+        }
+
+        // Top apex pillar chip
+        BalancePillarChip(
+            label = pillars[0],
+            isFocused = focusedPillar == 0,
+            accent = eraAccent.luminousColor,
+            midTint = eraAccent.midColor,
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                focusedPillar = 0
+            },
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = 34.dp)
+        )
+
+        // Bottom-left and bottom-right pillar chips
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter)
+                .padding(horizontal = 12.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            BalancePillarChip(
+                label = pillars[1],
+                isFocused = focusedPillar == 1,
+                accent = eraAccent.luminousColor,
+                midTint = eraAccent.midColor,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    focusedPillar = 1
+                }
+            )
+            BalancePillarChip(
+                label = pillars[2],
+                isFocused = focusedPillar == 2,
+                accent = eraAccent.luminousColor,
+                midTint = eraAccent.midColor,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    focusedPillar = 2
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun BalancePillarChip(
+    label: String,
+    isFocused: Boolean,
+    accent: Color,
+    midTint: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = if (isFocused) midTint.copy(alpha = 0.56f) else ObsidianVoid.copy(alpha = 0.82f),
+        border = BorderStroke(
+            width = if (isFocused) 1.25.dp else 1.dp,
+            color = if (isFocused) accent.copy(alpha = 0.90f) else Color.White.copy(alpha = 0.22f)
+        ),
+        modifier = modifier.clickable(role = Role.Button, onClick = onClick)
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontFamily = PlusJakartaSansFamily,
+                fontSize = 11.sp,
+                fontWeight = if (isFocused) FontWeight.Bold else FontWeight.Medium
+            ),
+            color = if (isFocused) Color.White else Color.White.copy(alpha = 0.86f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp)
+        )
+    }
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
 // Shared Drawing & Data Resolver Helpers
 // ──────────────────────────────────────────────────────────────────────────────
 
@@ -1098,6 +1303,7 @@ internal fun resolveStoryVisualSpec(
 
     val routeNodes = resolveRouteNodes(combinedText, lesson.region)
     val causalNodes = resolveCausalNodes(card, enrichment)
+    val balancePillars = resolveInstitutionalPillars(combinedText, lesson.id)
     val comparison = resolveComparisonMetrics(combinedText, lesson.title)
     val artifact = resolveArtifactMotif(combinedText, lesson.region, card.heading)
 
@@ -1109,10 +1315,12 @@ internal fun resolveStoryVisualSpec(
             StoryVisualKind.TIMELINE_SCALE -> "TIME SCALE"
             StoryVisualKind.CIVILIZATION_COMPARISON -> "COMPARATIVE LENS"
             StoryVisualKind.PRIMARY_ARTIFACT -> "ARTIFACT SPOTLIGHT"
+            StoryVisualKind.INSTITUTIONAL_BALANCE -> "POWER ARCHITECTURE"
         },
         nodes = when (resolvedKind) {
             StoryVisualKind.MIGRATION_TRADE_ARC -> routeNodes
             StoryVisualKind.CAUSAL_RIPPLE -> causalNodes
+            StoryVisualKind.INSTITUTIONAL_BALANCE -> balancePillars
             StoryVisualKind.PRIMARY_ARTIFACT -> listOf(artifact.second, lesson.region)
             else -> listOf(card.heading)
         },
@@ -1122,6 +1330,25 @@ internal fun resolveStoryVisualSpec(
         artifactMotif = artifact.first,
         originCoordinate = lesson.region
     )
+}
+
+private fun resolveInstitutionalPillars(text: String, lessonId: String): List<String> = when {
+    lessonId == "pol_m1_assembly" || text.contains("seamless web") ->
+        listOf("National Unity", "Democracy", "Social Revolution")
+    lessonId == "pol_m1_preamble" || text.contains("fraternity") ->
+        listOf("Liberty", "Equality", "Fraternity")
+    lessonId == "pol_m1_citizenship_union" || text.contains("union of states") ->
+        listOf("Union (Art. 1)", "State Autonomy", "Single Citizenship")
+    lessonId == "pol_m2_equality_freedom" || text.contains("reasonable restriction") ->
+        listOf("Art. 19 Rights", "Art. 19(2) Limits", "Judicial Review")
+    lessonId == "pol_m2_life_liberty" || text.contains("golden triangle") ->
+        listOf("Art. 21 Dignity", "Art. 14 Fairness", "Art. 19 Freedom")
+    lessonId == "pol_m2_writs_remedies" || text.contains("habeas corpus") ->
+        listOf("Citizen Rights", "State Duty", "Art. 32 / 226 Writs")
+    lessonId == "pol_m2_dpsp_tension" || text.contains("minerva mills") ->
+        listOf("Basic Structure", "Part III Rights", "Part IV Directives")
+    else ->
+        listOf("Judiciary", "Legislature", "Executive")
 }
 
 private fun resolveRouteNodes(text: String, region: String): List<String> = when {
@@ -1172,6 +1399,16 @@ private fun resolveComparisonMetrics(
     text: String,
     lessonTitle: String
 ): Pair<Pair<String, Float>, Pair<String, Float>> = when {
+    text.contains("article 368") || text.contains("entrenchment") ->
+        ("Ordinary Statute (51% vote)" to 0.34f) to ("Entrenched Charter (2/3 + States)" to 0.88f)
+    text.contains("single citizenship") ->
+        ("Dual Federal-State Citizenship (US)" to 0.56f) to ("Single Unified Citizenship (India)" to 0.90f)
+    text.contains("substantive equality") || text.contains("article 14") ->
+        ("Formal Sameness Only" to 0.44f) to ("Rule of Law + Substantive Uplift" to 0.92f)
+    text.contains("certiorari") || text.contains("prohibition") ->
+        ("Prohibition · Preventive (Mid-Trial)" to 0.48f) to ("Certiorari · Curative (Quash Order)" to 0.86f)
+    text.contains("directive principles") || text.contains("part iv") ->
+        ("Part IV Directives (Governance Guide)" to 0.64f) to ("Part III Rights (Court-Enforceable)" to 0.92f)
     text.contains("forager") || text.contains("granar") || text.contains("neolithic") ->
         ("Forager workday (~4 hrs · mobile)" to 0.42f) to ("Early farmer surplus (dense towns)" to 0.88f)
     text.contains("indus") || text.contains("harappa") || text.contains("mohenjo") ->
@@ -1197,6 +1434,10 @@ private fun resolveArtifactMotif(
     region: String,
     heading: String
 ): Pair<ArtifactMotifKind, String> = when {
+    text.contains("article 32") || text.contains("writ") || text.contains("supreme court") ->
+        ArtifactMotifKind.PILLAR to "Supreme Court Writ Seal (Art. 32)"
+    text.contains("preamble") || text.contains("395 articles") || text.contains("drafting committee") ->
+        ArtifactMotifKind.PRESS to "Calligraphed Constitution Folio"
     text.contains("cuneiform") || text.contains("clay") || text.contains("barley") ->
         ArtifactMotifKind.TABLET to "Clay Ration & Cuneiform Tablet"
     text.contains("seal") || text.contains("steatite") || text.contains("indus") || text.contains("harappa") ->

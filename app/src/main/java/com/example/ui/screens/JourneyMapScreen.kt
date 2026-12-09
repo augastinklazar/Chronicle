@@ -454,9 +454,18 @@ private fun ExhibitionCharcoalMasthead(
 
                 Spacer(modifier = Modifier.width(8.dp))
 
+                val isPolityCourse = courseId == CourseRegistry.COURSE_INDIAN_POLITY
                 CircularArchivalStamp(
-                    topLabel = if (isIndianCourse) "IND" else "WLD",
-                    bottomLabel = if (isIndianCourse) "30K+" else "70K",
+                    topLabel = when {
+                        isPolityCourse -> "POL"
+                        isIndianCourse -> "IND"
+                        else -> "WLD"
+                    },
+                    bottomLabel = when {
+                        isPolityCourse -> "1950"
+                        isIndianCourse -> "30K+"
+                        else -> "70K"
+                    },
                     inkColor = Color.White,
                     accentColor = Color.White,
                     size = 58.dp

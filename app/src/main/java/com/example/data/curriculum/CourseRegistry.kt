@@ -11,6 +11,7 @@ object CourseRegistry {
 
     const val COURSE_WORLD_HISTORY = "world_history"
     const val COURSE_INDIAN_HISTORY = "indian_history"
+    const val COURSE_INDIAN_POLITY = "indian_polity"
 
     val mainTopics: List<MainTopic> = listOf(
         MainTopic(
@@ -41,6 +42,59 @@ object CourseRegistry {
                     packAssetPath = "packs/indian_history_pack_v1.json",
                     isAvailable = true,
                     accentHex = 0xFFB06000
+                )
+            )
+        ),
+        MainTopic(
+            id = "polity",
+            title = "Polity",
+            subtitle = "Constitutions, power checks, courts, federalism & how democracies actually work.",
+            iconKey = "polity",
+            isAvailable = true,
+            subtopics = listOf(
+                SubtopicCourse(
+                    id = COURSE_INDIAN_POLITY,
+                    mainTopicId = "polity",
+                    title = "Indian Polity & Constitution",
+                    subtitle = "Founding Compact to Basic Structure · Rights, Parliament, Courts & Federalism",
+                    eraCount = IndianPolityCatalog.eras.size,
+                    lessonCount = IndianPolityCatalog.allLessons.size,
+                    packAssetPath = "packs/indian_polity_pack_v1.json",
+                    isAvailable = true,
+                    accentHex = 0xFF4F46E5
+                ),
+                SubtopicCourse(
+                    id = "comparative_political_systems",
+                    mainTopicId = "polity",
+                    title = "Comparative Political Systems",
+                    subtitle = "Majoritarian vs. Consensus Democracies, Electoral Math & Regimes",
+                    eraCount = 5,
+                    lessonCount = 20,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF6366F1
+                ),
+                SubtopicCourse(
+                    id = "constitutional_theory",
+                    mainTopicId = "polity",
+                    title = "Constitutionalism & Rule of Law",
+                    subtitle = "Limited Government, Separation of Powers, Originalism & Rights",
+                    eraCount = 4,
+                    lessonCount = 16,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF9F1239
+                ),
+                SubtopicCourse(
+                    id = "governance_global_order",
+                    mainTopicId = "polity",
+                    title = "Governance & Global Institutions",
+                    subtitle = "State Capacity, Regulators, Fiscal Power & International Law",
+                    eraCount = 4,
+                    lessonCount = 16,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF0F766E
                 )
             )
         ),
@@ -141,7 +195,8 @@ object CourseRegistry {
 
     val allCatalogs: List<CourseCatalog> = listOf(
         WorldHistoryCatalog,
-        IndianHistoryCatalog
+        IndianHistoryCatalog,
+        IndianPolityCatalog
     )
 
     val liveCourses: List<SubtopicCourse> = mainTopics
