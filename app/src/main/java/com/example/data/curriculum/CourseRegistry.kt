@@ -13,6 +13,7 @@ object CourseRegistry {
     const val COURSE_INDIAN_HISTORY = "indian_history"
     const val COURSE_INDIAN_POLITY = "indian_polity"
     const val COURSE_COMPARATIVE_POLITY = "comparative_political_systems"
+    const val COURSE_CONSTITUTIONAL_THEORY = "constitutional_theory"
 
     val mainTopics: List<MainTopic> = listOf(
         MainTopic(
@@ -76,14 +77,14 @@ object CourseRegistry {
                     accentHex = 0xFF0284C7
                 ),
                 SubtopicCourse(
-                    id = "constitutional_theory",
+                    id = COURSE_CONSTITUTIONAL_THEORY,
                     mainTopicId = "polity",
                     title = "Constitutionalism & Rule of Law",
-                    subtitle = "Limited Government, Separation of Powers, Originalism & Rights",
-                    eraCount = 4,
-                    lessonCount = 16,
-                    packAssetPath = "",
-                    isAvailable = false,
+                    subtitle = "Limited Government, Social Contract, Originalism, Proportionality & Rights",
+                    eraCount = ConstitutionalTheoryCatalog.eras.size,
+                    lessonCount = ConstitutionalTheoryCatalog.allLessons.size,
+                    packAssetPath = "packs/constitutional_theory_pack_v1.json",
+                    isAvailable = true,
                     accentHex = 0xFF9F1239
                 ),
                 SubtopicCourse(
@@ -198,7 +199,8 @@ object CourseRegistry {
         WorldHistoryCatalog,
         IndianHistoryCatalog,
         IndianPolityCatalog,
-        ComparativePolityCatalog
+        ComparativePolityCatalog,
+        ConstitutionalTheoryCatalog
     )
 
     val liveCourses: List<SubtopicCourse> = mainTopics

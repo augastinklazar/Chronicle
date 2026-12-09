@@ -3,6 +3,7 @@ package com.example
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.ComparativePolityCatalog
+import com.example.data.curriculum.ConstitutionalTheoryCatalog
 import com.example.data.curriculum.ContentPackLoader
 import com.example.data.curriculum.CourseRegistry
 import com.example.data.curriculum.HistoricalGlossary
@@ -11,6 +12,7 @@ import com.example.data.curriculum.IndianPolityCatalog
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.model.ChronoRegionTrack
 import com.example.ui.screens.assignMilestonesToNearestSlices
+import com.example.ui.theme.selectCatalogSessionPalettes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -212,15 +214,16 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `course registry exposes all 4 live courses with zero ID collisions`() {
+    fun `course registry exposes all 5 live courses with zero ID collisions`() {
         assertEquals(5, CourseRegistry.mainTopics.size)
-        assertEquals(4, CourseRegistry.liveCourses.size)
+        assertEquals(5, CourseRegistry.liveCourses.size)
         assertEquals(
             setOf(
                 CourseRegistry.COURSE_WORLD_HISTORY,
                 CourseRegistry.COURSE_INDIAN_HISTORY,
                 CourseRegistry.COURSE_INDIAN_POLITY,
-                CourseRegistry.COURSE_COMPARATIVE_POLITY
+                CourseRegistry.COURSE_COMPARATIVE_POLITY,
+                CourseRegistry.COURSE_CONSTITUTIONAL_THEORY
             ),
             CourseRegistry.liveCourses.map { it.id }.toSet()
         )
@@ -602,19 +605,19 @@ class ContentPackIntegrityTest {
         assertEquals(48, ComparativePolityCatalog.allLessons.sumOf { it.storyCards.size })
         assertEquals(compLessonIds, pack.enrichmentsByLessonId.keys)
 
-        // CourseRegistry exposes Comparative Political Systems live under Polity with dynamic 4 modules / 16 lessons counts
+        // CourseRegistry exposes Polity with 3 live courses + 1 upcoming track and Comparative Polity dynamic 4 modules / 16 lessons counts
         val polityTopic = CourseRegistry.mainTopics.first { it.id == "polity" }
-        assertEquals(2, polityTopic.subtopics.count { it.isAvailable })
-        assertEquals(2, polityTopic.subtopics.count { !it.isAvailable })
+        assertEquals(3, polityTopic.subtopics.count { it.isAvailable })
+        assertEquals(1, polityTopic.subtopics.count { !it.isAvailable })
         val compSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_COMPARATIVE_POLITY)
         assertNotNull("Expected comparative_political_systems in CourseRegistry", compSubtopic)
         assertTrue(compSubtopic!!.isAvailable)
         assertEquals(4, compSubtopic.eraCount)
         assertEquals(16, compSubtopic.lessonCount)
 
-        // ContentPackLoader.loadAllLivePacks loads all 4 live packs cleanly
+        // ContentPackLoader.loadAllLivePacks loads all 5 live packs cleanly
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
-        assertEquals(4, allLoaded.size)
+        assertEquals(5, allLoaded.size)
         assertEquals(16, allLoaded[CourseRegistry.COURSE_COMPARATIVE_POLITY]?.enrichmentsByLessonId?.size)
 
         ComparativePolityCatalog.eras.forEach { module ->
@@ -714,5 +717,168 @@ class ContentPackIntegrityTest {
             maxMatches = 6
         )
         assertTrue("Expected Module III–IV Comparative Politics glossary terms to match inline", compMod3And4Matches.size >= 6)
+    }
+
+    private fun loadConstitutionalTheoryPack() = ContentPackLoader.parseFromJsonString(
+        ApplicationProvider.getApplicationContext<Context>()
+            .assets
+            .open(ContentPackLoader.CONSTITUTIONAL_THEORY_PACK_ASSET)
+            .bufferedReader()
+            .use { it.readText() }
+    )
+
+    @Test
+    fun `Constitutionalism and Rule of Law catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+        val pack = loadConstitutionalTheoryPack()
+        val cthLessonIds = ConstitutionalTheoryCatalog.allLessons.map { it.id }.toSet()
+        val cthEraIds = ConstitutionalTheoryCatalog.eras.map { it.id }.toSet()
+        val cthMilestoneIds = ConstitutionalTheoryCatalog.timelineMilestones.map { it.id }.toSet()
+
+        val otherLessonIds = WorldHistoryCatalog.allLessons.map { it.id }.toSet() +
+            IndianHistoryCatalog.allLessons.map { it.id }.toSet() +
+            IndianPolityCatalog.allLessons.map { it.id }.toSet() +
+            ComparativePolityCatalog.allLessons.map { it.id }.toSet()
+        val otherEraIds = WorldHistoryCatalog.eras.map { it.id }.toSet() +
+            IndianHistoryCatalog.eras.map { it.id }.toSet() +
+            IndianPolityCatalog.eras.map { it.id }.toSet() +
+            ComparativePolityCatalog.eras.map { it.id }.toSet()
+        val otherMilestoneIds = WorldHistoryCatalog.timelineMilestones.map { it.id }.toSet() +
+            IndianHistoryCatalog.timelineMilestones.map { it.id }.toSet() +
+            IndianPolityCatalog.timelineMilestones.map { it.id }.toSet() +
+            ComparativePolityCatalog.timelineMilestones.map { it.id }.toSet()
+
+        assertTrue("Constitutional Theory lesson IDs must not collide with other courses", cthLessonIds.intersect(otherLessonIds).isEmpty())
+        assertTrue("Constitutional Theory era IDs must not collide with other courses", cthEraIds.intersect(otherEraIds).isEmpty())
+        assertTrue("Constitutional Theory milestone IDs must not collide with other courses", cthMilestoneIds.intersect(otherMilestoneIds).isEmpty())
+
+        assertEquals(2, ConstitutionalTheoryCatalog.eras.size)
+        assertEquals(8, ConstitutionalTheoryCatalog.allLessons.size)
+        assertEquals(24, ConstitutionalTheoryCatalog.allLessons.sumOf { it.storyCards.size })
+        assertEquals(cthLessonIds, pack.enrichmentsByLessonId.keys)
+
+        // CourseRegistry exposes Constitutionalism & Rule of Law live under Polity with dynamic 2 modules / 8 lessons counts
+        val cthSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_CONSTITUTIONAL_THEORY)
+        assertNotNull("Expected constitutional_theory in CourseRegistry", cthSubtopic)
+        assertTrue(cthSubtopic!!.isAvailable)
+        assertEquals(2, cthSubtopic.eraCount)
+        assertEquals(8, cthSubtopic.lessonCount)
+
+        // ContentPackLoader.loadAllLivePacks loads all 5 live packs cleanly
+        val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
+        assertEquals(5, allLoaded.size)
+        assertEquals(8, allLoaded[CourseRegistry.COURSE_CONSTITUTIONAL_THEORY]?.enrichmentsByLessonId?.size)
+
+        // Distinct shader palettes across the 3 live Polity courses on CatalogScreen across multiple session seeds
+        listOf(0, 1, 7, 42, 99).forEach { seed ->
+            val plan = selectCatalogSessionPalettes(seed)
+            val polityPalettes = listOf(
+                plan.forCourse(CourseRegistry.COURSE_INDIAN_POLITY).palette,
+                plan.forCourse(CourseRegistry.COURSE_COMPARATIVE_POLITY).palette,
+                plan.forCourse(CourseRegistry.COURSE_CONSTITUTIONAL_THEORY).palette
+            )
+            assertEquals(
+                "All 3 live Polity courses must have visually distinct shader palettes for seed=$seed",
+                3,
+                polityPalettes.toSet().size
+            )
+        }
+
+        ConstitutionalTheoryCatalog.eras.forEach { module ->
+            assertEquals("Module ${module.id} should have 4 lessons", 4, module.lessons.size)
+            assertEquals(
+                "Module ${module.id} lesson orderInEra must be sequential 1..4",
+                listOf(1, 2, 3, 4),
+                module.lessons.map { it.orderInEra }
+            )
+            val enrichments = module.lessons.mapNotNull { pack.enrichmentsByLessonId[it.id] }
+            assertTrue("Module ${module.id} missing Causal Domino", enrichments.any { it.causalDomino != null })
+            assertTrue("Module ${module.id} missing Forensic Lab", enrichments.any { it.forensicLab != null })
+            assertTrue("Module ${module.id} missing Constraint Dilemma", enrichments.any { it.dilemma != null })
+            assertTrue("Module ${module.id} missing Rashomon Briefing", enrichments.any { it.rashomon != null })
+
+            module.lessons.forEach { lesson ->
+                assertEquals("Constitutional Theory lesson ${lesson.id} must have 3 story cards", 3, lesson.storyCards.size)
+                assertEquals("Constitutional Theory lesson ${lesson.id} must have 3 challenges", 3, lesson.challenges.size)
+                assertTrue("Constitutional Theory lesson ${lesson.id} must have at least 1 mythBust", lesson.storyCards.any { it.mythBust != null })
+                assertTrue(
+                    "Constitutional Theory lesson ${lesson.id} must have >= 2 primarySourceQuotes",
+                    lesson.storyCards.count { !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank() } >= 2
+                )
+                lesson.storyCards.forEach { card ->
+                    assertTrue("Constitutional Theory card ${card.id} missing proScholarNote", !card.proScholarNote.isNullOrBlank())
+                    assertTrue("Constitutional Theory card ${card.id} missing globalContextNote", card.globalContextNote.isNotBlank())
+                }
+
+                val enrichment = pack.enrichmentsByLessonId[lesson.id]!!
+                assertTrue("Empty modernBridge.headline for ${lesson.id}", enrichment.modernBridge.headline.isNotBlank())
+                assertTrue("Empty codexConceptTitle for ${lesson.id}", enrichment.codexConceptTitle.isNotBlank())
+                val wordCount = enrichment.audioBriefingScript.trim().split(Regex("\\s+")).count { it.isNotBlank() }
+                assertTrue("Constitutional Theory lesson ${lesson.id} audio script has $wordCount words (expected >= 150)", wordCount >= 150)
+            }
+
+            val thesis = pack.thesisByEraId[module.id]
+            assertNotNull("Missing thesis defense for ${module.id}", thesis)
+            thesis!!
+            assertTrue(thesis.claims.size >= 4)
+            assertTrue(thesis.evidenceOptions.size >= 4)
+            assertTrue(thesis.rebuttalOptions.size >= 4)
+            thesis.evidenceOptions.forEach { ev ->
+                assertTrue("Invalid linkedLessonId ${ev.linkedLessonId}", ev.linkedLessonId in cthLessonIds)
+            }
+        }
+
+        // Exact forensic substrings across both Forensic Labs
+        val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
+        assertEquals(2, forensicLabs.size)
+        forensicLabs.forEach { lab ->
+            assertTrue(lab.phrases.size >= 3)
+            lab.phrases.forEach { phrase ->
+                assertTrue(
+                    "Constitutional Theory forensic phrase '${phrase.phrase}' is not an exact substring of fullExcerpt in '${lab.id}'",
+                    lab.fullExcerpt.contains(phrase.phrase, ignoreCase = false)
+                )
+            }
+        }
+
+        // 6 chronological time slices covering all 3 Constitutional Theory tracks
+        assertEquals(6, pack.globalTimeSlices.size)
+        pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
+            assertTrue("Constitutional Theory slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
+        }
+        pack.globalTimeSlices.forEach { slice ->
+            ChronoRegionTrack.constitutionalTheoryTracks.forEach { track ->
+                assertTrue("Constitutional Theory slice ${slice.id} missing track ${track.id}", !slice.trackEvents[track.id].isNullOrBlank())
+            }
+        }
+
+        // All 10 doctrinal milestones & 8 lesson regions map to exactly one Constitutional Theory track with zero orphans
+        assertEquals(10, ConstitutionalTheoryCatalog.timelineMilestones.size)
+        val allCthRegions = ChronoRegionTrack.constitutionalTheoryTracks.flatMap { it.regions }.toSet()
+        ConstitutionalTheoryCatalog.timelineMilestones.forEach { m ->
+            assertTrue("Constitutional Theory milestone ${m.id} region ${m.region} unmapped", m.region in allCthRegions)
+            assertEquals(1, ChronoRegionTrack.constitutionalTheoryTracks.count { m.region in it.regions })
+        }
+        ConstitutionalTheoryCatalog.allLessons.forEach { l ->
+            assertTrue("Constitutional Theory lesson ${l.id} region ${l.region} unmapped", l.region in allCthRegions)
+        }
+        val assignedCthMilestones = assignMilestonesToNearestSlices(
+            ConstitutionalTheoryCatalog.timelineMilestones,
+            pack.globalTimeSlices
+        ).values.flatten()
+        assertEquals(10, assignedCthMilestones.size)
+        assertEquals(10, assignedCthMilestones.map { it.id }.toSet().size)
+
+        // Constitutional Theory glossary terms are discoverable inline
+        val cthMod1Matches = HistoricalGlossary.findMatches(
+            "Rule by Law, Thick Rule of Law, Inner Morality of Law, Fiduciary Trust, Counter-Majoritarian Difficulty, and Precommitment shape restraint.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module I Constitutional Theory glossary terms to match inline", cthMod1Matches.size >= 6)
+
+        val cthMod2Matches = HistoricalGlossary.findMatches(
+            "Originalism, Living Tree Doctrine, Rights as Trumps, Least Restrictive Means, Rule of Recognition, and Radbruch Formula anchor adjudication.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module II Constitutional Theory glossary terms to match inline", cthMod2Matches.size >= 6)
     }
 }

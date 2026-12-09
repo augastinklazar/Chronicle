@@ -194,6 +194,7 @@ data class CatalogSessionPalettePlan(
                 CourseRegistry.COURSE_INDIAN_HISTORY -> CatalogShaderPalettes.ThermalEmberTeal
                 CourseRegistry.COURSE_INDIAN_POLITY -> CatalogShaderPalettes.VelvetIndigoGold
                 CourseRegistry.COURSE_COMPARATIVE_POLITY -> CatalogShaderPalettes.ArcticCyanIndigo
+                CourseRegistry.COURSE_CONSTITUTIONAL_THEORY -> CatalogShaderPalettes.VelvetPlumRose
                 else -> CatalogShaderPalettes.AuroraEmerald
             },
             phaseOffset = 7.3f
@@ -253,10 +254,10 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
     )
     val worldPalette = pickDistinct(worldPool, slotSalt = 2, avoidTemplate = headerPalette.template)
 
-    // Indian History: warm thermal ember or velvet plum, guaranteed distinct from World History
+    // Indian History: warm thermal ember or imperial jade-gold, guaranteed distinct from World History
     val indiaPool = listOf(
         CatalogShaderPalettes.ThermalEmberTeal,
-        CatalogShaderPalettes.VelvetPlumRose
+        CatalogShaderPalettes.ImperialJadeGold
     )
     val indiaPalette = pickDistinct(indiaPool, slotSalt = 3, avoidTemplate = worldPalette.template)
 
@@ -271,6 +272,12 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
     val comparativePolityPalette = pickDistinct(
         pool = listOf(CatalogShaderPalettes.ArcticCyanIndigo),
         slotSalt = 6
+    )
+
+    // Constitutionalism & Rule of Law: distinct Velvet Plum-Rose (EMBER_RIBBON), visually unmistakable from Indian & Comparative Polity
+    val constitutionalTheoryPalette = pickDistinct(
+        pool = listOf(CatalogShaderPalettes.VelvetPlumRose),
+        slotSalt = 7
     )
 
     // Upcoming disciplines: vibe-matched pools from the remaining curated palettes
@@ -306,7 +313,8 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
             CourseRegistry.COURSE_WORLD_HISTORY to CatalogSlotAppearance(worldPalette, phaseOffset = phaseBase + 6.8f),
             CourseRegistry.COURSE_INDIAN_HISTORY to CatalogSlotAppearance(indiaPalette, phaseOffset = phaseBase + 15.4f),
             CourseRegistry.COURSE_INDIAN_POLITY to CatalogSlotAppearance(polityPalette, phaseOffset = phaseBase + 21.6f),
-            CourseRegistry.COURSE_COMPARATIVE_POLITY to CatalogSlotAppearance(comparativePolityPalette, phaseOffset = phaseBase + 28.9f)
+            CourseRegistry.COURSE_COMPARATIVE_POLITY to CatalogSlotAppearance(comparativePolityPalette, phaseOffset = phaseBase + 28.9f),
+            CourseRegistry.COURSE_CONSTITUTIONAL_THEORY to CatalogSlotAppearance(constitutionalTheoryPalette, phaseOffset = phaseBase + 36.2f)
         ),
         topicAppearances = mapOf(
             "polity" to CatalogSlotAppearance(polityPalette, phaseOffset = phaseBase + 21.6f),
@@ -742,6 +750,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Midnight Amethyst · Resilience"
     )
 
+    // Module I (Constitutional Theory): Foundations of Restraint — Velvet Plum-Rose (EMBER_RIBBON)
+    "cth_mod1" -> EraAccentPalette(
+        primary = Color(0xFFFDA4AF),
+        secondary = Color(0xFFF3C969),
+        gradientStart = Color(0xFF1A0E18),
+        gradientMid = Color(0xFF881337),
+        gradientEnd = Color(0xFF6B2145),
+        voidColor = Color(0xFF1A0E18),
+        midColor = Color(0xFF881337),
+        luminousColor = Color(0xFFFDA4AF),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleCoralDarkContainer,
+        onContainer = OnGoogleCoralDarkContainer,
+        folderStock = FolderStockRoseDark,
+        paletteLabel = "Velvet Plum-Rose · Rule of Law"
+    )
+
+    // Module II (Constitutional Theory): Interpretation & Rights — Midnight Amethyst-Gold (AURORA_SILK)
+    "cth_mod2" -> EraAccentPalette(
+        primary = Color(0xFFD7AEFB),
+        secondary = Color(0xFFF3C969),
+        gradientStart = Color(0xFF110D1F),
+        gradientMid = Color(0xFF5B21B6),
+        gradientEnd = Color(0xFF7C5616),
+        voidColor = Color(0xFF110D1F),
+        midColor = Color(0xFF5B21B6),
+        luminousColor = Color(0xFFF3C969),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Midnight Amethyst-Gold · Rights"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,
@@ -875,6 +917,19 @@ fun coursePaletteFor(courseId: String, @Suppress("UNUSED_PARAMETER") isDark: Boo
             preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
             container = GoogleSkyDarkContainer,
             onContainer = OnGoogleSkyDarkContainer
+        )
+        CourseRegistry.COURSE_CONSTITUTIONAL_THEORY -> ContextualGradientPalette(
+            label = "Velvet Plum-Rose · Constitutionalism",
+            primary = Color(0xFFFDA4AF),
+            onAccent = Color.White,
+            colors = listOf(Color(0xFF1A0E18), Color(0xFF881337), Color(0xFF6B2145)),
+            ambientOrbs = listOf(Color(0xFF1A0E18), Color(0xFF881337), Color(0xFFFDA4AF)),
+            voidColor = Color(0xFF1A0E18),
+            midColor = Color(0xFF881337),
+            luminousColor = Color(0xFFFDA4AF),
+            preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+            container = GoogleCoralDarkContainer,
+            onContainer = OnGoogleCoralDarkContainer
         )
         else -> ContextualGradientPalette(
             label = "Aurora Silk · World History",

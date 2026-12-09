@@ -361,6 +361,38 @@ data class ChronoRegionTrack(
             COMP_EXECUTIVES,
             COMP_ELECTORAL
         )
+
+        val CTH_RESTRAINT = ChronoRegionTrack(
+            id = "cth_restraint",
+            shortLabel = "Rule of Law & Checks",
+            regions = setOf(
+                "Rule of Law & Legality",
+                "Social Contract & Restraint",
+                "Separation & Entrenchment"
+            )
+        )
+        val CTH_INTERPRETATION = ChronoRegionTrack(
+            id = "cth_interpretation",
+            shortLabel = "Interpretation & Courts",
+            regions = setOf(
+                "Constitutional Interpretation",
+                "Proportionality & Balancing"
+            )
+        )
+        val CTH_RIGHTS = ChronoRegionTrack(
+            id = "cth_rights",
+            shortLabel = "Rights & Jurisprudence",
+            regions = setOf(
+                "Rights & Liberty Theory",
+                "Positivism & Natural Law"
+            )
+        )
+
+        val constitutionalTheoryTracks: List<ChronoRegionTrack> = listOf(
+            CTH_RESTRAINT,
+            CTH_INTERPRETATION,
+            CTH_RIGHTS
+        )
     }
 }
 

@@ -456,14 +456,17 @@ private fun ExhibitionCharcoalMasthead(
 
                 val isPolityCourse = courseId == CourseRegistry.COURSE_INDIAN_POLITY
                 val isComparativePolity = courseId == CourseRegistry.COURSE_COMPARATIVE_POLITY
+                val isConstitutionalTheory = courseId == CourseRegistry.COURSE_CONSTITUTIONAL_THEORY
                 CircularArchivalStamp(
                     topLabel = when {
+                        isConstitutionalTheory -> "LAW"
                         isComparativePolity -> "CMP"
                         isPolityCourse -> "POL"
                         isIndianCourse -> "IND"
                         else -> "WLD"
                     },
                     bottomLabel = when {
+                        isConstitutionalTheory -> "1215"
                         isComparativePolity -> "1648"
                         isPolityCourse -> "1950"
                         isIndianCourse -> "30K+"

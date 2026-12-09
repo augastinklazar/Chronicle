@@ -1215,6 +1215,148 @@ object HistoricalGlossary {
             plainDefinition = "Max Weber's rational-legal civil service model built on open competitive merit exams, career tenure insulated from partisan firing, and impersonal written rules—defeating 19th-century spoils patronage.",
             whyItMatters = "Provides the neutral, high-capacity administrative backbone that sustains impartial law enforcement and economic development across changing cabinets.",
             eraAnchor = "Max Weber · 1922"
+        ),
+        // ─── Constitutionalism & Rule of Law Glossary ────────────────────────
+        GlossaryEntry(
+            term = "Rule by Law",
+            plainDefinition = "The instrumental use of formally enacted statutes as a one-way weapon for rulers to command subjects while exempting the state itself from independent legal limits.",
+            whyItMatters = "Distinguishes authoritarian regimes that print legal codes from genuine Rule of Law systems where officials stand beneath regular law.",
+            eraAnchor = "Rule of Law Theory"
+        ),
+        GlossaryEntry(
+            term = "Thin Rule of Law",
+            aliases = listOf("formal legality"),
+            plainDefinition = "A strictly procedural conception of the Rule of Law—championed by Joseph Raz—requiring public, clear, prospective, consistently enforced rules without judging their moral content.",
+            whyItMatters = "Explains why formal clarity alone can coexist with oppressive laws, prompting modern jurists to pair procedural legality with human-rights guarantees.",
+            eraAnchor = "Joseph Raz · 1977"
+        ),
+        GlossaryEntry(
+            term = "Thick Rule of Law",
+            aliases = listOf("substantive Rule of Law"),
+            plainDefinition = "Lord Tom Bingham's substantive conception uniting clear, non-arbitrary legal procedures with enforceable protection for fundamental human rights, fair trials, and international legal duties.",
+            whyItMatters = "Ensures the Rule of Law cannot be twisted into a mask for slavery, apartheid, or arbitrary persecution.",
+            eraAnchor = "Tom Bingham · 2010"
+        ),
+        GlossaryEntry(
+            term = "Inner Morality of Law",
+            aliases = listOf("Fuller's eight canons", "eight canons"),
+            plainDefinition = "Lon Fuller's eight formal requirements for rules to count as genuine law: generality, publicity, prospectivity, clarity, non-contradiction, possibility, stability, and congruence with official action.",
+            whyItMatters = "Demonstrates that secret, retroactive, or self-contradictory decrees fail as law by stripping citizens of the ability to guide their own conduct.",
+            eraAnchor = "Lon L. Fuller · 1964"
+        ),
+        GlossaryEntry(
+            term = "Fiduciary Trust",
+            aliases = listOf("fiduciary power", "public trust"),
+            plainDefinition = "John Locke's constitutional principle that government does not own sovereignty—it holds delegated authority conditionally as a trustee strictly for protecting citizens' rights and welfare.",
+            whyItMatters = "Underpins constitutional impeachment, public-trust environmental rulings, and the people's right to replace abusive governments without collapsing society.",
+            eraAnchor = "John Locke · 1689"
+        ),
+        GlossaryEntry(
+            term = "Social Contract",
+            aliases = listOf("social compact"),
+            plainDefinition = "The foundational Enlightenment thought experiment—debated by Hobbes, Locke, and Rousseau—testing political legitimacy by asking what state authority free and equal rational persons would consent to.",
+            whyItMatters = "Replaced hereditary Divine Right of Kings with citizen consent as the universal yardstick of legitimate constitutional government.",
+            eraAnchor = "1651 – 1762 · Enlightenment"
+        ),
+        GlossaryEntry(
+            term = "Counter-Majoritarian Difficulty",
+            aliases = listOf("counter-majoritarian"),
+            plainDefinition = "Alexander Bickel's classic phrase naming the democratic tension that arises whenever unelected judges invalidate a statute passed by an elected legislative majority.",
+            whyItMatters = "Drives every modern debate over judicial restraint, representation-reinforcement, and weak-form constitutional review.",
+            eraAnchor = "Alexander Bickel · 1962"
+        ),
+        GlossaryEntry(
+            term = "Precommitment",
+            aliases = listOf("Ulysses precommitment", "self-binding"),
+            plainDefinition = "Jon Elster's strategy—modeled on Ulysses tying himself to the mast—where a sober democratic society entrenches rights and supermajority hurdles in calm times to restrain future panicked majorities.",
+            whyItMatters = "Explains how constitutional barriers actually enable long-term democracy by stopping transient 51% majorities from rigging future elections.",
+            eraAnchor = "Jon Elster · 1979"
+        ),
+        GlossaryEntry(
+            term = "Dead Hand Paradox",
+            aliases = listOf("Dead Hand"),
+            plainDefinition = "Thomas Jefferson's democratic objection questioning why a constitution drafted and entrenched by past framers should outvote living generations.",
+            whyItMatters = "Highlights why durable constitutions balance stability with realistic tiered amendment paths rather than locking societies in 18th-century amber.",
+            eraAnchor = "Thomas Jefferson · 1789"
+        ),
+        GlossaryEntry(
+            term = "Originalism",
+            aliases = listOf("Original Public Meaning", "originalist"),
+            plainDefinition = "A method of constitutional interpretation—championed by Justice Antonin Scalia—anchoring judges to what an informed ordinary citizen would have understood the text to mean at ratification.",
+            whyItMatters = "Aims to restrain judicial subjectivity and force major constitutional changes through democratic amendment rather than courtroom invention.",
+            eraAnchor = "Antonin Scalia · Modern US Law"
+        ),
+        GlossaryEntry(
+            term = "Living Constitutionalism",
+            aliases = listOf("living constitutionalist", "moral reading"),
+            plainDefinition = "An interpretive approach holding that broad constitutional principles like equality and dignity must be applied dynamically to modern realities rather than frozen in framers' historical blind spots.",
+            whyItMatters = "Enables enduring charters to protect digital privacy, gender equality, and novel rights without collapsing under rigid 18th-century assumptions.",
+            eraAnchor = "Comparative Jurisprudence"
+        ),
+        GlossaryEntry(
+            term = "Living Tree Doctrine",
+            aliases = listOf("Living Tree"),
+            plainDefinition = "Lord Sankey's famous metaphor from Edwards v. Canada (1929) describing a constitution as 'a living tree capable of growth and expansion within its natural limits.'",
+            whyItMatters = "Balances purposive constitutional evolution with disciplined respect for textual and structural boundaries.",
+            eraAnchor = "Edwards v. Canada · 1929"
+        ),
+        GlossaryEntry(
+            term = "Negative Liberty",
+            plainDefinition = "Isaiah Berlin's concept of 'freedom from' external coercion or state interference—such as free speech, religious conscience, and protection against warrantless arrest.",
+            whyItMatters = "Forms the classical defensive shield of constitutional bills of rights against overreaching governments.",
+            eraAnchor = "Isaiah Berlin · 1958"
+        ),
+        GlossaryEntry(
+            term = "Positive Liberty",
+            aliases = listOf("Positive Rights"),
+            plainDefinition = "Isaiah Berlin's concept of 'freedom to' direct one's own life—linked in modern constitutionalism to socioeconomic capacities like education, health, and shelter.",
+            whyItMatters = "Prompts transformative constitutions like India's and South Africa's to pair civil liberties with enforceable dignity and welfare duties.",
+            eraAnchor = "Isaiah Berlin · 1958"
+        ),
+        GlossaryEntry(
+            term = "Rights as Trumps",
+            plainDefinition = "Ronald Dworkin's famous principle that fundamental individual rights override ordinary utilitarian majority preferences, just as a trump card defeats higher ordinary suits.",
+            whyItMatters = "Prevents democratic majorities from sacrificing a lone dissenter's or minority's core dignity merely for convenience or popularity.",
+            eraAnchor = "Ronald Dworkin · 1977"
+        ),
+        GlossaryEntry(
+            term = "Least Restrictive Means",
+            aliases = listOf("minimal impairment"),
+            plainDefinition = "Step 3 (Necessity) of the global Proportionality test, requiring courts to strike down any rights-limiting law if a narrower, less intrusive measure could achieve the exact same public goal.",
+            whyItMatters = "Stops states from using blanket internet blackouts or mass surveillance when targeted, warrant-backed tools work just as effectively.",
+            eraAnchor = "Alexy & R. v. Oakes · 1986"
+        ),
+        GlossaryEntry(
+            term = "Legal Positivism",
+            aliases = listOf("positivist"),
+            plainDefinition = "The school of jurisprudence—modernized by H. L. A. Hart—holding that whether a rule counts as valid law depends on social facts of enactment, not its moral merit.",
+            whyItMatters = "Promotes clear-eyed civic honesty: recognizing a wicked statute as 'valid law, yet morally intolerable to obey' sharpens resistance to injustice.",
+            eraAnchor = "H. L. A. Hart · 1961"
+        ),
+        GlossaryEntry(
+            term = "Rule of Recognition",
+            plainDefinition = "H. L. A. Hart's master secondary rule specifying the shared social criteria officials use to identify which enactments count as valid law in a legal system.",
+            whyItMatters = "In modern constitutional democracies, placing entrenched human rights inside the Rule of Recognition makes rights-violating statutes legally void.",
+            eraAnchor = "H. L. A. Hart · 1961"
+        ),
+        GlossaryEntry(
+            term = "Radbruch Formula",
+            aliases = listOf("statutory lawlessness"),
+            plainDefinition = "Gustav Radbruch's 1946 post-Nazi legal doctrine holding that while ordinary imperfect laws bind courts for certainty, extreme and intolerable statutory injustice loses all legal validity.",
+            whyItMatters = "Used by German and European courts to prosecute both Nazi informers and East German Berlin Wall shoot-to-kill commanders.",
+            eraAnchor = "Gustav Radbruch · 1946"
+        ),
+        GlossaryEntry(
+            term = "Culture of Justification",
+            plainDefinition = "South African scholar Etienne Mureinik's ideal of constitutionalism where every exercise of public power must be openly justified by persuasive public reasons and evidence rather than bare authority.",
+            whyItMatters = "Captures the democratic spirit behind structured Proportionality review and Grootboom socioeconomic accountability.",
+            eraAnchor = "Etienne Mureinik · 1994"
+        ),
+        GlossaryEntry(
+            term = "Separability Thesis",
+            plainDefinition = "The core analytical claim of Legal Positivism that there is no necessary conceptual connection between a rule's legal validity and its moral justice.",
+            whyItMatters = "Anchors the landmark 1958 Hart–Fuller debate over how postwar courts should judge atrocities committed under valid dictatorial statutes.",
+            eraAnchor = "Hart–Fuller Debate · 1958"
         )
     )
 

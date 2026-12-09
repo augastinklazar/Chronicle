@@ -1,0 +1,683 @@
+{
+  "packId": "chronicle-constitutional-theory-v1",
+  "packVersion": "1.0.0",
+  "license": "CC-BY-SA-4.0 / Open Constitutional Jurisprudence",
+  "globalTimeSlices": [
+    {
+      "id": "cth_slice_1215",
+      "yearNumeric": 1215,
+      "yearLabel": "1215",
+      "sliceTitle": "Runnymede & Medieval Restraint on Royal Power",
+      "populationCenters": "Runnymede, Westminster, Paris, Bologna Law Guilds",
+      "dominantTechnologies": "Sealed Parchment Charters, Common-Law Writs, University Jurisprudence",
+      "activeTradeCorridors": "English Channel, North Sea Hanseatic Towns, Northern Italian Legal Schools",
+      "trackEvents": {
+        "cth_restraint": "Magna Carta Clause 39 binds King John beneath 'the law of the land,' forbidding arbitrary seizure or imprisonment without lawful judgment.",
+        "cth_interpretation": "Medieval English judges and Bologna glossators begin developing structured precedent and textual interpretation to curb royal whim.",
+        "cth_rights": "Baronial liberties at Runnymede plant the institutional seed for habeas corpus, trial by peers, and eventual universal due-process rights."
+      }
+    },
+    {
+      "id": "cth_slice_1689",
+      "yearNumeric": 1689,
+      "yearLabel": "1689",
+      "sliceTitle": "Lockean Consent & The Glorious Revolution Settlement",
+      "populationCenters": "London, Amsterdam, Oxford, Geneva",
+      "dominantTechnologies": "Pamphlet Printing Presses, Parliamentary Statutes, Fiduciary Legal Treatises",
+      "activeTradeCorridors": "Anglo-Dutch Enlightenment Republic of Letters & Transatlantic Print Networks",
+      "trackEvents": {
+        "cth_restraint": "England's 1689 Bill of Rights curbs royal suspension of laws while John Locke publishes Two Treatises framing government as a revocable fiduciary trust.",
+        "cth_interpretation": "Common-law courts assert statutory clarity and parliamentary supremacy over royal prerogative decrees after decades of Stuart constitutional conflict.",
+        "cth_rights": "Locke elevates pre-political natural rights to life, liberty, and property against Thomas Hobbes's 1651 Leviathan defense of absolute sovereignty."
+      }
+    },
+    {
+      "id": "cth_slice_1788",
+      "yearNumeric": 1788,
+      "yearLabel": "1788 – 1789",
+      "sliceTitle": "Constitutional Architecture: Montesquieu to Federalist No. 51",
+      "populationCenters": "Philadelphia, New York, Paris, London",
+      "dominantTechnologies": "Ratification Newspapers, Written Entrenched Constitutions, Federal Republics",
+      "activeTradeCorridors": "Atlantic Constitutional Enlightenment linking French, British & American Thinkers",
+      "trackEvents": {
+        "cth_restraint": "James Madison's Federalist No. 51 operationalizes Montesquieu's 1748 separation of powers through overlapping checks and balances.",
+        "cth_interpretation": "Alexander Hamilton's Federalist No. 78 defends independent judges guarding higher constitutional law against ordinary legislative encroachments.",
+        "cth_rights": "Thomas Jefferson challenges constitutional rigidity from Paris ('the earth belongs to the living') as France proclaims the Declaration of the Rights of Man."
+      }
+    },
+    {
+      "id": "cth_slice_1885",
+      "yearNumeric": 1885,
+      "yearLabel": "1885",
+      "sliceTitle": "Codifying the Rule of Law & Analytical Jurisprudence",
+      "populationCenters": "Oxford, London, Berlin, Vienna, Washington",
+      "dominantTechnologies": "Modern Law Reporters, Codified Civil Codes, Constitutional Treatises",
+      "activeTradeCorridors": "Imperial & Comparative Legal Circuits across Europe, North America & South Asia",
+      "trackEvents": {
+        "cth_restraint": "A. V. Dicey publishes Introduction to the Study of the Law of the Constitution, defining the three classic pillars of the Rule of Law.",
+        "cth_interpretation": "Formalist textualism and legal positivism dominate late-19th-century courts across Europe and the common-law world.",
+        "cth_rights": "Debates intensify over whether judge-made remedies or written bills of rights better protect citizens from expanding industrial states."
+      }
+    },
+    {
+      "id": "cth_slice_1946",
+      "yearNumeric": 1946,
+      "yearLabel": "1946 – 1964",
+      "sliceTitle": "Post-WWII Reckoning: Radbruch, Hart–Fuller & Human Dignity",
+      "populationCenters": "Heidelberg, Nuremberg, Oxford, Cambridge MA, New Haven, Karlsruhe",
+      "dominantTechnologies": "International Criminal Tribunals, Postwar Constitutional Courts, Human Rights Charters",
+      "activeTradeCorridors": "Transatlantic & Global Human Rights Jurisprudence Networks",
+      "trackEvents": {
+        "cth_restraint": "Lon Fuller articulates the eight canons of legality (1964) while Alexander Bickel coins the counter-majoritarian difficulty (1962).",
+        "cth_interpretation": "Germany's Constitutional Court begins structured rights balancing in Lüth (1958), shifting postwar judging away from rigid formalism.",
+        "cth_rights": "Gustav Radbruch's 1946 Formula, the 1958 Hart–Fuller debate, and Isaiah Berlin's Two Concepts of Liberty rebuild rights theory after totalitarianism."
+      }
+    },
+    {
+      "id": "cth_slice_1986",
+      "yearNumeric": 1986,
+      "yearLabel": "1986 – Present",
+      "sliceTitle": "Proportionality, Living Trees & Global Rights Review",
+      "populationCenters": "Ottawa, Karlsruhe, Johannesburg, New Delhi, Washington, Strasbourg",
+      "dominantTechnologies": "Global Constitutional Databases, Comparative Citation Networks, Digital Privacy Adjudication",
+      "activeTradeCorridors": "Transnational Judicial Dialogue across Common-Law & Civil-Law Constitutional Courts",
+      "trackEvents": {
+        "cth_restraint": "Lord Bingham's thick Rule of Law (2010) and fourth-branch guarantor institutions fortify checks against modern partisan capture.",
+        "cth_interpretation": "Canada's R. v. Oakes (1986), Robert Alexy's proportionality theory, and India's Puttaswamy (2017) contrast sharply with US original public meaning.",
+        "cth_rights": "Dworkin's Rights as Trumps and South Africa's Grootboom (2000) demonstrate how courts weigh both negative liberties and positive socioeconomic dignity."
+      }
+    }
+  ],
+  "eraThesisDefenses": [
+    {
+      "eraId": "cth_mod1",
+      "debatePrompt": "Does constitutional entrenchment empower democracy across generations—or trap living majorities under the dead hand of past framers?",
+      "schoolsContext": "Compare Thomas Jefferson's generational consent and Alexander Bickel's counter-majoritarian critique against Jon Elster's Ulysses precommitment, Lockean fiduciary trust, and Stephen Holmes's enabling constitutionalism.",
+      "claims": [
+        {
+          "id": "cth_t1_c1",
+          "slot": "CLAIM",
+          "label": "Calibrated entrenchment enables democracy by shielding core voting, speech, and Rule of Law rules from temporary panicked majorities while leaving ordinary policy open to change.",
+          "rigorPoints": 40,
+          "feedback": "High-rigor synthesis: mirrors Stephen Holmes and Jon Elster by distinguishing enabling democratic rules from rigid dead-hand policy lock-ins."
+        },
+        {
+          "id": "cth_t1_c2",
+          "slot": "CLAIM",
+          "label": "Supermajority entrenchment is defensible only as a modest speed-bump; when amendment hurdles become nearly insurmountable, entrenchment breeds dead-hand alienation and judicial overload.",
+          "rigorPoints": 35,
+          "feedback": "Nuanced comparative thesis: integrates Elster's Ulysses Unbound caveat with Elkins, Ginsburg, and Melton's empirical findings on constitutional endurance."
+        },
+        {
+          "id": "cth_t1_c3",
+          "slot": "CLAIM",
+          "label": "Every constitution should automatically expire every nineteen years so no past generation ever binds living voters.",
+          "rigorPoints": 20,
+          "feedback": "Faithfully channels Jefferson's 1789 letter, but underestimates Madison's warning that scheduled resets destabilize long-term rights, property, and peaceful transitions."
+        },
+        {
+          "id": "cth_t1_c4",
+          "slot": "CLAIM",
+          "label": "All constitutional limits should be abolished because any restraint on a 51% legislative majority is inherently tyrannical.",
+          "rigorPoints": 10,
+          "feedback": "Conflates unrestrained majoritarianism with democracy: without entrenched rights and independent courts, a 51% majority can permanently silence opposition and abolish future elections."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "cth_t1_e1",
+          "slot": "EVIDENCE",
+          "label": "Jon Elster's Ulysses precommitment model and his later Ulysses Unbound caveat showing that framers bind future actors, not merely themselves.",
+          "rigorPoints": 35,
+          "feedback": "Gold-standard theoretical evidence capturing both the rational case for self-binding and its inter-generational democratic tension.",
+          "linkedLessonId": "cth_m1_entrenchment_paradox"
+        },
+        {
+          "id": "cth_t1_e2",
+          "slot": "EVIDENCE",
+          "label": "John Locke's fiduciary trust theory separating the permanent civic compact from revocable government authority bound by higher natural rights.",
+          "rigorPoints": 30,
+          "feedback": "Strong philosophical anchor explaining why limiting legislative power protects rather than destroys popular sovereignty.",
+          "linkedLessonId": "cth_m1_social_contract"
+        },
+        {
+          "id": "cth_t1_e3",
+          "slot": "EVIDENCE",
+          "label": "James Madison's Federalist No. 51 paired with Levinson & Pildes's 'separation of parties, not powers' warning on partisan consolidation.",
+          "rigorPoints": 30,
+          "feedback": "Sharp institutional evidence showing why formal checks require entrenched non-partisan guarantors when one party captures both elected branches.",
+          "linkedLessonId": "cth_m1_separation_checks"
+        },
+        {
+          "id": "cth_t1_e4",
+          "slot": "EVIDENCE",
+          "label": "Lon Fuller's eight canons of legality and Lord Bingham's thick Rule of Law contrasting genuine constitutional restraint with authoritarian Rule by Law.",
+          "rigorPoints": 25,
+          "feedback": "Relevant foundational evidence demonstrating why predictable, public higher law is essential to human agency.",
+          "linkedLessonId": "cth_m1_rule_of_law"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "cth_t1_r1",
+          "slot": "REBUTTAL",
+          "label": "Even if entrenchment protects minorities, Alexander Bickel and Jeremy Waldron rightly warn that unelected judges can abuse ambiguous clauses—making tiered amendment paths and dialogic checks vital.",
+          "rigorPoints": 25,
+          "feedback": "Masterful counter-acknowledgment: balances precommitment's safeguards with institutional humility toward democratic self-rule."
+        },
+        {
+          "id": "cth_t1_r2",
+          "slot": "REBUTTAL",
+          "label": "While Hobbes feared divided authority invites civil war, historical democracies prove that unchecked sovereigns cause far greater repression than constitutionalized checks.",
+          "rigorPoints": 22,
+          "feedback": "Strong philosophical rebuttal directly answering Hobbesian absolutism with comparative constitutional evidence."
+        },
+        {
+          "id": "cth_t1_r3",
+          "slot": "REBUTTAL",
+          "label": "Critics note that formal Rule of Law procedures alone can coexist with unjust regimes unless paired with substantive rights protections.",
+          "rigorPoints": 20,
+          "feedback": "Accurate Raz-vs-Bingham distinction, though less directly focused on the inter-generational entrenchment paradox."
+        },
+        {
+          "id": "cth_t1_r4",
+          "slot": "REBUTTAL",
+          "label": "Opponents have no coherent objection because judges never make political mistakes when interpreting entrenched clauses.",
+          "rigorPoints": 5,
+          "feedback": "Overstates judicial infallibility; history—from Dred Scott to ADM Jabalpur—proves courts can err gravely too."
+        }
+      ]
+    },
+    {
+      "eraId": "cth_mod2",
+      "debatePrompt": "Which interpretive discipline better safeguards the Rule of Law: Original Public Meaning or Proportionality-driven Living Constitutionalism?",
+      "schoolsContext": "Weigh Antonin Scalia's textualist restraint and Jürgen Habermas's 'firewall' critique against Lord Sankey's Living Tree (Edwards, 1929), Ronald Dworkin's moral reading, and Robert Alexy's four-step Proportionality engine.",
+      "claims": [
+        {
+          "id": "cth_t2_c1",
+          "slot": "CLAIM",
+          "label": "Structured Proportionality anchored in Living Tree text ('within its natural limits') best protects the Rule of Law by pairing textual fidelity with transparent, evidence-based justification.",
+          "rigorPoints": 40,
+          "feedback": "Top-tier comparative synthesis: combines Sankey's textual guardrails with Alexy and Dickson's culture of justification."
+        },
+        {
+          "id": "cth_t2_c2",
+          "slot": "CLAIM",
+          "label": "Original public meaning protects judicial neutrality on crisp structural rules, whereas Dworkin's concept-vs-conception and Proportionality are indispensable for broad rights clauses.",
+          "rigorPoints": 38,
+          "feedback": "Sophisticated Jack Balkin 'Living Originalism' synthesis recognizing that constitutions contain both fixed rules and evolving standards."
+        },
+        {
+          "id": "cth_t2_c3",
+          "slot": "CLAIM",
+          "label": "Strict Original Public Meaning is the only legitimate method because any moral reading or proportionality balancing allows unelected judges to rewrite the constitution.",
+          "rigorPoints": 26,
+          "feedback": "Rigorous Scalia-style thesis, though vulnerable when confronting ancient historical blind spots like the 1929 Persons Case or digital surveillance."
+        },
+        {
+          "id": "cth_t2_c4",
+          "slot": "CLAIM",
+          "label": "Judges should ignore written constitutional text entirely and decide every dispute solely by personal moral intuition.",
+          "rigorPoints": 8,
+          "feedback": "Destroys Lon Fuller's publicity and congruence canons—even Dworkin and Sankey insist judges must fit constitutional text and precedent."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "cth_t2_e1",
+          "slot": "EVIDENCE",
+          "label": "Canada's R. v. Oakes (1986) and India's Puttaswamy (2017) demonstrating how Proportionality's Least Restrictive Means filter disciplines state surveillance with hard evidence.",
+          "rigorPoints": 35,
+          "feedback": "Compelling comparative evidence illustrating Proportionality's real-world 'culture of justification.'",
+          "linkedLessonId": "cth_m2_proportionality_test"
+        },
+        {
+          "id": "cth_t2_e2",
+          "slot": "EVIDENCE",
+          "label": "Lord Sankey's Living Tree ruling in Edwards v. Canada (1929) contrasted with Scalia's Fourth Amendment application to thermal imaging.",
+          "rigorPoints": 32,
+          "feedback": "Balanced doctrinal evidence comparing both schools at their strongest rather than attacking caricatures.",
+          "linkedLessonId": "cth_m2_originalism_living"
+        },
+        {
+          "id": "cth_t2_e3",
+          "slot": "EVIDENCE",
+          "label": "Gustav Radbruch's 1946 Formula and the 1958 Hart–Fuller debate proving that blind formalist positivism fails catastrophically against wicked regimes.",
+          "rigorPoints": 30,
+          "feedback": "Powerful jurisprudential anchor showing why postwar constitutionalism embedded human dignity directly into positive supreme law.",
+          "linkedLessonId": "cth_m2_natural_positivism"
+        },
+        {
+          "id": "cth_t2_e4",
+          "slot": "EVIDENCE",
+          "label": "South Africa's Grootboom (2000) reasonableness review pairing Dworkin's dignity protection with judicial respect for legislative budget authority.",
+          "rigorPoints": 28,
+          "feedback": "Strong institutional evidence illustrating disciplined judicial enforcement of positive socioeconomic rights.",
+          "linkedLessonId": "cth_m2_rights_trumps"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "cth_t2_r1",
+          "slot": "REBUTTAL",
+          "label": "Still, Jürgen Habermas and Justice Scalia rightly warn that undisciplined balancing can erode categorical rights firewalls unless courts enforce strict non-derogable dignity floors.",
+          "rigorPoints": 25,
+          "feedback": "Exemplary counter-argument: acknowledges Habermas's firewall concern while showing how dignity floors discipline Proportionality."
+        },
+        {
+          "id": "cth_t2_r2",
+          "slot": "REBUTTAL",
+          "label": "Originalists counter that relying on courts to update constitutions weakens citizens' incentive to build broad democratic coalitions for formal amendments.",
+          "rigorPoints": 22,
+          "feedback": "Fair, high-rigor engagement with Originalism's strongest democratic accountability argument."
+        },
+        {
+          "id": "cth_t2_r3",
+          "slot": "REBUTTAL",
+          "label": "H. L. A. Hart reminds us that keeping legal validity and moral evaluation conceptually clear prevents judges from disguising value choices as pure textual discovery.",
+          "rigorPoints": 20,
+          "feedback": "Sharp positivist caution reinforcing judicial candor across every interpretive school."
+        },
+        {
+          "id": "cth_t2_r4",
+          "slot": "REBUTTAL",
+          "label": "There is no real tension between schools because all judges everywhere interpret constitutions identically.",
+          "rigorPoints": 5,
+          "feedback": "Ignores genuine, consequential doctrinal divergences across US, Canadian, German, South African, and Indian constitutional courts."
+        }
+      ]
+    }
+  ],
+  "lessonEnrichments": [
+    {
+      "lessonId": "cth_m1_rule_of_law",
+      "masteryTier": 1,
+      "themeTags": ["Rule of Law", "Dicey", "Lon Fuller", "Thick vs Thin"],
+      "yearStart": 1215,
+      "yearEnd": 2010,
+      "modernBridge": {
+        "headline": "Why Retroactive Tax Shocks & Secret Orders Trigger Instant Court Pushback",
+        "modernConnection": "When a ministry issues unpublished rules, imposes retroactive penalties, or prosecutes rivals selectively while shielding allies, courts invoke Fuller's publicity and prospectivity canons and Dicey's equality principle to strike the action down.",
+        "everydayExample": "Notice why governments must publish new traffic fines or tax brackets in the official gazette BEFORE enforcing them—and why citizens can challenge fines in neutral courts: that is Fuller's inner morality of law protecting daily predictability."
+      },
+      "audioBriefingScript": "Walk into any modern courtroom and you will hear lawyers invoke the Rule of Law—yet few phrases in politics are more often confused. Every twenty-first-century autocracy prints statutes, collects taxes through bureaus, and cites criminal codes to jail journalists. Legal theorists call that Rule by Law: treating legislation as a one-way tool for rulers to command subjects. Genuine Rule of Law reverses that arrow. From Magna Carta Clause thirty-nine in twelve fifteen to Oxford jurist A. V. Dicey in eighteen eighty-five, constitutionalism insists that officials stand beneath the exact same regular law as ordinary citizens, judged by independent courts. In nineteen sixty-four, Harvard philosopher Lon Fuller added eight formal canons—demanding that laws be general, public, prospective, clear, non-contradictory, possible to obey, stable, and faithfully enforced. Yet Joseph Raz warned that formal legality alone resembles a sharp knife: apartheid statutes could be clear and public while remaining deeply unjust. That is why Lord Tom Bingham championed a thick Rule of Law pairing procedural clarity with enforceable human dignity.",
+      "causalDomino": {
+        "id": "cth_dom_1",
+        "catalystTitle": "From Formal 'Rule by Law' to Postwar Thick Rule of Law",
+        "catalystDate": "1933 – 1949",
+        "orderedChain": [
+          {
+            "id": "cth_d1_1",
+            "title": "Formalist Legal Positivism Dominates Weimar Courts",
+            "role": "PRECONDITION",
+            "explanation": "German judges trained in rigid statutory formalism ('law is law') treat formal enactment procedures as the sole test of validity, leaving rights weakly insulated."
+          },
+          {
+            "id": "cth_d1_2",
+            "title": "Nazi Regime Weaponizes Statutory 'Rule by Law'",
+            "role": "TRIGGER",
+            "explanation": "Following the 1933 Enabling Act, the regime clothes racial persecution, retroactive decrees, and secret terror in formally printed statutes and compliant People's Courts."
+          },
+          {
+            "id": "cth_d1_3",
+            "title": "Radbruch's Formula & Fuller's Canons Expose Lawless Statutes",
+            "role": "RIPPLE",
+            "explanation": "Postwar jurists Gustav Radbruch (1946) and Lon Fuller (1964) demonstrate that secret, retroactive, dignity-destroying decrees forfeit legality itself."
+          },
+          {
+            "id": "cth_d1_4",
+            "title": "Thick Rule of Law & Entrenched Human-Dignity Courts Emerge",
+            "role": "RIPPLE",
+            "explanation": "Modern charters from Germany's 1949 Basic Law to Lord Bingham's 2010 framework fuse procedural legality with unamendable human rights enforced by independent courts."
+          }
+        ],
+        "socraticSynthesis": "History proved that formal statutes without substantive dignity guardrails and independent courts can be inverted into authoritarian Rule by Law—giving rise to modern thick Rule of Law."
+      },
+      "codexConceptTitle": "Rule of Law vs. Rule by Law",
+      "codexConceptSummary": "Rule by Law uses statutes as an instrument of state command; genuine Rule of Law binds rulers beneath public, prospective, clear rules (Fuller) and equal independent courts (Dicey) anchored in human dignity (Bingham)."
+    },
+    {
+      "lessonId": "cth_m1_social_contract",
+      "masteryTier": 1,
+      "themeTags": ["Social Contract", "Hobbes", "Locke", "Rousseau"],
+      "yearStart": 1651,
+      "yearEnd": 1762,
+      "modernBridge": {
+        "headline": "Public Office as a Fiduciary Trust, Not Private Ownership",
+        "modernConnection": "Modern conflict-of-interest statutes, public-trust environmental rulings, and constitutional impeachment clauses descend directly from John Locke's 1689 breakthrough: rulers are temporary trustees holding delegated authority strictly for citizens' welfare.",
+        "everydayExample": "Whenever a court strikes down a corrupt transfer of public forests or spectrum under the 'Public Trust Doctrine,' it is enforcing Locke's 1689 principle that the state administers public resources as a fiduciary—never as a personal owner."
+      },
+      "audioBriefingScript": "Why should free human beings ever obey a government at all? Between sixteen fifty-one and seventeen sixty-two, three Enlightenment philosophers turned that single question into the intellectual foundation of modern constitutionalism. Writing amid the carnage of the English Civil War, Thomas Hobbes imagined life without sovereign order as solitary, poor, nasty, brutish, and short. To survive, Hobbes argued, citizens must surrender authority to an undivided sovereign—the Leviathan—because dividing power merely restarts civil war. Thirty-eight years later, John Locke flipped the script. Why escape wild foxes in nature, Locke asked, only to hand yourself unarmed to a devouring lion? Citizens possess natural rights to life, liberty, and property before any state exists; they entrust limited power to government as a fiduciary trustee. Break that trust through tyranny, and authority reverts to the people without destroying civil society. Finally, Jean-Jacques Rousseau elevated democratic self-rule through the General Will—reminding constitutional architects ever since that genuine freedom requires pairing Rousseau's popular sovereignty with Locke's inviolable limits on majorities.",
+      "rashomon": {
+        "id": "cth_rash_1",
+        "eventTitle": "The 1689 Sovereignty Crisis: Who Holds Supreme Authority?",
+        "dateLabel": "1651 – 1762 · Enlightenment Constitutional Debate",
+        "accounts": [
+          {
+            "id": "cth_r1_a1",
+            "speakerRole": "Hobbesian Royalist Jurist",
+            "vantagePoint": "Priority: Civil Peace & Undivided Order",
+            "accountText": "England just bled through a horrific civil war because Parliament and King claimed rival supreme powers. Once you allow courts or subjects to judge whether the sovereign broke a contract, every ambitious faction declares tyranny and plunges the nation back into chaos. Covenants without a single supreme sword are empty ink."
+          },
+          {
+            "id": "cth_r1_a2",
+            "speakerRole": "Lockean Fiduciary Constitutionalist",
+            "vantagePoint": "Priority: Natural Rights & Revocable Trust",
+            "accountText": "Peace inside a prison cell is not political legitimacy. Free people never hand unlimited power over their lives and estates to an unaccountable master. Government is merely a fiduciary trustee delegated power for specific public ends; when rulers invade liberty or suspend regular law, they—not resisting citizens—are the true rebels."
+          },
+          {
+            "id": "cth_r1_a3",
+            "speakerRole": "Rousseauian Civic Republican",
+            "vantagePoint": "Priority: Popular Self-Legislation",
+            "accountText": "Both absolute monarchy and narrow propertied parliaments leave ordinary citizens in chains. True political freedom exists only when every citizen participates equally in authoring the general laws that bind all alike. Obedience to a law we have prescribed to ourselves is liberty."
+          }
+        ],
+        "factualConsensus": "All three thinkers reject hereditary 'Divine Right of Kings' and agree that legitimate political authority must be justified through rational human consent rather than mystical royal bloodlines.",
+        "valueDivergencePrompt": "What core constitutional trade-off separates these three social-contract accounts?",
+        "divergenceOptions": [
+          "Whether written treaties should be drafted in Latin or vernacular English",
+          "Whether legitimacy rests primarily on undivided security (Hobbes), fiduciary limits protecting individual natural rights (Locke), or collective democratic self-legislation (Rousseau)",
+          "Whether standing navies cost more than land armies in early modern Europe",
+          "Whether monarchs should be allowed to own private agricultural estates"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Modern constitutional democracies synthesize all three lessons: a capable state enforcing peace (Hobbes), democratic lawmaking grounded in popular sovereignty (Rousseau), and entrenched fiduciary rights limits (Locke)."
+      },
+      "codexConceptTitle": "Lockean Fiduciary Trust",
+      "codexConceptSummary": "John Locke's breakthrough reframing government not as an absolute owner of sovereignty (Hobbes), but as a conditional trustee whose legal authority ends whenever it breaches citizens' fundamental rights."
+    },
+    {
+      "lessonId": "cth_m1_separation_checks",
+      "masteryTier": 2,
+      "themeTags": ["Montesquieu", "Federalist 51", "Checks & Balances", "Fourth Branch"],
+      "yearStart": 1748,
+      "yearEnd": 2006,
+      "modernBridge": {
+        "headline": "Why Disciplined Political Parties Force Constitutions to Add a 'Fourth Branch'",
+        "modernConnection": "Madison assumed legislatures would always jealously check presidents, but when one tightly whipped party controls both branches, Levinson and Pildes show oversight weakens—explaining why modern constitutions rely on independent courts, election commissions, and auditors.",
+        "everydayExample": "Whenever an independent Election Commission or Comptroller General audits a ruling coalition's own ministers despite a parliamentary majority, you are witnessing modern fourth-branch architecture reinforcing Madison's classic checks."
+      },
+      "audioBriefingScript": "How do you build a government strong enough to protect citizens yet restrained enough never to enslave them? In seventeen forty-eight, French jurist Baron de Montesquieu offered the enduring architectural blueprint in The Spirit of the Laws: divide state authority into legislative, executive, and judicial powers—and above all, keep judges strictly independent from lawmakers and rulers. Forty years later, James Madison added a stroke of unsentimental engineering genius in Federalist Number Fifty-One. Parchment barriers drawn on paper, Madison warned, will never stop ambitious officeholders from seizing neighboring powers. If men were angels, no government would be necessary. Instead of praying for saintly politicians, Madison designed calibrated overlapping checks—vetoes, legislative oversight, independent judicial tenure—so that ambition counteracts ambition and each official's personal interest guards their institution's constitutional rights. Today, legal scholars Daryl Levinson and Richard Pildes warn that disciplined modern parties can blunt branch rivalry when one party holds both elected branches—making independent courts and fourth-branch guarantor institutions more vital than ever.",
+      "forensicLab": {
+        "id": "cth_for_1",
+        "documentTitle": "Federalist No. 51: The Structure of the Government Must Furnish the Proper Checks",
+        "documentOrigin": "James Madison · New York Packet, 6 February 1788",
+        "fullExcerpt": "Ambition must be made to counteract ambition. The interest of the man must be connected with the constitutional rights of the place. It may be a reflection on human nature, that such devices should be necessary to control the abuses of government. But what is government itself, but the greatest of all reflections on human nature? If men were angels, no government would be necessary. In framing a government which is to be administered by men over men, the great difficulty lies in this: you must first enable the government to control the governed; and in the next place oblige it to control itself.",
+        "phrases": [
+          {
+            "id": "cth_f1_p1",
+            "phrase": "Ambition must be made to counteract ambition.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Encapsulates Madison's core institutional-design mechanism: harnessing competing self-interests across separate branches to produce constitutional equilibrium."
+          },
+          {
+            "id": "cth_f1_p2",
+            "phrase": "The interest of the man must be connected with the constitutional rights of the place.",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Applies classic incentive engineering: aligning personal prestige, career incentives, and institutional resources with defending constitutional boundaries."
+          },
+          {
+            "id": "cth_f1_p3",
+            "phrase": "If men were angels, no government would be necessary.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Reveals Madison's unsentimental realist premise about human fallibility—deliberately countering utopian assumptions of effortless civic virtue."
+          },
+          {
+            "id": "cth_f1_p4",
+            "phrase": "you must first enable the government to control the governed; and in the next place oblige it to control itself.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly addresses skeptical New York ratifiers torn between fearing a weak confederation and fearing a tyrannical new federal executive."
+          }
+        ],
+        "historianTakeaway": "Madison did not advocate pure watertight separation; he engineered incentive-aligned overlapping checks to solve the twin problem of empowering state capacity while restraining abuse."
+      },
+      "codexConceptTitle": "Checks, Balances & Fourth-Branch Guarantors",
+      "codexConceptSummary": "Montesquieu's judicial independence plus Madison's overlapping checks align institutional incentives against tyranny—modernized today by non-partisan fourth-branch watchdogs when party discipline unites elected branches."
+    },
+    {
+      "lessonId": "cth_m1_entrenchment_paradox",
+      "masteryTier": 2,
+      "themeTags": ["Entrenchment", "Precommitment", "Dead Hand Paradox", "Bickel"],
+      "yearStart": 1789,
+      "yearEnd": 2006,
+      "modernBridge": {
+        "headline": "Why Amending a Constitution Takes Supermajorities—and When Rigidity Backfires",
+        "modernConnection": "When a country cannot pass routine structural updates because its amendment formula is nearly impossible—or when a narrow 51% coalition rewrites electoral rules overnight—citizens experience both extremes of the entrenchment paradox firsthand.",
+        "everydayExample": "Notice how India's Article 368 uses tiered difficulty (simple majority for minor tweaks, 2/3 supermajority for core rules, plus state ratification for federal clauses) while the US Article V rarely moves—showing how amendment design shapes every generation's politics."
+      },
+      "audioBriefingScript": "Here is constitutional theory's sharpest democratic riddle: if democracy means the living majority rules, why should a text drafted by long-dead founders be allowed to override elected lawmakers today? In seventeen eighty-nine, Thomas Jefferson posed that exact challenge to James Madison from Paris, declaring that the earth belongs to the living and proposing that every constitution expire every nineteen years. Madison pushed back, warning that scheduled constitutional resets would unleash endless instability. Two centuries later, Jon Elster offered the classic defense through Homer's Odyssey: just as Ulysses tied himself to the mast so the Sirens' song could not wreck his ship, a sober democratic people entrenches free speech and fair trials against future panicked majorities. Yet Elster later noted a sharp flaw in Ulysses Unbound—framers do not merely bind themselves; they bind future generations. Paired with Alexander Bickel's counter-majoritarian difficulty over unelected judges striking down statutes, modern constitutional design seeks a disciplined middle path: tiered entrenchment protecting democratic channels without locking out peaceful reform.",
+      "dilemma": {
+        "id": "cth_dil_1",
+        "roleTitle": "Chair of the Constitutional Amendment Committee",
+        "setting": "Constituent Assembly Drafting Session · Newly Democratic Republic",
+        "scenario": "Your assembly is drafting the Amendment Clause. Delegates are split after decades of authoritarian abuse: half fear a future populist 51% majority will erase rights overnight, while the other half fear freezing obsolete compromises that trap future generations.",
+        "constraints": [
+          "Must protect core voting rights, free press, and judicial independence from transient 51% majorities",
+          "Must permit future generations to modernize economic and administrative institutions peacefully without revolution",
+          "Must avoid overloading unelected courts as the sole escape valve for constitutional adaptation"
+        ],
+        "options": [
+          {
+            "id": "cth_dil1_o1",
+            "label": "Flexible 50%+1 Parliamentary Majority for Every Clause",
+            "tradeOffSummary": "Maximizes living-majority responsiveness and eliminates Jefferson's Dead Hand concern.",
+            "consequence": "Leaves minority rights, election rules, and judicial independence completely exposed to a single partisan wave—inviting rapid democratic backsliding.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "cth_dil1_o2",
+            "label": "Tiered Entrenchment: Ordinary Flexibility, 2/3 Supermajority for Rights & Federal Consent for Core Structure",
+            "tradeOffSummary": "Protects enabling democratic guardrails via Ulysses precommitment while keeping institutional adaptation genuinely achievable.",
+            "consequence": "Creates durable constitutional legitimacy across generations—matching the empirical endurance pattern identified by Elkins, Ginsburg, and Melton and exemplified by India's Article 368 and South Africa's Section 74.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "cth_dil1_o3",
+            "label": "Near-Unanimous 85% National + 90% Regional Ratification for All Clauses",
+            "tradeOffSummary": "Maximizes textual stability and blocks virtually all partisan tampering.",
+            "consequence": "Triggers severe Dead Hand paralysis: urgent reforms stall for decades, pushing intense political pressure onto unelected courts or extra-constitutional crises.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Comparative studies of 900+ national constitutions confirm that moderately flexible, tiered amendment rules endure far longer than either zero-entrenchment charters or near-unamendable dead-hand texts."
+      },
+      "codexConceptTitle": "Precommitment & The Counter-Majoritarian Difficulty",
+      "codexConceptSummary": "Balances Jon Elster's Ulysses self-binding defense of constitutional entrenchment against Jefferson's Dead Hand Paradox and Alexander Bickel's question of unelected judicial legitimacy."
+    },
+    {
+      "lessonId": "cth_m2_originalism_living",
+      "masteryTier": 3,
+      "themeTags": ["Originalism", "Living Tree", "Dworkin", "Interpretation"],
+      "yearStart": 1929,
+      "yearEnd": 2018,
+      "modernBridge": {
+        "headline": "How Constitutional Courts Decide Digital Privacy, AI & Equality Disputes",
+        "modernConnection": "Every time a Supreme Court decides whether 18th- or 20th-century clauses protect smartphone location data, algorithmic fairness, or equal citizenship, justices clash directly over original public meaning versus purposive Living Tree growth.",
+        "everydayExample": "When you hear news coverage calling a judge an 'originalist' or a 'living constitutionalist' during a landmark rights ruling, they are debating whether fidelity means fixing historical public meaning or applying enduring moral principles."
+      },
+      "audioBriefingScript": "When a constitution written decades or centuries ago guarantees equal protection or forbids cruel punishment, how should a judge read those words today? Few debates shape modern courtrooms more fiercely than Originalism versus Living Constitutionalism. Justice Antonin Scalia championed Original Public Meaning: ask not what framers secretly wished, nor what modern judges personally prefer, but what an informed ordinary citizen understood the words to mean when ratified. Without that textual anchor, originalists warn, unelected judges become philosopher-kings bypassing democratic amendments. Yet consider Canada's nineteen twenty-nine Persons Case, Edwards v. Canada, where earlier judges had excluded women from the Senate based on eighteen sixty-seven habits. Overturning that cramped view, Lord Sankey coined constitutional law's most famous image: a constitution is a living tree capable of growth and expansion within its natural limits. Philosopher Ronald Dworkin sharpened this insight by distinguishing abstract concepts from dated conceptions—arguing faithful judges honor the framers' enduring moral principle rather than freezing their historical blind spots.",
+      "forensicLab": {
+        "id": "cth_for_2",
+        "documentTitle": "Edwards v. Attorney-General for Canada (The Persons Case)",
+        "documentOrigin": "Lord Sankey · Judicial Committee of the Privy Council, 18 October 1929",
+        "fullExcerpt": "The exclusion of women from all public offices is a relic of days more barbarous than ours. The British North America Act planted in Canada a living tree capable of growth and expansion within its natural limits. Their Lordships do not conceive it to be the duty of this Board to cut down the provisions of the Act by a narrow and technical construction, but rather to give it a large and liberal interpretation so that the Dominion to a great extent may be mistress in her own house.",
+        "phrases": [
+          {
+            "id": "cth_f2_p1",
+            "phrase": "a relic of days more barbarous than ours",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Moral-evolutionary framing explicitly rejecting 19th-century exclusionary custom as an illegitimate anchor for modern constitutional citizenship."
+          },
+          {
+            "id": "cth_f2_p2",
+            "phrase": "a living tree capable of growth and expansion within its natural limits",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Establishes the binding doctrinal rule: organic purposive development is authorized, yet strictly bounded by constitutional text and structure ('within its natural limits')."
+          },
+          {
+            "id": "cth_f2_p3",
+            "phrase": "narrow and technical construction",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly rebukes formalist appellate judges in Canada's Supreme Court who had treated a foundational constitution like a narrow commercial tax statute."
+          },
+          {
+            "id": "cth_f2_p4",
+            "phrase": "a large and liberal interpretation",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Emphasizes functional self-governance capacity—ensuring a growing federation can adapt its public institutions and civic talent pool to modern social and economic realities."
+          }
+        ],
+        "historianTakeaway": "Edwards v. Canada did not abandon constitutional text—it distinguished rigid statute-book formalism from purposive constitutional growth bounded by textual limits."
+      },
+      "codexConceptTitle": "Original Public Meaning vs. Living Tree Doctrine",
+      "codexConceptSummary": "Contrasts Scalia's textual anchoring at ratification with Lord Sankey's purposive 'living tree within natural limits' (Edwards, 1929) and Dworkin's distinction between enduring moral concepts and dated conceptions."
+    },
+    {
+      "lessonId": "cth_m2_rights_trumps",
+      "masteryTier": 3,
+      "themeTags": ["Negative Liberty", "Positive Rights", "Dworkin", "Grootboom"],
+      "yearStart": 1958,
+      "yearEnd": 2000,
+      "modernBridge": {
+        "headline": "Why Modern Courts Enforce Both Free Speech AND Clean Water, Education & Shelter",
+        "modernConnection": "Post-1945 constitutional courts across India, South Africa, Colombia, and Germany combine negative shields against state coercion with 'reasonableness review' holding governments accountable when vulnerable citizens are abandoned.",
+        "everydayExample": "When a constitutional court orders a city to provide winter night-shelters or mid-day school meals while refusing to dictate line-by-line municipal budgets, it is applying Grootboom-style socioeconomic reasonableness review."
+      },
+      "audioBriefingScript": "What does it actually mean to hold a constitutional right? In nineteen fifty-eight, Oxford philosopher Isaiah Berlin divided freedom into two classic dimensions. Negative liberty protects a zone where the state leaves you alone—free speech, no warrantless search, no arbitrary jail. Positive liberty asks whether you possess the real capacity and material foundation to steer your own life. Two decades later, Ronald Dworkin added an unforgettable metaphor in Taking Rights Seriously: individual rights are political trumps. Just as a trump card in bridge beats higher ordinary cards, core rights defeat routine utilitarian majority preferences—preventing a ninety percent majority from silencing or brutalizing a lone dissenter for collective convenience. Still, critics argued courts could enforce only negative restraints, never expensive positive rights like housing or healthcare. South Africa's Constitutional Court answered in Grootboom in the year two thousand, pioneering reasonableness review: judges do not draft national budgets or hand out instant houses, yet they strike down policies that completely abandon the most desperate.",
+      "causalDomino": {
+        "id": "cth_dom_2",
+        "catalystTitle": "Rigid Textual Entrenchment to Transformative Rights Review",
+        "catalystDate": "1789 – 2000",
+        "orderedChain": [
+          {
+            "id": "cth_d2_1",
+            "title": "Early Bills of Rights Focus Purely on Negative Restraints",
+            "role": "PRECONDITION",
+            "explanation": "18th-century entrenched charters shield citizens from royal censorship and arbitrary arrest while remaining silent on poverty, shelter, and structural inequality."
+          },
+          {
+            "id": "cth_d2_2",
+            "title": "Counter-Majoritarian Clashes Expose the Limits of Formal Liberty Alone",
+            "role": "TRIGGER",
+            "explanation": "Industrialization, decolonization, and post-apartheid transitions show that destitute citizens cannot meaningfully exercise paper freedoms without basic health, education, and dignity."
+          },
+          {
+            "id": "cth_d2_3",
+            "title": "Dworkinian Dignity & Living Tree Interpretation Expand Rights Horizons",
+            "role": "RIPPLE",
+            "explanation": "Jurists reframe fundamental rights as anti-utilitarian trumps anchored in equal human dignity rather than narrow 18th-century property clauses."
+          },
+          {
+            "id": "cth_d2_4",
+            "title": "Grootboom & Article 21 Forge Disciplined Socioeconomic Adjudication",
+            "role": "RIPPLE",
+            "explanation": "South Africa's reasonableness review and India's expanded Article 21 show courts can enforce inclusive welfare duties progressively without usurping parliamentary budgets."
+          }
+        ],
+        "socraticSynthesis": "Modern constitutionalism evolved beyond purely negative 'leave-me-alone' shields, developing disciplined reasonableness standards that protect both civil liberty and socioeconomic dignity."
+      },
+      "codexConceptTitle": "Rights as Trumps & Socioeconomic Reasonableness",
+      "codexConceptSummary": "Unites Isaiah Berlin's negative/positive liberty and Ronald Dworkin's anti-utilitarian 'rights as trumps' with South Africa's Grootboom reasonableness review for transformative socioeconomic dignity."
+    },
+    {
+      "lessonId": "cth_m2_proportionality_test",
+      "masteryTier": 4,
+      "themeTags": ["Proportionality", "Robert Alexy", "R. v. Oakes", "Puttaswamy"],
+      "yearStart": 1958,
+      "yearEnd": 2020,
+      "modernBridge": {
+        "headline": "The Global Judicial Ruler Policing Mass Surveillance & Internet Shutdowns",
+        "modernConnection": "From Canada's Oakes Test to Europe's GDPR privacy rulings and India's Puttaswamy and Anuradha Bhasin judgments, the 4-step Proportionality engine is how modern courts decide whether security powers cross the line into unconstitutional overreach.",
+        "everydayExample": "When a court asks why the state shut down mobile internet across an entire province instead of blocking specific inciting accounts, it is directly applying Step 3 of Proportionality—Least Restrictive Means."
+      },
+      "audioBriefingScript": "When national security collides with digital privacy, or public health orders restrict peaceful assembly, how can judges resolve the clash without relying on personal politics? Across Germany, Canada, South Africa, Israel, and India, constitutional courts rely on the four-step Proportionality engine systematized by theorist Robert Alexy and immortalized in Canada's nineteen eighty-six R. v. Oakes ruling. Think of it as four sequential gates. Gate one, Legitimate Aim: does the law serve a genuinely valid constitutional purpose? Gate two, Suitability: is there evidence the measure actually advances that aim? Gate three, Necessity—the Least Restrictive Means test: could a narrower, less rights-intrusive tool achieve the exact same goal? Only if a law survives all three gates does a court reach Gate four, Balancing stricto sensu—weighing real public gains against the severity of liberty lost. Unlike US rigid scrutiny tiers, Proportionality forces governments into a transparent culture of justification—though critics like Jürgen Habermas warn courts must guard firm dignity firewalls against pure cost-benefit balancing.",
+      "dilemma": {
+        "id": "cth_dil_2",
+        "roleTitle": "Presiding Justice · Constitutional Court Bench",
+        "setting": "Emergency Security & Digital Privacy Challenge · Supreme Court",
+        "scenario": "After a coordinated cyber-attack on power grids, Parliament passes a statute authorizing intelligence agencies to mandate permanent, warrantless backdoor decryption and bulk metadata collection on EVERY citizen's encrypted messaging app for five years. Civil-rights groups challenge the Act under the right to privacy.",
+        "constraints": [
+          "Must apply all four sequential gates of the Proportionality Test (Legitimate Aim → Suitability → Necessity / Least Restrictive Means → Balancing)",
+          "State proves preventing grid terrorism is an urgent Legitimate Aim (Gate 1) and monitoring suspects is rationally connected (Gate 2)",
+          "Independent cybersecurity experts testify that warrant-backed targeted endpoint interception catches attackers without breaking encryption for 100 million innocent citizens"
+        ],
+        "options": [
+          {
+            "id": "cth_dil2_o1",
+            "label": "Uphold Blanket Backdoor Decryption Out of Deference to National Security",
+            "tradeOffSummary": "Avoids friction with the executive and intelligence agencies during a security scare.",
+            "consequence": "Abandons the 'culture of justification': fails Gate 3 (Necessity) and Gate 4 (Balancing) by inflicting massive, indiscriminate vulnerability on innocent citizens despite narrower alternatives.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "cth_dil2_o2",
+            "label": "Strike Down Blanket Bulk Collection at Gate 3 (Necessity) While Permitting Judicial-Warrant Targeted Interception",
+            "tradeOffSummary": "Enforces Least Restrictive Means rigorously—protecting both public security and mass encryption integrity.",
+            "consequence": "Exemplifies textbook Alexy / Oakes / Puttaswamy proportionality: upholds the state's legitimate security goal while invalidating the overbroad, sledgehammer method.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "cth_dil2_o3",
+            "label": "Declare Privacy Absolute and Ban Even Warrant-Backed Criminal Investigations of Suspects",
+            "tradeOffSummary": "Creates an airtight categorical shield around every digital message under all circumstances.",
+            "consequence": "Collapses proportionality into untenable absolutism—leaving the state legally powerless to investigate corroborated terrorist plots even with independent judicial warrants.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "In landmark rulings including Digital Rights Ireland (CJEU, 2014), K. S. Puttaswamy (India, 2017), and Anuradha Bhasin (India, 2020), constitutional courts struck down blanket mass data retention and indefinite blackouts precisely at the Necessity (Least Restrictive Means) gate."
+      },
+      "codexConceptTitle": "The Four-Step Proportionality Engine",
+      "codexConceptSummary": "Global constitutional method testing rights restrictions sequentially for Legitimate Aim, Suitability, Necessity (Least Restrictive Means), and Balancing stricto sensu—transforming authority into a culture of justification."
+    },
+    {
+      "lessonId": "cth_m2_natural_positivism",
+      "masteryTier": 4,
+      "themeTags": ["Legal Positivism", "Natural Law", "Hart-Fuller", "Radbruch Formula"],
+      "yearStart": 1946,
+      "yearEnd": 2001,
+      "modernBridge": {
+        "headline": "Why 'I Was Only Following Valid Domestic Law' Fails at War-Crimes & Rights Tribunals",
+        "modernConnection": "From Nuremberg and Berlin Wall guard prosecutions (Streletz v. Germany, 2001) to modern international criminal law, the post-1946 Radbruch Formula and Hart–Fuller debate still define when extreme statutory atrocities lose legal immunity.",
+        "everydayExample": "Whenever human-rights constitutions place an explicit dignity clause (like Germany's Article 1 or India's Part III) at the apex of their Rule of Recognition, they fuse legal positivism and moral justice so wicked statutes are legally invalid from day one."
+      },
+      "audioBriefingScript": "Imagine a dictatorship that uses flawless parliamentary procedures to pass a statute legalizing secret denunciation and political murder. Is that grotesque decree still genuine law, or does extreme injustice strip it of legal validity altogether? That haunting question ignited twentieth-century jurisprudence's greatest intellectual duel. In nineteen forty-six, traumatized by German judges who had enforced Nazi racial decrees under the slogan 'law is law,' Gustav Radbruch formulated his famous postwar rule: normally legal certainty requires applying imperfect statutes, yet where statutory injustice reaches an intolerable degree and deliberately betrays human equality, the decree lacks the very nature of law. Twelve years later, Oxford positivist H. L. A. Hart challenged Radbruch and Harvard's Lon Fuller in the nineteen fifty-eight Harvard Law Review debate over a Nazi-era Grudge Informer trial. Hart insisted legal validity rests on social facts—a Rule of Recognition—not moral merit, arguing candor demands calling wicked statutes valid law that citizens have a moral duty to disobey. Fuller countered that Nazi secret terror had already destroyed law's internal morality.",
+      "rashomon": {
+        "id": "cth_rash_2",
+        "eventTitle": "The Postwar Grudge Informer Trial (1949 / 1958)",
+        "dateLabel": "1946 – 1958 · Radbruch, Hart & Fuller",
+        "accounts": [
+          {
+            "id": "cth_r2_a1",
+            "speakerRole": "H. L. A. Hart (Analytical Legal Positivist)",
+            "vantagePoint": "Priority: Conceptual Clarity & Moral Candor",
+            "accountText": "The informer's act was monstrous, yet the 1934 Nazi statute WAS validly enacted under the Third Reich's Rule of Recognition. Pretending wicked laws were 'never law' blurs reality and hides a brutal dilemma between letting evil go unpunished and breaching non-retroactivity. Pass a candid, narrow retroactive statute openly rather than invoking natural-law fictions."
+          },
+          {
+            "id": "cth_r2_a2",
+            "speakerRole": "Gustav Radbruch (Postwar Anti-Positivist Jurist)",
+            "vantagePoint": "Priority: Intolerable Injustice Nullifies Statutory Lawlessness",
+            "accountText": "Decades of blind 'law is law' positivism disarmed German judges before tyranny. While ordinary flawed statutes bind courts for the sake of legal certainty, a statute that deliberately betrays human equality and crosses into intolerable injustice is 'statutory lawlessness'—it never possessed legal validity to shield an informer."
+          },
+          {
+            "id": "cth_r2_a3",
+            "speakerRole": "Lon L. Fuller (Procedural Natural-Law Theorist)",
+            "vantagePoint": "Priority: Fidelity to Law's Inner Morality",
+            "accountText": "You do not even need sweeping natural-law metaphysics to void the Nazi informer's defense. By relying on secret unpublished decrees, retroactive purges, and street terror overriding written codes, the Nazi regime systematically destroyed the eight formal canons of legality—there was no coherent 'law' left deserving judicial fidelity."
+          }
+        ],
+        "factualConsensus": "All three jurists agree that the Nazi regime committed monstrous atrocities and that the informer deserves moral condemnation—none endorses blind moral obedience to wicked statutes.",
+        "valueDivergencePrompt": "Where do Hart, Radbruch, and Fuller fundamentally diverge over prosecuting the Grudge Informer?",
+        "divergenceOptions": [
+          "Whether the informer actually reported her husband to Nazi authorities in 1944",
+          "Whether formal enactment still counts as 'valid law' requiring candid retroactive legislation to punish (Hart), or whether extreme injustice (Radbruch) or collapse of legality's inner canons (Fuller) strips wicked decrees of legal validity",
+          "Whether Germany should have adopted a presidential rather than parliamentary cabinet in 1949",
+          "Whether written constitutions are prohibited under English common law"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Modern constitutionalism resolves much of the Hart–Fuller tension structurally: by embedding inviolable human dignity directly inside the written constitutional Rule of Recognition, courts can invalidate wicked statutes cleanly as unconstitutional law."
+      },
+      "codexConceptTitle": "Positivism, Rule of Recognition & Radbruch Formula",
+      "codexConceptSummary": "Contrasts H. L. A. Hart's Separability Thesis and Rule of Recognition with Gustav Radbruch's post-Nazi Formula ('extreme statutory injustice is no law') and Lon Fuller's inner morality of law."
+    }
+  ]
+}
