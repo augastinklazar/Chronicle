@@ -86,6 +86,90 @@
         "comp_executives": "Juan Linz's Perils of Presidentialism (1990) and George Tsebelis's Veto Players (2002) unify how divided powers and coalitions govern polarization.",
         "comp_electoral": "New Zealand abandons Westminster FPTP for MMP (1996), while regional parties in India and Canada demonstrate district-level boundaries of Duverger's Law."
       }
+    },
+    {
+      "id": "comp_slice_1803",
+      "yearNumeric": 1803,
+      "yearLabel": "1803",
+      "sliceTitle": "Marbury v. Madison & American Diffuse Judicial Review",
+      "populationCenters": "Washington, Philadelphia, London & Paris",
+      "dominantTechnologies": "Printed Supreme Court reporters, federal circuit courts & Atlantic post",
+      "activeTradeCorridors": "Transatlantic common-law constitutionalism & early federal commerce",
+      "trackEvents": {
+        "comp_regimes": "Chief Justice John Marshall establishes diffuse judicial review in Marbury v. Madison, asserting courts' duty to strike down unconstitutional statutes.",
+        "comp_executives": "Early US presidentialism tests executive-judicial friction while Britain consolidates parliamentary cabinet supremacy.",
+        "comp_electoral": "Single-member plurality constituencies spread across early American states ahead of 1812's 'gerrymander' map."
+      }
+    },
+    {
+      "id": "comp_slice_1920",
+      "yearNumeric": 1920,
+      "yearLabel": "1920 – 1937",
+      "sliceTitle": "Kelsen's Constitutional Court & Militant Democracy",
+      "populationCenters": "Vienna, Prague, Weimar, London & Dublin",
+      "dominantTechnologies": "Mass radio broadcasts, mechanized civil registries & interwar parliaments",
+      "activeTradeCorridors": "Post-imperial Central European constitutional drafting & Geneva legal forums",
+      "trackEvents": {
+        "comp_regimes": "Austria creates Hans Kelsen's specialized Constitutional Court (1920), while Karl Loewenstein coins 'militant democracy' (1937) after Weimar's legalistic collapse.",
+        "comp_executives": "Weimar Article 48 emergency decrees demonstrate how unchecked executive emergency powers can dismantle democracy legally.",
+        "comp_electoral": "Ireland institutionalizes multi-winner ranked STV (1922) while interwar Europe learns the dangers of zero-threshold proportional fragmentation."
+      }
+    },
+    {
+      "id": "comp_slice_1958",
+      "yearNumeric": 1958,
+      "yearLabel": "1958 – 1977",
+      "sliceTitle": "Semi-Presidentialism, Bundesbank & Credible Commitment",
+      "populationCenters": "Paris, Frankfurt, Bern, Stockholm & Washington",
+      "dominantTechnologies": "Televised national debates, computerized macroeconomic forecasting & central-bank models",
+      "activeTradeCorridors": "Bretton Woods monetary order & early European Common Market",
+      "trackEvents": {
+        "comp_regimes": "West Germany's independent Bundesbank and Kydland & Prescott (1977) pioneer monetary credible commitment while Sweden moves to unicameralism (1971).",
+        "comp_executives": "France's 1958 Fifth Republic launches semi-presidentialism alongside Switzerland's 1959 four-party 'magic formula' coalition executive.",
+        "comp_electoral": "Robert Dahl publishes Polyarchy (1971) and India's Kesavananda Bharati (1973) locks Basic Structure limits alongside Germany's Article 79(3)."
+      }
+    },
+    {
+      "id": "comp_slice_1989",
+      "yearNumeric": 1989,
+      "yearLabel": "1989",
+      "sliceTitle": "Third-Wave Transitions & Participatory Budgeting",
+      "populationCenters": "Porto Alegre, Warsaw, Berlin, Seoul & Santiago",
+      "dominantTechnologies": "Satellite television, municipal civic assemblies & early civic data networks",
+      "activeTradeCorridors": "Global democratic transition waves & municipal participatory networks",
+      "trackEvents": {
+        "comp_regimes": "Post-Cold War transitions spark global adoption of Kelsenian constitutional courts as democratic 'insurance' (Tom Ginsburg).",
+        "comp_executives": "New democracies across Latin America and Eastern Europe debate Juan Linz's parliamentary-versus-presidential constitutional trade-offs.",
+        "comp_electoral": "Porto Alegre launches municipal Participatory Budgeting, giving neighborhood residents direct voting control over public-works funds."
+      }
+    },
+    {
+      "id": "comp_slice_1996",
+      "yearNumeric": 1996,
+      "yearLabel": "1996 – 1998",
+      "sliceTitle": "Transformative Courts, UK Devolution & Monetary Independence",
+      "populationCenters": "Johannesburg, Edinburgh, London, Frankfurt & Wellington",
+      "dominantTechnologies": "Global internet newsrooms, electronic trading & independent regulatory charters",
+      "activeTradeCorridors": "Eurozone integration & Commonwealth constitutional dialogue",
+      "trackEvents": {
+        "comp_regimes": "South Africa inaugurates its transformative Kelsenian Constitutional Court (1996) as the UK passes Devolution and weak-form Human Rights Acts (1998).",
+        "comp_executives": "Bank of England independence (1997) and the European Central Bank launch (1998) cement independent monetary credible commitment.",
+        "comp_electoral": "New Zealand holds its first German-style MMP election (1996) while Alfred Stepan formalizes holding-together federalism (1999)."
+      }
+    },
+    {
+      "id": "comp_slice_2016",
+      "yearNumeric": 2016,
+      "yearLabel": "2016 – Present",
+      "sliceTitle": "Executive Aggrandizement, Polarization & Deliberative Renewal",
+      "populationCenters": "Dublin, Taipei, Warsaw, Washington & Brussels",
+      "dominantTechnologies": "Polis bridging algorithms, digital mini-publics & V-Dem live democracy tracking",
+      "activeTradeCorridors": "Transnational deliberative-democracy networks & digital civic ecosystems",
+      "trackEvents": {
+        "comp_regimes": "Nancy Bermeo (2016) and Levitsky & Ziblatt (2018) diagnose legalistic executive aggrandizement as Karlsruhe sets its 2017 party-ban 'potentiality' bar.",
+        "comp_executives": "Affective polarization tests mutual toleration and institutional forbearance across polarized two-party and multiparty executives alike.",
+        "comp_electoral": "Ireland's 2016 Citizens' Assembly and Taiwan's vTaiwan/Polis platform pioneer randomly selected and digital-consensus democratic renewal."
+      }
     }
   ],
   "eraThesisDefenses": [
@@ -284,6 +368,204 @@
           "label": "Arrow's Impossibility Theorem proves First-Past-the-Post satisfies every fairness criterion simultaneously.",
           "rigorPoints": 10,
           "feedback": "Arrow's theorem proves the exact opposite—no single voting rule can satisfy every ideal fairness axiom simultaneously."
+        }
+      ]
+    },
+    {
+      "eraId": "comp_mod3",
+      "debatePrompt": "Do strong concentrated Constitutional Courts (Kelsenian model) protect rights and federalism more reliably than Parliamentary Sovereignty and weak-form review?",
+      "schoolsContext": "Hans Kelsen & Tom Ginsburg's constitutional-insurance school vs. A. V. Dicey, Jeremy Waldron & Stephen Gardbaum's parliamentary-dialogue school.",
+      "claims": [
+        {
+          "id": "comp_th3_c1",
+          "slot": "CLAIM",
+          "label": "Specialized Kelsenian Constitutional Courts with fixed non-renewable terms and cross-party appointments protect minority rights and federal boundaries most reliably in diverse or young democracies, though Commonwealth weak-form review works well where norms remain strong.",
+          "rigorPoints": 40,
+          "feedback": "Balanced comparative synthesis pairing Kelsen's structural design and Ginsburg's insurance logic with context sensitivity."
+        },
+        {
+          "id": "comp_th3_c2",
+          "slot": "CLAIM",
+          "label": "Weak-form dialogic review (UK, New Zealand, Canada) offers the cleanest democratic balance by alerting citizens to rights violations without surrendering final policy choices to unelected judges.",
+          "rigorPoints": 35,
+          "feedback": "Strong articulation of Stephen Gardbaum's New Commonwealth Model addressing Alexander Bickel's counter-majoritarian difficulty."
+        },
+        {
+          "id": "comp_th3_c3",
+          "slot": "CLAIM",
+          "label": "Constitutional courts should replace elected parliaments completely on tax budgets and interest-rate policy so voters never influence legislation.",
+          "rigorPoints": 10,
+          "feedback": "Confuses judicial review and monetary credible commitment with eliminating democratic self-government."
+        },
+        {
+          "id": "comp_th3_c4",
+          "slot": "CLAIM",
+          "label": "Unitary parliamentary sovereignty makes it impossible for any country to hold regional elections or delegate local governance.",
+          "rigorPoints": 10,
+          "feedback": "Disproved by Britain's 1998 Devolution Acts (Scotland, Wales) and decentralized unitary democracies like Japan and France."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "comp_th3_e1",
+          "slot": "EVIDENCE",
+          "label": "Germany's Bundesverfassungsgericht and South Africa's 1996 Constitutional Court—both insulated by cross-party supermajority selection and non-renewable 12-year terms—enforcing rights and federalism effectively.",
+          "rigorPoints": 35,
+          "feedback": "Direct empirical proof of how Kelsenian appointment design minimizes partisan capture.",
+          "linkedLessonId": "comp_m3_judicial_models"
+        },
+        {
+          "id": "comp_th3_e2",
+          "slot": "EVIDENCE",
+          "label": "Alfred Stepan's holding-together federations (India, Belgium, Spain) showing entrenched subnational rights require an independent federal judicial umpire rather than revocable statutory devolution.",
+          "rigorPoints": 35,
+          "feedback": "Links federal territorial peace directly to independent constitutional adjudication.",
+          "linkedLessonId": "comp_m3_federal_unitary"
+        },
+        {
+          "id": "comp_th3_e3",
+          "slot": "EVIDENCE",
+          "label": "Bicameral design comparisons (German Bundesrat, UK 1911 Parliament Act, Indian Rajya Sabha) showing upper chambers and weighted territorial seats share the burden of checking hasty majorities.",
+          "rigorPoints": 30,
+          "feedback": "Demonstrates that courts operate alongside bicameral checks rather than in isolation.",
+          "linkedLessonId": "comp_m3_bicameral_chambers"
+        },
+        {
+          "id": "comp_th3_e4",
+          "slot": "EVIDENCE",
+          "label": "Central bank instrument independence (BoE 1997, ECB 1998, RBI 2016 MPC) illustrating how democracies delegate narrow technical guardrails while keeping macro goals inside elected parliament.",
+          "rigorPoints": 25,
+          "feedback": "Parallel proof of Paul Tucker's principle for legitimating unelected credible-commitment institutions.",
+          "linkedLessonId": "comp_m3_bureaucracy_capacity"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "comp_th3_r1",
+          "slot": "REBUTTAL",
+          "label": "Even though weak-form review minimizes Bickel's counter-majoritarian difficulty in high-trust homogeneous polities, polarized or multinational societies cannot rely solely on parliamentary self-restraint when majorities target minorities.",
+          "rigorPoints": 35,
+          "feedback": "Sharp comparative rebuttal isolating exactly when strong-form review outperforms weak-form dialogue."
+        },
+        {
+          "id": "comp_th3_r2",
+          "slot": "REBUTTAL",
+          "label": "While critics warn strong courts risk politicizing judicial appointments, Kelsenian non-renewable terms and legislative supermajorities curb life-tenure court-packing far better than simple-majority appointments.",
+          "rigorPoints": 30,
+          "feedback": "Addresses judicial politicization directly with concrete comparative institutional design."
+        },
+        {
+          "id": "comp_th3_r3",
+          "slot": "REBUTTAL",
+          "label": "Diffuse American judicial review forbids lower courts from ever hearing constitutional rights claims.",
+          "rigorPoints": 10,
+          "feedback": "Reverses diffuse and concentrated review: under diffuse review (Marbury v. Madison), ANY ordinary court can adjudicate constitutional validity."
+        },
+        {
+          "id": "comp_th3_r4",
+          "slot": "REBUTTAL",
+          "label": "Merit bureaucracy and independent central banks exist only in non-democratic states.",
+          "rigorPoints": 10,
+          "feedback": "Incorrect: Weberian merit civil services and independent central banks are foundational pillars of high-capacity constitutional democracies."
+        }
+      ]
+    },
+    {
+      "eraId": "comp_mod4",
+      "debatePrompt": "What matters more for long-term democratic survival under intense polarization: formal constitutional locks (Eternity Clauses & militant democracy) or unwritten norms (mutual toleration & civic renewal)?",
+      "schoolsContext": "Karl Loewenstein & Yaniv Roznai's militant-constitutionalism school vs. Steven Levitsky, Daniel Ziblatt & deliberative-renewal theorists.",
+      "claims": [
+        {
+          "id": "comp_th4_c1",
+          "slot": "CLAIM",
+          "label": "Formal constitutional locks and unwritten democratic norms are mutually reinforcing shields: eternity clauses and independent courts buy critical time during executive overreach, while mutual toleration and deliberative renewal sustain the public consent courts cannot manufacture alone.",
+          "rigorPoints": 40,
+          "feedback": "Master-level synthesis recognizing why parchment locks without civic norms shatter, yet norms without legal guardrails fold under hardball."
+        },
+        {
+          "id": "comp_th4_c2",
+          "slot": "CLAIM",
+          "label": "Unwritten norms of mutual toleration and institutional forbearance are ultimately decisive, because determined polarized majorities can capture courts and rewrite statutes whenever civil society stops defending shared rules.",
+          "rigorPoints": 35,
+          "feedback": "Compelling Levitsky & Ziblatt argument anchored in modern executive-aggrandizement evidence."
+        },
+        {
+          "id": "comp_th4_c3",
+          "slot": "CLAIM",
+          "label": "Written eternity clauses alone make democratic backsliding mathematically impossible, eliminating any need for citizen engagement or free media.",
+          "rigorPoints": 10,
+          "feedback": "Ignores comparative history: courts enforcing eternity clauses still depend on civic, federal, and electoral backing to make verdicts stick."
+        },
+        {
+          "id": "comp_th4_c4",
+          "slot": "CLAIM",
+          "label": "Giving sitting Prime Ministers unilateral power to ban opposition parties is the safest way to eliminate polarization.",
+          "rigorPoints": 10,
+          "feedback": "Directly violates militant democracy's core safeguard: executive-controlled party bans are a textbook instrument of autocratic legalism."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "comp_th4_e1",
+          "slot": "EVIDENCE",
+          "label": "Germany's Article 79(3) Eternity Clause, Karlsruhe's 2017 'potentiality' party-ban standard, and Colombia's 2010 Basic Structure ruling stopping a third presidential term peacefully.",
+          "rigorPoints": 35,
+          "feedback": "Concrete cross-continental proof that bounded legal locks can halt executive overreach peacefully.",
+          "linkedLessonId": "comp_m4_militant_democracy"
+        },
+        {
+          "id": "comp_th4_e2",
+          "slot": "EVIDENCE",
+          "label": "Shanto Iyengar's affective-polarization studies and Mark Tushnet's 'constitutional hardball' showing how legalistic escalation breaks even durable constitutions once forbearance collapses.",
+          "rigorPoints": 35,
+          "feedback": "Demonstrates why formal text cannot anticipate every tactical loophole without unwritten restraint.",
+          "linkedLessonId": "comp_m4_polarization_norms"
+        },
+        {
+          "id": "comp_th4_e3",
+          "slot": "EVIDENCE",
+          "label": "Nancy Bermeo and Kim Lane Scheppele's executive-aggrandizement cases showing elected autocrats hollow out referees gradually via ordinary statutes rather than tanks.",
+          "rigorPoints": 30,
+          "feedback": "Explains why early institutional and civic alarms matter long before election day.",
+          "linkedLessonId": "comp_m4_executive_aggrandizement"
+        },
+        {
+          "id": "comp_th4_e4",
+          "slot": "EVIDENCE",
+          "label": "Ireland's 2016 Citizens' Assembly, Taiwan's vTaiwan/Polis bridging platform, and Porto Alegre's participatory budgeting proving deliberative innovations rebuild cross-camp trust between elections.",
+          "rigorPoints": 30,
+          "feedback": "Shows democracy defends itself best not just defensively via courts, but proactively by renewing citizen participation.",
+          "linkedLessonId": "comp_m4_resilience_renewal"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "comp_th4_r1",
+          "slot": "REBUTTAL",
+          "label": "While critics rightly warn that militant party bans can be abused if politicized, reserving them strictly for independent courts under high threat thresholds—paired with deliberative citizen renewal—minimizes both complacency and authoritarian abuse.",
+          "rigorPoints": 35,
+          "feedback": "Nuanced institutional rebuttal balancing Jan-Werner Müller's caution with practical democratic defense."
+        },
+        {
+          "id": "comp_th4_r2",
+          "slot": "REBUTTAL",
+          "label": "Even when affective polarization weakens elite forbearance temporarily, federal subnational strongholds, independent press, and moderate opposition electoral coalitions (as Laura Gamboa documented) can restore equilibrium peacefully.",
+          "rigorPoints": 30,
+          "feedback": "Directly integrates comparative resilience research against fatalistic backsliding narratives."
+        },
+        {
+          "id": "comp_th4_r3",
+          "slot": "REBUTTAL",
+          "label": "Democratic backsliding today almost always occurs through sudden overnight military coups rather than gradual statutory changes.",
+          "rigorPoints": 10,
+          "feedback": "Contradicts Nancy Bermeo's core empirical finding: classic coups fell sharply while legalistic executive aggrandizement became the primary modern threat."
+        },
+        {
+          "id": "comp_th4_r4",
+          "slot": "REBUTTAL",
+          "label": "Citizens' Assemblies replace elected parliaments completely and abolish nationwide referendums.",
+          "rigorPoints": 10,
+          "feedback": "Inaccurate: Ireland's Citizens' Assembly deliberated and recommended constitutional options that Parliament debated and Irish voters ratified by national referendum."
         }
       ]
     }
@@ -664,6 +946,382 @@
       },
       "codexConceptTitle": "Riker's Coalition Math & Tsebelis's Veto Players",
       "codexConceptSummary": "Explains how minimum winning coalitions empower pivotal kingmakers and how the count and ideological spread of institutional and partisan veto players govern stability versus gridlock."
+    },
+    {
+      "lessonId": "comp_m3_federal_unitary",
+      "masteryTier": 2,
+      "themeTags": ["Federalism", "Alfred Stepan", "Devolution", "Fiscal Equalization"],
+      "yearStart": 1787,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Scottish Devolution, Indian States & US Governors Exercise Power Differently",
+        "modernConnection": "Every debate over regional health policies, local education standards, or fiscal tax-sharing reflects whether subnational power rests on entrenched federal rights or revocable unitary devolution.",
+        "everydayExample": "Notice how a US Governor or Indian Chief Minister defends constitutionally protected state jurisdiction in court, whereas Scotland's devolved powers ultimately rest on Westminster's statutory Scotland Act."
+      },
+      "audioBriefingScript": "Look at a world political map and countries appear as smooth, solid blocks of color—yet underneath those borders, territorial power is wired in radically different ways. In 1999, political scientist Alfred Stepan transformed how comparativists study federalism by asking a simple question: how was the federation born? Coming-together federations—like the United States in 1787 or Switzerland in 1848—formed when previously independent states bargained voluntarily to pool defense while tightly limiting central power. Holding-together federations—such as India, Belgium, and Spain—followed the exact opposite trajectory: diverse unitary states deliberately decentralized entrenched, often asymmetric autonomy downward so linguistic and cultural regions could live together democratically. Contrast both with unitary devolution, as in the United Kingdom's 1998 Scottish and Welsh assemblies or decentralized Japan and France. Devolved parliaments wield impressive daily budgets, yet under parliamentary sovereignty the central legislature legally retains ultimate authority. Finally, federalism creates innovative laboratories of democracy—yet requires fair fiscal equalization so wealthier regions do not leave poorer provinces behind.",
+      "causalDomino": {
+        "id": "comp_dom_3",
+        "catalystTitle": "How Holding-Together Federalism Stabilizes Diverse Polities",
+        "catalystDate": "1950 – 1999 · India, Belgium & Spain",
+        "orderedChain": [
+          {
+            "id": "comp_d3_1",
+            "title": "Deep Linguistic & Regional Diversity Inside One State",
+            "role": "PRECONDITION",
+            "explanation": "Distinct historical regions with separate languages or cultural identities resist uniform one-size-fits-all administration from a distant capital."
+          },
+          {
+            "id": "comp_d3_2",
+            "title": "Central Unitary Strain & Regional Autonomy Movements",
+            "role": "TRIGGER",
+            "explanation": "Strict centralized rule triggers escalating political alienation, language protests, or secessionist demands across minority territories."
+          },
+          {
+            "id": "comp_d3_3",
+            "title": "Entrenched Asymmetric Federal Devolution & Equalization",
+            "role": "RIPPLE",
+            "explanation": "Constitutional framers devolve constitutionally protected self-rule—tailoring asymmetric safeguards (e.g., India's Art. 371, Belgian regions, Spanish statutes) backed by fiscal transfers."
+          },
+          {
+            "id": "comp_d3_4",
+            "title": "Durable Democratic Holding-Together Cohesion",
+            "role": "RIPPLE",
+            "explanation": "Regional communities gain genuine local ownership and representation while remaining voluntarily invested in a unified national constitutional market."
+          }
+        ],
+        "socraticSynthesis": "Alfred Stepan showed that decentralizing power constitutionally isn't a sign of weakness—in deeply diverse nations, asymmetric holding-together federalism is often what holds democracy together."
+      },
+      "codexConceptTitle": "Stepan's Federal Typology & Unitary Devolution",
+      "codexConceptSummary": "Distinguishes coming-together federations (US, Switzerland) and asymmetric holding-together federations (India, Belgium, Spain) from statutorily revocable devolution in unitary states (UK, Japan)."
+    },
+    {
+      "lessonId": "comp_m3_bicameral_chambers",
+      "masteryTier": 3,
+      "themeTags": ["Bicameralism", "Bundesrat", "Malapportionment", "Upper Houses"],
+      "yearStart": 1787,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Upper Houses Range From Mighty Veto Gates to Quiet Policy Editors",
+        "modernConnection": "Every time a federal bill passes the US House only to stall in the malapportioned Senate—or sails through Britain's Commons past the revising House of Lords—you are watching Lijphart's bicameral axes in live motion.",
+        "everydayExample": "Compare Germany's Bundesrat, where sitting State Ministers vote directly on laws their states must administer, with Sweden's streamlined unicameral Riksdag that abolished its upper house in 1971."
+      },
+      "audioBriefingScript": "About four in ten national parliaments worldwide split into two legislative chambers—yet calling two countries 'bicameral' hides enormous differences. Comparative scholar Arend Lijphart showed that upper houses must be judged along two crisp dimensions: symmetry, meaning whether the second chamber holds equal veto power over budgets and laws, and incongruence, meaning whether it represents citizens differently from the lower house. Strong bicameral chambers—like the US Senate, Swiss Council of States, and Germany's Bundesrat of sitting State Ministers—combine real veto teeth with distinct territorial voice. By contrast, Britain's 1911 Parliament Act engineered asymmetric bicameralism, turning the House of Lords into a revising chamber of sober second thought unable to block elected Money Bills—a model India adapted for the Rajya Sabha. Meanwhile, equal-per-state Senates create steep malapportionment, where one Wyoming voter holds sixty-six times the Senate weight of a California voter. Germany and India temper that gap through weighted population tiers, while Sweden and New Zealand chose efficient unicameral parliaments altogether.",
+      "dilemma": {
+        "id": "comp_dil_3",
+        "roleTitle": "Chair of the Constitutional Federalism Committee",
+        "setting": "Drafting a New Federation's Upper Chamber · 12 Diverse States",
+        "scenario": "Your assembly is uniting three booming coastal megastates (70% of national population) with nine sparsely populated highland and rural states (30% of population). Small states threaten to walk out unless an upper chamber protects them—while coastal cities refuse to let 15% of citizens veto national health budgets.",
+        "constraints": [
+          "Small states demand guaranteed territorial protection against being outvoted on language and land laws.",
+          "Populous coastal states demand democratic 'one-person, one-vote' fairness on annual tax and spending budgets.",
+          "Your constitution needs swift crisis budgeting without American-style shutdown paralysis."
+        ],
+        "options": [
+          {
+            "id": "comp_d3_opt1",
+            "label": "Give every state identical upper-house seats AND an absolute veto over all national tax and budget bills",
+            "tradeOffSummary": "Satisfies tiny states completely, yet creates severe malapportionment and frequent budget gridlock against populous urban majorities.",
+            "consequence": "Populous coastal delegations warn that a minority of 18% of voters can permanently block national budgets—fueling resentment and fiscal paralysis.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "comp_d3_opt2",
+            "label": "Adopt degressive population weighting (3 to 8 seats per state) with equal veto on federal/constitutional bills, while giving the lower house final authority on Money Bills",
+            "tradeOffSummary": "Balances small-state security and urban fairness—preventing both extreme malapportionment and budget shutdowns while locking federal rights.",
+            "consequence": "Blending Germany's Bundesrat weighting with India's and Britain's Money Bill rule satisfies both blocs: rural states can veto federal encroachments while elected majorities pass budgets cleanly.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "comp_d3_opt3",
+            "label": "Abolish the upper house completely and rely on a purely population-based unicameral parliament",
+            "tradeOffSummary": "Maximizes individual vote equality and legislative speed, yet removes all territorial institutional insurance for smaller regions.",
+            "consequence": "Six highland states reject ratification, fearing coastal majorities could unilaterally alter regional language and resource laws.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Modern holding-together federations like Germany (weighted Bundesrat with targeted consent laws) and India (weighted Rajya Sabha with Art. 110 Money Bill limits) deliberately engineered hybrid asymmetric bicameralism to avoid both small-state alienation and extreme Senate malapportionment."
+      },
+      "codexConceptTitle": "Bicameral Symmetry, Bundesrat & Malapportionment",
+      "codexConceptSummary": "Contrasts veto-wielding territorial upper houses (US Senate, German Bundesrat) against asymmetric revising chambers (UK Lords, Rajya Sabha) and unicameral parliaments, highlighting malapportionment trade-offs."
+    },
+    {
+      "lessonId": "comp_m3_judicial_models",
+      "masteryTier": 4,
+      "themeTags": ["Judicial Review", "Marbury v. Madison", "Kelsen", "Parliamentary Sovereignty"],
+      "yearStart": 1803,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Karlsruhe, Washington & London Check Unconstitutional Laws So Differently",
+        "modernConnection": "Whether watching a single US federal judge block a national policy, Germany's Constitutional Court rule on an opposition abstract-review petition, or UK judges issue a Declaration of Incompatibility, you are seeing three rival constitutional philosophies at work.",
+        "everydayExample": "Notice why European and South African constitutional judges serve one fixed 12-year term—eliminating the bitter lifetime-appointment battles that dominate American Supreme Court vacancies."
+      },
+      "audioBriefingScript": "When an elected parliament passes a statute that clashes with constitutional rights, who gets the final word? Global democracies split into three unmistakable institutional blueprints. First came America's 1803 landmark Marbury v. Madison, where Chief Justice John Marshall established diffuse judicial review: ANY ordinary trial or appellate court may strike down an unconstitutional statute inside a concrete lawsuit. Second, in 1920, Austrian jurist Hans Kelsen engineered Europe's concentrated alternative: ordinary civil and criminal judges cannot invalidate statutes at all—instead, one specialized Constitutional Court holds an exclusive monopoly over constitutional review, staffed via cross-party supermajorities on fixed non-renewable terms, as in postwar Germany and post-apartheid South Africa. Third, Commonwealth democracies including Britain, New Zealand, and Canada forged weak-form dialogic review: judges publicly flag rights violations via Declarations of Incompatibility while leaving elected parliaments legally able to respond. As scholar Tom Ginsburg revealed, strong constitutional courts surged worldwide after 1989 as 'political insurance'—protecting today's winners when they inevitably become tomorrow's opposition.",
+      "forensicLab": {
+        "id": "comp_for_3",
+        "documentTitle": "Chief Justice John Marshall · Marbury v. Madison (Founding Diffuse Judicial Review)",
+        "documentOrigin": "Supreme Court of the United States · 24 February 1803",
+        "fullExcerpt": "It is emphatically the province and duty of the judicial department to say what the law is. If two laws conflict with each other, the courts must decide on the operation of each. So if a law be in opposition to the constitution, the constitution, and not such ordinary act, must govern the case to which they both apply.",
+        "phrases": [
+          {
+            "id": "comp_f3_p1",
+            "phrase": "It is emphatically the province and duty of the judicial department to say what the law is.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Marshall frames judicial supremacy as an indisputable 'duty'—skillfully asserting a monumental institutional power for the judiciary that was not explicitly written in Article III's text."
+          },
+          {
+            "id": "comp_f3_p2",
+            "phrase": "If two laws conflict with each other, the courts must decide on the operation of each.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Anchors diffuse review in everyday generalist court logic: judges resolving concrete lawsuits routinely reconcile conflicting legal rules."
+          },
+          {
+            "id": "comp_f3_p3",
+            "phrase": "the constitution, and not such ordinary act, must govern the case to which they both apply.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly warns Jeffersonian congressional majorities that an entrenched written Constitution ranks legally above ordinary partisan statutes—establishing the logic later adapted globally by both diffuse and Kelsenian courts."
+          }
+        ],
+        "historianTakeaway": "Marshall turned a routine judicial appointment dispute into the blueprint of diffuse constitutional review—contrasting sharply with both British parliamentary sovereignty and Kelsen's later specialized European courts."
+      },
+      "codexConceptTitle": "Diffuse, Kelsenian & Weak-Form Judicial Review",
+      "codexConceptSummary": "Maps the world's three judicial review models—American diffuse review (Marbury), Kelsen's specialized Constitutional Courts (Germany, South Africa), and Commonwealth weak-form parliamentary dialogue."
+    },
+    {
+      "lessonId": "comp_m3_bureaucracy_capacity",
+      "masteryTier": 4,
+      "themeTags": ["Weberian Bureaucracy", "Central Banks", "Credible Commitment", "Democratic Deficit"],
+      "yearStart": 1854,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Interest Rates & Civil-Service Exams Are Insulated From Election Campaigns",
+        "modernConnection": "Every debate over Federal Reserve, ECB, or RBI interest-rate hikes—or over protecting career civil servants from political firing—tests the delicate line between credible long-term competence and electoral responsiveness.",
+        "everydayExample": "When mortgage rates stay stable despite a fierce election campaign, you are seeing monetary credible commitment—delegated operational autonomy backed by public minutes and parliamentary oversight."
+      },
+      "audioBriefingScript": "Here is one of modern democracy's sharpest paradoxes: if voters are sovereign, why do healthy democracies deliberately wall off civil-service hiring, food safety, and central-bank interest rates from politicians' direct daily commands? History supplies two clear answers. First, nineteenth-century spoils systems proved that letting winning parties fire career administrators turns tax collection and policing into partisan patronage; Britain's 1854 reforms, America's 1883 Pendleton Act, and India's UPSC built Max Weber's non-partisan merit bureaucracy—which Peter Evans linked directly to East Asia's economic rise. Second, economists Finn Kydland and Edward Prescott diagnosed time inconsistency: facing an upcoming election, any politician faces intense temptation to print cheap money for a temporary boom and dump runaway inflation on the next government. Independent central banks—like the Fed, ECB, Bank of England, and Reserve Bank of India—solve this through credible commitment. Yet unelected power always invites democratic-deficit critiques, answered best by instrument independence: elected lawmakers set transparent goals, while insulated experts execute them publicly.",
+      "rashomon": {
+        "id": "comp_rash_3",
+        "eventTitle": "Central Bank Independence vs. Electoral Accountability",
+        "dateLabel": "Monetary Governance & Technocracy Debate",
+        "accounts": [
+          {
+            "id": "comp_r3_a1",
+            "speakerRole": "Independent Central Bank Governor",
+            "vantagePoint": "Credible Commitment Lens",
+            "accountText": "If cabinets controlled interest rates six months before elections, markets would anticipate pre-election money-printing immediately—driving up inflation and borrowing costs for every family. Our statutory independence protects citizens' savings from short-term electoral cycles."
+          },
+          {
+            "id": "comp_r3_a2",
+            "speakerRole": "Elected Finance Minister",
+            "vantagePoint": "Democratic Mandate & Jobs Lens",
+            "accountText": "Interest-rate hikes are never purely technical—they slow factories, raise home loans, and cost real jobs. When unelected central bankers make sweeping distributional choices without facing voters, citizens rightly complain of a growing democratic deficit."
+          },
+          {
+            "id": "comp_r3_a3",
+            "speakerRole": "Institutional Constitutional Economist",
+            "vantagePoint": "Instrument Independence Synthesis",
+            "accountText": "The smart constitutional boundary is instrument independence: elected parliaments debate and fix the broad inflation mandate in public law, while the central bank sets operational rates freely—publishing transparent voting minutes and testifying regularly before legislative committees."
+          }
+        ],
+        "factualConsensus": "All three voices agree that interest-rate decisions carry major real-world effects on both inflation and employment, and that pre-election political incentives create time-inconsistency pressure.",
+        "valueDivergencePrompt": "What core governance trade-off separates the central bank governor from the elected finance minister?",
+        "divergenceOptions": [
+          "Whether national governments should abolish paper currency completely",
+          "How to balance credible long-term insulation against pre-election inflation bias with democratic accountability over painful economic trade-offs",
+          "Whether central banks should appoint Supreme Court justices"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Paul Tucker's constitutional test captures the modern consensus: insulate technical execution where electoral time-inconsistency predictably fails, while anchoring statutory goals and transparent oversight squarely inside elected parliament."
+      },
+      "codexConceptTitle": "Weberian Bureaucracy & Monetary Credible Commitment",
+      "codexConceptSummary": "Explains why merit civil services defeat patronage spoils and how central-bank instrument independence solves electoral time-inconsistency while requiring transparent parliamentary mandates."
+    },
+    {
+      "lessonId": "comp_m4_executive_aggrandizement",
+      "masteryTier": 3,
+      "themeTags": ["Democratic Backsliding", "Executive Aggrandizement", "Autocratic Legalism", "Weimar"],
+      "yearStart": 1930,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Spotting Legalistic Backsliding Before Election Day Arrives",
+        "modernConnection": "Twenty-first-century democracy monitors focus less on coup plots than on 'autocratic legalism'—tracking sudden judicial retirement-age drops, partisan media-board takeovers, and politicized tax audits.",
+        "everydayExample": "Notice why comparative scholars treat changes to judicial appointments, audit offices, and public broadcasters as the earliest smoke alarms of democratic health—long before a single ballot is cast."
+      },
+      "audioBriefingScript": "For much of the twentieth century, the death of a democracy looked unmistakable: generals broadcast martial law on state radio, padlocked parliament, and banned rival parties overnight. In a landmark 2016 study, Oxford political scientist Nancy Bermeo revealed that classic military coups have plunged sharply. Today's chief threat is far quieter: executive aggrandizement. Freely elected leaders hollow out horizontal checks—courts, anti-corruption prosecutors, election boards, and independent journalism—step by step through formal legislative votes passed by compliant majorities. Steven Levitsky and Daniel Ziblatt captured the playbook clearly: capture the referees, sideline independent media and critics, and quietly rewrite electoral rules while leaving formal ballots intact. Kim Lane Scheppele termed this technique autocratic legalism, borrowing seemingly ordinary legal clauses from reputable democracies to build a one-party monopoly. Its haunting historical ancestor was Weimar Germany's Article 48 emergency decrees and 1933 Enabling Act—reminding every modern republic why narrow emergency powers and independent referees are democracy's vital first line of defense.",
+      "causalDomino": {
+        "id": "comp_dom_4",
+        "catalystTitle": "From Polarization & Emergency Loopholes to Executive Aggrandizement",
+        "catalystDate": "1930s Weimar Lesson – 21st-Century Backsliding",
+        "orderedChain": [
+          {
+            "id": "comp_d4_1",
+            "title": "Deep Affective Polarization & Broad Emergency/Executive Loopholes",
+            "role": "PRECONDITION",
+            "explanation": "Voters view rival parties as existential enemies while vague constitutional clauses leave courts, media boards, or emergency decrees vulnerable to simple-majority control."
+          },
+          {
+            "id": "comp_d4_2",
+            "title": "Collapse of Institutional Forbearance & Constitutional Hardball",
+            "role": "TRIGGER",
+            "explanation": "Treating restraint as unilateral disarmament, incumbents exploit technical statutory majorities to pack courts, purge neutral prosecutors, and squeeze independent broadcasters."
+          },
+          {
+            "id": "comp_d4_3",
+            "title": "Referee Capture & Legalistic Tilting of the Playing Field",
+            "role": "RIPPLE",
+            "explanation": "Captured courts and election commissions selectively enforce campaign laws and tax audits—weakening opponents without ever formally canceling elections."
+          },
+          {
+            "id": "comp_d4_4",
+            "title": "Entrenched Executive Aggrandizement (or Post-Crisis Constitutional Locks)",
+            "role": "RIPPLE",
+            "explanation": "Horizontal accountability erodes into competitive authoritarianism—which historically drove postwar democracies like West Germany (1949) and India (1978) to lock emergency and eternity safeguards permanently."
+          }
+        ],
+        "socraticSynthesis": "Modern backsliding rarely arrives via a single dramatic rupture; it advances through incremental legalistic moves fueled by polarization and broken forbearance."
+      },
+      "codexConceptTitle": "Executive Aggrandizement & Autocratic Legalism",
+      "codexConceptSummary": "Nancy Bermeo and Levitsky/Ziblatt's diagnosis of how modern elected leaders dismantle horizontal checks legally via referee capture, media pressure, and emergency loopholes."
+    },
+    {
+      "lessonId": "comp_m4_polarization_norms",
+      "masteryTier": 4,
+      "themeTags": ["Affective Polarization", "Mutual Toleration", "Forbearance", "Constitutional Hardball"],
+      "yearStart": 1951,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Why Unwritten Restraint Keeps Written Constitutions Alive",
+        "modernConnection": "Across polarized democracies today, constitutional crises erupt less from illegal coups than from 'constitutional hardball'—exploiting technical loopholes like judicial blockades, serial decrees, or partisan redistricting.",
+        "everydayExample": "Whenever a defeated leader concedes an election gracefully and congratulates their rival—even after a bitter campaign—they are reinforcing the unwritten guardrail of mutual toleration."
+      },
+      "audioBriefingScript": "Why can two nations adopt nearly identical written constitutions—with clear rights, separated branches, and regular elections—yet one thrives peacefully for a century while the other spirals into crisis? Political scientists Steven Levitsky and Daniel Ziblatt found the missing ingredient beyond parchment: two unwritten norms acting as democracy's invisible shock absorbers. First is mutual toleration—treating rival parties as legitimate competitors with an equal right to govern, never as traitors or enemies of the state. Second is institutional forbearance—deliberately holding back from deploying every extreme legal prerogative to the hilt, even when the literal text technically permits it. What shatters those two guardrails? Political psychologist Shanto Iyengar named the modern fuel affective polarization: when social identities stack behind party labels until citizens view opposing voters as an existential threat. Once mutual toleration dies, forbearance looks like surrender, unleashing Mark Tushnet's constitutional hardball—a tit-for-tat escalation of court-packing, blockades, and weaponized rules that parchment alone struggles to halt.",
+      "rashomon": {
+        "id": "comp_rash_4",
+        "eventTitle": "Hard Constitutional Locks vs. Unwritten Democratic Norms & Parliamentary Supremacy",
+        "dateLabel": "Comparative Constitutional Survival Debate",
+        "accounts": [
+          {
+            "id": "comp_r4_a1",
+            "speakerRole": "Constitutional Court Jurist",
+            "vantagePoint": "Hard-Law Entrenchment Model",
+            "accountText": "Unwritten gentlemen's agreements evaporate the moment a populist movement rejects them. Only enforceable written locks—like independent constitutional courts, explicit eternity clauses, and judicial review—can stop a temporary majority from dismantling democracy."
+          },
+          {
+            "id": "comp_r4_a2",
+            "speakerRole": "Democratic Norms Scholar",
+            "vantagePoint": "Informal Guardrails Model",
+            "accountText": "No written constitution can plug every tactical loophole. When affective polarization destroys mutual toleration and institutional forbearance, determined majorities play constitutional hardball and eventually capture even the courts—proving informal civic norms are the deeper bedrock."
+          },
+          {
+            "id": "comp_r4_a3",
+            "speakerRole": "Parliamentary Sovereignty Democrat",
+            "vantagePoint": "Political Constitutionalism Lens",
+            "accountText": "Over-relying on unelected judges to police politics breeds resentment and fuels populist backlash against courts. Healthy democracy ultimately depends on competitive multi-party elections, free journalism, and voters punishing norm-breakers at the ballot box."
+          }
+        ],
+        "factualConsensus": "All three perspectives agree that both formal constitutional clauses and informal political restraint shape democratic stability, and that intense affective polarization stresses every institutional check.",
+        "valueDivergencePrompt": "What core analytical disagreement divides the constitutional jurist from the democratic-norms scholar and parliamentary democrat?",
+        "divergenceOptions": [
+          "Whether democracies should eliminate written statutes altogether",
+          "Whether enforceable legal locks (courts and eternity clauses) or informal political norms and electoral accountability serve as the primary anchor of democratic survival",
+          "Whether peaceful transfer of power is necessary in a democracy"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Comparative history shows hard constitutional locks and soft democratic norms work as layered defenses: courts buy crucial time against hardball, while mutual toleration and civic engagement sustain the legitimacy courts cannot create alone."
+      },
+      "codexConceptTitle": "Affective Polarization, Forbearance & Hardball",
+      "codexConceptSummary": "Explains how tribal affective polarization erodes mutual toleration and institutional forbearance, triggering tit-for-tat constitutional hardball that strains written constitutions."
+    },
+    {
+      "lessonId": "comp_m4_militant_democracy",
+      "masteryTier": 4,
+      "themeTags": ["Militant Democracy", "Eternity Clause", "Article 79(3)", "Basic Structure"],
+      "yearStart": 1937,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Should Democracies Ban Extremist Parties—or Trust Open Debate?",
+        "modernConnection": "Every modern clash over banning extremist parties in Europe, defending free speech in the US, or invoking Basic Structure limits across Asia, Africa, and Latin America replays Karl Loewenstein's 1937 militant-democracy paradox.",
+        "everydayExample": "Notice why Germany's Federal Constitutional Court refused to ban the far-right NPD in 2017 despite condemning its ideology—proving militant democracy requires strict proof of realistic threat, never mere partisan dislike."
+      },
+      "audioBriefingScript": "Must a liberal democracy hand the keys of the state to a political movement openly sworn to abolish elections once it wins? Writing in exile in 1937 after watching Weimar Germany dismantle itself legally, jurist Karl Loewenstein argued democracy must never commit suicide—coining militant democracy. Postwar West Germany built Loewenstein's blueprint directly into its 1949 Basic Law. Article 79(3), famous worldwide as the Eternity Clause, permanently places human dignity, federalism, and democratic rule of law beyond even a unanimous parliamentary amendment. Meanwhile, Article 21 gives ONLY the independent Federal Constitutional Court in Karlsruhe—never the Cabinet—strict authority to ban anti-constitutional parties, refined in 2017 by a demanding realistic-threat 'potentiality' bar. Compare that with two other constitutional giants: the United States First Amendment rejects party bans entirely, trusting open debate unless speech incites imminent violence; India bridged both worlds via its 1973 Kesavananda Bharati Basic Structure Doctrine, deriving unamendable democratic locks implicitly to guard constitutional identity globally.",
+      "forensicLab": {
+        "id": "comp_for_4",
+        "documentTitle": "Basic Law for the Federal Republic of Germany · Article 79(3) Eternity Clause",
+        "documentOrigin": "Bonn, West Germany · 23 May 1949",
+        "fullExcerpt": "Amendments to this Basic Law affecting the division of the Federation into Länder, their participation in principle in the legislative process, or the principles laid down in Articles 1 and 20 shall be inadmissible. Human dignity shall be inviolable, and all state authority is derived from the people inside a democratic and social federal state.",
+        "phrases": [
+          {
+            "id": "comp_f4_p1",
+            "phrase": "affecting the division of the Federation into Länder",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Explicitly locks Germany's federal territorial structure as a permanent counterweight against centralized dictatorship, preventing a repeat of the 1933–34 abolition of German states."
+          },
+          {
+            "id": "comp_f4_p2",
+            "phrase": "the principles laid down in Articles 1 and 20 shall be inadmissible.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly binds all future parliamentary supermajorities—warning future lawmakers that human dignity (Art. 1) and democratic rule of law (Art. 20) sit permanently outside ordinary amending power."
+          },
+          {
+            "id": "comp_f4_p3",
+            "phrase": "Human dignity shall be inviolable",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Reflects the postwar Parliamentary Council's deliberate moral repudiation of Nazi legal positivism—elevating human dignity above raw statutory sovereignty as the constitution's supreme value."
+          }
+        ],
+        "historianTakeaway": "Germany's Article 79(3) became the global prototype of explicit constitutional eternity clauses—directly cross-pollinating India's implicit Basic Structure Doctrine and constitutional defense worldwide."
+      },
+      "codexConceptTitle": "Militant Democracy, Eternity Clauses & Party Bans",
+      "codexConceptSummary": "Contrasts Karl Loewenstein's militant democracy and Germany's Article 79(3) Eternity Clause with US First Amendment speech tolerance and India's implicit Basic Structure Doctrine."
+    },
+    {
+      "lessonId": "comp_m4_resilience_renewal",
+      "masteryTier": 5,
+      "themeTags": ["Democratic Resilience", "Citizens' Assembly", "vTaiwan", "Participatory Budgeting"],
+      "yearStart": 1989,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Democracy Beyond Five-Year Ballots: Sortition, Budgets & Bridging Tech",
+        "modernConnection": "From Ireland's randomly selected Citizens' Assemblies and Paris's participatory budgets to Taiwan's vTaiwan consensus platform, twenty-first-century democracies are actively upgrading institutions to rebuild citizen trust.",
+        "everydayExample": "Instead of scrolling polarizing outrage feeds, imagine a digital town hall like Taiwan's Polis where proposals rise to the top ONLY when they earn agreement across opposing voter groups."
+      },
+      "audioBriefingScript": "It is easy to read headlines about polarization and assume democratic decay is irreversible—yet comparative data tells a far more resilient story. Political scientists studying democratic U-turns—from Colombia's Constitutional Court halting a third presidential term in 2010 to Poland's record-turnout 2023 election and South Korea's civic mobilizations—find three pillars of resilience: independent courts holding the line early, subnational cities and states acting as visible counterweights, and moderate civic coalitions defending shared rules. Even better, democracies are actively inventing new institutions for the twenty-first century. In 1989, Porto Alegre in Brazil launched participatory budgeting, letting neighborhoods vote directly on municipal infrastructure—now adopted in over seven thousand cities worldwide. In 2016, Ireland revived ancient Athenian sortition via its randomly selected Citizens' Assembly, breaking polarizing constitutional deadlocks outside party whips. Meanwhile, Taiwan's vTaiwan platform uses the Polis algorithm to reward cross-camp bridging statements instead of viral outrage. Together, these tools prove democracy survives longest when citizens continually renew how they govern themselves.",
+      "dilemma": {
+        "id": "comp_dil_4",
+        "roleTitle": "Chief Justice · Independent Constitutional Court",
+        "setting": "High-Stakes Militant Democracy Hearing · Rising Extremist Party",
+        "scenario": "Parliament has petitioned your Constitutional Court to ban an aggressively nationalist fringe party currently polling at 6%. Its manifesto attacks minority rights and mocks independent courts, yet it has zero armed militia and remains far from winning a legislative majority. Meanwhile, civic groups urge pairing strict legal boundaries with a Citizens' Assembly to address voters' economic grievances.",
+        "constraints": [
+          "If you ban a weak fringe party prematurely, you risk turning its leaders into 'free-speech martyrs' and normalizing judicial bans on rivals.",
+          "If you ignore genuine anti-constitutional subversion once a party nears executive power, militant democracy arrives too late.",
+          "Your Court's credibility hinges on principled, non-partisan legal thresholds—never doing the ruling cabinet's political bidding."
+        ],
+        "options": [
+          {
+            "id": "comp_d4_opt1",
+            "label": "Ban the 6% fringe party immediately on ideology alone and bar its members from all public discourse",
+            "tradeOffSummary": "Removes the party from the ballot swiftly, yet lowers the party-ban bar dangerously and fuels populist claims of judicial censorship.",
+            "consequence": "The movement regroups underground with surging martyr appeal, while future ruling cabinets cite your broad precedent to petition bans against ordinary opposition rivals.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "comp_d4_opt2",
+            "label": "Rule the party's goals anti-constitutional yet deny an immediate ban under a strict 'potentiality' threat test—while enforcing hate-speech/funding laws and backing civic deliberative renewal",
+            "tradeOffSummary": "Refuses to weaponize party bans against a non-imminent fringe threat while drawing a crystal-clear constitutional red line and leaving political persuasion to voters and Citizens' Assemblies.",
+            "consequence": "Matching Karlsruhe's celebrated 2017 NPD decision, your Court preserves impeccable non-partisan legitimacy—reserving party bans strictly for realistic existential threats while cutting off public subsidies and catalyzing democratic renewal.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "comp_d4_opt3",
+            "label": "Declare that constitutional courts can never review extremist parties or eternity clauses under any circumstances",
+            "tradeOffSummary": "Maximizes unconstrained electoral freedom today, yet surrenders every legal shield should an anti-democratic coalition later seize a legislative supermajority.",
+            "consequence": "Strips away militant democracy's emergency brake completely, leaving minority rights undefended if executive aggrandizement accelerates.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "In its landmark 2017 NPD ruling, Germany's Federal Constitutional Court modeled this exact balance—condemning anti-constitutional ideology explicitly while requiring realistic 'potentiality' before banning a party, later reinforced by stripping state funding from anti-constitutional groups and complementing legal defense with deliberative renewal."
+      },
+      "codexConceptTitle": "Democratic Resilience, Citizens' Assemblies & vTaiwan",
+      "codexConceptSummary": "Synthesizes why democracies resist backsliding (courts, federal counterweights, civic mobilization) alongside 21st-century deliberative tools: Citizens' Assemblies, vTaiwan/Polis, and participatory budgeting."
     }
   ]
 }

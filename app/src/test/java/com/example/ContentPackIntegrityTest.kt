@@ -577,7 +577,7 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `Comparative Political Systems catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+    fun `Comparative Political Systems catalog and pack have 4 modules 16 lessons zero ID collisions and complete Pro Labs`() {
         val pack = loadComparativePolityPack()
         val compLessonIds = ComparativePolityCatalog.allLessons.map { it.id }.toSet()
         val compEraIds = ComparativePolityCatalog.eras.map { it.id }.toSet()
@@ -597,25 +597,25 @@ class ContentPackIntegrityTest {
         assertTrue("Comparative Polity era IDs must not collide with other courses", compEraIds.intersect(otherEraIds).isEmpty())
         assertTrue("Comparative Polity milestone IDs must not collide with other courses", compMilestoneIds.intersect(otherMilestoneIds).isEmpty())
 
-        assertEquals(2, ComparativePolityCatalog.eras.size)
-        assertEquals(8, ComparativePolityCatalog.allLessons.size)
-        assertEquals(24, ComparativePolityCatalog.allLessons.sumOf { it.storyCards.size })
+        assertEquals(4, ComparativePolityCatalog.eras.size)
+        assertEquals(16, ComparativePolityCatalog.allLessons.size)
+        assertEquals(48, ComparativePolityCatalog.allLessons.sumOf { it.storyCards.size })
         assertEquals(compLessonIds, pack.enrichmentsByLessonId.keys)
 
-        // CourseRegistry exposes Comparative Political Systems live under Polity alongside Indian Polity + 2 upcoming tracks
+        // CourseRegistry exposes Comparative Political Systems live under Polity with dynamic 4 modules / 16 lessons counts
         val polityTopic = CourseRegistry.mainTopics.first { it.id == "polity" }
         assertEquals(2, polityTopic.subtopics.count { it.isAvailable })
         assertEquals(2, polityTopic.subtopics.count { !it.isAvailable })
         val compSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_COMPARATIVE_POLITY)
         assertNotNull("Expected comparative_political_systems in CourseRegistry", compSubtopic)
         assertTrue(compSubtopic!!.isAvailable)
-        assertEquals(2, compSubtopic.eraCount)
-        assertEquals(8, compSubtopic.lessonCount)
+        assertEquals(4, compSubtopic.eraCount)
+        assertEquals(16, compSubtopic.lessonCount)
 
         // ContentPackLoader.loadAllLivePacks loads all 4 live packs cleanly
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
         assertEquals(4, allLoaded.size)
-        assertEquals(8, allLoaded[CourseRegistry.COURSE_COMPARATIVE_POLITY]?.enrichmentsByLessonId?.size)
+        assertEquals(16, allLoaded[CourseRegistry.COURSE_COMPARATIVE_POLITY]?.enrichmentsByLessonId?.size)
 
         ComparativePolityCatalog.eras.forEach { module ->
             assertEquals("Module ${module.id} should have 4 lessons", 4, module.lessons.size)
@@ -661,9 +661,9 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // Exact forensic substrings across both Forensic Labs
+        // Exact forensic substrings across all 4 Forensic Labs
         val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
-        assertEquals(2, forensicLabs.size)
+        assertEquals(4, forensicLabs.size)
         forensicLabs.forEach { lab ->
             assertTrue(lab.phrases.size >= 3)
             lab.phrases.forEach { phrase ->
@@ -674,8 +674,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // 6 chronological time slices covering all 3 Comparative tracks
-        assertEquals(6, pack.globalTimeSlices.size)
+        // 12 chronological time slices covering all 3 Comparative tracks
+        assertEquals(12, pack.globalTimeSlices.size)
         pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
             assertTrue("Comparative slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
         }
@@ -685,8 +685,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // All 9 comparative milestones & 8 lesson regions map to exactly one Comparative track with zero orphans
-        assertEquals(9, ComparativePolityCatalog.timelineMilestones.size)
+        // All 16 comparative milestones & 16 lesson regions map to exactly one Comparative track with zero orphans
+        assertEquals(16, ComparativePolityCatalog.timelineMilestones.size)
         val allCompRegions = ChronoRegionTrack.comparativePolityTracks.flatMap { it.regions }.toSet()
         ComparativePolityCatalog.timelineMilestones.forEach { m ->
             assertTrue("Comparative milestone ${m.id} region ${m.region} unmapped", m.region in allCompRegions)
@@ -699,14 +699,20 @@ class ContentPackIntegrityTest {
             ComparativePolityCatalog.timelineMilestones,
             pack.globalTimeSlices
         ).values.flatten()
-        assertEquals(9, assignedCompMilestones.size)
-        assertEquals(9, assignedCompMilestones.map { it.id }.toSet().size)
+        assertEquals(16, assignedCompMilestones.size)
+        assertEquals(16, assignedCompMilestones.map { it.id }.toSet().size)
 
-        // Comparative politics glossary terms are discoverable inline
+        // Comparative politics glossary terms from Modules I–IV are discoverable inline
         val compMatches = HistoricalGlossary.findMatches(
             "State Capacity, Polyarchy, Consensus Democracy, Duverger's Law, Mixed-Member Proportional, and Veto Players explain global governance.",
             maxMatches = 6
         )
-        assertTrue("Expected Comparative Politics glossary terms to match inline", compMatches.size >= 6)
+        assertTrue("Expected Module I–II Comparative Politics glossary terms to match inline", compMatches.size >= 6)
+
+        val compMod3And4Matches = HistoricalGlossary.findMatches(
+            "Holding-Together Federalism, Concentrated Judicial Review, Credible Commitment, Executive Aggrandizement, Institutional Forbearance, and Eternity Clause guard modern republics.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module III–IV Comparative Politics glossary terms to match inline", compMod3And4Matches.size >= 6)
     }
 }

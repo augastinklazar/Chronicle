@@ -16,7 +16,9 @@ object ComparativePolityCatalog : CourseCatalog {
 
     override val eras: List<HistoricalEra> = listOf(
         ComparativePolityModules1And2.module1,
-        ComparativePolityModules1And2.module2
+        ComparativePolityModules1And2.module2,
+        ComparativePolityModules3And4.module3,
+        ComparativePolityModules3And4.module4
     )
 
     override val allLessons: List<HistoryLesson> = eras.flatMap { it.lessons }
@@ -47,6 +49,18 @@ object ComparativePolityCatalog : CourseCatalog {
             linkedLessonId = "comp_m2_presidential_parliamentary"
         ),
         TimelineMilestone(
+            id = "comp_tm_marbury_1803",
+            yearNumeric = 1803,
+            yearLabel = "Feb 1803",
+            eraId = "comp_mod3",
+            eraTitle = "Federalism, Courts & Global Constitutional Models",
+            region = "Regime Architecture",
+            title = "Marbury v. Madison & American Diffuse Judicial Review",
+            summary = "Chief Justice John Marshall asserts courts' duty 'to say what the law is'—pioneering decentralized constitutional review across generalist courts.",
+            parallelContext = "Later adapted across India, Japan, Canada, and Australia while sparking Alexander Bickel's 'counter-majoritarian difficulty' debate.",
+            linkedLessonId = "comp_m3_judicial_models"
+        ),
+        TimelineMilestone(
             id = "comp_tm_uk_1832",
             yearNumeric = 1832,
             yearLabel = "Jun 1832",
@@ -67,8 +81,20 @@ object ComparativePolityCatalog : CourseCatalog {
             region = "Electoral Engineering",
             title = "Weimar Pure PR & Weber's State Lecture",
             summary = "Germany's Weimar Constitution adopts ultra-pure PR without a high entry threshold—demonstrating fragmentation risks—the same year Max Weber defines the state in Munich.",
-            parallelContext = "Weimar's fractured multi-party cabinets directly inspire postwar Germany's 5% threshold and constructive vote of no confidence.",
+            parallelContext = "Weimar's fractured multi-party cabinets and Article 48 emergency abuse directly inspire postwar Germany's 5% threshold and eternity clause.",
             linkedLessonId = "comp_m2_proportional_mixed"
+        ),
+        TimelineMilestone(
+            id = "comp_tm_kelsen_1920",
+            yearNumeric = 1920,
+            yearLabel = "Oct 1920",
+            eraId = "comp_mod3",
+            eraTitle = "Federalism, Courts & Global Constitutional Models",
+            region = "Regime Architecture",
+            title = "Austria Establishes Hans Kelsen's Constitutional Court",
+            summary = "Creates the world's first specialized concentrated Constitutional Court sitting outside ordinary courts—launching the dominant European judicial-review blueprint.",
+            parallelContext = "Later adopted by West Germany (1949), Italy, Spain, South Korea, and post-apartheid South Africa.",
+            linkedLessonId = "comp_m3_judicial_models"
         ),
         TimelineMilestone(
             id = "comp_tm_germany_1949",
@@ -81,6 +107,18 @@ object ComparativePolityCatalog : CourseCatalog {
             summary = "Pairs a two-vote Mixed-Member Proportional ballot and 5% threshold with Article 67's constructive vote of no confidence, stabilizing postwar European governance.",
             parallelContext = "Two years later, Maurice Duverger publishes Political Parties (1951), codifying Duverger's Law for single-member plurality districts.",
             linkedLessonId = "comp_m2_proportional_mixed"
+        ),
+        TimelineMilestone(
+            id = "comp_tm_eternity_1949",
+            yearNumeric = 1949,
+            yearLabel = "23 May 1949",
+            eraId = "comp_mod4",
+            eraTitle = "Democratic Backsliding, Polarization & Survival",
+            region = "Hybrid & Autocratic Regimes",
+            title = "Bonn Basic Law Locks Article 79(3) Eternity Clause",
+            summary = "Translates Karl Loewenstein's militant democracy into law by making human dignity, federalism, and democracy unamendable—paired with Karlsruhe's party-ban monopoly.",
+            parallelContext = "Inspires explicit eternity clauses across 40% of modern constitutions and India's implicit 1973 Basic Structure Doctrine.",
+            linkedLessonId = "comp_m4_militant_democracy"
         ),
         TimelineMilestone(
             id = "comp_tm_france_1958",
@@ -107,6 +145,18 @@ object ComparativePolityCatalog : CourseCatalog {
             linkedLessonId = "comp_m1_polyarchy_dahl"
         ),
         TimelineMilestone(
+            id = "comp_tm_porto_alegre_1989",
+            yearNumeric = 1989,
+            yearLabel = "1989",
+            eraId = "comp_mod4",
+            eraTitle = "Democratic Backsliding, Polarization & Survival",
+            region = "Voting & Party Systems",
+            title = "Porto Alegre Launches Participatory Budgeting",
+            summary = "Municipal neighborhood assemblies directly deliberate and allocate capital public-works funds—expanding urban infrastructure and inspiring 7,000+ cities globally.",
+            parallelContext = "Coincides with the end of the Cold War and the third wave of global democratization.",
+            linkedLessonId = "comp_m4_resilience_renewal"
+        ),
+        TimelineMilestone(
             id = "comp_tm_linz_1990",
             yearNumeric = 1990,
             yearLabel = "1990",
@@ -119,6 +169,30 @@ object ComparativePolityCatalog : CourseCatalog {
             linkedLessonId = "comp_m2_fptp_duverger"
         ),
         TimelineMilestone(
+            id = "comp_tm_sa_court_1996",
+            yearNumeric = 1996,
+            yearLabel = "Dec 1996",
+            eraId = "comp_mod3",
+            eraTitle = "Federalism, Courts & Global Constitutional Models",
+            region = "Regime Architecture",
+            title = "South Africa Inaugurates Transformative Constitutional Court",
+            summary = "Adopts a Kelsenian Constitutional Court with non-renewable 12-year terms enforcing socio-economic rights, equality, and post-apartheid constitutional supremacy.",
+            parallelContext = "Same year New Zealand holds its first MMP election and one year before the Bank of England gains operational independence.",
+            linkedLessonId = "comp_m3_judicial_models"
+        ),
+        TimelineMilestone(
+            id = "comp_tm_uk_devolution_1998",
+            yearNumeric = 1998,
+            yearLabel = "1998",
+            eraId = "comp_mod3",
+            eraTitle = "Federalism, Courts & Global Constitutional Models",
+            region = "Coalitions & Veto Players",
+            title = "UK Devolution Acts & Human Rights Act",
+            summary = "Creates the Scottish Parliament, Welsh Assembly, and weak-form Declarations of Incompatibility—softening pure Westminster while preserving formal Parliamentary Sovereignty.",
+            parallelContext = "Same year the European Central Bank launches, institutionalizing independent monetary credible commitment across Europe.",
+            linkedLessonId = "comp_m3_federal_unitary"
+        ),
+        TimelineMilestone(
             id = "comp_tm_lijphart_1999",
             yearNumeric = 1999,
             yearLabel = "1999 – 2002",
@@ -127,8 +201,20 @@ object ComparativePolityCatalog : CourseCatalog {
             region = "Coalitions & Veto Players",
             title = "Lijphart's Patterns of Democracy & Tsebelis's Veto Players",
             summary = "Arend Lijphart maps 36 democracies across Majoritarian and Consensus axes (1999), followed by George Tsebelis unifying regime analysis through Veto Player Theory (2002).",
-            parallelContext = "Bueno de Mesquita's Selectorate Theory (2003) and Levitsky & Way (2010) complete the modern comparative toolkit.",
+            parallelContext = "Alfred Stepan's holding-together federalism (1999) and Bueno de Mesquita's Selectorate Theory (2003) expand the modern comparative toolkit.",
             linkedLessonId = "comp_m1_majoritarian_consensus"
+        ),
+        TimelineMilestone(
+            id = "comp_tm_irish_assembly_2016",
+            yearNumeric = 2016,
+            yearLabel = "Oct 2016",
+            eraId = "comp_mod4",
+            eraTitle = "Democratic Backsliding, Polarization & Survival",
+            region = "Electoral Engineering",
+            title = "Irish Citizens' Assembly Pioneers Deliberative Renewal",
+            summary = "Ninety-nine randomly selected citizens deliberate with neutral experts outside party whips, breaking constitutional deadlocks—the same year Bermeo diagnoses executive aggrandizement.",
+            parallelContext = "Pairs with Taiwan's vTaiwan/Polis bridging platform to anchor the 21st-century deliberative-democracy wave.",
+            linkedLessonId = "comp_m4_resilience_renewal"
         )
     ).sortedBy { it.yearNumeric }
 

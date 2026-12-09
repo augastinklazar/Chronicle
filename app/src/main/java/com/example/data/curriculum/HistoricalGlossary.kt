@@ -1075,6 +1075,146 @@ object HistoricalGlossary {
             plainDefinition = "The defining feature of parliamentary democracies where the Prime Minister and Cabinet emerge from—and depend continuously on the confidence of—the elected legislature.",
             whyItMatters = "Eliminates executive-legislative deadlock, and when paired with Germany's Article 67 constructive vote of no confidence, prevents revolving-door instability.",
             eraAnchor = "Comparative Executives"
+        ),
+        GlossaryEntry(
+            term = "Coming-Together Federalism",
+            aliases = listOf("coming-together"),
+            plainDefinition = "Alfred Stepan's federal origin type (exemplified by the US, Switzerland, and Australia) where previously sovereign states voluntarily pool defense and commerce while constitutionally constraining the central government.",
+            whyItMatters = "Coming-together federations typically feature symmetrical state powers and strong territorial Senates designed to protect smaller founding units.",
+            eraAnchor = "Alfred Stepan · 1999"
+        ),
+        GlossaryEntry(
+            term = "Holding-Together Federalism",
+            aliases = listOf("holding-together"),
+            plainDefinition = "Alfred Stepan's federal origin type (exemplified by India, Belgium, and Spain) where a diverse unitary state decentralizes entrenched—often asymmetric—autonomy downward to hold multicultural regions together democratically.",
+            whyItMatters = "Explains why modern multinational democracies grant bespoke regional safeguards rather than enforcing uniform one-size-fits-all centralization.",
+            eraAnchor = "Alfred Stepan · 1999"
+        ),
+        GlossaryEntry(
+            term = "Devolution",
+            aliases = listOf("unitary devolution", "Sewel Convention"),
+            plainDefinition = "The statutory delegation of legislative and budgetary powers from a sovereign central parliament to regional assemblies (such as Scotland and Wales under the UK's 1998 Devolution Acts).",
+            whyItMatters = "Unlike true federalism's constitutional lock, devolved authority legally remains subject to the central parliament's ultimate statutory supremacy.",
+            eraAnchor = "UK Devolution · 1998"
+        ),
+        GlossaryEntry(
+            term = "Asymmetric Bicameralism",
+            aliases = listOf("Bundesrat", "Parliament Act"),
+            plainDefinition = "A two-chamber legislative design (as in the UK House of Lords or Indian Rajya Sabha) where the directly elected lower house holds final authority over budgets and cabinets while the upper house revises or delays legislation.",
+            whyItMatters = "Delivers 'sober second thought' and territorial review without causing American-style bicameral budget shutdowns.",
+            eraAnchor = "Bicameral Architecture"
+        ),
+        GlossaryEntry(
+            term = "Malapportionment",
+            aliases = listOf("degressive proportionality"),
+            plainDefinition = "A structural mismatch between population and legislative seats—most vivid in equal-per-state Senates like the US and Brazil, where a small-state voter carries dozens of times the voting weight of a megastate voter.",
+            whyItMatters = "Protects small regions from being outvoted while measurably tilting fiscal transfers and complicating majority-rule legitimacy.",
+            eraAnchor = "Samuels & Snyder · 2001"
+        ),
+        GlossaryEntry(
+            term = "Diffuse Judicial Review",
+            aliases = listOf("Marbury v. Madison", "concrete review"),
+            plainDefinition = "The American-origin model (also used in India, Japan, and Canada) empowering ANY ordinary trial or appellate judge to strike down an unconstitutional statute inside a live concrete lawsuit.",
+            whyItMatters = "Embeds constitutional protection throughout the everyday court system, paired with appeals ascending to a generalist Supreme Court.",
+            eraAnchor = "Marbury v. Madison · 1803"
+        ),
+        GlossaryEntry(
+            term = "Concentrated Judicial Review",
+            aliases = listOf("Kelsenian", "Constitutional Court", "abstract review"),
+            plainDefinition = "Hans Kelsen's European model (Austria 1920, Germany 1949, South Africa 1996) vesting exclusive power to annul unconstitutional statutes in ONE specialized Constitutional Court staffed on fixed non-renewable terms.",
+            whyItMatters = "Prevents ordinary trial judges from invalidating statutes and often allows 'abstract review' petitions by opposition lawmakers before harm occurs.",
+            eraAnchor = "Hans Kelsen · 1920"
+        ),
+        GlossaryEntry(
+            term = "Parliamentary Sovereignty",
+            aliases = listOf("weak-form review", "Declaration of Incompatibility"),
+            plainDefinition = "The classic British constitutional principle (A. V. Dicey) that elected Parliament holds supreme legal authority—modernized in the UK, New Zealand, and Canada via 'weak-form' dialogic review where courts flag rights clashes without permanent vetoes.",
+            whyItMatters = "Offers a democratic middle path addressing the 'counter-majoritarian difficulty' of unelected judges overturning elected lawmakers.",
+            eraAnchor = "Commonwealth Constitutionalism"
+        ),
+        GlossaryEntry(
+            term = "Credible Commitment",
+            aliases = listOf("time inconsistency", "instrument independence"),
+            plainDefinition = "The institutional strategy of insulating long-term rules—especially central bank interest rates (Fed, ECB, BoE, RBI)—from short-term pre-election manipulation so markets and citizens trust low-inflation promises.",
+            whyItMatters = "Solves Kydland and Prescott's time-inconsistency trap, anchoring economic stability across election cycles.",
+            eraAnchor = "Kydland & Prescott · 1977"
+        ),
+        GlossaryEntry(
+            term = "Democratic Deficit",
+            aliases = listOf("principal-agent problem"),
+            plainDefinition = "The accountability gap arising when insulated unelected agencies—such as central banks, independent regulators, or supranational bodies—make high-stakes distributional choices distant from direct voter control.",
+            whyItMatters = "Healthy democracies bridge this gap by anchoring clear statutory mandates in parliament and requiring transparent public minutes and legislative testimony.",
+            eraAnchor = "Modern Regulatory State"
+        ),
+        GlossaryEntry(
+            term = "Executive Aggrandizement",
+            aliases = listOf("democratic backsliding", "autocratic legalism"),
+            plainDefinition = "Nancy Bermeo's term for the primary modern mode of democratic erosion: freely elected leaders incrementally dismantle courts, media, and watchdogs through formal legal statutes rather than sudden military coups.",
+            whyItMatters = "Because elections stay open and changes arrive step by step, executive aggrandizement demands early vigilance over institutional referees.",
+            eraAnchor = "Nancy Bermeo · 2016"
+        ),
+        GlossaryEntry(
+            term = "Affective Polarization",
+            aliases = listOf("pernicious polarization", "social sorting"),
+            plainDefinition = "Shanto Iyengar's concept describing when partisan identity hardens into tribal out-group hostility—causing citizens to view rival voters as existential enemies rather than fellow citizens with different policy ideas.",
+            whyItMatters = "Deep affective polarization makes voters willing to excuse democratic norm-breaking just to keep the opposing camp out of power.",
+            eraAnchor = "Shanto Iyengar · 2012 – 2019"
+        ),
+        GlossaryEntry(
+            term = "Mutual Toleration",
+            aliases = listOf("loyal opposition"),
+            plainDefinition = "Levitsky and Ziblatt's first unwritten democratic guardrail: accepting political rivals as legitimate constitutional competitors who have an equal right to campaign and govern when they win fairly.",
+            whyItMatters = "When mutual toleration collapses, losing an election feels like existential ruin—tempting parties to subvert rules rather than concede.",
+            eraAnchor = "Levitsky & Ziblatt · 2018"
+        ),
+        GlossaryEntry(
+            term = "Institutional Forbearance",
+            aliases = listOf("forbearance"),
+            plainDefinition = "Levitsky and Ziblatt's second unwritten democratic guardrail: deliberately refraining from deploying extreme legal prerogatives (court-packing, serial decrees, budget shutdowns) to the hilt even when technically permitted by text.",
+            whyItMatters = "Acts as the essential shock absorber keeping written constitutions from shattering under tactical escalation.",
+            eraAnchor = "Levitsky & Ziblatt · 2018"
+        ),
+        GlossaryEntry(
+            term = "Constitutional Hardball",
+            aliases = listOf("hardball"),
+            plainDefinition = "Mark Tushnet's term for playing strictly within technical constitutional clauses while shattering long-standing conventions—such as blocking judicial seats or mid-decade redistricting—to lock political rivals out of power.",
+            whyItMatters = "Triggers tit-for-tat institutional arms races that erode democratic legitimacy even without breaking literal legal text.",
+            eraAnchor = "Mark Tushnet · 2004"
+        ),
+        GlossaryEntry(
+            term = "Militant Democracy",
+            aliases = listOf("streitbare Demokratie", "potentiality"),
+            plainDefinition = "Karl Loewenstein's 1937 post-Weimar doctrine arguing that constitutional democracies must proactively defend themselves—through eternity clauses and court-monopolized bans on anti-constitutional parties—against movements sworn to abolish democracy.",
+            whyItMatters = "Contrasts sharply with US First Amendment speech absolutism while requiring strict independent-court thresholds so incumbents cannot abuse party bans.",
+            eraAnchor = "Karl Loewenstein · 1937"
+        ),
+        GlossaryEntry(
+            term = "Eternity Clause",
+            aliases = listOf("Article 79(3)", "Ewigkeitsklausel"),
+            plainDefinition = "An explicit constitutional lock—prototyped by Article 79(3) of Germany's 1949 Basic Law—placing foundational principles like human dignity, federalism, and democracy permanently beyond even unanimous legislative amendment.",
+            whyItMatters = "Now found in over 40% of modern constitutions and intellectually linked to India's judge-built Basic Structure Doctrine.",
+            eraAnchor = "Bonn Basic Law · 1949"
+        ),
+        GlossaryEntry(
+            term = "Citizens' Assembly",
+            aliases = listOf("Citizens' Assemblies", "mini-public", "mini-publics", "vTaiwan"),
+            plainDefinition = "A modern deliberative innovation—pioneered nationally by Ireland in 2016—selecting everyday citizens randomly by sortition to hear neutral experts and craft consensus recommendations on polarizing constitutional issues.",
+            whyItMatters = "Breaks partisan parliamentary deadlocks by creating calm, evidence-based deliberation outside rigid party whips.",
+            eraAnchor = "Ireland · 2016 – Present"
+        ),
+        GlossaryEntry(
+            term = "Participatory Budgeting",
+            aliases = listOf("Porto Alegre"),
+            plainDefinition = "A municipal democratic innovation launched in Porto Alegre, Brazil (1989) enabling neighborhood residents to deliberate and vote directly on real public-works and capital-investment funds.",
+            whyItMatters = "Adopted by over 7,000 cities globally, it deepens democratic accountability between elections when paired with real budgets and strong state capacity.",
+            eraAnchor = "Porto Alegre · 1989"
+        ),
+        GlossaryEntry(
+            term = "Weberian Bureaucracy",
+            aliases = listOf("merit bureaucracy", "embedded autonomy"),
+            plainDefinition = "Max Weber's rational-legal civil service model built on open competitive merit exams, career tenure insulated from partisan firing, and impersonal written rules—defeating 19th-century spoils patronage.",
+            whyItMatters = "Provides the neutral, high-capacity administrative backbone that sustains impartial law enforcement and economic development across changing cabinets.",
+            eraAnchor = "Max Weber · 1922"
         )
     )
 

@@ -708,6 +708,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Emerald-Bronze · Electoral Math"
     )
 
+    // Module III (Comparative Polity): Federalism, Courts & Global Models — Velvet Plum-Rose (EMBER_RIBBON)
+    "comp_mod3" -> EraAccentPalette(
+        primary = Color(0xFFFDA4AF),
+        secondary = Color(0xFFF6C26B),
+        gradientStart = Color(0xFF1A0E18),
+        gradientMid = Color(0xFF881337),
+        gradientEnd = Color(0xFF7C3A1C),
+        voidColor = Color(0xFF1A0E18),
+        midColor = Color(0xFF881337),
+        luminousColor = Color(0xFFFDA4AF),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleCoralDarkContainer,
+        onContainer = OnGoogleCoralDarkContainer,
+        folderStock = FolderStockRoseDark,
+        paletteLabel = "Velvet Plum-Rose · Courts & Federalism"
+    )
+
+    // Module IV (Comparative Polity): Democratic Backsliding & Survival — Midnight Amethyst-Gold (GOOGLE_PRISM)
+    "comp_mod4" -> EraAccentPalette(
+        primary = Color(0xFFD7AEFB),
+        secondary = Color(0xFFF3C969),
+        gradientStart = Color(0xFF110D1F),
+        gradientMid = Color(0xFF5B21B6),
+        gradientEnd = Color(0xFF8A5A12),
+        voidColor = Color(0xFF110D1F),
+        midColor = Color(0xFF5B21B6),
+        luminousColor = Color(0xFFF3C969),
+        preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Midnight Amethyst · Resilience"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,
