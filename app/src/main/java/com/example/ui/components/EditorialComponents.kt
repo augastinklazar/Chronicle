@@ -196,9 +196,11 @@ fun EraIllustrationBanner(
     era: HistoricalEra,
     isUnlocked: Boolean,
     isMastered: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    parallaxOffsetPxProvider: () -> Float = { 0f }
 ) {
     val isDark = LocalChronicleDarkMode.current
+    val reducedMotion = LocalReducedMotion.current
     val accent = eraAccentFor(era.id, isDark)
     val outlineColor = MaterialTheme.colorScheme.outline
     val surfaceColor = MaterialTheme.colorScheme.surface
@@ -219,7 +221,7 @@ fun EraIllustrationBanner(
             .background(bannerWash)
             .padding(horizontal = 18.dp, vertical = 16.dp)
     ) {
-        // Subtle Material 3 wave lines behind the artwork
+        // Subtle Material 3 wave lines behind the artwork with 0.30x scroll parallax
         TopographicContourCanvas(
             lineColor = accent.gradientMid,
             ridgeCount = 4,
@@ -228,6 +230,9 @@ fun EraIllustrationBanner(
                 .fillMaxWidth()
                 .height(130.dp)
                 .align(Alignment.BottomCenter)
+                .graphicsLayer {
+                    translationY = if (reducedMotion) 0f else (parallaxOffsetPxProvider() * 0.30f).coerceIn(-36f, 36f)
+                }
         )
 
         Row(
@@ -245,7 +250,10 @@ fun EraIllustrationBanner(
                     fontWeight = FontWeight.Bold,
                     fontSize = 44.sp,
                     lineHeight = 46.sp,
-                    color = accent.primary
+                    color = accent.primary,
+                    modifier = Modifier.graphicsLayer {
+                        translationY = if (reducedMotion) 0f else (parallaxOffsetPxProvider() * 0.15f).coerceIn(-22f, 22f)
+                    }
                 )
                 Box(
                     modifier = Modifier

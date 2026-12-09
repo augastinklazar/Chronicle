@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
@@ -72,6 +73,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.ChronicleMotion
+import com.example.ui.theme.GoogleAmberDark
 import com.example.ui.theme.GoogleBlue
 import com.example.ui.theme.GoogleDisplayFamily
 import com.example.ui.theme.GoogleGreen
@@ -205,6 +207,7 @@ fun GoogleFourColorDots(
 
 /**
  * Subtle Material 3 organic wave contour backdrop for hero cards.
+ * Pre-computes all ridge [Path] objects and [Stroke] inside [drawWithCache] for zero per-frame allocations.
  */
 @Composable
 fun TopographicContourCanvas(
@@ -213,37 +216,46 @@ fun TopographicContourCanvas(
     ridgeCount: Int = 6,
     alphaBase: Float = 0.12f
 ) {
-    Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
-        if (w <= 0f || h <= 0f) return@Canvas
-
-        for (i in 0 until ridgeCount) {
-            val t = i.toFloat() / ridgeCount.toFloat()
-            val baseY = h * (0.34f + t * 0.62f)
-            val amp1 = h * (0.10f - t * 0.03f)
-            val amp2 = h * (0.04f + (i % 2) * 0.02f)
-            val path = Path()
-            val steps = 32
-            for (s in 0..steps) {
-                val frac = s.toFloat() / steps.toFloat()
-                val x = w * frac
-                val y = baseY +
-                    sin(frac * PI * 1.8 + i * 0.5).toFloat() * amp1 +
-                    cos(frac * PI * 3.4 - i * 0.3).toFloat() * amp2
-                if (s == 0) path.moveTo(x, y) else path.lineTo(x, y)
+    Spacer(
+        modifier = modifier.drawWithCache {
+            val w = size.width
+            val h = size.height
+            if (w <= 0f || h <= 0f || ridgeCount <= 0) {
+                return@drawWithCache onDrawBehind {}
             }
-            drawPath(
-                path = path,
-                color = lineColor.copy(alpha = (alphaBase * (0.5f + t * 0.45f)).coerceIn(0.04f, 0.24f)),
-                style = Stroke(width = 1.1.dp.toPx(), cap = StrokeCap.Round)
-            )
+            val stroke = Stroke(width = 1.1.dp.toPx(), cap = StrokeCap.Round)
+            val steps = 32
+            val ridges = List(ridgeCount) { i ->
+                val t = i.toFloat() / ridgeCount.toFloat()
+                val baseY = h * (0.34f + t * 0.62f)
+                val amp1 = h * (0.10f - t * 0.03f)
+                val amp2 = h * (0.04f + (i % 2) * 0.02f)
+                val path = Path()
+                for (s in 0..steps) {
+                    val frac = s.toFloat() / steps.toFloat()
+                    val x = w * frac
+                    val y = baseY +
+                        sin(frac * PI * 1.8 + i * 0.5).toFloat() * amp1 +
+                        cos(frac * PI * 3.4 - i * 0.3).toFloat() * amp2
+                    if (s == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                val color = lineColor.copy(alpha = (alphaBase * (0.5f + t * 0.45f)).coerceIn(0.04f, 0.24f))
+                path to color
+            }
+
+            onDrawBehind {
+                for (index in ridges.indices) {
+                    val (path, color) = ridges[index]
+                    drawPath(path = path, color = color, style = stroke)
+                }
+            }
         }
-    }
+    )
 }
 
 /**
  * Material 3 Expressive Tonal Medallion Badge with smooth rotating accent orbital ring.
+ * Caches ring geometry, [Stroke], and [PathEffect] via [drawWithCache] for zero per-frame allocations.
  */
 @Composable
 fun CircularArchivalStamp(
@@ -274,41 +286,39 @@ fun CircularArchivalStamp(
         modifier = modifier.size(size),
         contentAlignment = Alignment.Center
     ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val r = this.size.minDimension / 2f
-            val center = Offset(this.size.width / 2f, this.size.height / 2f)
+        Spacer(
+            modifier = Modifier
+                .fillMaxSize()
+                .drawWithCache {
+                    val r = (this.size.minDimension / 2f - 2.dp.toPx()).coerceAtLeast(1f)
+                    val center = Offset(this.size.width / 2f, this.size.height / 2f)
+                    val fillColor = accentColor.copy(alpha = 0.14f)
+                    val borderColor = accentColor.copy(alpha = 0.32f)
+                    val borderStroke = Stroke(width = 1.2.dp.toPx())
+                    onDrawBehind {
+                        drawCircle(color = fillColor, radius = r, center = center)
+                        drawCircle(color = borderColor, radius = r, center = center, style = borderStroke)
+                    }
+                }
+        )
 
-            drawCircle(
-                color = accentColor.copy(alpha = 0.14f),
-                radius = r - 2.dp.toPx(),
-                center = center
-            )
-            drawCircle(
-                color = accentColor.copy(alpha = 0.32f),
-                radius = r - 2.dp.toPx(),
-                center = center,
-                style = Stroke(width = 1.2.dp.toPx())
-            )
-        }
-
-        Canvas(
+        Spacer(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer { rotationZ = angleState?.value ?: 0f }
-        ) {
-            val r = this.size.minDimension / 2f
-            val center = Offset(this.size.width / 2f, this.size.height / 2f)
-
-            drawCircle(
-                color = accentColor.copy(alpha = 0.40f),
-                radius = r - 5.5.dp.toPx(),
-                center = center,
-                style = Stroke(
-                    width = 1.2.dp.toPx(),
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 8f), 0f)
-                )
-            )
-        }
+                .drawWithCache {
+                    val r = (this.size.minDimension / 2f - 5.5.dp.toPx()).coerceAtLeast(1f)
+                    val center = Offset(this.size.width / 2f, this.size.height / 2f)
+                    val dashColor = accentColor.copy(alpha = 0.40f)
+                    val dashStroke = Stroke(
+                        width = 1.2.dp.toPx(),
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 8f), 0f)
+                    )
+                    onDrawBehind {
+                        drawCircle(color = dashColor, radius = r, center = center, style = dashStroke)
+                    }
+                }
+        )
 
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -388,7 +398,9 @@ data class ManilaFolderTabItem(
     val label: String,
     val badge: String? = null,
     val stockColor: Color,
-    val gradientColors: List<Color>? = null
+    val gradientColors: List<Color>? = null,
+    val showDotIndicator: Boolean = false,
+    val dotColor: Color = GoogleAmberDark
 )
 
 private data class TabPillBounds(
@@ -569,14 +581,27 @@ fun StackedManilaFolderTabs(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Text(
-                                text = tab.label,
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = pillFg,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = tab.label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                    color = pillFg,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                if (tab.showDotIndicator) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(5.dp)
+                                            .clip(CircleShape)
+                                            .background(tab.dotColor)
+                                    )
+                                }
+                            }
                             if (!tab.badge.isNullOrBlank()) {
                                 Text(
                                     text = tab.badge,
@@ -610,7 +635,8 @@ fun ExhibitionTicketFooter(
     modifier: Modifier = Modifier,
     ticketColor: Color = MaterialTheme.colorScheme.primary,
     inkColor: Color = MaterialTheme.colorScheme.onPrimary,
-    gradientColors: List<Color>? = null
+    gradientColors: List<Color>? = null,
+    leadingIcon: ImageVector? = null
 ) {
     val haptic = LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
@@ -650,6 +676,24 @@ fun ExhibitionTicketFooter(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
+            if (leadingIcon != null) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(inkColor.copy(alpha = 0.18f))
+                        .border(1.dp, inkColor.copy(alpha = 0.30f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = leadingIcon,
+                        contentDescription = null,
+                        tint = inkColor,
+                        modifier = Modifier.size(19.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "$catalogCode · $dateStamp",

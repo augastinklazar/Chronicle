@@ -67,10 +67,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -275,24 +277,32 @@ fun GradientProgressBar(
                     .fillMaxHeight()
                     .clip(CircleShape)
                     .background(Brush.horizontalGradient(gradientColors))
-                    .drawWithContent {
-                        drawContent()
+                    .drawWithCache {
                         val w = size.width
                         val h = size.height
-                        if (sheenPhaseState != null && w > 4f && h > 0f) {
-                            val cx = w * sheenPhaseState.value
-                            val band = (w * 0.42f).coerceAtLeast(36f)
-                            drawRect(
-                                brush = Brush.linearGradient(
-                                    colors = listOf(
-                                        Color.Transparent,
-                                        Color.White.copy(alpha = 0.24f),
-                                        Color.Transparent
-                                    ),
-                                    start = Offset(cx - band, 0f),
-                                    end = Offset(cx + band, h)
-                                )
-                            )
+                        val band = (w * 0.42f).coerceAtLeast(36f)
+                        val sheenBrush = Brush.linearGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                Color.White.copy(alpha = 0.24f),
+                                Color.Transparent
+                            ),
+                            start = Offset(-band, 0f),
+                            end = Offset(band, h)
+                        )
+                        val sheenSize = Size(band * 2f, h)
+                        onDrawWithContent {
+                            drawContent()
+                            if (sheenPhaseState != null && w > 4f && h > 0f) {
+                                val cx = w * sheenPhaseState.value
+                                translate(left = cx) {
+                                    drawRect(
+                                        brush = sheenBrush,
+                                        topLeft = Offset(-band, 0f),
+                                        size = sheenSize
+                                    )
+                                }
+                            }
                         }
                     }
             )
@@ -361,24 +371,32 @@ fun GradientActionButton(
             .background(
                 Brush.horizontalGradient(colors = activeColors)
             )
-            .drawWithContent {
-                drawContent()
-                if (enabled && sheenPhaseState != null) {
-                    val w = size.width
-                    val h = size.height
-                    val cx = w * sheenPhaseState.value
-                    val band = (w * 0.28f).coerceAtLeast(48f)
-                    drawRect(
-                        brush = Brush.linearGradient(
-                            colors = listOf(
-                                Color.Transparent,
-                                Color.White.copy(alpha = 0.18f),
-                                Color.Transparent
-                            ),
-                            start = Offset(cx - band, 0f),
-                            end = Offset(cx + band * 0.6f, h)
-                        )
-                    )
+            .drawWithCache {
+                val w = size.width
+                val h = size.height
+                val band = (w * 0.28f).coerceAtLeast(48f)
+                val sheenBrush = Brush.linearGradient(
+                    colors = listOf(
+                        Color.Transparent,
+                        Color.White.copy(alpha = 0.18f),
+                        Color.Transparent
+                    ),
+                    start = Offset(-band, 0f),
+                    end = Offset(band * 0.6f, h)
+                )
+                val sheenSize = Size(band * 1.6f, h)
+                onDrawWithContent {
+                    drawContent()
+                    if (enabled && sheenPhaseState != null && w > 4f && h > 0f) {
+                        val cx = w * sheenPhaseState.value
+                        translate(left = cx) {
+                            drawRect(
+                                brush = sheenBrush,
+                                topLeft = Offset(-band, 0f),
+                                size = sheenSize
+                            )
+                        }
+                    }
                 }
             }
             .border(
