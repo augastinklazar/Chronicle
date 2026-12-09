@@ -86,6 +86,90 @@
         "cth_interpretation": "Canada's R. v. Oakes (1986), Robert Alexy's proportionality theory, and India's Puttaswamy (2017) contrast sharply with US original public meaning.",
         "cth_rights": "Dworkin's Rights as Trumps and South Africa's Grootboom (2000) demonstrate how courts weigh both negative liberties and positive socioeconomic dignity."
       }
+    },
+    {
+      "id": "cth_slice_1859",
+      "yearNumeric": 1859,
+      "yearLabel": "1859",
+      "sliceTitle": "Mill's Harm Principle & Classical Liberal Rights",
+      "populationCenters": "London, Paris, Boston, Calcutta",
+      "dominantTechnologies": "Mass Penny Presses, Telegraph Networks, Industrial Law Codes",
+      "activeTradeCorridors": "Victorian Print Sphere & Transatlantic Liberal Reform Circuits",
+      "trackEvents": {
+        "cth_restraint": "Industrial-age parliaments expand administrative regulation, testing traditional limits on executive licensing and police powers.",
+        "cth_interpretation": "John Stuart Mill's On Liberty establishes the Harm Principle—drawing a bright line between dissenting thought and concrete injury to others.",
+        "cth_rights": "Classical liberalism champions individual speech and conscience while setting up coming 20th-century clashes over economic property (Lochner, 1905)."
+      }
+    },
+    {
+      "id": "cth_slice_1931",
+      "yearNumeric": 1931,
+      "yearLabel": "1931",
+      "sliceTitle": "Weimar Crisis: Schmitt vs. Kelsen on Emergency Power",
+      "populationCenters": "Berlin, Vienna, Prague, London, Washington",
+      "dominantTechnologies": "Radio Broadcasts, Emergency Executive Decrees, Specialized Constitutional Tribunals",
+      "activeTradeCorridors": "Interwar European Legal Academies & Constitutional Debates",
+      "trackEvents": {
+        "cth_restraint": "Hans Kelsen refutes Carl Schmitt's call for presidential guardianship under Weimar Article 48, warning no executive can judge its own emergency decrees.",
+        "cth_interpretation": "Debate rages between Schmittian decisionism beyond legal rules and Kelsenian normativism keeping all power inside constitutional courts.",
+        "cth_rights": "Weimar's collapse demonstrates how unchecked 'states of exception' rapidly liquidate civil liberties, due process, and minority equality."
+      }
+    },
+    {
+      "id": "cth_slice_1969",
+      "yearNumeric": 1969,
+      "yearLabel": "1969 – 1971",
+      "sliceTitle": "Brandenburg, Rawls & The Architecture of Modern Liberty",
+      "populationCenters": "Washington, Cambridge MA, New Delhi, Oxford",
+      "dominantTechnologies": "Televised Mass Media, Appellate Rights Clinics, Welfare State Administration",
+      "activeTradeCorridors": "Global Common-Law & Political Philosophy Exchanges",
+      "trackEvents": {
+        "cth_restraint": "India's A. K. Kraipak (1969) extends natural justice across executive boards, followed by Maneka Gandhi (1978) uniting procedural and substantive fairness.",
+        "cth_interpretation": "Brandenburg v. Ohio (1969) sets the US 'imminent lawless action' speech bar while India's Kesavananda (1973) launches Basic Structure review.",
+        "cth_rights": "John Rawls publishes A Theory of Justice (1971), pairing equal basic liberties with the Veil of Ignorance and Difference Principle."
+      }
+    },
+    {
+      "id": "cth_slice_1996",
+      "yearNumeric": 1996,
+      "yearLabel": "1996 – 1998",
+      "sliceTitle": "Transformative Constitutionalism & Horizontal Rights",
+      "populationCenters": "Johannesburg, Bogotá, New Delhi, Berlin, Ottawa",
+      "dominantTechnologies": "Post-Apartheid Participatory Drafting, Constitutional Court Live Archives",
+      "activeTradeCorridors": "Global South Constitutional Dialogue across Africa, Latin America & South Asia",
+      "trackEvents": {
+        "cth_restraint": "South Africa's Section 37 codifies escalating parliamentary supermajorities to renew emergencies—inspiring Bruce Ackerman's escalator blueprint.",
+        "cth_interpretation": "Section 39(1)(c) authorizes foreign-law judicial dialogue, fueling Sujit Choudhry's 'migration of constitutional ideas' across continents.",
+        "cth_rights": "South Africa's 1996 charter and Karl Klare's 1998 essay anchor Transformative Constitutionalism and horizontal rights against private domination."
+      }
+    },
+    {
+      "id": "cth_slice_2015",
+      "yearNumeric": 2015,
+      "yearLabel": "2015 – 2017",
+      "sliceTitle": "Digital Speech, Vagueness & Informational Privacy",
+      "populationCenters": "New Delhi, Nairobi, Luxembourg, San Francisco, Karlsruhe",
+      "dominantTechnologies": "Ubiquitous Smartphones, Biometric Registries, Encrypted Messaging Platforms",
+      "activeTradeCorridors": "Global Digital Rights Litigation & Comparative Supreme Court Citation Webs",
+      "trackEvents": {
+        "cth_restraint": "India's Shreya Singhal (2015) voids Section 66A for vagueness and chilling effect, guarding online discussion and advocacy from arbitrary arrest.",
+        "cth_interpretation": "Nine-judge Puttaswamy bench (2017) synthesizes global privacy jurisprudence with four-step proportionality while warning against private data monopolies.",
+        "cth_rights": "Informational privacy emerges as the modern precondition of human dignity, conscience, and democratic autonomy."
+      }
+    },
+    {
+      "id": "cth_slice_2018",
+      "yearNumeric": 2018,
+      "yearLabel": "2018 – Present",
+      "sliceTitle": "Digital Constitutionalism, Algorithmic Due Process & Civic Fidelity",
+      "populationCenters": "Brussels, New Delhi, Johannesburg, Washington, Taipei",
+      "dominantTechnologies": "Large-Scale AI Models, Platform Content Moderation, Regulatory Sandboxes",
+      "activeTradeCorridors": "Brussels Effect Digital Standards & Global Constitutional Scholarship",
+      "trackEvents": {
+        "cth_restraint": "EU GDPR (2018), DSA, and AI Act (2024) extend transparency, proportionality, and algorithmic due process onto quasi-state private tech gatekeepers.",
+        "cth_interpretation": "Courts from Kenya to India adapt migrating doctrines contextually while guarding against autocratic 'Frankenstate' cherry-picking.",
+        "cth_rights": "Habermas's Constitutional Patriotism and Ambedkar's constitutional morality remind diverse democracies that citizens remain the final guardian of rights."
+      }
     }
   ],
   "eraThesisDefenses": [
@@ -284,6 +368,204 @@
           "label": "There is no real tension between schools because all judges everywhere interpret constitutions identically.",
           "rigorPoints": 5,
           "feedback": "Ignores genuine, consequential doctrinal divergences across US, Canadian, German, South African, and Indian constitutional courts."
+        }
+      ]
+    },
+    {
+      "eraId": "cth_mod3",
+      "debatePrompt": "Can constitutional law truly tame emergency powers and intense liberty stress tests—or does existential crisis inevitably return sovereignty to unchecked executive will?",
+      "schoolsContext": "Weigh Carl Schmitt's 'state of exception' and Lochner-era rigidity against Hans Kelsen's judicial guardianship, Bruce Ackerman's supermajoritarian escalator, non-derogable due process, and Shreya Singhal's clarity limits.",
+      "claims": [
+        {
+          "id": "cth_t3_c1",
+          "slot": "CLAIM",
+          "label": "Emergencies can be meaningfully constrained by bringing crisis authority inside constitutional law through non-derogable rights floors, independent Kelsenian judicial review, and escalating legislative sunsets.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard constitutional architecture: synthesizes Kelsen, Ackerman's supermajoritarian escalator, and post-1978/1996 non-derogable rights design."
+        },
+        {
+          "id": "cth_t3_c2",
+          "slot": "CLAIM",
+          "label": "Law cannot prevent executives from acting forcefully in the first days of catastrophe, so constitutionalism must focus on rapid post-crisis sunsetting, anti-vagueness clarity, and unbreakable natural-justice boundaries.",
+          "rigorPoints": 36,
+          "feedback": "Realistic institutional synthesis balancing initial crisis responsiveness with rigorous Kelsenian and Fuller-style guardrails."
+        },
+        {
+          "id": "cth_t3_c3",
+          "slot": "CLAIM",
+          "label": "Carl Schmitt was entirely right: constitutional norms vanish during emergencies, so written sunset clauses and non-derogable articles serve zero real function.",
+          "rigorPoints": 18,
+          "feedback": "Captures Schmitt's stark warning, but ignores real-world evidence from post-1978 India, South Africa Section 37, and European rights courts where non-derogable rules actively restrained executives."
+        },
+        {
+          "id": "cth_t3_c4",
+          "slot": "CLAIM",
+          "label": "Constitutions should ban every form of emergency power, speech restriction, and economic regulation regardless of public catastrophe.",
+          "rigorPoints": 10,
+          "feedback": "Total rigidity invites extra-legal executive shortcuts during real crises and repeats Lochner-era paralysis against legitimate democratic legislation."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "cth_t3_e1",
+          "slot": "EVIDENCE",
+          "label": "Hans Kelsen's 1931 rebuttal to Schmitt paired with Bruce Ackerman's supermajoritarian escalator and South Africa's Section 37 emergency sunset design.",
+          "rigorPoints": 35,
+          "feedback": "Directly anchors emergency restraint in both foundational theory and working comparative constitutional text.",
+          "linkedLessonId": "cth_m3_emergency_exception"
+        },
+        {
+          "id": "cth_t3_e2",
+          "slot": "EVIDENCE",
+          "label": "Non-derogable natural justice (nemo judex, audi alteram partem) and India's 44th Amendment shielding Articles 20–21 from suspension even in war.",
+          "rigorPoints": 32,
+          "feedback": "Powerful doctrinal evidence proving procedural due process and criminal restraints can hold firm under existential stress.",
+          "linkedLessonId": "cth_m3_due_process_criminal"
+        },
+        {
+          "id": "cth_t3_e3",
+          "slot": "EVIDENCE",
+          "label": "Brandenburg v. Ohio (1969) and India's Shreya Singhal (2015) drawing sharp incitement and anti-vagueness limits to prevent crisis censorship.",
+          "rigorPoints": 30,
+          "feedback": "Strong comparative speech evidence demonstrating how clear judicial standards prevent executive abuse during panic.",
+          "linkedLessonId": "cth_m3_free_speech_limits"
+        },
+        {
+          "id": "cth_t3_e4",
+          "slot": "EVIDENCE",
+          "label": "Justice Holmes's Lochner dissent and Rawls's Veil of Ignorance showing how constitutions balance property security with democratic social reform.",
+          "rigorPoints": 26,
+          "feedback": "Valuable comparative anchor on economic rights, though slightly further from core emergency-powers mechanics.",
+          "linkedLessonId": "cth_m3_property_equality"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "cth_t3_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet David Dyzenhaus and Carl Schmitt rightly warn that panicked judges can defer into 'legal grey holes'—meaning parchment sunsets work only alongside alert legislatures and free media.",
+          "rigorPoints": 25,
+          "feedback": "Masterful counter-acknowledgment recognizing institutional fragility without surrendering to Schmittian fatalism."
+        },
+        {
+          "id": "cth_t3_r2",
+          "slot": "REBUTTAL",
+          "label": "Oren Gross's extra-legal measures critique cautions that normalizing emergency statutes inside regular codes risks quietly lowering everyday due-process standards.",
+          "rigorPoints": 22,
+          "feedback": "Sharp scholarly engagement with the contamination risk of statutory emergency regimes."
+        },
+        {
+          "id": "cth_t3_r3",
+          "slot": "REBUTTAL",
+          "label": "Mill's Harm Principle and Waldron's dignity arguments show democracies legitimately disagree on exact speech lines even during calm periods.",
+          "rigorPoints": 18,
+          "feedback": "Accurate comparative nuance on speech bounds, though less targeted to the Schmitt–Kelsen emergency tension."
+        },
+        {
+          "id": "cth_t3_r4",
+          "slot": "REBUTTAL",
+          "label": "Critics have no point because executives never exaggerate security threats once given emergency authority.",
+          "rigorPoints": 5,
+          "feedback": "Directly contradicted by modern constitutional history from Weimar Article 48 to 1975–77 emergency abuses."
+        }
+      ]
+    },
+    {
+      "eraId": "cth_mod4",
+      "debatePrompt": "Should 21st-century constitutions bind powerful private platforms and social hierarchies horizontally—or focus strictly on restraining state power?",
+      "schoolsContext": "Compare classic vertical 'state-action' constitutionalism against Karl Klare's Transformative Constitutionalism (India Art. 15(2)/17, South Africa Sec. 8(2)), Digital Constitutionalism (Puttaswamy, GDPR, Algorithmic Due Process), and Habermas's Constitutional Patriotism.",
+      "claims": [
+        {
+          "id": "cth_t4_c1",
+          "slot": "CLAIM",
+          "label": "Constitutionalism must extend calibrated horizontal and statutory duties—via transformative charters and digital due process—whenever private hierarchies or tech gatekeepers wield quasi-state power over dignity and speech.",
+          "rigorPoints": 40,
+          "feedback": "Top-tier 21st-century synthesis uniting Klare's transformative constitutionalism, Germany's indirect Drittwirkung, and De Gregorio's Digital Constitutionalism."
+        },
+        {
+          "id": "cth_t4_c2",
+          "slot": "CLAIM",
+          "label": "Constitutions should reserve direct horizontal bans for severe dignity harms (like untouchability or discrimination) while relying on democratically enacted statutes like GDPR and AI Acts to regulate private platforms.",
+          "rigorPoints": 37,
+          "feedback": "Disciplined institutional thesis balancing horizontal protection against the risk of judicial 'juristocracy' over private contracts."
+        },
+        {
+          "id": "cth_t4_c3",
+          "slot": "CLAIM",
+          "label": "Constitutional rights must remain strictly vertical against the state alone; applying them horizontally to private firms or social actors destroys private autonomy and freedom of association.",
+          "rigorPoints": 22,
+          "feedback": "Articulates classical US state-action conservatism clearly, but struggles to answer entrenched private caste/racial exclusion or monopolistic AI gatekeepers."
+        },
+        {
+          "id": "cth_t4_c4",
+          "slot": "CLAIM",
+          "label": "Private corporations and algorithms should be regulated exclusively by courts without any written legislation or international standards.",
+          "rigorPoints": 10,
+          "feedback": "Overloads courts with technical governance they lack administrative capacity to manage alone and ignores democratic lawmaking."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "cth_t4_e1",
+          "slot": "EVIDENCE",
+          "label": "India's Articles 15(2) and 17 alongside South Africa's Section 8(2) proving horizontal constitutional rights are essential to dismantle entrenched private domination.",
+          "rigorPoints": 35,
+          "feedback": "Foundational comparative evidence directly grounding transformative horizontal rights in lived constitutional texts.",
+          "linkedLessonId": "cth_m4_transformative_const"
+        },
+        {
+          "id": "cth_t4_e2",
+          "slot": "EVIDENCE",
+          "label": "India's Puttaswamy (2017), EU GDPR/AI Act, and Danielle Citron's algorithmic due process extending informational privacy and appeal rights over quasi-state digital gatekeepers.",
+          "rigorPoints": 34,
+          "feedback": "Cutting-edge evidence demonstrating how classic natural justice and privacy principles adapt to data monopolies and AI.",
+          "linkedLessonId": "cth_m4_digital_constitutionalism"
+        },
+        {
+          "id": "cth_t4_e3",
+          "slot": "EVIDENCE",
+          "label": "Sujit Choudhry's dialogical migration of Basic Structure and Proportionality contrasted with Kim Lane Scheppele's warning against context-blind 'Frankenstates.'",
+          "rigorPoints": 30,
+          "feedback": "Strong comparative evidence explaining how digital and transformative norms travel globally when adapted with local discipline.",
+          "linkedLessonId": "cth_m4_constitutional_migration"
+        },
+        {
+          "id": "cth_t4_e4",
+          "slot": "EVIDENCE",
+          "label": "Jürgen Habermas's Constitutional Patriotism and Dr. Ambedkar's constitutional morality showing that living citizen vigilance anchors every institutional rule.",
+          "rigorPoints": 28,
+          "feedback": "Inspiring capstone anchor reminding us that neither vertical nor horizontal rights endure without civic fidelity.",
+          "linkedLessonId": "cth_m4_constitutional_patriotism"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "cth_t4_r1",
+          "slot": "REBUTTAL",
+          "label": "Still, vertical-rights defenders rightly caution that overbroad horizontal litigation can chill private editorial freedom and burden courts—making Germany's indirect Drittwirkung and clear statutory tiers vital.",
+          "rigorPoints": 25,
+          "feedback": "Exemplary legal nuance balancing horizontal dignity protection with private autonomy and judicial restraint."
+        },
+        {
+          "id": "cth_t4_r2",
+          "slot": "REBUTTAL",
+          "label": "Jack Balkin's Free Speech Triangle warns that forcing platforms into rigid state speech rules can inadvertently enable government 'jawboning' unless independent oversight shields content decisions.",
+          "rigorPoints": 23,
+          "feedback": "Sharp contemporary digital-rights counter-argument addressing state capture of private platform moderation."
+        },
+        {
+          "id": "cth_t4_r3",
+          "slot": "REBUTTAL",
+          "label": "Originalists caution that importing foreign transformative doctrines without local textual grounding risks weakening domestic democratic legitimacy.",
+          "rigorPoints": 20,
+          "feedback": "Fair engagement with contextual and textualist limits on constitutional borrowing."
+        },
+        {
+          "id": "cth_t4_r4",
+          "slot": "REBUTTAL",
+          "label": "There is no counter-argument because private tech platforms exercise zero real-world influence over public discourse.",
+          "rigorPoints": 5,
+          "feedback": "Ignores the defining institutional reality of 21st-century algorithmic media and digital gatekeepers."
         }
       ]
     }
@@ -678,6 +960,396 @@
       },
       "codexConceptTitle": "Positivism, Rule of Recognition & Radbruch Formula",
       "codexConceptSummary": "Contrasts H. L. A. Hart's Separability Thesis and Rule of Recognition with Gustav Radbruch's post-Nazi Formula ('extreme statutory injustice is no law') and Lon Fuller's inner morality of law."
+    },
+    {
+      "lessonId": "cth_m3_emergency_exception",
+      "masteryTier": 3,
+      "themeTags": ["State of Exception", "Schmitt", "Kelsen", "Supermajoritarian Escalator"],
+      "yearStart": 1922,
+      "yearEnd": 2004,
+      "modernBridge": {
+        "headline": "Why Sunset Clauses & Non-Derogable Rights Stop Temporary Crises Becoming Permanent",
+        "modernConnection": "Whether during public-health lockdowns, cyber emergencies, or counter-terrorism bills, modern parliaments and courts rely on Hans Kelsen's judicial oversight and Bruce Ackerman's sunset escalators to keep temporary emergency decrees from becoming permanent law.",
+        "everydayExample": "Notice how democratic emergency statutes expire automatically after 21, 30, or 60 days unless Parliament votes to renew them—and how courts still hear habeas corpus petitions during crises: that is Kelsen defeating Schmitt."
+      },
+      "audioBriefingScript": "When a sudden war, terror strike, or pandemic hits, can written constitutional law truly restrain panicked rulers—or does existential danger always hand supreme power to the executive? In nineteen twenty-two, German jurist Carl Schmitt threw down constitutionalism's starkest gauntlet: sovereign is he who decides on the exception. Normal statutes, Schmitt argued, cannot foresee every catastrophe, so during Weimar Germany's crisis he urged that the President—not judges—act as guardian of the constitution under Article Forty-Eight. In nineteen thirty-one, Austrian theorist Hans Kelsen delivered a timeless rebuttal: trusting an executive to police its own emergency decrees violates justice's oldest rule that nobody can be judge in their own cause. Only an independent Constitutional Court can keep emergencies inside higher law. Today, democracies pair Kelsen's non-derogable rights floors—like India's Forty-Fourth Amendment permanently shielding Articles Twenty and Twenty-One—with Bruce Ackerman's supermajoritarian escalator, modeled on South Africa's Section Thirty-Seven, requiring ever-larger parliamentary majorities each time an emergency is renewed so crisis powers expire once panic subsides.",
+      "dilemma": {
+        "id": "cth_dil_3",
+        "roleTitle": "Chair · Parliamentary Emergency-Powers Drafting Committee",
+        "setting": "Special Parliamentary Session · Sudden Regional Security & Infrastructure Crisis",
+        "scenario": "Coordinated attacks knock out transit hubs across three provinces. The Prime Minister demands an indefinite Emergency Powers Bill authorizing executive detention without trial and decree rule until the Cabinet certifies the threat has ended.",
+        "constraints": [
+          "Must allow swift 7-to-21 day crisis coordination to restore public safety and critical infrastructure",
+          "Must prevent temporary emergency authority from hardening into a permanent Schmittian 'state of exception'",
+          "Must preserve non-derogable rights (freedom from torture, ban on retroactive crimes, and habeas corpus review)"
+        ],
+        "options": [
+          {
+            "id": "cth_dil3_o1",
+            "label": "Pass an Indefinite Executive Blank Check Reviewed Only by Cabinet Self-Certification",
+            "tradeOffSummary": "Maximizes rapid executive speed and avoids repeated parliamentary debates.",
+            "consequence": "Surrenders to Schmitt's exception and creates David Dyzenhaus's 'legal grey hole': without external sunsets or judicial review, crisis powers routinely expand against peaceful opposition.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "cth_dil3_o2",
+            "label": "Enact a Time-Limited Emergency Act With Supermajoritarian Escalator Sunsets & Non-Derogable Judicial Review",
+            "tradeOffSummary": "Authorizes fast 21-day crisis response while requiring 50% → 60% → 70% legislative renewals and preserving habeas corpus.",
+            "consequence": "Operationalizes Hans Kelsen, South Africa's Section 37, and Bruce Ackerman's escalator: lets government protect citizens immediately while guaranteeing emergency decrees expire once cross-party consensus fades.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "cth_dil3_o3",
+            "label": "Reject All Statutory Emergency Frameworks Permanently",
+            "tradeOffSummary": "Keeps the statute book completely untouched by special crisis clauses.",
+            "consequence": "Leaves authorities without clear legal boundaries during a genuine catastrophe—tempting officials to act extra-legally outside parliamentary or judicial sight.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Post-1978 India (44th Amendment) and 1996 South Africa (Section 37) proved that bringing emergency powers INSIDE strict constitutional ceilings—with non-derogable rights and escalating legislative renewals—dramatically outperforms both blank checks and silence."
+      },
+      "codexConceptTitle": "States of Exception & Supermajoritarian Escalator",
+      "codexConceptSummary": "Contrasts Carl Schmitt's unchecked executive exception with Hans Kelsen's judicial guardian, non-derogable rights floors, and Bruce Ackerman's rising-majority sunset escalator."
+    },
+    {
+      "lessonId": "cth_m3_free_speech_limits",
+      "masteryTier": 3,
+      "themeTags": ["Free Speech", "Harm Principle", "Brandenburg", "Shreya Singhal"],
+      "yearStart": 1859,
+      "yearEnd": 2015,
+      "modernBridge": {
+        "headline": "Why Democracies Draw Crisp Lines Between Discussion, Advocacy & Incitement Online",
+        "modernConnection": "Every time a court reviews an online speech takedown, sedition charge, or hate-speech statute, judges apply Mill's Harm Principle, Brandenburg's imminence bar, or Shreya Singhal's vagueness test to keep political dissent safe.",
+        "everydayExample": "Notice why harsh satire or fierce protest against government policy is lawful even if it feels 'offensive' or 'annoying,' whereas organizing an imminent mob attack is illegal: Shreya Singhal and Brandenburg protect discussion and advocacy right up to incitement."
+      },
+      "audioBriefingScript": "Where does fearless democratic debate end and punishable incitement begin? In eighteen fifty-nine, philosopher John Stuart Mill answered with the Harm Principle in On Liberty: silencing unpopular opinions robs society either of truth or of the lively clash that keeps truth alive. State coercion over speech is justified solely to prevent concrete harm to others—never merely to spare officials annoyance or offense. Modern democracies translate Mill along two major constitutional paths. In Brandenburg v. Ohio in nineteen sixty-nine, the United States Supreme Court set the world's highest speech bar: even radical advocacy stays protected unless directed to inciting imminent lawless action and likely to produce it. By contrast, Europe and India's Article Nineteen Two balance free expression proportionately against human dignity and public order. Yet even dignified limits fail when statutes are vague. In Shreya Singhal in twenty fifteen, India's Supreme Court struck down Section Sixty-Six A of the IT Act, ruling that criminalizing 'annoying' online posts chills lawful discussion and advocacy—only genuine incitement may be curbed.",
+      "forensicLab": {
+        "id": "cth_for_3",
+        "documentTitle": "Brandenburg v. Ohio (395 U.S. 444) — The Imminent Lawless Action Standard",
+        "documentOrigin": "Per Curiam Opinion · Supreme Court of the United States, 9 June 1969",
+        "fullExcerpt": "The constitutional guarantees of free speech and free press do not permit a State to forbid or proscribe advocacy of the use of force or of law violation except where such advocacy is directed to inciting or producing imminent lawless action and is likely to incite or produce such action. The mere abstract teaching of the moral propriety or even moral necessity for a resort to force and violence is not the same as preparing a group for violent action and steeling it to such action.",
+        "phrases": [
+          {
+            "id": "cth_f3_p1",
+            "phrase": "forbid or proscribe advocacy",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly restrains state legislatures and prosecutors from reviving sweeping criminal-syndicalism bans against unpopular political groups."
+          },
+          {
+            "id": "cth_f3_p2",
+            "phrase": "directed to inciting or producing imminent lawless action",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Establishes the twin intent-and-immediacy threshold: remote future speculation never qualifies—only deliberate incitement to immediate unlawful conduct."
+          },
+          {
+            "id": "cth_f3_p3",
+            "phrase": "likely to incite or produce such action",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Introduces an objective real-world probability filter so harmless rants lacking real capacity to trigger violence cannot justify costly prosecutions or censorship."
+          },
+          {
+            "id": "cth_f3_p4",
+            "phrase": "mere abstract teaching",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Rhetorically insulates radical philosophy, pamphlets, and ideological debate from criminal liability unless linked directly to mobilizing immediate violence."
+          }
+        ],
+        "historianTakeaway": "Brandenburg drew a razor-sharp constitutional firewall between abstract advocacy and imminent violent incitement—echoed later in India's Shreya Singhal distinction between advocacy and incitement."
+      },
+      "codexConceptTitle": "Harm Principle, Brandenburg & Anti-Vagueness",
+      "codexConceptSummary": "Maps Mill's Harm Principle, Brandenburg's imminent lawless action bar, and Shreya Singhal's void-for-vagueness rule protecting lawful discussion and advocacy from chilling censorship."
+    },
+    {
+      "lessonId": "cth_m3_due_process_criminal",
+      "masteryTier": 3,
+      "themeTags": ["Natural Justice", "Due Process", "Ex Post Facto", "Criminal Restraints"],
+      "yearStart": 1610,
+      "yearEnd": 1978,
+      "modernBridge": {
+        "headline": "Why Fair Hearings, Neutral Referees & No Retroactive Crimes Anchor Everyday Justice",
+        "modernConnection": "From university disciplinary panels and regulatory license cancellations to criminal trials, the two Latin canons of natural justice—no bias and right to be heard—plus substantive due process protect citizens against arbitrary state railroading.",
+        "everydayExample": "If a government agency cancels a business license without sending prior notice or lets a rival competitor sit on the deciding panel, courts void the order instantly under audi alteram partem and nemo judex in causa sua."
+      },
+      "audioBriefingScript": "Why do constitutional courts overturn convictions or administrative bans when officials skip a hearing—even if prosecutors claim a suspect looks obviously guilty? Because procedural fairness is the exact machinery that separates legitimate justice from arbitrary persecution. Long before written bills of rights, common-law jurists distilled Natural Justice into two ancient Latin rules. First, nemo judex in causa sua: nobody may judge their own cause—meaning even a reasonable appearance of bias voids a decision, as Lord Hewart famously declared in Sussex Justices because justice must manifestly be seen to be done. Second, audi alteram partem: hear the other side through fair prior notice and a real opportunity to respond. Modern constitutional law layers substantive due process on top of procedure—as India's Supreme Court ruled in Maneka Gandhi in nineteen seventy-eight—insisting laws themselves must be fair, just, and non-arbitrary. Finally, iron criminal restraints—presumption of innocence, bans on retroactive ex post facto crimes, no double jeopardy, and no coerced self-incrimination—keep state power from ever becoming unchecked railroading.",
+      "causalDomino": {
+        "id": "cth_dom_3",
+        "catalystTitle": "From Secret Trials & Emergency Detention to Entrenched Due Process",
+        "catalystDate": "1764 – 1978",
+        "orderedChain": [
+          {
+            "id": "cth_d3_1",
+            "title": "Secret Accusations, Biased Tribunals & Retroactive Decrees",
+            "role": "PRECONDITION",
+            "explanation": "Absolute monarchies and emergency regimes weaponize ex post facto punishments, coerced confessions, and self-judging officials to crush political rivals."
+          },
+          {
+            "id": "cth_d3_2",
+            "title": "Enlightenment & Common-Law Canons Expose Procedural Tyranny",
+            "role": "TRIGGER",
+            "explanation": "Beccaria (1764) and common-law precedents like Sussex Justices (1924) anchor criminal justice in presumption of innocence, nemo judex in causa sua, and audi alteram partem."
+          },
+          {
+            "id": "cth_d3_3",
+            "title": "Substantive Due Process Closes Formalist Loopholes",
+            "role": "RIPPLE",
+            "explanation": "Landmarks like Maneka Gandhi (1978) establish that neat formal statutes cannot hide cruel or arbitrary deprivations of liberty."
+          },
+          {
+            "id": "cth_d3_4",
+            "title": "Non-Derogable Criminal Restraints & Sunset Safeguards Lock In Liberty",
+            "role": "RIPPLE",
+            "explanation": "Post-crisis reforms like India's 44th Amendment make ex post facto bans, double-jeopardy limits, and Article 21 liberty non-suspendable even in emergencies."
+          }
+        ],
+        "socraticSynthesis": "Natural justice and substantive due process are not technical loopholes—they are the structural firewall preventing prosecution and administration from decaying into arbitrary coercion."
+      },
+      "codexConceptTitle": "Natural Justice & Substantive Due Process",
+      "codexConceptSummary": "Combines nemo judex in causa sua (no bias), audi alteram partem (fair hearing), substantive reasonableness (Maneka Gandhi), and non-derogable bans on retroactive criminal laws and double jeopardy."
+    },
+    {
+      "lessonId": "cth_m3_property_equality",
+      "masteryTier": 3,
+      "themeTags": ["Property Rights", "Veil of Ignorance", "Rawls", "Lochner"],
+      "yearStart": 1689,
+      "yearEnd": 1978,
+      "modernBridge": {
+        "headline": "Balancing Fair Compensation for Land With Public Infrastructure & Social Equity",
+        "modernConnection": "Every debate over progressive wealth taxes, worker-protection rules, or land acquisition for highways and metros echoes the classic constitutional balance between Lockean tenure security, Holmes's anti-Lochner restraint, and Rawls's Difference Principle.",
+        "everydayExample": "Notice how governments can acquire private land for a public railway under eminent domain ONLY through a transparent statute, fair hearing, and market compensation (Article 300A)—protecting both public welfare and individual fairness."
+      },
+      "audioBriefingScript": "Should a constitution treat private property as an untouchable shield against taxes and labor rules—or as a social institution balanced against equality and democratic welfare? John Locke grounded property in human labor, arguing states exist to protect life, liberty, and estate against arbitrary royal seizure. Yet in nineteen oh-five, Lochner v. New York revealed the danger of economic absolutism: the US Supreme Court struck down a democratic New York law capping bakers' hours at sixty per week, provoking Justice Oliver Wendell Holmes's legendary dissent that a constitution does not enact laissez-faire economic theory. Sixty-six years later, Harvard philosopher John Rawls reshaped modern justice with his Veil of Ignorance: imagine choosing society's basic rules without knowing whether you will be born rich or poor. Rational framers, Rawls argued, would lock in equal basic liberties first and adopt the Difference Principle—permitting economic inequalities only when they uplift the least-advantaged. India navigated this exact tension across twenty-eight years before its Forty-Fourth Amendment relocated Property to Article Three Hundred A, balancing land reform with Rule of Law compensation.",
+      "rashomon": {
+        "id": "cth_rash_3",
+        "eventTitle": "Property vs. Social Reform: The Constitutional Economic Clash",
+        "dateLabel": "1905 – 1978 · Lochner, Rawls & Article 300A",
+        "accounts": [
+          {
+            "id": "cth_r3_a1",
+            "speakerRole": "Classical Lockean Property Jurist",
+            "vantagePoint": "Priority: Individual Tenure Security & Freedom of Contract",
+            "accountText": "Property earned through labor is the material backbone of personal independence. If legislative majorities can rewrite contracts or confiscate land cheaply whenever populist pressures rise, no citizen enjoys genuine security or incentive to invest and build."
+          },
+          {
+            "id": "cth_r3_a2",
+            "speakerRole": "Rawlsian Egalitarian Constitutionalist",
+            "vantagePoint": "Priority: Veil of Ignorance & The Difference Principle",
+            "accountText": "Behind a Veil of Ignorance—not knowing whether you will be born a zamindar's heir or a landless laborer—no rational person would lock in extreme inherited inequality. Equal basic liberties come first, and property rules are legitimate only when economic institutions also lift the least-advantaged."
+          },
+          {
+            "id": "cth_r3_a3",
+            "speakerRole": "Holmesian Democratic Restraint Jurist",
+            "vantagePoint": "Priority: Electoral Choice Within Procedural Rule of Law",
+            "accountText": "A constitution is written for citizens holding fiercely opposing economic theories. Judges must never repeat Lochner by striking down minimum-wage or land-reform statutes on ideological grounds—yet courts must strictly enforce Article 300A's procedural safeguards of lawful notice, public purpose, and fair compensation."
+          }
+        ],
+        "factualConsensus": "All three perspectives reject arbitrary, lawless executive seizure of citizens' homes or livelihoods without statutory authority and fair process.",
+        "valueDivergencePrompt": "What core constitutional question divides these three economic-rights vantage points?",
+        "divergenceOptions": [
+          "Whether bakeries should be permitted to operate inside metropolitan cities",
+          "Whether private property should operate as a near-absolute substantive shield against economic regulation, be shaped by distributive fairness toward the least-advantaged, or be governed democratically subject to Rule of Law eminent-domain procedures",
+          "Whether John Locke lived before or after the American Revolution",
+          "Whether paper currency should replace gold coinage under international treaties"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Modern democracies largely converged on the third and second tracks combined: rejecting Lochner-style judicial veto over labor and welfare policy while enforcing clear statutory eminent-domain rules and procedural fairness."
+      },
+      "codexConceptTitle": "Veil of Ignorance, Lochner & Article 300A",
+      "codexConceptSummary": "Contrasts Lockean property protection and Lochner-era economic due process against Rawls's Veil of Ignorance, the Difference Principle, and democratic eminent-domain balance under Article 300A."
+    },
+    {
+      "lessonId": "cth_m4_transformative_const",
+      "masteryTier": 4,
+      "themeTags": ["Transformative Constitutionalism", "Horizontal Rights", "Karl Klare", "South Africa"],
+      "yearStart": 1950,
+      "yearEnd": 2023,
+      "modernBridge": {
+        "headline": "Why Modern Constitutions Challenge Private Exclusion—Not Just Government Abuse",
+        "modernConnection": "From India's bans on private untouchability and shop discrimination (Articles 15(2) and 17) to South Africa's Section 8(2) and modern platform-accountability litigation, horizontal rights stop powerful private actors from recreating hierarchies the state is barred from enforcing.",
+        "everydayExample": "Whenever a housing society, private employer, or dominant digital platform faces legal challenge for discriminatory exclusion, courts are negotiating the exact boundary between private autonomy and horizontal constitutional dignity."
+      },
+      "audioBriefingScript": "Traditional eighteenth-century constitutions were largely preservative: they assumed a baseline of social liberty already existed and focused almost entirely on stopping kings or parliaments from invading private life. Yet what if centuries of entrenched caste, racial, or gender hierarchy are enforced primarily by private landlords, employers, and social boycotts rather than only by state police? In nineteen ninety-eight, legal theorist Karl Klare named the bold twentieth-century breakthrough pioneered by India in nineteen fifty, Colombia in nineteen ninety-one, and South Africa in nineteen ninety-six: Transformative Constitutionalism. Rather than freezing an unjust past, transformative charters commit higher law to peacefully dismantling entrenched social domination. Their signature tool is horizontal application of rights—binding not only governments vertically, but private actors too, as seen in India's Articles Fifteen Two and Seventeen, South Africa's Section Eight Two, and Germany's indirect Drittwirkung. The enduring craft of transformative courts is catalyzing equal dignity without crossing into unaccountable judicial policymaking.",
+      "dilemma": {
+        "id": "cth_dil_4",
+        "roleTitle": "Constitutional Court Bench · Grand Chamber",
+        "setting": "Landmark Horizontal-Rights & Digital Public-Square Appeal",
+        "scenario": "A dominant private social-media platform controlling 75% of national civic news permanently de-platforms an investigative journalist and blocks minority-language civil-rights groups overnight without notice, stated reason, or appeal—citing its private Terms of Service. Petitioners ask the Court to apply constitutional free-speech and natural-justice duties horizontally.",
+        "constraints": [
+          "Must protect citizens from arbitrary silencing on monopolistic civic infrastructure functioning as a modern public square",
+          "Must preserve private platforms' legitimate editorial ability to remove spam, fraud, and illegal incitement",
+          "Must avoid turning the Constitutional Court into a day-to-day content moderator for millions of individual posts"
+        ],
+        "options": [
+          {
+            "id": "cth_dil4_o1",
+            "label": "Enforce Strict Vertical-Only 'State Action' Doctrine and Dismiss All Claims",
+            "tradeOffSummary": "Protects maximum private corporate autonomy and keeps courts completely out of platform rules.",
+            "consequence": "Leaves a quasi-monopolistic gatekeeper free to silence public journalism and marginalized groups arbitrarily with zero notice or accountability.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "cth_dil4_o2",
+            "label": "Apply Calibrated Indirect Horizontal Effect & Procedural Natural Justice (Notice, Reasoned Order & Fair Appeal)",
+            "tradeOffSummary": "Requires dominant gatekeepers to honor transparent rules, non-discrimination, and fair appeal while preserving lawful moderation against incitement and spam.",
+            "consequence": "Mirrors Germany's Drittwirkung, South Africa's Section 8(2), and modern Digital Services frameworks—bringing quasi-state private power inside Rule of Law accountability without judicially micro-managing feeds.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "cth_dil4_o3",
+            "label": "Treat Every Private Website as a Government Agency Barred From Moderating Any Legal Speech",
+            "tradeOffSummary": "Maximizes user posting freedom across every online forum regardless of size.",
+            "consequence": "Destroys small community forums' ability to curb harassment, spam, or off-topic abuse and floods constitutional courts with trivial moderation disputes.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Comparative courts in Germany (indirect Drittwirkung on major platforms), India (Kaushal Kishor / intermediary due process), and Europe (DSA transparency and appeal mandates) converged on calibrated procedural and non-discrimination duties for dominant gatekeepers."
+      },
+      "codexConceptTitle": "Transformative & Horizontal Constitutionalism",
+      "codexConceptSummary": "Karl Klare's distinction between preservative and transformative charters—highlighting how India (Arts. 15(2), 17), South Africa (Sec. 8(2)), and Germany (Drittwirkung) extend constitutional dignity horizontally against private domination."
+    },
+    {
+      "lessonId": "cth_m4_constitutional_migration",
+      "masteryTier": 4,
+      "themeTags": ["Constitutional Borrowing", "Judicial Dialogue", "Legal Transplant", "Frankenstate"],
+      "yearStart": 1973,
+      "yearEnd": 2022,
+      "modernBridge": {
+        "headline": "How Constitutional Courts Learn Across Continents—Without Falling Into Transplant Traps",
+        "modernConnection": "When Kenya's Supreme Court examines India's Basic Structure Doctrine, or Indian and Canadian benches exchange Proportionality methods, global judicial dialogue sharpens local law—while Kim Lane Scheppele's 'Frankenstate' test exposes authoritarian cherry-picking.",
+        "everydayExample": "Next time you read a Supreme Court judgment citing rulings from Germany, South Africa, or Canada, remember it is not obeying foreign law—it is using Sujit Choudhry's dialogical mirror to stress-test its own reasoning."
+      },
+      "audioBriefingScript": "Do constitutional ideas belong behind national customs borders, or do they travel across continents? Comparative scholar Sujit Choudhry calls this global traffic the migration of constitutional ideas—because borrowed doctrines never stay identical; they adapt to new legal soil. Consider two astonishing journeys. Postwar Germany's Proportionality test migrated through Canada's R. v. Oakes to South Africa, Israel, and India's Puttaswamy judgment. Equally strikingly, India's nineteen seventy-three Basic Structure Doctrine traveled outward to Supreme Courts in Bangladesh, Belize, Taiwan, and Kenya—proving constitutional innovation now flows South-to-South and South-to-North, not merely from the West. Yet borrowing carries sharp pitfalls. Copying a foreign presidency or electoral law without its surrounding checks can fail as a blind legal transplant. Worse still, Kim Lane Scheppele coined Frankenstates to expose aspiring autocrats who stitch together isolated rules from respectable democracies into one monster machine that crushes opposition. Principled judicial dialogue therefore uses foreign cases as a critical mirror—never as a substitute for domestic context.",
+      "rashomon": {
+        "id": "cth_rash_4",
+        "eventTitle": "Should Domestic Supreme Courts Cite Foreign Constitutional Precedents?",
+        "dateLabel": "1996 – Present · Global Judicial Dialogue Debate",
+        "accounts": [
+          {
+            "id": "cth_r4_a1",
+            "speakerRole": "Dialogical Comparativist (Choudhry / Section 39 School)",
+            "vantagePoint": "Priority: Reflective Reasoning & Shared Human Rights Learning",
+            "accountText": "Citing Germany's Proportionality test or India's Basic Structure Doctrine never surrenders national sovereignty. Foreign judgments carry zero binding force; they act as an intellectual mirror exposing hidden blind spots and helping domestic judges test whether their own constitutional logic holds up."
+          },
+          {
+            "id": "cth_r4_a2",
+            "speakerRole": "Strict National Textualist (Scalia School)",
+            "vantagePoint": "Priority: Democratic Consent & Domestic Constitutional Fidelity",
+            "accountText": "A Supreme Court's sole mandate is interpreting the specific text ratified by its own sovereign people. Once judges roam through foreign casebooks, they inevitably cherry-pick whichever overseas tribunal agrees with their personal politics—turning constitutional law into unelected global policymaking."
+          },
+          {
+            "id": "cth_r4_a3",
+            "speakerRole": "Contextual Systemic Realist (Legrand / Scheppele School)",
+            "vantagePoint": "Priority: Systemic Fit & Guarding Against Frankenstates",
+            "accountText": "Legal doctrines are not interchangeable spare parts. Borrowing Proportionality or presidential checks works only when courts analyze the whole institutional ecosystem—party discipline, court independence, and social history—so well-meaning transplants do not fail and autocrats cannot assemble deceptive Frankenstates."
+          }
+        ],
+        "factualConsensus": "All three schools agree that a nation's own written constitution and democratic legitimacy—not foreign courts—remain the ultimate source of binding legal authority.",
+        "valueDivergencePrompt": "What core methodological tension divides these three perspectives on constitutional borrowing?",
+        "divergenceOptions": [
+          "Whether foreign legal judgments should be printed in paper volumes or online databases",
+          "Whether foreign jurisprudence enriches domestic reasoning as a persuasive mirror, threatens text-bound democratic fidelity through cherry-picking, or requires deep systemic context to avoid failed transplants and Frankenstates",
+          "Whether international trade tariffs are governed by criminal courts",
+          "Whether written constitutions are banned outside Europe and North America"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Disciplined comparative judging honors all three cautions: anchoring rulings strictly in domestic constitutional text while using foreign jurisprudence transparently and contextually to illuminate shared principles."
+      },
+      "codexConceptTitle": "Constitutional Migration & Legal Transplants",
+      "codexConceptSummary": "Examines Sujit Choudhry's dialogical migration of Basic Structure and Proportionality alongside the Watson–Legrand transplant debate and Kim Lane Scheppele's warning against autocratic Frankenstates."
+    },
+    {
+      "lessonId": "cth_m4_digital_constitutionalism",
+      "masteryTier": 4,
+      "themeTags": ["Digital Constitutionalism", "Informational Privacy", "GDPR", "Algorithmic Due Process"],
+      "yearStart": 1983,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Black-Box AI, Biometric Tracking & Platform Bans Require 21st-Century Due Process",
+        "modernConnection": "Every time an automated algorithm scores a loan, screens a job applicant, or moderates political speech, Digital Constitutionalism insists those systems obey notice, bias audits, proportionality, and human-in-the-loop appeal.",
+        "everydayExample": "Whenever an app asks for explicit granular data consent, lets you download or erase your data, or offers human review after an automated account suspension, you are experiencing Digital Constitutionalism shaped by Puttaswamy and GDPR."
+      },
+      "audioBriefingScript": "Constitutionalism was originally engineered to restrain territorial states wielding armies and prisons. Today, however, a handful of global tech platforms and proprietary machine-learning systems decide whose political voice reaches millions, who qualifies for credit or welfare, and how citizens' biometric and location trails are profiled. How does the Rule of Law answer quasi-state digital power? In twenty seventeen, India's nine-judge Supreme Court bench in K. S. Puttaswamy declared informational privacy the constitutional core of human dignity—echoing Germany's nineteen eighty-three Census Case on informational self-determination and warning explicitly against unchecked private data monopolies. Across Europe, the twenty eighteen GDPR, Digital Services Act, and twenty twenty-four AI Act forged Digital Constitutionalism—converting transparency, data minimization, and risk bans into enforceable rights shaping global standards via the Brussels Effect. Meanwhile, scholar Danielle Citron's Algorithmic Due Process translates ancient natural justice into the AI age: black-box code affecting human rights must provide explainable reasons, independent bias audits, and meaningful human appeal.",
+      "causalDomino": {
+        "id": "cth_dom_4",
+        "catalystTitle": "From Data Monopolies & Black-Box AI to Digital Constitutionalism",
+        "catalystDate": "1983 – 2024",
+        "orderedChain": [
+          {
+            "id": "cth_d4_1",
+            "title": "Ubiquitous Smartphones, Biometrics & Behavioral Profiling Concentrate Data Power",
+            "role": "PRECONDITION",
+            "explanation": "Both state security agencies and dominant private platforms accumulate unprecedented intimate profiles of citizens' speech, movement, and identity."
+          },
+          {
+            "id": "cth_d4_2",
+            "title": "Black-Box Algorithms & Platform Gatekeepers Exercise Quasi-State Authority",
+            "role": "TRIGGER",
+            "explanation": "Opaque automated scoring and unappealable platform bans shape bail, welfare, jobs, and civic speech—breaching Fuller's clarity and natural-justice hearing norms."
+          },
+          {
+            "id": "cth_d4_3",
+            "title": "Landmark Courts Enshrine Informational Privacy & Proportionality",
+            "role": "RIPPLE",
+            "explanation": "Following Germany's 1983 Census Case, India's nine-judge Puttaswamy (2017) ruling places informational autonomy at the constitutional heart of human dignity."
+          },
+          {
+            "id": "cth_d4_4",
+            "title": "GDPR, EU AI Act & Algorithmic Due Process Constitutionalize Digital Power",
+            "role": "RIPPLE",
+            "explanation": "Legislatures and courts extend consent, bias audits, explainable reasons, and human-in-the-loop appeal across both public agencies and private digital gatekeepers."
+          }
+        ],
+        "socraticSynthesis": "Digital Constitutionalism proves constitutional principles are timeless: privacy, proportionality, and natural justice adapt seamlessly to restrain both state surveillance and algorithmic private power."
+      },
+      "codexConceptTitle": "Digital Constitutionalism & Algorithmic Due Process",
+      "codexConceptSummary": "Extends informational privacy (Puttaswamy), GDPR/AI Act guardrails, and Danielle Citron's algorithmic due process (explainability, bias audits, human appeal) to restrain state surveillance and quasi-state digital gatekeepers."
+    },
+    {
+      "lessonId": "cth_m4_constitutional_patriotism",
+      "masteryTier": 5,
+      "themeTags": ["Constitutional Patriotism", "Habermas", "Ambedkar", "Living Fidelity"],
+      "yearStart": 1944,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Informed Citizens—Not Parchment Alone—Are the Final Guardian of Freedom",
+        "modernConnection": "In an era of polarized identities and algorithmic echo chambers, Jürgen Habermas's Constitutional Patriotism and Dr. Ambedkar's constitutional morality offer a durable civic compass: uniting diverse citizens around equal rights, fair procedures, and honest self-correction.",
+        "everydayExample": "Whenever citizens defend an unpopular speaker's fair hearing, support independent courts even when a ruling disappoints their side, or test laws against proportionality, they practice living constitutional fidelity."
+      },
+      "audioBriefingScript": "Across sixteen chapters, we traced eight centuries of constitutional craft—from Runnymede's Magna Carta and Lockean fiduciary trust to Madison's checks, Fuller's canons, Sankey's Living Tree, Alexy's Proportionality engine, Radbruch's Formula, and Digital Constitutionalism. Yet every great constitutional thinker concludes with one sobering truth: parchment cannot guard itself. In nineteen forty-four, American Judge Learned Hand reminded newly naturalized citizens that liberty lies in the hearts of men and women—when it dies there, no constitution, no law, and no court can save it. Five years later, closing India's Constituent Assembly, Dr. B. R. Ambedkar warned against political hero-worship and called on citizens to cultivate constitutional morality every day. Confronting postwar Germany's history of ethnic nationalism, philosopher Jürgen Habermas named the civic bond capable of uniting deeply diverse democracies: Constitutional Patriotism—loyalty anchored not in blood or conformity, but in shared equal rights, fair democratic rules, and the courage to hold power accountable across every generation.",
+      "forensicLab": {
+        "id": "cth_for_4",
+        "documentTitle": "K. S. Puttaswamy v. Union of India — Dignity, Privacy & Generational Fidelity",
+        "documentOrigin": "Justice D. Y. Chandrachud · Supreme Court of India, 24 August 2017",
+        "fullExcerpt": "Privacy is the constitutional core of human dignity. Privacy has both a normative and descriptive function. At a normative level privacy sub-serves those eternal values upon which the guarantees of life, liberty and freedom are founded. A constitution has to be a living document capable of meeting the challenges of the future. The Constitution was drafted and adopted in a historical context, yet its values are timeless and must be safeguarded by every generation.",
+        "phrases": [
+          {
+            "id": "cth_f4_p1",
+            "phrase": "Privacy is the constitutional core of human dignity.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Anchors informational privacy directly in unenumerated human dignity under Article 21—elevating it beyond a narrow property or secrecy interest."
+          },
+          {
+            "id": "cth_f4_p2",
+            "phrase": "normative and descriptive function",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Frames constitutional judging in Dworkinian philosophical terms—treating rights as foundational moral principles, not merely technical statutory boxes."
+          },
+          {
+            "id": "cth_f4_p3",
+            "phrase": "a living document capable of meeting the challenges of the future",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Empowers constitutional law to govern unforeseen technological transformations—from digital data economies to AI—without awaiting endless formal amendments."
+          },
+          {
+            "id": "cth_f4_p4",
+            "phrase": "must be safeguarded by every generation",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Addresses living citizens, lawmakers, and future benches directly—echoing Judge Learned Hand and Dr. Ambedkar that constitutional fidelity is an active generational duty."
+          }
+        ],
+        "historianTakeaway": "Constitutionalism unites timeless dignity principles with living generational responsibility—reminding every reader that active civic fidelity is the Rule of Law's ultimate guardian."
+      },
+      "codexConceptTitle": "Constitutional Patriotism & Living Fidelity",
+      "codexConceptSummary": "Synthesizes Jürgen Habermas's Verfassungspatriotismus, Judge Learned Hand's Spirit of Liberty, and Dr. Ambedkar's constitutional morality—affirming that diverse citizens united by shared rights remain the constitution's final guardian."
     }
   ]
 }

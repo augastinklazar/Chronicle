@@ -16,7 +16,9 @@ object ConstitutionalTheoryCatalog : CourseCatalog {
 
     override val eras: List<HistoricalEra> = listOf(
         ConstitutionalTheoryModules1And2.module1,
-        ConstitutionalTheoryModules1And2.module2
+        ConstitutionalTheoryModules1And2.module2,
+        ConstitutionalTheoryModules3And4.module3,
+        ConstitutionalTheoryModules3And4.module4
     )
 
     override val allLessons: List<HistoryLesson> = eras.flatMap { it.lessons }
@@ -141,6 +143,114 @@ object ConstitutionalTheoryCatalog : CourseCatalog {
             summary = "Canada's Supreme Court codifies the structured four-step Proportionality test—legitimate aim, rational connection, minimal impairment, and proportionate effects—for free and democratic societies.",
             parallelContext = "Pairs with Robert Alexy's 1985 theory and shapes South Africa's Grootboom (2000) and India's nine-judge Puttaswamy (2017) privacy judgment.",
             linkedLessonId = "cth_m2_proportionality_test"
+        ),
+        TimelineMilestone(
+            id = "cth_tm_mill_1859",
+            yearNumeric = 1859,
+            yearLabel = "1859",
+            eraId = "cth_mod3",
+            eraTitle = "Stress Tests of Liberty",
+            region = "Proportionality & Balancing",
+            title = "John Stuart Mill Publishes On Liberty & The Harm Principle",
+            summary = "Frames the classic liberal defense of free expression: state coercion over speech or personal conduct is justified solely to prevent concrete harm to others, never mere offense.",
+            parallelContext = "Directly informs Justice Holmes's 'marketplace of ideas' (1919), Brandenburg v. Ohio (1969), and India's Shreya Singhal (2015).",
+            linkedLessonId = "cth_m3_free_speech_limits"
+        ),
+        TimelineMilestone(
+            id = "cth_tm_lochner_1905",
+            yearNumeric = 1905,
+            yearLabel = "Apr 1905",
+            eraId = "cth_mod3",
+            eraTitle = "Stress Tests of Liberty",
+            region = "Rights & Liberty Theory",
+            title = "Lochner v. New York & Economic Substantive Due Process",
+            summary = "US Supreme Court invalidates a state cap on bakery working hours under 'freedom of contract'—provoking Justice Holmes's famous warning that constitutions do not enact laissez-faire dogma.",
+            parallelContext = "Later repudiated in 1937 and studied alongside India's 44th Amendment (1978) rebalancing Property under Article 300A.",
+            linkedLessonId = "cth_m3_property_equality"
+        ),
+        TimelineMilestone(
+            id = "cth_tm_schmitt_kelsen_1931",
+            yearNumeric = 1931,
+            yearLabel = "1931",
+            eraId = "cth_mod3",
+            eraTitle = "Stress Tests of Liberty",
+            region = "Rule of Law & Legality",
+            title = "The Schmitt–Kelsen Debate: Who Guards the Constitution?",
+            summary = "Amid Weimar Germany's Article 48 emergency crisis, Hans Kelsen refutes Carl Schmitt's call for presidential guardianship—insisting no executive can be judge in its own cause.",
+            parallelContext = "Sets the doctrinal bedrock for postwar constitutional courts, non-derogable rights tables, and Bruce Ackerman's supermajoritarian escalator.",
+            linkedLessonId = "cth_m3_emergency_exception"
+        ),
+        TimelineMilestone(
+            id = "cth_tm_brandenburg_1969",
+            yearNumeric = 1969,
+            yearLabel = "Jun 1969",
+            eraId = "cth_mod3",
+            eraTitle = "Stress Tests of Liberty",
+            region = "Proportionality & Balancing",
+            title = "Brandenburg v. Ohio & Imminent Lawless Action",
+            summary = "Establishes the world's most speech-protective incitement test: abstract or offensive advocacy stays protected unless directed to and likely to trigger imminent lawless action.",
+            parallelContext = "Same year India's Supreme Court decides A. K. Kraipak (1969), extending natural justice across administrative governance.",
+            linkedLessonId = "cth_m3_free_speech_limits"
+        ),
+        TimelineMilestone(
+            id = "cth_tm_rawls_1971",
+            yearNumeric = 1971,
+            yearLabel = "1971",
+            eraId = "cth_mod3",
+            eraTitle = "Stress Tests of Liberty",
+            region = "Rights & Liberty Theory",
+            title = "John Rawls Publishes A Theory of Justice",
+            summary = "Introduces the Veil of Ignorance and Difference Principle—testing whether constitutional liberties and economic inequalities truly serve the least-advantaged members of society.",
+            parallelContext = "Ignites the landmark 1974 Rawls–Nozick debate and shapes modern egalitarian and socioeconomic constitutionalism.",
+            linkedLessonId = "cth_m3_property_equality"
+        ),
+        TimelineMilestone(
+            id = "cth_tm_sa_charter_1996",
+            yearNumeric = 1996,
+            yearLabel = "Dec 1996",
+            eraId = "cth_mod4",
+            eraTitle = "21st-Century Constitutionalism",
+            region = "Rights & Liberty Theory",
+            title = "South Africa Adopts Its Transformative 1996 Constitution",
+            summary = "Codifies horizontal rights application (Section 8(2)), socioeconomic rights, escalating emergency sunsets (Section 37), and explicit foreign-law judicial dialogue (Section 39).",
+            parallelContext = "Inspires Karl Klare's 1998 conceptualization of Transformative Constitutionalism alongside India's 1950 founding charter.",
+            linkedLessonId = "cth_m4_transformative_const"
+        ),
+        TimelineMilestone(
+            id = "cth_tm_shreya_singhal_2015",
+            yearNumeric = 2015,
+            yearLabel = "Mar 2015",
+            eraId = "cth_mod3",
+            eraTitle = "Stress Tests of Liberty",
+            region = "Proportionality & Balancing",
+            title = "Shreya Singhal Strikes Down Section 66A for Vagueness",
+            summary = "India's Supreme Court draws a bright line between Discussion, Advocacy, and Incitement—invalidating vague online speech bans that create a democratic chilling effect.",
+            parallelContext = "Reaffirms Lon Fuller's clarity canon in the digital era while safeguarding intermediary accountability under judicial order.",
+            linkedLessonId = "cth_m3_free_speech_limits"
+        ),
+        TimelineMilestone(
+            id = "cth_tm_puttaswamy_2017",
+            yearNumeric = 2017,
+            yearLabel = "Aug 2017",
+            eraId = "cth_mod4",
+            eraTitle = "21st-Century Constitutionalism",
+            region = "Proportionality & Balancing",
+            title = "K. S. Puttaswamy Enshrines Informational Privacy",
+            summary = "Unanimous nine-judge Indian Supreme Court bench declares informational privacy the constitutional core of human dignity under Article 21 and embeds four-step proportionality review.",
+            parallelContext = "Echoes Germany's 1983 Census Case and warns explicitly against unchecked private corporate data monopolies.",
+            linkedLessonId = "cth_m4_digital_constitutionalism"
+        ),
+        TimelineMilestone(
+            id = "cth_tm_gdpr_2018",
+            yearNumeric = 2018,
+            yearLabel = "May 2018",
+            eraId = "cth_mod4",
+            eraTitle = "21st-Century Constitutionalism",
+            region = "Constitutional Interpretation",
+            title = "EU GDPR Launches Global Digital Constitutionalism",
+            summary = "Operationalizes personal data protection as a fundamental right enforceable against both states and private tech gatekeepers—pioneering the global 'Brussels Effect' leading to the 2024 EU AI Act.",
+            parallelContext = "Translates natural justice and algorithmic due process into enforceable digital rights across continents.",
+            linkedLessonId = "cth_m4_digital_constitutionalism"
         )
     ).sortedBy { it.yearNumeric }
 

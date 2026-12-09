@@ -784,6 +784,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Midnight Amethyst-Gold · Rights"
     )
 
+    // Module III (Constitutional Theory): Stress Tests of Liberty — Obsidian Crimson-Bronze (EMBER_RIBBON)
+    "cth_mod3" -> EraAccentPalette(
+        primary = Color(0xFFF6AD7B),
+        secondary = Color(0xFFFDA4AF),
+        gradientStart = Color(0xFF140C0E),
+        gradientMid = Color(0xFF8C1D35),
+        gradientEnd = Color(0xFF7C4A1D),
+        voidColor = Color(0xFF140C0E),
+        midColor = Color(0xFF8C1D35),
+        luminousColor = Color(0xFFF6AD7B),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleAmberDarkContainer,
+        onContainer = OnGoogleAmberDarkContainer,
+        folderStock = FolderStockRoseDark,
+        paletteLabel = "Obsidian Crimson-Bronze · Stress Tests"
+    )
+
+    // Module IV (Constitutional Theory): 21st-Century Constitutionalism — Deep Teal-Sapphire (COBALT_STIPPLE)
+    "cth_mod4" -> EraAccentPalette(
+        primary = Color(0xFF67E8F9),
+        secondary = Color(0xFF93C5FD),
+        gradientStart = Color(0xFF07151C),
+        gradientMid = Color(0xFF0F766E),
+        gradientEnd = Color(0xFF1D4ED8),
+        voidColor = Color(0xFF07151C),
+        midColor = Color(0xFF0F766E),
+        luminousColor = Color(0xFF67E8F9),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleSkyDarkContainer,
+        onContainer = OnGoogleSkyDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Deep Teal-Sapphire · Digital & Global"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,

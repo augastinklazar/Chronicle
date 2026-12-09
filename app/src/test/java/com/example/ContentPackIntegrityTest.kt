@@ -728,7 +728,7 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `Constitutionalism and Rule of Law catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+    fun `Constitutionalism and Rule of Law catalog and pack have 4 modules 16 lessons zero ID collisions and complete Pro Labs`() {
         val pack = loadConstitutionalTheoryPack()
         val cthLessonIds = ConstitutionalTheoryCatalog.allLessons.map { it.id }.toSet()
         val cthEraIds = ConstitutionalTheoryCatalog.eras.map { it.id }.toSet()
@@ -751,22 +751,22 @@ class ContentPackIntegrityTest {
         assertTrue("Constitutional Theory era IDs must not collide with other courses", cthEraIds.intersect(otherEraIds).isEmpty())
         assertTrue("Constitutional Theory milestone IDs must not collide with other courses", cthMilestoneIds.intersect(otherMilestoneIds).isEmpty())
 
-        assertEquals(2, ConstitutionalTheoryCatalog.eras.size)
-        assertEquals(8, ConstitutionalTheoryCatalog.allLessons.size)
-        assertEquals(24, ConstitutionalTheoryCatalog.allLessons.sumOf { it.storyCards.size })
+        assertEquals(4, ConstitutionalTheoryCatalog.eras.size)
+        assertEquals(16, ConstitutionalTheoryCatalog.allLessons.size)
+        assertEquals(48, ConstitutionalTheoryCatalog.allLessons.sumOf { it.storyCards.size })
         assertEquals(cthLessonIds, pack.enrichmentsByLessonId.keys)
 
-        // CourseRegistry exposes Constitutionalism & Rule of Law live under Polity with dynamic 2 modules / 8 lessons counts
+        // CourseRegistry exposes Constitutionalism & Rule of Law live under Polity with dynamic 4 modules / 16 lessons counts
         val cthSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_CONSTITUTIONAL_THEORY)
         assertNotNull("Expected constitutional_theory in CourseRegistry", cthSubtopic)
         assertTrue(cthSubtopic!!.isAvailable)
-        assertEquals(2, cthSubtopic.eraCount)
-        assertEquals(8, cthSubtopic.lessonCount)
+        assertEquals(4, cthSubtopic.eraCount)
+        assertEquals(16, cthSubtopic.lessonCount)
 
         // ContentPackLoader.loadAllLivePacks loads all 5 live packs cleanly
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
         assertEquals(5, allLoaded.size)
-        assertEquals(8, allLoaded[CourseRegistry.COURSE_CONSTITUTIONAL_THEORY]?.enrichmentsByLessonId?.size)
+        assertEquals(16, allLoaded[CourseRegistry.COURSE_CONSTITUTIONAL_THEORY]?.enrichmentsByLessonId?.size)
 
         // Distinct shader palettes across the 3 live Polity courses on CatalogScreen across multiple session seeds
         listOf(0, 1, 7, 42, 99).forEach { seed ->
@@ -827,9 +827,9 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // Exact forensic substrings across both Forensic Labs
+        // Exact forensic substrings across all 4 Forensic Labs
         val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
-        assertEquals(2, forensicLabs.size)
+        assertEquals(4, forensicLabs.size)
         forensicLabs.forEach { lab ->
             assertTrue(lab.phrases.size >= 3)
             lab.phrases.forEach { phrase ->
@@ -840,8 +840,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // 6 chronological time slices covering all 3 Constitutional Theory tracks
-        assertEquals(6, pack.globalTimeSlices.size)
+        // 12 chronological time slices covering all 3 Constitutional Theory tracks
+        assertEquals(12, pack.globalTimeSlices.size)
         pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
             assertTrue("Constitutional Theory slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
         }
@@ -851,8 +851,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // All 10 doctrinal milestones & 8 lesson regions map to exactly one Constitutional Theory track with zero orphans
-        assertEquals(10, ConstitutionalTheoryCatalog.timelineMilestones.size)
+        // All 19 doctrinal milestones & 16 lesson regions map to exactly one Constitutional Theory track with zero orphans
+        assertEquals(19, ConstitutionalTheoryCatalog.timelineMilestones.size)
         val allCthRegions = ChronoRegionTrack.constitutionalTheoryTracks.flatMap { it.regions }.toSet()
         ConstitutionalTheoryCatalog.timelineMilestones.forEach { m ->
             assertTrue("Constitutional Theory milestone ${m.id} region ${m.region} unmapped", m.region in allCthRegions)
@@ -865,10 +865,10 @@ class ContentPackIntegrityTest {
             ConstitutionalTheoryCatalog.timelineMilestones,
             pack.globalTimeSlices
         ).values.flatten()
-        assertEquals(10, assignedCthMilestones.size)
-        assertEquals(10, assignedCthMilestones.map { it.id }.toSet().size)
+        assertEquals(19, assignedCthMilestones.size)
+        assertEquals(19, assignedCthMilestones.map { it.id }.toSet().size)
 
-        // Constitutional Theory glossary terms are discoverable inline
+        // Constitutional Theory glossary terms from Modules I–IV are discoverable inline
         val cthMod1Matches = HistoricalGlossary.findMatches(
             "Rule by Law, Thick Rule of Law, Inner Morality of Law, Fiduciary Trust, Counter-Majoritarian Difficulty, and Precommitment shape restraint.",
             maxMatches = 6
@@ -880,5 +880,17 @@ class ContentPackIntegrityTest {
             maxMatches = 6
         )
         assertTrue("Expected Module II Constitutional Theory glossary terms to match inline", cthMod2Matches.size >= 6)
+
+        val cthMod3Matches = HistoricalGlossary.findMatches(
+            "State of Exception, Supermajoritarian Escalator, Harm Principle, Imminent Lawless Action, Audi Alteram Partem, and Veil of Ignorance test liberty.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module III Constitutional Theory glossary terms to match inline", cthMod3Matches.size >= 6)
+
+        val cthMod4Matches = HistoricalGlossary.findMatches(
+            "Transformative Constitutionalism, Horizontal Rights, Legal Transplant, Digital Constitutionalism, Algorithmic Due Process, and Constitutional Patriotism define modern law.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module IV Constitutional Theory glossary terms to match inline", cthMod4Matches.size >= 6)
     }
 }

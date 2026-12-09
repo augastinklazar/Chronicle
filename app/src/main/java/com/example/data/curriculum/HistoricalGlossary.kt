@@ -1357,6 +1357,139 @@ object HistoricalGlossary {
             plainDefinition = "The core analytical claim of Legal Positivism that there is no necessary conceptual connection between a rule's legal validity and its moral justice.",
             whyItMatters = "Anchors the landmark 1958 Hart–Fuller debate over how postwar courts should judge atrocities committed under valid dictatorial statutes.",
             eraAnchor = "Hart–Fuller Debate · 1958"
+        ),
+        GlossaryEntry(
+            term = "State of Exception",
+            plainDefinition = "Carl Schmitt's famous concept describing an existential crisis in which an executive claims authority to suspend ordinary constitutional norms and rights to preserve the state.",
+            whyItMatters = "Exposes why unchecked emergency powers—unless restrained by courts and sunset clauses—are the fastest legal bridge to dictatorship.",
+            eraAnchor = "Carl Schmitt · 1922"
+        ),
+        GlossaryEntry(
+            term = "Supermajoritarian Escalator",
+            plainDefinition = "Yale scholar Bruce Ackerman's constitutional safeguard requiring progressively higher parliamentary majorities (50% → 60% → 70% → 80%) to renew emergency powers at short intervals.",
+            whyItMatters = "Lets states act swiftly in sudden crises while ensuring emergency decrees expire automatically once panic cools and cross-party consensus fades.",
+            eraAnchor = "Bruce Ackerman · 2004"
+        ),
+        GlossaryEntry(
+            term = "Harm Principle",
+            plainDefinition = "John Stuart Mill's foundational liberal boundary holding that society may coerce an individual's speech or conduct solely to prevent concrete harm to others—never merely to punish offense.",
+            whyItMatters = "Protects fearless political dissent, scientific inquiry, and minority viewpoints from majoritarian censorship.",
+            eraAnchor = "John Stuart Mill · 1859"
+        ),
+        GlossaryEntry(
+            term = "Imminent Lawless Action",
+            aliases = listOf("Brandenburg standard", "Brandenburg v. Ohio"),
+            plainDefinition = "The strict US Supreme Court free-speech test (1969) protecting even radical advocacy unless it is deliberately directed to inciting immediate unlawful acts and likely to produce them.",
+            whyItMatters = "Separates abstract ideological debate from urgent mobilization to violence, creating the world's most speech-protective incitement bar.",
+            eraAnchor = "Brandenburg v. Ohio · 1969"
+        ),
+        GlossaryEntry(
+            term = "Vagueness Doctrine",
+            aliases = listOf("Void for Vagueness", "chilling effect"),
+            plainDefinition = "The constitutional rule invalidating speech or criminal laws written in blurry, subjective terms—like 'annoying' or 'grossly offensive'—that leave citizens guessing what is lawful.",
+            whyItMatters = "Used by India's Supreme Court in Shreya Singhal (2015) to strike down Section 66A and stop vague online laws from chilling democratic debate.",
+            eraAnchor = "Shreya Singhal · 2015"
+        ),
+        GlossaryEntry(
+            term = "Natural Justice",
+            plainDefinition = "The ancient common-law minimum standards of procedural fairness binding courts, tribunals, and administrative agencies whenever decisions affect citizens' rights or livelihoods.",
+            whyItMatters = "Distilled into no bias (nemo judex) and right to be heard (audi alteram partem), it prevents arbitrary bureaucratic railroading.",
+            eraAnchor = "Common-Law Adjudication"
+        ),
+        GlossaryEntry(
+            term = "Nemo Judex in Causa Sua",
+            aliases = listOf("rule against bias"),
+            plainDefinition = "Literally 'no one should be a judge in their own cause'—the first pillar of Natural Justice voiding any decision tainted by financial, personal, or apparent institutional bias.",
+            whyItMatters = "Anchored both Lord Hewart's Sussex Justices rule ('justice must be seen to be done') and Hans Kelsen's 1931 rebuttal against executive self-policing.",
+            eraAnchor = "Natural Justice · Pillar I"
+        ),
+        GlossaryEntry(
+            term = "Audi Alteram Partem",
+            aliases = listOf("right to be heard"),
+            plainDefinition = "Literally 'hear the other side'—the second pillar of Natural Justice guaranteeing prior notice of charges and a fair opportunity to respond before adverse state action.",
+            whyItMatters = "Stops officials, tribunals, and automated systems from stripping liberty, licenses, or benefits behind closed doors.",
+            eraAnchor = "Natural Justice · Pillar II"
+        ),
+        GlossaryEntry(
+            term = "Ex Post Facto Law",
+            aliases = listOf("ex post facto", "retroactive criminal law"),
+            plainDefinition = "A retroactive criminal statute that punishes an act that was lawful when committed, or increases the penalty after the offense occurred.",
+            whyItMatters = "Strictly barred by Article 20(1) of India's Constitution, the US Constitution, and Lon Fuller's prospectivity canon as essential to personal security.",
+            eraAnchor = "Criminal Due Process"
+        ),
+        GlossaryEntry(
+            term = "Veil of Ignorance",
+            aliases = listOf("Original Position"),
+            plainDefinition = "John Rawls's celebrated thought experiment asking citizens to choose constitutional rules without knowing their future wealth, caste, race, talent, or social position.",
+            whyItMatters = "Eliminates self-serving bias and explains why rational framers prioritize equal basic liberties alongside fair safeguards for the vulnerable.",
+            eraAnchor = "John Rawls · 1971"
+        ),
+        GlossaryEntry(
+            term = "Difference Principle",
+            plainDefinition = "John Rawls's second rule of distributive justice holding that social and economic inequalities are justified only when they work to the greatest benefit of the least-advantaged.",
+            whyItMatters = "Reconciles dynamic economic incentives with constitutional egalitarianism without requiring flat uniformity.",
+            eraAnchor = "John Rawls · 1971"
+        ),
+        GlossaryEntry(
+            term = "Eminent Domain",
+            aliases = listOf("Article 300A"),
+            plainDefinition = "The state's lawful authority to acquire private property for a public purpose—bounded by statutory procedure, fair hearing, and just compensation rather than arbitrary confiscation.",
+            whyItMatters = "Balances vital public infrastructure and land reform against Rule of Law security of tenure under Article 300A and comparative property clauses.",
+            eraAnchor = "Property & Constitutional Law"
+        ),
+        GlossaryEntry(
+            term = "Transformative Constitutionalism",
+            plainDefinition = "Karl Klare's term for modern constitutions—like India (1950), Colombia (1991), and South Africa (1996)—engineered to dismantle entrenched caste, racial, and gender hierarchies through peaceful law.",
+            whyItMatters = "Expands constitutionalism beyond preserving an existing order into an active democratic project of equal dignity.",
+            eraAnchor = "Karl Klare · 1998"
+        ),
+        GlossaryEntry(
+            term = "Horizontal Rights",
+            aliases = listOf("horizontal application", "Drittwirkung"),
+            plainDefinition = "Enforcing constitutional liberties and equality duties not only vertically against the State, but also against private actors, social exclusions, or dominant corporate gatekeepers.",
+            whyItMatters = "Embedded in India's Articles 15(2) and 17, South Africa's Section 8(2), and German Drittwirkung to confront private domination.",
+            eraAnchor = "India 1950 & South Africa 1996"
+        ),
+        GlossaryEntry(
+            term = "Constitutional Borrowing",
+            aliases = listOf("migration of constitutional ideas", "dialogical interpretation"),
+            plainDefinition = "The cross-border travel and adaptation of constitutional doctrines—such as German Proportionality and India's Basic Structure Doctrine—through persuasive global judicial dialogue.",
+            whyItMatters = "Uses foreign rulings as a reflective mirror to sharpen domestic reasoning while respecting local democratic authority.",
+            eraAnchor = "Sujit Choudhry · 2006"
+        ),
+        GlossaryEntry(
+            term = "Legal Transplant",
+            aliases = listOf("Frankenstate", "Frankenstates"),
+            plainDefinition = "Importing a legal rule or institution from one constitutional system into another—which can misfire without local adaptation or be abused by autocrats assembling deceptive 'Frankenstates.'",
+            whyItMatters = "Reminds comparativists to evaluate how borrowed rules interact with local party systems, courts, and civic norms.",
+            eraAnchor = "Comparative Law · 2013"
+        ),
+        GlossaryEntry(
+            term = "Digital Constitutionalism",
+            plainDefinition = "The 21st-century movement extending classic constitutional values—privacy, transparency, proportionality, and fair appeal—to restrain both state surveillance and quasi-state digital platforms.",
+            whyItMatters = "Expressed through India's Puttaswamy ruling, the EU GDPR, Digital Services Act, and AI Act to protect citizenship in the algorithmic age.",
+            eraAnchor = "2017 – Present"
+        ),
+        GlossaryEntry(
+            term = "Algorithmic Due Process",
+            aliases = listOf("Technological Due Process"),
+            plainDefinition = "Danielle Citron's framework applying Natural Justice to automated software and AI—requiring explainable decision criteria, independent bias audits, and human-in-the-loop appeal.",
+            whyItMatters = "Prevents opaque black-box scoring from stripping welfare, bail, credit, or online speech without a fair chance to contest errors.",
+            eraAnchor = "AI & Rule of Law"
+        ),
+        GlossaryEntry(
+            term = "Informational Privacy",
+            aliases = listOf("informational self-determination"),
+            plainDefinition = "An individual's constitutional right to control personal data, behavioral profiles, and biometric identity—recognized as the core of human dignity in K. S. Puttaswamy (2017).",
+            whyItMatters = "Protects the quiet autonomous space citizens need to think freely, organize, and dissent without pervasive state or corporate tracking.",
+            eraAnchor = "Puttaswamy · 2017"
+        ),
+        GlossaryEntry(
+            term = "Constitutional Patriotism",
+            aliases = listOf("Verfassungspatriotismus"),
+            plainDefinition = "Jürgen Habermas's vision of pluralistic civic solidarity anchored in shared commitment to equal constitutional rights and fair democratic procedures rather than ethnic or cultural homogeneity.",
+            whyItMatters = "Offers diverse modern democracies a principled bond that welcomes honest self-critique whenever reality falls short of constitutional ideals.",
+            eraAnchor = "Jürgen Habermas · 1986"
         )
     )
 
