@@ -167,6 +167,12 @@ object CatalogShaderPalettes {
         luminousColor = Color(0xFFDDD6FE),
         template = GradientTemplateStyle.COBALT_STIPPLE
     )
+    val BurnishedBronzeGold = ShaderPaletteSpec(
+        voidColor = Color(0xFF1A120B),
+        midColor = Color(0xFF9A5B13),
+        luminousColor = Color(0xFFF6C26B),
+        template = GradientTemplateStyle.EMBER_RIBBON
+    )
 
     val allCurated: List<ShaderPaletteSpec> = listOf(
         ObsidianSapphire,
@@ -179,7 +185,8 @@ object CatalogShaderPalettes {
         MidnightAmethyst,
         VelvetIndigoGold,
         ConstitutionalSapphireCrimson,
-        RoyalAmethystViolet
+        RoyalAmethystViolet,
+        BurnishedBronzeGold
     )
 }
 
@@ -204,6 +211,7 @@ data class CatalogSessionPalettePlan(
                 CourseRegistry.COURSE_CONSTITUTIONAL_THEORY -> CatalogShaderPalettes.VelvetPlumRose
                 CourseRegistry.COURSE_GOVERNANCE_GLOBAL -> CatalogShaderPalettes.ImperialJadeGold
                 CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY -> CatalogShaderPalettes.RoyalAmethystViolet
+                CourseRegistry.COURSE_ETHICS_MORAL -> CatalogShaderPalettes.BurnishedBronzeGold
                 else -> CatalogShaderPalettes.AuroraEmerald
             },
             phaseOffset = 7.3f
@@ -300,6 +308,12 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
         slotSalt = 10
     )
 
+    // Ethics & Moral Philosophy (Philosophy): distinct Burnished Bronze-Gold (EMBER_RIBBON), guaranteed distinct from all 7 other live courses
+    val ethicsMoralPalette = pickDistinct(
+        pool = listOf(CatalogShaderPalettes.BurnishedBronzeGold),
+        slotSalt = 12
+    )
+
     // Discipline cards: vibe-matched pools from the remaining curated palettes
     val philosophyPalette = pickDistinct(
         pool = listOf(
@@ -336,7 +350,8 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
             CourseRegistry.COURSE_COMPARATIVE_POLITY to CatalogSlotAppearance(comparativePolityPalette, phaseOffset = phaseBase + 28.9f),
             CourseRegistry.COURSE_CONSTITUTIONAL_THEORY to CatalogSlotAppearance(constitutionalTheoryPalette, phaseOffset = phaseBase + 36.2f),
             CourseRegistry.COURSE_GOVERNANCE_GLOBAL to CatalogSlotAppearance(governanceGlobalPalette, phaseOffset = phaseBase + 43.5f),
-            CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY to CatalogSlotAppearance(logicEpistemologyPalette, phaseOffset = phaseBase + 50.8f)
+            CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY to CatalogSlotAppearance(logicEpistemologyPalette, phaseOffset = phaseBase + 50.8f),
+            CourseRegistry.COURSE_ETHICS_MORAL to CatalogSlotAppearance(ethicsMoralPalette, phaseOffset = phaseBase + 58.1f)
         ),
         topicAppearances = mapOf(
             "polity" to CatalogSlotAppearance(polityPalette, phaseOffset = phaseBase + 21.6f),
@@ -976,6 +991,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Midnight-Teal Violet-Cyan · Language & AI"
     )
 
+    // Module I (Ethics & Moral Philosophy): Normative Ethics — Warm Bronze-Amber Obsidian with Burnished Gold Glow (EMBER_RIBBON)
+    "phil_eth_mod1" -> EraAccentPalette(
+        primary = Color(0xFFF6C26B),
+        secondary = Color(0xFFFBBF24),
+        gradientStart = Color(0xFF1A120B),
+        gradientMid = Color(0xFF9A5B13),
+        gradientEnd = Color(0xFF78350F),
+        voidColor = Color(0xFF1A120B),
+        midColor = Color(0xFF9A5B13),
+        luminousColor = Color(0xFFF6C26B),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleAmberDarkContainer,
+        onContainer = OnGoogleAmberDarkContainer,
+        folderStock = FolderStockApricotDark,
+        paletteLabel = "Burnished Bronze-Gold · Normative Ethics"
+    )
+
+    // Module II (Ethics & Moral Philosophy): Metaethics & Moral Psychology — Deep Burgundy-Slate Obsidian with Rose-Amber Glow (COBALT_STIPPLE)
+    "phil_eth_mod2" -> EraAccentPalette(
+        primary = Color(0xFFFECDD3),
+        secondary = Color(0xFFF6AD7B),
+        gradientStart = Color(0xFF191018),
+        gradientMid = Color(0xFF7F1D3A),
+        gradientEnd = Color(0xFF475569),
+        voidColor = Color(0xFF191018),
+        midColor = Color(0xFF7F1D3A),
+        luminousColor = Color(0xFFF6AD7B),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleCoralDarkContainer,
+        onContainer = OnGoogleCoralDarkContainer,
+        folderStock = FolderStockRoseDark,
+        paletteLabel = "Burgundy-Slate Rose-Amber · Metaethics"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,
@@ -1148,6 +1197,19 @@ fun coursePaletteFor(courseId: String, @Suppress("UNUSED_PARAMETER") isDark: Boo
             preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
             container = GoogleLavenderDarkContainer,
             onContainer = OnGoogleLavenderDarkContainer
+        )
+        CourseRegistry.COURSE_ETHICS_MORAL -> ContextualGradientPalette(
+            label = "Burnished Bronze-Gold · Ethics & Moral Philosophy",
+            primary = Color(0xFFF6C26B),
+            onAccent = Color.White,
+            colors = listOf(Color(0xFF1A120B), Color(0xFF9A5B13), Color(0xFF78350F)),
+            ambientOrbs = listOf(Color(0xFF1A120B), Color(0xFF9A5B13), Color(0xFFF6C26B)),
+            voidColor = Color(0xFF1A120B),
+            midColor = Color(0xFF9A5B13),
+            luminousColor = Color(0xFFF6C26B),
+            preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+            container = GoogleAmberDarkContainer,
+            onContainer = OnGoogleAmberDarkContainer
         )
         else -> ContextualGradientPalette(
             label = "Aurora Silk · World History",

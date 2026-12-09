@@ -6,6 +6,7 @@ import com.example.data.curriculum.ComparativePolityCatalog
 import com.example.data.curriculum.ConstitutionalTheoryCatalog
 import com.example.data.curriculum.ContentPackLoader
 import com.example.data.curriculum.CourseRegistry
+import com.example.data.curriculum.EthicsMoralCatalog
 import com.example.data.curriculum.GovernanceGlobalCatalog
 import com.example.data.curriculum.HistoricalGlossary
 import com.example.data.curriculum.IndianHistoryCatalog
@@ -217,9 +218,9 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `course registry exposes all 7 live courses with zero ID collisions`() {
+    fun `course registry exposes all 8 live courses with zero ID collisions`() {
         assertEquals(5, CourseRegistry.mainTopics.size)
-        assertEquals(7, CourseRegistry.liveCourses.size)
+        assertEquals(8, CourseRegistry.liveCourses.size)
         assertEquals(
             setOf(
                 CourseRegistry.COURSE_WORLD_HISTORY,
@@ -228,7 +229,8 @@ class ContentPackIntegrityTest {
                 CourseRegistry.COURSE_COMPARATIVE_POLITY,
                 CourseRegistry.COURSE_CONSTITUTIONAL_THEORY,
                 CourseRegistry.COURSE_GOVERNANCE_GLOBAL,
-                CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY
+                CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY,
+                CourseRegistry.COURSE_ETHICS_MORAL
             ),
             CourseRegistry.liveCourses.map { it.id }.toSet()
         )
@@ -620,9 +622,9 @@ class ContentPackIntegrityTest {
         assertEquals(4, compSubtopic.eraCount)
         assertEquals(16, compSubtopic.lessonCount)
 
-        // ContentPackLoader.loadAllLivePacks loads all 7 live packs cleanly
+        // ContentPackLoader.loadAllLivePacks loads all 8 live packs cleanly
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
-        assertEquals(7, allLoaded.size)
+        assertEquals(8, allLoaded.size)
         assertEquals(16, allLoaded[CourseRegistry.COURSE_COMPARATIVE_POLITY]?.enrichmentsByLessonId?.size)
 
         ComparativePolityCatalog.eras.forEach { module ->
@@ -768,12 +770,12 @@ class ContentPackIntegrityTest {
         assertEquals(4, cthSubtopic.eraCount)
         assertEquals(16, cthSubtopic.lessonCount)
 
-        // ContentPackLoader.loadAllLivePacks loads all 7 live packs cleanly
+        // ContentPackLoader.loadAllLivePacks loads all 8 live packs cleanly
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
-        assertEquals(7, allLoaded.size)
+        assertEquals(8, allLoaded.size)
         assertEquals(16, allLoaded[CourseRegistry.COURSE_CONSTITUTIONAL_THEORY]?.enrichmentsByLessonId?.size)
 
-        // Distinct shader palettes across all 4 live Polity courses (and all 7 live courses) on CatalogScreen across multiple session seeds
+        // Distinct shader palettes across all 4 live Polity courses (and all 8 live courses) on CatalogScreen across multiple session seeds
         listOf(0, 1, 7, 42, 99).forEach { seed ->
             val plan = selectCatalogSessionPalettes(seed)
             val polityPalettes = listOf(
@@ -789,8 +791,8 @@ class ContentPackIntegrityTest {
             )
             val allLivePalettes = CourseRegistry.liveCourses.map { plan.forCourse(it.id).palette }
             assertEquals(
-                "All 7 live courses must have visually distinct shader palettes for seed=$seed",
-                7,
+                "All 8 live courses must have visually distinct shader palettes for seed=$seed",
+                8,
                 allLivePalettes.toSet().size
             )
         }
@@ -978,7 +980,7 @@ class ContentPackIntegrityTest {
         assertEquals(16, govSubtopic.lessonCount)
 
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
-        assertEquals(7, allLoaded.size)
+        assertEquals(8, allLoaded.size)
         assertEquals(16, allLoaded[CourseRegistry.COURSE_GOVERNANCE_GLOBAL]?.enrichmentsByLessonId?.size)
 
         GovernanceGlobalCatalog.eras.forEach { module ->
@@ -1131,13 +1133,13 @@ class ContentPackIntegrityTest {
         assertTrue("Logic & Epistemology era IDs must not collide with other courses", philEraIds.intersect(otherEraIds).isEmpty())
         assertTrue("Logic & Epistemology milestone IDs must not collide with other courses", philMilestoneIds.intersect(otherMilestoneIds).isEmpty())
 
-        // Philosophy MainTopic is LIVE with 1 live subtopic + 3 upcoming subtopics
+        // Philosophy MainTopic is LIVE with 2 live subtopics + 2 upcoming subtopics
         val philosophyTopic = CourseRegistry.mainTopics.first { it.id == "philosophy" }
         assertTrue("Expected Philosophy MainTopic to be available", philosophyTopic.isAvailable)
         assertEquals("Philosophy", philosophyTopic.title)
         assertEquals(4, philosophyTopic.subtopics.size)
-        assertEquals(1, philosophyTopic.subtopics.count { it.isAvailable })
-        assertEquals(3, philosophyTopic.subtopics.count { !it.isAvailable })
+        assertEquals(2, philosophyTopic.subtopics.count { it.isAvailable })
+        assertEquals(2, philosophyTopic.subtopics.count { !it.isAvailable })
 
         val philSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY)
         assertNotNull("Expected logic_epistemology in CourseRegistry", philSubtopic)
@@ -1145,9 +1147,9 @@ class ContentPackIntegrityTest {
         assertEquals(4, philSubtopic.eraCount)
         assertEquals(16, philSubtopic.lessonCount)
 
-        // All 7 live packs load cleanly
+        // All 8 live packs load cleanly
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
-        assertEquals(7, allLoaded.size)
+        assertEquals(8, allLoaded.size)
         assertEquals(16, allLoaded[CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY]?.enrichmentsByLessonId?.size)
 
         // Full 4 Modules · 16 Lessons · 48 StoryCards · 48 proScholarNotes · 16 mythBusts · >= 32 primarySourceQuotes
@@ -1297,5 +1299,195 @@ class ContentPackIntegrityTest {
             maxMatches = 6
         )
         assertTrue("Expected Module IV Language, Social & AI Epistemology glossary terms to match inline", philMod4Matches.size >= 6)
+    }
+
+    private fun loadEthicsMoralPack() = ContentPackLoader.parseFromJsonString(
+        ApplicationProvider.getApplicationContext<Context>()
+            .assets
+            .open(ContentPackLoader.ETHICS_MORAL_PACK_ASSET)
+            .bufferedReader()
+            .use { it.readText() }
+    )
+
+    @Test
+    fun `Ethics and Moral Philosophy catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+        val pack = loadEthicsMoralPack()
+        val ethLessonIds = EthicsMoralCatalog.allLessons.map { it.id }.toSet()
+        val ethEraIds = EthicsMoralCatalog.eras.map { it.id }.toSet()
+        val ethMilestoneIds = EthicsMoralCatalog.timelineMilestones.map { it.id }.toSet()
+
+        val otherLessonIds = WorldHistoryCatalog.allLessons.map { it.id }.toSet() +
+            IndianHistoryCatalog.allLessons.map { it.id }.toSet() +
+            IndianPolityCatalog.allLessons.map { it.id }.toSet() +
+            ComparativePolityCatalog.allLessons.map { it.id }.toSet() +
+            ConstitutionalTheoryCatalog.allLessons.map { it.id }.toSet() +
+            GovernanceGlobalCatalog.allLessons.map { it.id }.toSet() +
+            LogicEpistemologyCatalog.allLessons.map { it.id }.toSet()
+        val otherEraIds = WorldHistoryCatalog.eras.map { it.id }.toSet() +
+            IndianHistoryCatalog.eras.map { it.id }.toSet() +
+            IndianPolityCatalog.eras.map { it.id }.toSet() +
+            ComparativePolityCatalog.eras.map { it.id }.toSet() +
+            ConstitutionalTheoryCatalog.eras.map { it.id }.toSet() +
+            GovernanceGlobalCatalog.eras.map { it.id }.toSet() +
+            LogicEpistemologyCatalog.eras.map { it.id }.toSet()
+        val otherMilestoneIds = WorldHistoryCatalog.timelineMilestones.map { it.id }.toSet() +
+            IndianHistoryCatalog.timelineMilestones.map { it.id }.toSet() +
+            IndianPolityCatalog.timelineMilestones.map { it.id }.toSet() +
+            ComparativePolityCatalog.timelineMilestones.map { it.id }.toSet() +
+            ConstitutionalTheoryCatalog.timelineMilestones.map { it.id }.toSet() +
+            GovernanceGlobalCatalog.timelineMilestones.map { it.id }.toSet() +
+            LogicEpistemologyCatalog.timelineMilestones.map { it.id }.toSet()
+
+        assertTrue("Ethics lesson IDs must not collide with other courses", ethLessonIds.intersect(otherLessonIds).isEmpty())
+        assertTrue("Ethics era IDs must not collide with other courses", ethEraIds.intersect(otherEraIds).isEmpty())
+        assertTrue("Ethics milestone IDs must not collide with other courses", ethMilestoneIds.intersect(otherMilestoneIds).isEmpty())
+
+        // CourseRegistry exposes Ethics & Moral Philosophy live under Philosophy with dynamic 2 modules / 8 lessons
+        val ethSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_ETHICS_MORAL)
+        assertNotNull("Expected ethics_moral_philosophy in CourseRegistry", ethSubtopic)
+        assertTrue(ethSubtopic!!.isAvailable)
+        assertEquals(2, ethSubtopic.eraCount)
+        assertEquals(8, ethSubtopic.lessonCount)
+
+        // All 8 live packs load cleanly
+        val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
+        assertEquals(8, allLoaded.size)
+        assertEquals(8, allLoaded[CourseRegistry.COURSE_ETHICS_MORAL]?.enrichmentsByLessonId?.size)
+
+        // Step 1: 2 Modules · 8 Lessons · 24 StoryCards · 24 proScholarNotes · 8 mythBusts · >= 16 primarySourceQuotes
+        assertEquals(2, EthicsMoralCatalog.eras.size)
+        assertEquals(listOf("phil_eth_mod1", "phil_eth_mod2"), EthicsMoralCatalog.eras.map { it.id })
+        assertEquals(listOf(1, 2), EthicsMoralCatalog.eras.map { it.orderIndex })
+        assertEquals(8, EthicsMoralCatalog.allLessons.size)
+        assertEquals(24, EthicsMoralCatalog.allLessons.sumOf { it.storyCards.size })
+        assertEquals(
+            "All 24 Ethics StoryCards must have proScholarNote",
+            24,
+            EthicsMoralCatalog.allLessons.flatMap { it.storyCards }.count { !it.proScholarNote.isNullOrBlank() }
+        )
+        assertEquals(
+            "All 8 Ethics lessons must have exactly 1 mythBust",
+            8,
+            EthicsMoralCatalog.allLessons.flatMap { it.storyCards }.count { it.mythBust != null }
+        )
+        assertTrue(
+            "Ethics course must have >= 16 primarySourceQuotes",
+            EthicsMoralCatalog.allLessons.flatMap { it.storyCards }.count {
+                !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank()
+            } >= 16
+        )
+        assertEquals(ethLessonIds, pack.enrichmentsByLessonId.keys)
+
+        // Dedicated distinct non-fallback palettes in Theme.kt for phil_eth_mod1 and phil_eth_mod2
+        val modulePalettes = listOf("phil_eth_mod1", "phil_eth_mod2").map { eraAccentFor(it) }
+        val defaultPaletteLabel = eraAccentFor("unknown_fallback_era").paletteLabel
+        modulePalettes.forEach { palette ->
+            assertTrue("Expected dedicated palette rather than default fallback", palette.paletteLabel != defaultPaletteLabel)
+        }
+        assertEquals(2, modulePalettes.map { it.paletteLabel }.toSet().size)
+
+        EthicsMoralCatalog.eras.forEach { module ->
+            assertEquals("Module ${module.id} should have 4 lessons", 4, module.lessons.size)
+            assertEquals(
+                "Module ${module.id} lesson orderInEra must be sequential 1..4",
+                listOf(1, 2, 3, 4),
+                module.lessons.map { it.orderInEra }
+            )
+            val enrichments = module.lessons.mapNotNull { pack.enrichmentsByLessonId[it.id] }
+            assertTrue("Module ${module.id} missing Causal Domino", enrichments.any { it.causalDomino != null })
+            assertTrue("Module ${module.id} missing Forensic Lab", enrichments.any { it.forensicLab != null })
+            assertTrue("Module ${module.id} missing Constraint Dilemma", enrichments.any { it.dilemma != null })
+            assertTrue("Module ${module.id} missing Rashomon Briefing", enrichments.any { it.rashomon != null })
+
+            module.lessons.forEach { lesson ->
+                assertEquals("Ethics lesson ${lesson.id} must have 3 story cards", 3, lesson.storyCards.size)
+                assertEquals("Ethics lesson ${lesson.id} must have 3 challenges", 3, lesson.challenges.size)
+                assertEquals("Ethics lesson ${lesson.id} must have exactly 1 mythBust", 1, lesson.storyCards.count { it.mythBust != null })
+                assertTrue(
+                    "Ethics lesson ${lesson.id} must have >= 2 primarySourceQuotes",
+                    lesson.storyCards.count { !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank() } >= 2
+                )
+                lesson.storyCards.forEach { card ->
+                    assertTrue("Ethics card ${card.id} missing proScholarNote", !card.proScholarNote.isNullOrBlank())
+                    assertTrue("Ethics card ${card.id} missing globalContextNote", card.globalContextNote.isNotBlank())
+                }
+
+                val enrichment = pack.enrichmentsByLessonId[lesson.id]!!
+                assertTrue("Empty modernBridge.headline for ${lesson.id}", enrichment.modernBridge.headline.isNotBlank())
+                assertTrue("Empty codexConceptTitle for ${lesson.id}", enrichment.codexConceptTitle.isNotBlank())
+                val wordCount = enrichment.audioBriefingScript.trim().split(Regex("\\s+")).count { it.isNotBlank() }
+                assertTrue("Ethics lesson ${lesson.id} audio script has $wordCount words (expected >= 150)", wordCount >= 150)
+            }
+
+            val thesis = pack.thesisByEraId[module.id]
+            assertNotNull("Missing thesis defense for ${module.id}", thesis)
+            thesis!!
+            assertTrue(thesis.claims.size >= 4)
+            assertTrue(thesis.evidenceOptions.size >= 4)
+            assertTrue(thesis.rebuttalOptions.size >= 4)
+            thesis.evidenceOptions.forEach { ev ->
+                assertTrue("Invalid linkedLessonId ${ev.linkedLessonId}", ev.linkedLessonId in ethLessonIds)
+            }
+        }
+        assertEquals(2, pack.thesisByEraId.size)
+
+        // Balanced 2/2/2/2 Pro Labs across Modules I–II & exact case-sensitive forensic substrings
+        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.causalDomino != null })
+        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.forensicLab != null })
+        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.rashomon != null })
+        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.dilemma != null })
+
+        val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
+        assertEquals(2, forensicLabs.size)
+        forensicLabs.forEach { lab ->
+            assertTrue(lab.phrases.size >= 3)
+            lab.phrases.forEach { phrase ->
+                assertTrue(
+                    "Ethics forensic phrase '${phrase.phrase}' is not an exact substring of fullExcerpt in '${lab.id}'",
+                    lab.fullExcerpt.contains(phrase.phrase, ignoreCase = false)
+                )
+            }
+        }
+
+        // 6 strictly chronological time slices covering all 3 Ethics tracks
+        assertEquals(6, pack.globalTimeSlices.size)
+        pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
+            assertTrue("Ethics slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
+        }
+        pack.globalTimeSlices.forEach { slice ->
+            ChronoRegionTrack.ethicsMoralTracks.forEach { track ->
+                assertTrue("Ethics slice ${slice.id} missing track ${track.id}", !slice.trackEvents[track.id].isNullOrBlank())
+            }
+        }
+
+        // All 10 milestones & 8 lesson regions map to exactly one Ethics track with zero orphans
+        assertEquals(10, EthicsMoralCatalog.timelineMilestones.size)
+        val allEthRegions = ChronoRegionTrack.ethicsMoralTracks.flatMap { it.regions }.toSet()
+        EthicsMoralCatalog.timelineMilestones.forEach { m ->
+            assertTrue("Ethics milestone ${m.id} region ${m.region} unmapped", m.region in allEthRegions)
+            assertEquals(1, ChronoRegionTrack.ethicsMoralTracks.count { m.region in it.regions })
+        }
+        EthicsMoralCatalog.allLessons.forEach { l ->
+            assertTrue("Ethics lesson ${l.id} region ${l.region} unmapped", l.region in allEthRegions)
+        }
+        val assignedEthMilestones = assignMilestonesToNearestSlices(
+            EthicsMoralCatalog.timelineMilestones,
+            pack.globalTimeSlices
+        ).values.flatten()
+        assertEquals(10, assignedEthMilestones.size)
+        assertEquals(10, assignedEthMilestones.map { it.id }.toSet().size)
+
+        // Ethics glossary terms from Modules I–II are discoverable inline
+        val ethMod1Matches = HistoricalGlossary.findMatches(
+            "Eudaimonia, Phronēsis, Categorical Imperative, Prima Facie Duty, Experience Machine, and Ethics of Care anchor normative ethics.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module I Ethics glossary terms to match inline", ethMod1Matches.size >= 6)
+
+        val ethMod2Matches = HistoricalGlossary.findMatches(
+            "Euthyphro Dilemma, Is–Ought Gap, Open Question Argument, Error Theory, Value Pluralism, and Moral Luck define metaethics and moral psychology.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module II Ethics glossary terms to match inline", ethMod2Matches.size >= 6)
     }
 }

@@ -2063,6 +2063,153 @@ object HistoricalGlossary {
             plainDefinition = "A contemporary framework uniting Ernest Sosa's reliable cognitive competence (apt belief) with Linda Zagzebski's truth-loving character traits—intellectual humility, courage, and open-mindedness.",
             whyItMatters = "Solves both Gettier luck and smart 'myside bias' by anchoring analytical rigor in honest, lifelong intellectual character.",
             eraAnchor = "Sosa (1991) & Zagzebski (1996)"
+        ),
+        GlossaryEntry(
+            term = "Eudaimonia",
+            aliases = listOf("human flourishing"),
+            plainDefinition = "Aristotle's highest human good—often translated as 'flourishing' or 'living well'—defined as active, lifelong exercise of rational and moral excellence rather than a fleeting pleasant mood.",
+            whyItMatters = "Shifts ethics from chasing isolated pleasure spikes to cultivating a coherent, resilient, well-lived human life.",
+            eraAnchor = "Aristotle · Nicomachean Ethics"
+        ),
+        GlossaryEntry(
+            term = "Phronēsis",
+            aliases = listOf("Phronesis", "practical wisdom"),
+            plainDefinition = "Aristotle's master intellectual virtue of situational moral judgment—knowing how to read concrete stakes, emotions, and timing to choose the right action for the right reason.",
+            whyItMatters = "Explains why moral checklists fail without seasoned human discernment when unprecedented real-world dilemmas strike.",
+            eraAnchor = "Aristotle · c. 350 BCE"
+        ),
+        GlossaryEntry(
+            term = "Doctrine of the Mean",
+            aliases = listOf("Golden Mean"),
+            plainDefinition = "Aristotle's principle that each virtue of character sits at a context-calibrated sweet spot between two vices—deficiency and excess (such as courage between cowardice and recklessness).",
+            whyItMatters = "Clarifies that virtue is neither passive moderation nor rigid arithmetic, but targeted excellence relative to each situation.",
+            eraAnchor = "Aristotle · Nicomachean Ethics"
+        ),
+        GlossaryEntry(
+            term = "Categorical Imperative",
+            aliases = listOf("Formula of Humanity", "Universal Law"),
+            plainDefinition = "Immanuel Kant's unconditional supreme moral law: act only on maxims you can consistently will as universal laws, and always treat humanity as an end in itself—never merely as a means.",
+            whyItMatters = "Establishes inviolable human dignity and informed consent as non-negotiable barriers against exploitation and instrumental abuse.",
+            eraAnchor = "Immanuel Kant · 1785"
+        ),
+        GlossaryEntry(
+            term = "Prima Facie Duty",
+            aliases = listOf("prima facie duties", "W. D. Ross"),
+            plainDefinition = "W. D. Ross's concept of a genuinely binding moral obligation (such as promise-keeping, reparation, or non-maleficence) that holds unless outweighed by an even more urgent competing duty.",
+            whyItMatters = "Rescues deontology from rigid absolutism by explaining how to resolve real-world moral conflicts without erasing moral residue.",
+            eraAnchor = "W. D. Ross · 1930"
+        ),
+        GlossaryEntry(
+            term = "Act vs. Rule Consequentialism",
+            aliases = listOf("Act Utilitarianism", "Rule Utilitarianism"),
+            plainDefinition = "The core divide in consequentialist ethics: Act Consequentialism judges every individual choice directly by its net outcomes, whereas Rule Consequentialism judges actions by generally beneficial institutional rules.",
+            whyItMatters = "Explains how utilitarians like Mill defend stable rights, free speech, and hospital trust against short-sighted case-by-case sacrifices.",
+            eraAnchor = "Bentham (1789) & Mill (1861)"
+        ),
+        GlossaryEntry(
+            term = "Experience Machine",
+            aliases = listOf("Robert Nozick"),
+            plainDefinition = "Robert Nozick's 1974 thought experiment asking whether you would plug permanently into a neuro-virtual tank simulating a lifetime of guaranteed bliss while never truly doing or connecting with anything real.",
+            whyItMatters = "Most people's refusal refutes pure hedonism, proving humans value authentic agency, truth, and genuine relationships beyond subjective feelings.",
+            eraAnchor = "Robert Nozick · 1974"
+        ),
+        GlossaryEntry(
+            term = "Contractualism",
+            aliases = listOf("Reasonable Rejectability", "T. M. Scanlon"),
+            plainDefinition = "T. M. Scanlon's normative framework defining an act as wrong if it is disallowed by principles that no affected individual could reasonably reject as a basis for informed, unforced general agreement.",
+            whyItMatters = "Blocks utilitarian aggregation of trivial gains across millions from overriding catastrophic burdens on a single vulnerable person.",
+            eraAnchor = "T. M. Scanlon · 1998"
+        ),
+        GlossaryEntry(
+            term = "Ethics of Care",
+            aliases = listOf("Care Ethics", "Carol Gilligan"),
+            plainDefinition = "A relational moral tradition—pioneered by Carol Gilligan, Nel Noddings, and Joan Tronto—grounding ethics in attentiveness, responsiveness, and responsibility toward vulnerable, interdependent human beings.",
+            whyItMatters = "Corrects the blind spot of autonomous-contractor theories by placing childhood dependency, caregiving, illness, and disability at the center of justice.",
+            eraAnchor = "Carol Gilligan · 1982"
+        ),
+        GlossaryEntry(
+            term = "Euthyphro Dilemma",
+            aliases = listOf("Euthyphro"),
+            plainDefinition = "Plato's foundational metaethical question: is an act morally good because the gods command it (making morality arbitrary), or do the gods command it because it is already independently good?",
+            whyItMatters = "Tests every authority-based ethic—religious or political—by separating raw power to command from objective moral justification.",
+            eraAnchor = "Plato · c. 399 BCE"
+        ),
+        GlossaryEntry(
+            term = "Is–Ought Gap",
+            aliases = listOf("Is-Ought Gap", "Hume's Guillotine", "Hume's Law"),
+            plainDefinition = "David Hume's 1739 logical barrier proving that purely descriptive statements about how the world 'is' can never deductively establish a prescriptive 'ought' without an explicit normative premise.",
+            whyItMatters = "Exposes hidden value assumptions smuggled into evolutionary, historical, or purely data-driven policy claims.",
+            eraAnchor = "David Hume · 1739"
+        ),
+        GlossaryEntry(
+            term = "Open Question Argument",
+            aliases = listOf("Naturalistic Fallacy"),
+            plainDefinition = "G. E. Moore's 1903 test showing that for any natural property N (like pleasure or survival), asking 'X has N, but is X actually good?' remains genuinely open—so 'good' cannot simply mean N.",
+            whyItMatters = "Launched modern analytic metaethics by separating empirical science from conceptual analysis of moral value.",
+            eraAnchor = "G. E. Moore · 1903"
+        ),
+        GlossaryEntry(
+            term = "Moral Realism",
+            aliases = listOf("Non-Naturalist Realism", "Naturalist Realism"),
+            plainDefinition = "The metaethical view that moral claims express genuine beliefs, some of which are objectively true independently of human opinions, cultural polls, or personal desires.",
+            whyItMatters = "Grounds universal human rights and explains how entire societies can be genuinely mistaken and make real moral progress.",
+            eraAnchor = "Analytic Metaethics"
+        ),
+        GlossaryEntry(
+            term = "Error Theory",
+            aliases = listOf("J. L. Mackie"),
+            plainDefinition = "J. L. Mackie's 1977 anti-realist thesis holding that ordinary moral language tries to state objective, categorically binding facts—but because no such facts exist in nature, all positive moral assertions are systematically false.",
+            whyItMatters = "Poses one of the sharpest naturalistic challenges to moral realism while raising the question of what follows for everyday ethics.",
+            eraAnchor = "J. L. Mackie · 1977"
+        ),
+        GlossaryEntry(
+            term = "Argument from Queerness",
+            aliases = listOf("queerness"),
+            plainDefinition = "J. L. Mackie's ontological and epistemological objection that objective moral values would be metaphysically bizarre ('queer') entities with built-in magnetic pull ('to-be-pursuedness') undetectable by empirical science.",
+            whyItMatters = "Forces moral realists and constructivists to explain clearly how normative reasons fit into a scientific worldview.",
+            eraAnchor = "J. L. Mackie · 1977"
+        ),
+        GlossaryEntry(
+            term = "Emotivism",
+            aliases = listOf("Expressivism", "Frege-Geach Problem"),
+            plainDefinition = "The non-cognitivist theory (A. J. Ayer, C. L. Stevenson) that moral utterances do not report true-or-false facts, but instead express emotional approval or disapproval ('Hurrah!' / 'Boo!')—challenged by the Frege-Geach logical embedding problem.",
+            whyItMatters = "Explains why moral judgment is tightly linked to motivation, while sparking modern quasi-realism to recover moral logic.",
+            eraAnchor = "A. J. Ayer · 1936"
+        ),
+        GlossaryEntry(
+            term = "Metaethical Constructivism",
+            aliases = listOf("Kantian Constructivism", "Christine Korsgaard"),
+            plainDefinition = "The metaethical middle path (Christine Korsgaard, John Rawls) arguing that objective moral truths are neither mind-independent cosmic objects nor arbitrary whims, but standards generated by the rational structure of practical agency.",
+            whyItMatters = "Offers universal, binding moral objectivity without invoking metaphysically spooky entities.",
+            eraAnchor = "Korsgaard · 1996"
+        ),
+        GlossaryEntry(
+            term = "Value Pluralism",
+            aliases = listOf("Objective Value Pluralism", "Isaiah Berlin"),
+            plainDefinition = "Isaiah Berlin's thesis that multiple genuinely objective human goods—such as liberty, equality, mercy, and loyalty—can irreducibly conflict, preventing any single utopian formula while still forbidding universal evils like cruelty.",
+            whyItMatters = "Allows democratic societies to honor real cultural diversity and tragic trade-offs without sliding into 'anything-goes' moral relativism.",
+            eraAnchor = "Isaiah Berlin · 1958"
+        ),
+        GlossaryEntry(
+            term = "Akrasia",
+            aliases = listOf("weakness of will"),
+            plainDefinition = "Acting intentionally against one's own better judgment—knowingly choosing a worse option even while sincerely endorsing the better one, analyzed by Plato, Aristotle, and Donald Davidson.",
+            whyItMatters = "Reveals why knowing what is right is never enough without habit design, emotional training, and supportive social environments.",
+            eraAnchor = "Aristotle · Moral Psychology"
+        ),
+        GlossaryEntry(
+            term = "Moral Luck",
+            aliases = listOf("Resultant Luck", "Control Principle"),
+            plainDefinition = "The unsettling paradox (Bernard Williams & Thomas Nagel, 1976) that we judge people morally different because of factors outside their control—like two identically drunk drivers where only one happens to hit a pedestrian.",
+            whyItMatters = "Exposes a deep collision between ideal fairness (only judging what we control) and how criminal law and human conscience actually work.",
+            eraAnchor = "Williams & Nagel · 1976"
+        ),
+        GlossaryEntry(
+            term = "Moral Saints",
+            aliases = listOf("Susan Wolf"),
+            plainDefinition = "Susan Wolf's 1982 critique arguing that a life devoted exclusively to maximizing moral perfection—whether utilitarian or Kantian—would crowd out humor, art, friendship, and vibrant personal ideals.",
+            whyItMatters = "Reminds ethicists that morality is an indispensable boundary and compass within a full human life, not a tyrannical erasure of individuality.",
+            eraAnchor = "Susan Wolf · 1982"
         )
     )
 

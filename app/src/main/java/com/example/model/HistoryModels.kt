@@ -460,6 +460,40 @@ data class ChronoRegionTrack(
             PHIL_LE_KNOWLEDGE,
             PHIL_LE_GLOBAL
         )
+
+        val PHIL_ETH_NORMATIVE = ChronoRegionTrack(
+            id = "phil_eth_normative",
+            shortLabel = "Normative Theories",
+            regions = setOf(
+                "Virtue & Character",
+                "Duty & Contractualism",
+                "Consequentialism & Care"
+            )
+        )
+        val PHIL_ETH_META = ChronoRegionTrack(
+            id = "phil_eth_meta",
+            shortLabel = "Metaethics & Mind",
+            regions = setOf(
+                "Moral Reality & Language",
+                "Relativism & Pluralism",
+                "Moral Psychology"
+            )
+        )
+        val PHIL_ETH_GLOBAL = ChronoRegionTrack(
+            id = "phil_eth_global",
+            shortLabel = "Global & Applied",
+            regions = setOf(
+                "Global Moral Traditions",
+                "Bioethics & Climate",
+                "AI & Future Generations"
+            )
+        )
+
+        val ethicsMoralTracks: List<ChronoRegionTrack> = listOf(
+            PHIL_ETH_NORMATIVE,
+            PHIL_ETH_META,
+            PHIL_ETH_GLOBAL
+        )
     }
 }
 

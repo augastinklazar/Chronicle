@@ -1,0 +1,683 @@
+{
+  "packId": "chronicle-ethics-moral-v1",
+  "packVersion": "1.0.0",
+  "license": "CC-BY-SA-4.0 / Open Ethics & Moral Philosophy Curriculum",
+  "globalTimeSlices": [
+    {
+      "id": "phil_eth_slice_350bce",
+      "yearNumeric": -350,
+      "yearLabel": "c. 350 BCE",
+      "sliceTitle": "Aristotle's Nicomachean Ethics, Eudaimonia & Classical Virtue",
+      "populationCenters": "Athens, Stagira, Qufu, Pataliputra, Alexandria",
+      "dominantTechnologies": "Papyrus Treatises, Lyceum Seminars, Civic Assemblies",
+      "activeTradeCorridors": "Eastern Mediterranean Philosophical Schools & Axial-Age Moral Canons",
+      "trackEvents": {
+        "phil_eth_normative": "Aristotle composes the Nicomachean Ethics, grounding human flourishing (eudaimonia) in habituated virtues of character calibrated by practical wisdom (phronēsis) along the Doctrine of the Mean.",
+        "phil_eth_meta": "Plato's Euthyphro already poses the foundational metaethical fork—asking whether goodness depends on divine command or commands track independent moral reasons—while Aristotle analyzes akrasia (weakness of will).",
+        "phil_eth_global": "Parallel Axial-Age traditions cultivate relational character ethics: Confucius and Mencius elaborate ren (humane benevolence) and li (ritual propriety) in China, while Indian Dharmic texts debate duty, compassion, and inner disposition."
+      }
+    },
+    {
+      "id": "phil_eth_slice_1739",
+      "yearNumeric": 1739,
+      "yearLabel": "1739",
+      "sliceTitle": "David Hume's Treatise, The Is–Ought Gap & Moral Sentimentalism",
+      "populationCenters": "Edinburgh, London, Paris, Geneva, Königsberg",
+      "dominantTechnologies": "Enlightenment Print Culture, Coffeehouse Salons, Empirical Psychology",
+      "activeTradeCorridors": "Scottish Enlightenment & North Atlantic Republic of Letters",
+      "trackEvents": {
+        "phil_eth_normative": "Hume and Adam Smith trace moral approval to cultivated sympathy and impartial spectatorship rather than dry geometric deduction, inspiring later care ethics and sentimentalist accounts of moral motivation.",
+        "phil_eth_meta": "In Book III of A Treatise of Human Nature, Hume formulates the Is–Ought Guillotine—showing that purely descriptive facts cannot deductively yield prescriptive duties without an explicit normative bridge premise.",
+        "phil_eth_global": "Enlightenment sentimentalism resonates across hemispheres with Mencius's four innate sprouts of compassion and Buddhist karuṇā (empathic resonance), challenging purely legalistic codes of conduct."
+      }
+    },
+    {
+      "id": "phil_eth_slice_1785",
+      "yearNumeric": 1785,
+      "yearLabel": "1785",
+      "sliceTitle": "Kant's Groundwork, The Categorical Imperative & Human Dignity",
+      "populationCenters": "Königsberg, Berlin, Paris, London, Philadelphia",
+      "dominantTechnologies": "Vernacular Philosophy Presses, Constitutional Conventions, Public Pamphlets",
+      "activeTradeCorridors": "European University Networks & Transatlantic Constitutional Debates",
+      "trackEvents": {
+        "phil_eth_normative": "Immanuel Kant publishes Groundwork of the Metaphysics of Morals, grounding unconditional duty in universalizable maxims and the Formula of Humanity—forbidding the reduction of any rational person to a mere means.",
+        "phil_eth_meta": "Kant's autonomy of practical reason pioneers modern metaethical constructivism, arguing that moral laws are neither brute physical facts nor arbitrary whims, but rational principles self-legislated by free agents.",
+        "phil_eth_global": "Kant's distinction between market price and inviolable dignity feeds directly into twentieth-century human-rights charters, informed-consent bioethics, and comparative dialogues with the Bhagavad Gītā's niṣkāma karma."
+      }
+    },
+    {
+      "id": "phil_eth_slice_1861",
+      "yearNumeric": 1861,
+      "yearLabel": "1861",
+      "sliceTitle": "John Stuart Mill's Utilitarianism & Consequentialist Reform",
+      "populationCenters": "London, Manchester, Paris, Boston, Calcutta",
+      "dominantTechnologies": "Industrial Railways, Actuarial Statistics, Parliamentary Reform Commissions",
+      "activeTradeCorridors": "British Imperial Administration, Abolitionist Press & Global Reform Movements",
+      "trackEvents": {
+        "phil_eth_normative": "Building on Jeremy Bentham's hedonic calculus, Mill's Utilitarianism defends qualitative higher pleasures, institutional rule-utility, and radical impartiality in counting every sentient being's suffering equally.",
+        "phil_eth_meta": "Mill's attempted 'proof' of utility from what people actually desire triggers fierce twentieth-century scrutiny over whether natural facts like pleasure can ever define the word 'good.'",
+        "phil_eth_global": "Consequentialist welfare metrics transform public health, prison reform, women's suffrage, and later QALY medical triage—while colliding with deontological rights and indigenous communal ethics worldwide."
+      }
+    },
+    {
+      "id": "phil_eth_slice_1903",
+      "yearNumeric": 1903,
+      "yearLabel": "1903",
+      "sliceTitle": "G. E. Moore's Principia Ethica & The Analytic Metaethical Turn",
+      "populationCenters": "Cambridge, Oxford, Vienna, Harvard, Heidelberg",
+      "dominantTechnologies": "Analytic Philosophy Journals, Symbolic Logic, Comparative Anthropology",
+      "activeTradeCorridors": "Transatlantic Research Universities & Early Twentieth-Century Philosophical Congresses",
+      "trackEvents": {
+        "phil_eth_normative": "W. D. Ross (1930) responds to rigid absolutism and crude maximizing with pluralistic prima facie duties—fidelity, reparation, non-maleficence, justice—while later Elizabeth Anscombe (1958) sparks virtue ethics' revival.",
+        "phil_eth_meta": "Moore's Open Question Argument diagnoses the Naturalistic Fallacy and launches non-naturalist realism, provoking A. J. Ayer's Emotivism (1936), R. M. Hare's Prescriptivism, and J. L. Mackie's Error Theory (1977).",
+        "phil_eth_global": "Cross-cultural ethnography prompts fierce debates over cultural relativism versus universal human rights, culminating in the 1948 Universal Declaration of Human Rights and Isaiah Berlin's objective value pluralism."
+      }
+    },
+    {
+      "id": "phil_eth_slice_1982",
+      "yearNumeric": 1982,
+      "yearLabel": "1976 – 1982",
+      "sliceTitle": "Moral Luck, Care Ethics, Contractualism & Moral Psychology",
+      "populationCenters": "Cambridge MA, Oxford, Berkeley, Princeton, New York, Toronto",
+      "dominantTechnologies": "Cognitive Psychology Labs, Clinical Bioethics Boards, Computerized Decision Models",
+      "activeTradeCorridors": "Global Bioethics Centers, Interdisciplinary Philosophy & Cognitive Science Networks",
+      "trackEvents": {
+        "phil_eth_normative": "Carol Gilligan's In a Different Voice (1982) and Nel Noddings launch the Ethics of Care, while T. M. Scanlon's contractualism grounds wrongness in principles no affected person could reasonably reject.",
+        "phil_eth_meta": "Bernard Williams and Thomas Nagel expose the paradox of Moral Luck (1976), and Susan Wolf's 'Moral Saints' (1982) questions whether single-minded moral maximization leaves room for rich personal identity.",
+        "phil_eth_global": "Moral psychology—later extended by Jonathan Haidt's moral foundations and Joshua Greene's dual-process neuroimaging—bridges normative theory with empirical studies of empathy, bias, climate ethics, and AI alignment."
+      }
+    }
+  ],
+  "eraThesisDefenses": [
+    {
+      "eraId": "phil_eth_mod1",
+      "debatePrompt": "When moral duties collide in medicine, law, and everyday life, should ethical judgment rest primarily on cultivating virtuous character, honoring inviolable duties and mutual justifiability, or maximizing impartial aggregate welfare?",
+      "schoolsContext": "Weigh Aristotle's eudaimonia and phronēsis (and Anscombe's modern virtue revival) against Kant's Formula of Humanity, Mill's rule utilitarianism, Scanlon's contractualist reasonable-rejectability test, and Gilligan's relational Ethics of Care.",
+      "claims": [
+        {
+          "id": "phil_eth_t1_c1",
+          "slot": "CLAIM",
+          "label": "No single monistic formula solves every moral conflict: mature ethics integrates impartial concern for consequences, non-negotiable dignity constraints, relational care for dependents, and practical wisdom (phronēsis) to navigate tragic trade-offs.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard normative synthesis: captures W. D. Ross's pluralism, Scanlon's individual-complaint lens, and Aristotle's situational phronēsis without collapsing rights into raw utility."
+        },
+        {
+          "id": "phil_eth_t1_c2",
+          "slot": "CLAIM",
+          "label": "Deontological dignity and Scanlonian contractualism must serve as the binding floor of morality, because any purely consequentialist ledger risks sacrificing innocent minorities for aggregate gain.",
+          "rigorPoints": 35,
+          "feedback": "Powerful Kantian-contractualist thesis grounded in the separateness of persons, though it must still confront catastrophic threshold cases where consequences cannot be ignored."
+        },
+        {
+          "id": "phil_eth_t1_c3",
+          "slot": "CLAIM",
+          "label": "Simple act utilitarianism resolves every moral dilemma objectively by summing net pleasure minus pain, rendering talk of rights, character, and special family obligations outdated sentiment.",
+          "rigorPoints": 18,
+          "feedback": "Ignores the Transplant/Utility Monster objections, Nozick's Experience Machine, and the deep normative force of personal integrity and special care bonds."
+        },
+        {
+          "id": "phil_eth_t1_c4",
+          "slot": "CLAIM",
+          "label": "Because Aristotle, Kant, and Mill disagree on hard dilemmas, normative ethics is merely personal taste and any choice feels equally justified.",
+          "rigorPoints": 8,
+          "feedback": "Confuses hard edge-case tension with moral anarchy—all major ethical traditions converge strongly on core norms against cruelty, deceit, and exploitation while illuminating distinct moral dimensions."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_eth_t1_e1",
+          "slot": "EVIDENCE",
+          "label": "Aristotle's Doctrine of the Mean and phronēsis—plus Elizabeth Anscombe's 1958 critique—showing why abstract rules require seasoned moral perception and habituated character to apply well.",
+          "rigorPoints": 33,
+          "feedback": "Core virtue-ethics evidence illustrating why moral judgment depends on perception, emotional alignment, and lived excellence rather than mechanical rule-following alone.",
+          "linkedLessonId": "phil_eth_m1_virtue_eudaimonia"
+        },
+        {
+          "id": "phil_eth_t1_e2",
+          "slot": "EVIDENCE",
+          "label": "Kant's Formula of Humanity distinguishing market price from inviolable dignity, refined by W. D. Ross's prima facie duties to handle tragic duty conflicts without sacrificing moral constraints.",
+          "rigorPoints": 35,
+          "feedback": "Foundational deontological evidence demonstrating why human consent and non-instrumental respect protect individuals from being treated as mere tools.",
+          "linkedLessonId": "phil_eth_m1_kant_deontology"
+        },
+        {
+          "id": "phil_eth_t1_e3",
+          "slot": "EVIDENCE",
+          "label": "Mill's distinction between Act and Rule Utilitarianism alongside Judith Jarvis Thomson's Trolley and Transplant cases, exposing both the moral urgency of outcomes and the limits of raw aggregation.",
+          "rigorPoints": 34,
+          "feedback": "Rigorous consequentialist evidence proving why consequences matter morally while highlighting why institutional rules and rights guard against surgical abuses.",
+          "linkedLessonId": "phil_eth_m1_utilitarianism"
+        },
+        {
+          "id": "phil_eth_t1_e4",
+          "slot": "EVIDENCE",
+          "label": "T. M. Scanlon's Transmitter Room contractualism paired with Carol Gilligan's and Joan Tronto's Ethics of Care, revealing both individual non-aggregative complaints and asymmetrical vulnerability.",
+          "rigorPoints": 33,
+          "feedback": "High-rigor contemporary evidence expanding normative ethics beyond autonomous market contractors to encompass interdependence, caregiving, and mutual justifiability.",
+          "linkedLessonId": "phil_eth_m1_contractualism_care"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_eth_t1_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet pluralist syntheses risk degenerating into ad-hoc intuition unless thinkers explicitly state which principles act as strict side-constraints, when catastrophic thresholds trigger, and how care duties avoid parochial favoritism.",
+          "rigorPoints": 25,
+          "feedback": "Masterful critical counterpoint addressing the classic 'intuitionism without decision procedure' objection while preserving structured pluralism."
+        },
+        {
+          "id": "phil_eth_t1_r2",
+          "slot": "REBUTTAL",
+          "label": "Critics of rule utilitarianism note the 'rule-worship' dilemma: either rules allow exceptions whenever breaking them yields better outcomes—collapsing into act utilitarianism—or they forbid beneficial exceptions irrationally.",
+          "rigorPoints": 23,
+          "feedback": "Sharp analytical rebuttal echoing J. J. C. Smart's celebrated collapse objection against rule consequentialism."
+        },
+        {
+          "id": "phil_eth_t1_r3",
+          "slot": "REBUTTAL",
+          "label": "Care ethicists warn that insisting on purely impartial formulas can alienate parents, nurses, and friends from the partial attachments that make human life worth living.",
+          "rigorPoints": 19,
+          "feedback": "Thoughtful objection echoing Bernard Williams's 'one thought too many' critique, though it leaves unanswered how to guard against nepotism or bias."
+        },
+        {
+          "id": "phil_eth_t1_r4",
+          "slot": "REBUTTAL",
+          "label": "In reality, ethical theories have no counterarguments once you pick the philosopher you agree with most.",
+          "rigorPoints": 6,
+          "feedback": "Refuses genuine philosophical engagement; every major normative framework carries serious internal tensions that must be faced honestly."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_eth_mod2",
+      "debatePrompt": "Do moral judgments report objective truths independent of human attitudes, express constructed or emotive commitments, or reflect an irreducibly plural landscape shaped by psychology and moral luck?",
+      "schoolsContext": "Weigh Plato's Euthyphro, Hume's Is–Ought Gap, Moore's Open Question Argument, and Enoch's indispensable moral realism against Mackie's Error Theory, Ayer's Emotivism, Korsgaard's Constructivism, Berlin's Value Pluralism, and Nagel/Williams on Moral Luck.",
+      "claims": [
+        {
+          "id": "phil_eth_t2_c1",
+          "slot": "CLAIM",
+          "label": "Moral objectivity does not require spooky supernatural particles or cultural uniformity: whether grounded in robust realist reasons or Korsgaardian rational agency, genuine moral standards remain universally answerable to reasons while recognizing Berlinian value pluralism and empirical psychology.",
+          "rigorPoints": 40,
+          "feedback": "Scholar-grade metaethical synthesis: clears Hume's Is–Ought bar, rejects crude cultural relativism, and integrates plural objective values with psychological realism."
+        },
+        {
+          "id": "phil_eth_t2_c2",
+          "slot": "CLAIM",
+          "label": "Metaethical constructivism offers the strongest path forward: moral truths are genuinely binding and non-relative, yet they emerge from the rational standpoint of practical agency rather than metaphysically 'queer' mind-independent entities.",
+          "rigorPoints": 35,
+          "feedback": "Compelling Christine Korsgaard / John Rawls constructivist position that answers Mackie's Argument from Queerness while defending universal objectivity."
+        },
+        {
+          "id": "phil_eth_t2_c3",
+          "slot": "CLAIM",
+          "label": "Because societies hold conflicting moral customs and brains rely on rapid intuitive emotions, cultural relativism must be true and no practice can be judged objectively wrong across borders.",
+          "rigorPoints": 16,
+          "feedback": "Commits James Rachels's Cultural Differences Fallacy and falls into the Reformer's Paradox—making moral reformers inside oppressive cultures automatically wrong."
+        },
+        {
+          "id": "phil_eth_t2_c4",
+          "slot": "CLAIM",
+          "label": "Scientific description of human evolution and brain chemistry directly deductively proves what we ought to value, closing Hume's Is–Ought Gap completely.",
+          "rigorPoints": 10,
+          "feedback": "Violates Hume's Law and Moore's Open Question Argument: evolutionary origin explains why an impulse exists, never by itself why we ought to endorse it."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_eth_t2_e1",
+          "slot": "EVIDENCE",
+          "label": "Plato's Euthyphro Dilemma, Hume's Is–Ought Guillotine, and G. E. Moore's Open Question Argument showing that moral normativity resists reduction to arbitrary decree or raw empirical facts.",
+          "rigorPoints": 35,
+          "feedback": "Foundational metaethical evidence establishing the autonomy of normative reasons from bare power and bare description.",
+          "linkedLessonId": "phil_eth_m2_euthyphro_is_ought"
+        },
+        {
+          "id": "phil_eth_t2_e2",
+          "slot": "EVIDENCE",
+          "label": "J. L. Mackie's Argument from Queerness, the Frege-Geach embedding challenge to Ayer's Emotivism, and Korsgaard's constitutive-agency constructivism mapping the exact battleground over moral ontology.",
+          "rigorPoints": 35,
+          "feedback": "Precision analytic-metaethics evidence demonstrating the exact semantic, ontological, and motivational trade-offs among realism, anti-realism, and constructivism.",
+          "linkedLessonId": "phil_eth_m2_realism_antirealism"
+        },
+        {
+          "id": "phil_eth_t2_e3",
+          "slot": "EVIDENCE",
+          "label": "James Rachels's refutation of the Cultural Differences Argument and Isaiah Berlin's distinction between moral relativism and objective value pluralism.",
+          "rigorPoints": 33,
+          "feedback": "Crucial comparative evidence explaining how ethics honors genuine cultural diversity and tragic value conflicts without surrendering universal human dignity.",
+          "linkedLessonId": "phil_eth_m2_relativism_pluralism"
+        },
+        {
+          "id": "phil_eth_t2_e4",
+          "slot": "EVIDENCE",
+          "label": "Nagel and Williams's Moral Luck cases, Susan Wolf's 'Moral Saints,' and Haidt/Greene's empirical moral psychology revealing the friction between ideal impartial control and embodied human agency.",
+          "rigorPoints": 33,
+          "feedback": "Deep psychological evidence illustrating why credible moral theory must account for akrasia, luck, emotion, and humanly livable ideals.",
+          "linkedLessonId": "phil_eth_m2_moral_psychology"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_eth_t2_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet Sharon Street's Evolutionary Debunking Argument still presses realists to explain how selection for reproductive fitness could track mind-independent moral truths, while constructivists must prove why a committed amoralist cannot reject rational agency's premises.",
+          "rigorPoints": 25,
+          "feedback": "Top-tier contemporary metaethical rebuttal highlighting the deepest live challenges confronting both robust realism and Kantian constructivism."
+        },
+        {
+          "id": "phil_eth_t2_r2",
+          "slot": "REBUTTAL",
+          "label": "Quasi-realists like Simon Blackburn and Allan Gibbard argue that sophisticated expressivism can mimic every feature of moral truth, logic, and disagreement without needing realist ontology.",
+          "rigorPoints": 23,
+          "feedback": "Astute objection capturing modern expressivism's ambitious attempt to answer the Frege-Geach problem from within an anti-realist framework."
+        },
+        {
+          "id": "phil_eth_t2_r3",
+          "slot": "REBUTTAL",
+          "label": "Critics of Thomas Nagel's moral-luck paradox argue that the two drunk drivers really are equally blameworthy morally, and only practical legal-evidence limits justify punishing them differently.",
+          "rigorPoints": 20,
+          "feedback": "Classic epistemic-filter response to resultant moral luck, though constitutive and circumstantial luck still leave the Control Principle under strain."
+        },
+        {
+          "id": "phil_eth_t2_r4",
+          "slot": "REBUTTAL",
+          "label": "Metaethics is purely a dictionary game that has zero effect on how societies write constitutions, judge criminals, or resolve human rights debates.",
+          "rigorPoints": 6,
+          "feedback": "Underestimates real-world stakes: whether human rights rest on objective grounds or local consensus directly transforms international law, judicial review, and moral reform."
+        }
+      ]
+    }
+  ],
+  "lessonEnrichments": [
+    {
+      "lessonId": "phil_eth_m1_virtue_eudaimonia",
+      "masteryTier": 1,
+      "themeTags": ["Virtue Ethics", "Eudaimonia", "Phronēsis", "Doctrine of the Mean", "Character"],
+      "yearStart": -350,
+      "yearEnd": 1999,
+      "modernBridge": {
+        "headline": "Why Engineering Codes & Medical Boards Still Depend on Character",
+        "modernConnection": "Every hospital, newsroom, and AI safety lab has thick compliance manuals—yet novel edge cases constantly outrun written rules. When no checklist covers an unprecedented clinical or algorithmic crisis, public safety rests on practitioners with cultivated phronēsis (practical wisdom) and institutional cultures that reward candor over cover-up.",
+        "everydayExample": "A senior surgeon deciding how honestly to disclose a rare procedural risk to an anxious patient uses Aristotle's golden mean—avoiding both callous bluntness and paternalistic evasion."
+      },
+      "audioBriefingScript": "Most modern ethics courses open with a crisis checklist: what rule should I obey, or what outcome should I maximize? Aristotle started from a far deeper question in his Nicomachean Ethics around 350 BCE: what kind of human being should I become? For Aristotle, the ultimate aim of human life is eudaimonia—not a passing dopamine spike, but durable, active flourishing achieved by exercising our rational and social capacities well across a complete life. Because we are not born courageous, fair, or temperate, character is forged through habituated practice, much like a musician masters an instrument through daily rehearsal. Each moral virtue sits as a calibrated golden mean between an excess and a deficiency: courage balances cowardice against recklessness, generosity balances stinginess against extravagance. Crucially, the mean is never a mechanical midpoint; it demands phronēsis, or practical wisdom, to read the specific context, emotional temperature, and stakes in front of you. After centuries dominated by legalistic rules and utility spreadsheets, Elizabeth Anscombe's landmark 1958 essay sparked a global revival of virtue ethics—reminding doctors, judges, and citizens that great rules fail without wise character.",
+      "causalDomino": {
+        "id": "phil_eth_dom_1",
+        "catalystTitle": "From Aristotle's Lyceum to the Modern Virtue Ethics Revival",
+        "catalystDate": "c. 350 BCE – 1999",
+        "orderedChain": [
+          {
+            "id": "phil_eth_d1_1",
+            "title": "Aristotle Anchors Ethics in Eudaimonia & Practical Wisdom",
+            "role": "PRECONDITION",
+            "explanation": "In the Nicomachean Ethics (c. 350 BCE), Aristotle grounds moral excellence in habituated character traits, emotional harmony, and phronēsis rather than bare rule-obedience."
+          },
+          {
+            "id": "phil_eth_d1_2",
+            "title": "Enlightenment Ethics Shifts to Lawlike Obligation & Utility",
+            "role": "PRECONDITION",
+            "explanation": "Kant's Categorical Imperative (1785) and Bentham/Mill's Utilitarianism sideline character to focus on universalizable duty rules and welfare calculations."
+          },
+          {
+            "id": "phil_eth_d1_3",
+            "title": "Anscombe's 'Modern Moral Philosophy' Challenges Law Without a Lawgiver",
+            "role": "TRIGGER",
+            "explanation": "In 1958, G. E. M. Anscombe argues that secular 'moral obligation' is a hollow survival of divine law and urges philosophers to return to thick virtue concepts like justice and courage."
+          },
+          {
+            "id": "phil_eth_d1_4",
+            "title": "Neo-Aristotelian Virtue Ethics Reshapes Bioethics, Law & AI Governance",
+            "role": "RIPPLE",
+            "explanation": "Philippa Foot, Alasdair MacIntyre, Martha Nussbaum, and Rosalind Hursthouse establish virtue ethics as a co-equal third pillar guiding professional judgment and human capabilities."
+          }
+        ],
+        "socraticSynthesis": "Virtue ethics did not vanish when modern legalism rose; it returned because rulebooks alone cannot supply the judgment needed to interpret rules under real-world complexity."
+      },
+      "codexConceptTitle": "Eudaimonia, Phronēsis & The Doctrine of the Mean",
+      "codexConceptSummary": "Aristotle's character-centered ethic defines human flourishing (eudaimonia) as active excellence across a whole life, sustained by virtues calibrated to context through practical wisdom (phronēsis)."
+    },
+    {
+      "lessonId": "phil_eth_m1_kant_deontology",
+      "masteryTier": 2,
+      "themeTags": ["Deontology", "Categorical Imperative", "Dignity", "Autonomy", "Prima Facie Duty"],
+      "yearStart": 1785,
+      "yearEnd": 1930,
+      "modernBridge": {
+        "headline": "Why Informed Consent & Human Rights Refuse to Put a Price Tag on People",
+        "modernConnection": "Every medical trial requiring informed consent, every ban on coerced confessions, and Article 1 of Germany's Basic Law ('Human dignity shall be inviolable') operationalize Kant's Formula of Humanity. Even when bypassing consent could produce faster data or collective benefits, modern law refuses to treat persons as disposable instruments.",
+        "everydayExample": "Dark-pattern cookie banners that trick users into surrendering private data violate Kantian autonomy by manipulating people into ends they could never rationally consent to share."
+      },
+      "audioBriefingScript": "In 1785, Immanuel Kant turned moral philosophy upside down inside a compact treatise written in Königsberg: Groundwork of the Metaphysics of Morals. Kant begins with a radical claim—the only thing unconditionally good in the universe is a good will, acting from respect for moral duty rather than fear of punishment or hope for applause. While hypothetical imperatives say 'do X if you want Y,' morality speaks in a Categorical Imperative binding every rational agent regardless of personal cravings. Kant's first formulation asks whether you could consistently will your rule of action—your maxim—to become a universal law. Making a lying promise fails immediately: if everyone broke promises whenever convenient, trust would evaporate and the very institution of promising would collapse. Even more famous is Kant's Formula of Humanity: always treat humanity, in yourself and every other person, never merely as a means, but always at the same time as an end in itself. Things have a replaceable market price; persons possess incomparable dignity. Later, W. D. Ross refined deontology with prima facie duties so competing obligations can be weighed responsibly without surrendering human dignity.",
+      "forensicLab": {
+        "id": "phil_eth_for_1",
+        "documentTitle": "Groundwork of the Metaphysics of Morals (Section II)",
+        "documentOrigin": "Immanuel Kant · Königsberg, 1785 (trans. Mary Gregor)",
+        "fullExcerpt": "In the kingdom of ends everything has either a price or a dignity. What has a price can be replaced by something else as its equivalent; what on the other hand is raised above all price and therefore admits of no equivalent has a dignity. Whatever relates to general human inclinations and needs has a market price; that which, even without presupposing a need, conforms with a certain taste has a fancy price; but that which constitutes the condition under which alone something can be an end in itself has not merely a relative worth, that is, a price, but an inner worth, that is, dignity. Now morality is the condition under which alone a rational being can be an end in itself, since only through this is it possible to be a lawgiving member in the kingdom of ends. Hence morality, and humanity insofar as it is capable of morality, is that which alone has dignity.",
+        "phrases": [
+          {
+            "id": "phil_eth_f1_p1",
+            "phrase": "What has a price can be replaced by something else as its equivalent",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Kant defines economic fungibility precisely: commodities with a price can be swapped, traded off, or sacrificed for an equivalent sum—unlike rational persons."
+          },
+          {
+            "id": "phil_eth_f1_p2",
+            "phrase": "Whatever relates to general human inclinations and needs has a market price",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Kant contrasts instrumental market valuation—driven by supply, demand, and subjective preference—against unconditional moral worth."
+          },
+          {
+            "id": "phil_eth_f1_p3",
+            "phrase": "an inner worth, that is, dignity",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Kant's signature normative commitment: elevating rational autonomy into an incomparable value ('dignity') that blocks utilitarian cost-benefit tradeoffs over human lives."
+          },
+          {
+            "id": "phil_eth_f1_p4",
+            "phrase": "a lawgiving member in the kingdom of ends",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Kant addresses every rational moral agent not as a passive subject obeying outside commands, but as a co-legislator bound only by universal laws all free beings could endorse."
+          }
+        ],
+        "historianTakeaway": "Kant's sharp line between replaceable 'price' and irreplaceable 'dignity' remains the philosophical backbone of modern human-rights charters, informed consent, and anti-exploitation law."
+      },
+      "codexConceptTitle": "Categorical Imperative, Dignity & Prima Facie Duties",
+      "codexConceptSummary": "Kant grounds moral duty in universalizable maxims and inviolable human dignity—never treating persons merely as tools—later rendered conflict-sensitive by W. D. Ross's prima facie duties."
+    },
+    {
+      "lessonId": "phil_eth_m1_utilitarianism",
+      "masteryTier": 2,
+      "themeTags": ["Utilitarianism", "Consequentialism", "Trolley Problem", "Rule Utility", "Experience Machine"],
+      "yearStart": 1789,
+      "yearEnd": 1974,
+      "modernBridge": {
+        "headline": "Public Health Triage, Effective Altruism & Algorithmic Optimization",
+        "modernConnection": "Every time a health ministry allocates scarce vaccines using Quality-Adjusted Life Years (QALYs), or an autonomous vehicle planner models collision risk, consequentialist math is at work. Yet societies pair those outcome metrics with strict rights-based guardrails so optimization never sacrifices vulnerable individuals.",
+        "everydayExample": "Choosing whether to fund one ultra-expensive rare-disease therapy or prevent thousands of routine malaria infections forces real-world policymakers straight into utilitarian impartiality versus individual claims."
+      },
+      "audioBriefingScript": "When Jeremy Bentham published his Introduction to the Principles of Morals and Legislation in 1789, his ambition was explosively egalitarian: replace aristocratic privilege and rigid dogma with one transparent standard—maximize happiness and minimize suffering, with every person counting for one and nobody for more than one. Bentham even included non-human animals, famously asking not whether they can reason or talk, but whether they can suffer. His successor John Stuart Mill rescued utilitarianism from the 'philosophy worthy only of swine' smear by distinguishing qualitative higher intellectual and moral pleasures from lower bodily sensations, and by defending institutional rules that protect liberty and justice over the long run. Still, consequentialism faces fierce pressure tests. Robert Nozick's 1974 Experience Machine asks why most of us would refuse a virtual-reality tank delivering guaranteed blissful feelings: we value real contact with reality and authentic agency, not mere pleasant mental states. And Judith Jarvis Thomson's Trolley and Transplant cases expose the deepest fracture in ethics: diverting a runaway trolley to save five feels starkly different from harvesting one healthy patient's organs to save five.",
+      "dilemma": {
+        "id": "phil_eth_dil_1",
+        "roleTitle": "Chief Medical Ethics Officer · Metropolitan Hospital Board",
+        "setting": "Emergency Policy Review · Organ Allocation & Triage Protocol",
+        "scenario": "A brutal transit disaster leaves five critically injured patients needing immediate different organs to survive tonight. A radical proposal asks whether the hospital should adopt a pure Act-Utilitarian triage rule—evaluating every bedside choice solely by maximizing immediate lives saved—or entrench inviolable Rule-Utilitarian and rights-based prohibitions against harming any non-consenting patient, even when five lives hang in the balance.",
+        "constraints": [
+          "Public trust in hospitals collapses instantly if patients fear entering an ER could expose them to non-consensual harm.",
+          "Resource scarcity is real: ventilators and donor organs must still be allocated transparently to save as many lives as fairly possible.",
+          "Doctors need clear pre-crisis standards rather than improvising ad-hoc life-for-life trades under extreme stress."
+        ],
+        "options": [
+          {
+            "id": "phil_eth_dil1_a",
+            "label": "Enforce strict anti-harm rights & consent rules while using transparent triage only among already-available resources",
+            "tradeOffSummary": "Protects individual bodily inviolability and institutional trust, while accepting that some tragic losses cannot be prevented by harming an innocent.",
+            "consequence": "Preserves universal medical trust, avoids Thomson's Transplant horror, and unites Rule-Utilitarian institutional stability with Kantian respect for persons.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_eth_dil1_b",
+            "label": "Authorize pure case-by-case Act-Utilitarian aggregation whenever net lives saved exceed lives lost",
+            "tradeOffSummary": "Maximizes single-incident headcount on paper, at the cost of destroying bodily security and patient consent.",
+            "consequence": "Triggers catastrophic public panic; healthy citizens avoid hospitals altogether, ultimately costing vastly more lives—illustrating why even Mill rejected crude act-maximizing.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_eth_dil1_c",
+            "label": "Ban all outcome-based triage entirely and allocate scarce emergency care strictly by random lottery or first-come order",
+            "tradeOffSummary": "Eliminates utility comparisons completely, even when a patient has near-zero survival odds while another would recover fully.",
+            "consequence": "Avoids direct harm yet wastes scarce life-saving capacity during mass disasters, revealing why consequences still matter morally inside a rights-respecting framework.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Modern bioethics boards worldwide follow the hybrid synthesis: absolute rights-based bans against non-consensual harm (resolving Thomson's Transplant objection), paired with transparent clinical prognosis and equitable triage when distributing legitimately available scarce resources."
+      },
+      "codexConceptTitle": "Act vs. Rule Consequentialism & The Experience Machine",
+      "codexConceptSummary": "Utilitarianism judges morality by impartial well-being, yet Mill's rule-utility, Nozick's Experience Machine, and Thomson's Transplant puzzle reveal why rights, reality, and rules remain indispensable."
+    },
+    {
+      "lessonId": "phil_eth_m1_contractualism_care",
+      "masteryTier": 3,
+      "themeTags": ["Contractualism", "Ethics of Care", "Reasonable Rejectability", "Interdependence", "Justice"],
+      "yearStart": 1971,
+      "yearEnd": 1998,
+      "modernBridge": {
+        "headline": "Care Infrastructure, Disability Justice & Fair Algorithmic Consent",
+        "modernConnection": "Classical social-contract models assumed every citizen is a healthy, independent adult negotiating on equal terms—sidelining infants, frail elders, and unpaid caregivers. Today's debates over paid family leave, elder-care economics, disability accessibility, and community data governance draw directly on Care Ethics and Scanlonian reasonable rejectability.",
+        "everydayExample": "Designing a city transit network that works for wheelchair users and parents with strollers—not just peak-hour commuters—puts interdependence and individual non-aggregative complaints at the center of public policy."
+      },
+      "audioBriefingScript": "For two centuries, Western normative ethics looked like a three-cornered tournament among Aristotle's virtue, Kant's duty, and Mill's utility. In the late twentieth century, two transformative frameworks reshaped the entire field. First, T. M. Scanlon formulated contractualism in What We Owe to Each Other: an act is wrong if it violates a principle that someone affected could reasonably reject. Unlike utilitarianism, contractualism refuses to bundle millions of tiny inconveniences together to outweigh one person's agony—as Scanlon's famous Transmitter Room example shows, you must not let a technician suffer agonizing shocks just to spare a billion World Cup viewers a fifteen-minute broadcast delay. Second, psychologist Carol Gilligan's 1982 book In a Different Voice—followed by Nel Noddings, Virginia Held, and Joan Tronto—challenged theories that modeled all of morality on detached contracts among independent equals. Every human being begins life completely dependent and returns to vulnerability in illness and old age. The Ethics of Care elevates attentiveness, responsibility, competence, and responsiveness to concrete relationships as central moral virtues rather than private afterthoughts—bringing justice and care into essential dialogue.",
+      "rashomon": {
+        "id": "phil_eth_rash_1",
+        "eventTitle": "The Municipal Care & Transit Budget Clash",
+        "dateLabel": "Contemporary Policy Seminar",
+        "accounts": [
+          {
+            "id": "phil_eth_r1_a1",
+            "speakerRole": "Utilitarian Transit Economist",
+            "vantagePoint": "Aggregate Welfare Maximization",
+            "accountText": "Upgrading express commuter rail shaves six minutes off the daily commute for 400,000 riders—generating millions of saved hours across the metro area. Diverting that budget into specialized paratransit and home-care respite serves only 4,000 severely disabled residents, yielding far less aggregate gain per rupee."
+          },
+          {
+            "id": "phil_eth_r1_a2",
+            "speakerRole": "Scanlonian Contractualist",
+            "vantagePoint": "Individual Reasonable Rejectability",
+            "accountText": "You cannot aggregate trivial six-minute delays across hundreds of thousands of commuters to override one person's severe loss of basic mobility and civic participation. Compare the strongest single-person complaints head-to-head: a disabled resident trapped indoors has an overwhelmingly stronger reasonable objection than a commuter arriving six minutes late."
+          },
+          {
+            "id": "phil_eth_r1_a3",
+            "speakerRole": "Care Ethicist & Family Caregiver Advocate",
+            "vantagePoint": "Relational Interdependence & Vulnerability",
+            "accountText": "This debate exposes the hidden bias of treating independent commuters as the 'normal' public while treating dependency as an expensive charity extra. Every commuter was once a helpless infant and will likely need care in old age; sustaining caregivers and vulnerable residents is foundational social infrastructure, not a luxury."
+          }
+        ],
+        "factualConsensus": "All three speakers agree on the exact budget ceiling, the number of express commuters (400,000) versus high-need disabled residents (4,000), and the impossibility of funding both projects simultaneously at full scale.",
+        "valueDivergencePrompt": "What core normative divide separates the Utilitarian Economist from both the Scanlonian Contractualist and the Care Ethicist?",
+        "divergenceOptions": [
+          "Whether small benefits summed across many people can morally outweigh severe burdens on a vulnerable minority—and whether public ethics centers independent individuals or interdependent care.",
+          "Whether the municipal transit authority accurately counted the number of rail passengers during morning rush hour.",
+          "Whether public infrastructure should ever be funded through local municipal taxes instead of private tolls.",
+          "Whether commuter rail trains emit fewer carbon emissions per kilometer than private cars."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Scanlon's anti-aggregation test and Care Ethics' focus on real human vulnerability powerfully check pure utilitarian head-counting—forcing democracies to weigh the severity of individual burdens alongside total population numbers."
+      },
+      "codexConceptTitle": "Scanlonian Contractualism & The Ethics of Care",
+      "codexConceptSummary": "Contractualism tests principles by whether any single person could reasonably reject them, while Care Ethics centers human vulnerability, attentiveness, and relational interdependence."
+    },
+    {
+      "lessonId": "phil_eth_m2_euthyphro_is_ought",
+      "masteryTier": 2,
+      "themeTags": ["Metaethics", "Euthyphro Dilemma", "Is-Ought Gap", "Open Question Argument", "Naturalistic Fallacy"],
+      "yearStart": -399,
+      "yearEnd": 1903,
+      "modernBridge": {
+        "headline": "Spotting Hidden 'Is-to-Ought' Jumps in Tech, Evolution & Data Arguments",
+        "modernConnection": "Every week someone claims 'this behavior is natural in evolutionary history, therefore we ought to accept it' or 'our dataset predicts this trend, therefore the algorithm should enforce it.' Hume's Guillotine and Moore's Open Question expose the unstated value premise smuggled into every purely data-driven policy claim.",
+        "everydayExample": "An HR screening algorithm trained on past hiring records ('what IS') will automatically perpetuate historical bias unless humans inject explicit fairness norms ('what OUGHT to be')."
+      },
+      "audioBriefingScript": "Normative ethics asks what makes an action right or wrong; metaethics steps back one floor higher and asks what moral claims even mean and where their authority comes from. Three timeless stress tests still anchor the entire field. First, outside an Athenian courthouse around 399 BCE, Socrates posed the Euthyphro Dilemma: is an act morally good because the gods command it, or do the gods command it because it is already morally good? Choosing pure command makes morality arbitrary—cruelty could become virtuous by decree—while choosing independent reasons means goodness stands on its own logical feet. Second, in 1739, David Hume unveiled the Is–Ought Guillotine: writers seamlessly glide from descriptive statements about how the world 'is' to prescriptive claims about what we 'ought' to do, smuggling in an unargued bridge premise. You cannot deductively squeeze a moral duty out of raw biological, statistical, or historical facts alone. Third, in 1903, G. E. Moore introduced the Open Question Argument: for any natural property like pleasure or evolutionary survival, asking 'yes, it produces pleasure, but is it actually good?' remains genuinely open—proving goodness is not simply synonymous with any single physical trait.",
+      "forensicLab": {
+        "id": "phil_eth_for_2",
+        "documentTitle": "A Treatise of Human Nature (Book III, Part I, Section 1)",
+        "documentOrigin": "David Hume · London & Edinburgh, 1739",
+        "fullExcerpt": "In every system of morality, which I have hitherto met with, I have always remarked, that the author proceeds for some time in the ordinary way of reasoning, and establishes the being of a God, or makes observations concerning human affairs; when of a sudden I am surprized to find, that instead of the usual copulations of propositions, is, and is not, I meet with no proposition that is not connected with an ought, or an ought not. This change is imperceptible; but is, however, of the last consequence. For as this ought, or ought not, expresses some new relation or affirmation, it is necessary that it should be observed and explained; and at the same time that a reason should be given, for what seems altogether inconceivable, how this new relation can be a deduction from others, which are entirely different from it. And this small attention would subvert all the vulgar systems of morality.",
+        "phrases": [
+          {
+            "id": "phil_eth_f2_p1",
+            "phrase": "establishes the being of a God, or makes observations concerning human affairs",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Hume catalogs the purely descriptive starting premises—theological or empirical 'is' claims—from which earlier moralists began their treatises."
+          },
+          {
+            "id": "phil_eth_f2_p2",
+            "phrase": "instead of the usual copulations of propositions, is, and is not, I meet with no proposition that is not connected with an ought, or an ought not",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "The exact grammatical and logical pivot defining Hume's Law: the sudden shift from descriptive 'is' verbs to normative 'ought' verbs."
+          },
+          {
+            "id": "phil_eth_f2_p3",
+            "phrase": "how this new relation can be a deduction from others, which are entirely different from it",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Hume challenges rationalist moral philosophers directly: justify the logical bridge from fact to value rather than slipping it past readers unnoticed."
+          },
+          {
+            "id": "phil_eth_f2_p4",
+            "phrase": "this small attention would subvert all the vulgar systems of morality",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Hume's famous dry Scottish irony—framing a lethal logical critique of mainstream Enlightenment moral rationalism as merely a 'small attention.'"
+          }
+        ],
+        "historianTakeaway": "Hume's single paragraph became one of the most cited passages in philosophy: every valid moral argument requires at least one explicit normative premise—never facts alone."
+      },
+      "codexConceptTitle": "Euthyphro Dilemma, Hume's Law & Open Question Argument",
+      "codexConceptSummary": "Three foundational metaethical tests proving that moral obligations cannot be reduced blindly to raw command, empirical 'is' statistics, or simple natural synonyms."
+    },
+    {
+      "lessonId": "phil_eth_m2_realism_antirealism",
+      "masteryTier": 3,
+      "themeTags": ["Moral Realism", "Error Theory", "Emotivism", "Constructivism", "Frege-Geach Problem"],
+      "yearStart": 1936,
+      "yearEnd": 2011,
+      "modernBridge": {
+        "headline": "Are Human Rights Objective Facts—or Shared Institutional Commitments?",
+        "modernConnection": "When international tribunals prosecute crimes against humanity or ethicists debate animal and AI rights, metaethics silently shapes the courtroom. Moral realists argue rights exist independently of treaties; constructivists argue they bind every rational community by constitutive logic; expressivists explain why moral conviction moves people to act.",
+        "everydayExample": "Saying 'torture would still be wrong even if every parliament voted to legalize it' tests whether you lean toward moral realism or constructivism over simple convention."
+      },
+      "audioBriefingScript": "Once Hume and Moore convinced philosophers that moral claims are not simple physical measurements, a dramatic three-way battle broke out over what moral truth actually is. Moral Realists—from G. E. Moore to David Enoch—hold that objective, stance-independent moral truths exist: cruelty was genuinely wrong even when societies celebrated it. Yet realists face two sharp attacks: J. L. Mackie's 1977 Argument from Queerness asks what strange metaphysical entities could pack built-in 'to-be-pursuedness' into the fabric of the universe, concluding via Error Theory that everyday moral claims aim at objective truth but systematically fail. Non-Cognitivists like A. J. Ayer took a different exit: calling murder wrong states no fact at all—it expresses an emotional 'Boo, murder!' Yet Peter Geach's Frege-Geach Problem exposed a logical flaw: moral sentences work seamlessly inside 'if-then' deductions where no emotion is being shouted. Stepping between spooky realism and mere feelings, Christine Korsgaard's Constructivism argues that moral obligations are genuinely objective because they arise from the necessary rational structure of reflective human agency itself.",
+      "rashomon": {
+        "id": "phil_eth_rash_2",
+        "eventTitle": "The Metaethics Symposium: What Makes 'Torture Is Wrong' True?",
+        "dateLabel": "Oxford–Harvard Philosophy Colloquium",
+        "accounts": [
+          {
+            "id": "phil_eth_r2_a1",
+            "speakerRole": "Robust Moral Realist",
+            "vantagePoint": "Stance-Independent Normative Truth",
+            "accountText": "When we deliberate seriously about what to do, we cannot avoid assuming some reasons are genuinely better than others independent of our wishes. Just as mathematical truths require no physical atoms to be objective, normative truths like 'inflicting agony for amusement is wrong' are real, stance-independent facts."
+          },
+          {
+            "id": "phil_eth_r2_a2",
+            "speakerRole": "Mackiean Error Theorist & Expressivist Critic",
+            "vantagePoint": "Naturalistic Parsimony & Motivation",
+            "accountText": "Ordinary moral talk pretends there are cosmic magnetic commands floating in nature—'queer' entities science never finds and evolution has no reason to track. Either moral claims are systematically false (Error Theory), or moral language is really a sophisticated way humans coordinate shared attitudes and social norms."
+          },
+          {
+            "id": "phil_eth_r2_a3",
+            "speakerRole": "Kantian Constructivist",
+            "vantagePoint": "Constitutive Standards of Practical Agency",
+            "accountText": "We need neither spooky Platonic moral particles nor cynical subjectivism. Just as building a house constitutively requires a roof that keeps out rain, acting as a reflective rational agent constitutively commits you to valuing humanity and universalizable reasons—generating objective moral truth from within agency itself."
+          }
+        ],
+        "factualConsensus": "All three philosophers agree that torture causes extreme suffering, that humans fiercely condemn it, and that moral sentences behave grammatically like assertions inside logical deductions.",
+        "valueDivergencePrompt": "What exact metaethical disagreement divides the Realist, the Anti-Realist Critic, and the Kantian Constructivist?",
+        "divergenceOptions": [
+          "Whether moral objectivity rests on stance-independent normative facts, collapses into human attitudes/error under naturalism, or emerges objectively from the constitutive rules of rational agency.",
+          "Whether torture is legally prohibited under the 1949 Geneva Conventions.",
+          "Whether human beings experience physical pain when subjected to bodily harm.",
+          "Whether philosophers should debate ethics in universities instead of legislatures."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Metaethics maps a genuine philosophical trilemma: balancing objectivity, metaphysical plausibility, and motivational force—where Realism, Expressivism/Error Theory, and Constructivism each pay a distinct theoretical price."
+      },
+      "codexConceptTitle": "Moral Realism, Error Theory, Expressivism & Constructivism",
+      "codexConceptSummary": "The four flagship metaethical camps competing to explain whether moral claims describe mind-independent facts, systematically err, express attitudes, or follow from rational agency."
+    },
+    {
+      "lessonId": "phil_eth_m2_relativism_pluralism",
+      "masteryTier": 3,
+      "themeTags": ["Cultural Relativism", "Value Pluralism", "Isaiah Berlin", "Moral Progress", "Human Rights"],
+      "yearStart": 1948,
+      "yearEnd": 1986,
+      "modernBridge": {
+        "headline": "Defending Universal Dignity Without Erasing Cultural Diversity",
+        "modernConnection": "Global human-rights courts, multicultural democracies, and international AI-governance summits walk a razor's edge every day: respecting genuine local traditions and competing public goods (like privacy versus security, or liberty versus equality) without excusing cruelty, censorship, or caste and gender oppression as 'merely local custom.'",
+        "everydayExample": "Recognizing that both Japan's emphasis on communal harmony and America's emphasis on individual expression reflect real values—while condemning forced labor anywhere on Earth—embodies Berlin's Value Pluralism."
+      },
+      "audioBriefingScript": "Anyone who studies world history notices dazzling moral diversity: societies differ dramatically on marriage customs, funeral rites, modesty norms, and civic rituals. From that undisputed empirical fact—descriptive cultural diversity—many students leap straight to Cultural Moral Relativism: the claim that whatever a culture approves is automatically right for that culture, with no higher cross-cultural standard. In a classic critique, James Rachels exposed this jump as the Cultural Differences Fallacy. Cultures also once disagreed over whether the Earth was flat, yet disagreement never proves there is no truth of the matter. Worse, strict cultural relativism triggers the Reformer's Paradox: if majority consensus defines morality, then abolitionists like Frederick Douglass, suffragists, and anti-caste reformers like Dr. B. R. Ambedkar were automatically immoral for defying their own society's dominant code, and the very idea of moral progress evaporates. Isaiah Berlin offered a far subtler alternative—Objective Value Pluralism. Human beings share a universal moral floor against cruelty and humiliation, yet genuine objective goods like liberty, equality, mercy, and justice can genuinely collide, allowing diverse societies to weight real values differently without collapsing into 'anything goes.'",
+      "causalDomino": {
+        "id": "phil_eth_dom_2",
+        "catalystTitle": "How Cultural Diversity Leads to Value Pluralism—Not Moral Relativism",
+        "catalystDate": "1948 – 1986",
+        "orderedChain": [
+          {
+            "id": "phil_eth_d2_1",
+            "title": "Anthropology Documents Deep Cross-Cultural Custom Diversity",
+            "role": "PRECONDITION",
+            "explanation": "Fieldwork across continents confirms that human societies follow vastly different norms on family structure, rituals, and civic etiquette (descriptive diversity)."
+          },
+          {
+            "id": "phil_eth_d2_2",
+            "title": "The Cultural Differences Fallacy Leaps to Normative Relativism",
+            "role": "TRIGGER",
+            "explanation": "Popular arguments invalidly infer from 'societies disagree on ethics' to 'there are no objective cross-cultural moral truths'—confusing consensus with justification."
+          },
+          {
+            "id": "phil_eth_d2_3",
+            "title": "The Reformer's Paradox Exposes Relativism's Self-Defeating Core",
+            "role": "RIPPLE",
+            "explanation": "James Rachels demonstrates that cultural relativism renders internal anti-slavery, feminist, and anti-apartheid reformers automatically 'wrong' and erases moral progress."
+          },
+          {
+            "id": "phil_eth_d2_4",
+            "title": "Isaiah Berlin Articulates Objective Value Pluralism",
+            "role": "RIPPLE",
+            "explanation": "Pluralism distinguishes tolerance from relativism: universal core bans on cruelty hold everywhere, while genuine objective goods (liberty, equality, community) allow multiple legitimate social balances."
+          }
+        ],
+        "socraticSynthesis": "Rejecting cultural relativism does not require cultural imperialism; objective value pluralism protects universal human dignity while honoring multiple legitimate ways of balancing real human goods."
+      },
+      "codexConceptTitle": "Cultural Relativism, Reformer's Paradox & Value Pluralism",
+      "codexConceptSummary": "Why empirical cultural disagreement never justifies moral relativism—and how Isaiah Berlin's Objective Value Pluralism pairs universal dignity with respectful diversity."
+    },
+    {
+      "lessonId": "phil_eth_m2_moral_psychology",
+      "masteryTier": 4,
+      "themeTags": ["Moral Psychology", "Akrasia", "Moral Luck", "Moral Saints", "Dual-Process Ethics"],
+      "yearStart": -350,
+      "yearEnd": 2013,
+      "modernBridge": {
+        "headline": "Why Courts, Sports & Digital Platforms Wrestle With Moral Luck & Self-Control",
+        "modernConnection": "Criminal codes punish a drunk driver who hits a child far more severely than an identically reckless driver who gets lucky and hits nobody—violating strict control-based fairness. Meanwhile, habit-engineered social apps exploit human akrasia (weakness of will) and trigger rapid tribal moral intuitions long before deliberate reasoning kicks in.",
+        "everydayExample": "Noticing your gut flash of partisan outrage at a viral headline—and pausing to verify facts before sharing—puts Joshua Greene's dual-process 'manual mode' directly into practice."
+      },
+      "audioBriefingScript": "A moral theory built for flawless angels fails real human beings. Moral psychology investigates the messy space between knowing the good and actually living it. Start with Aristotle's puzzle of akrasia—weakness of will: why do we knowingly choose a worse option over a better one we genuinely endorse? Socrates thought nobody errs knowingly, yet Aristotle recognized that appetite, fatigue, and fractured attention can cloud practical reason in the heat of the moment. Next comes one of modern ethics' most unsettling paradoxes, unveiled by Bernard Williams and Thomas Nagel in 1976: Moral Luck. Our deepest fairness principle says you should only be blamed for what lies within your control. Yet two equally reckless drunk drivers face wildly different legal and moral judgment if a child steps onto the curb in front of one car and not the other—and Gauguin's artistic gamble looks justified only if his paintings succeed. Add Susan Wolf's 1982 'Moral Saints' warning that obsessive moral perfectionism crowds out humor, art, and love, alongside Jonathan Haidt and Joshua Greene's dual-process psychology showing fast intuition versus deliberate reasoning, and ethics becomes deeply human.",
+      "dilemma": {
+        "id": "phil_eth_dil_2",
+        "roleTitle": "Chair · Criminal Sentencing & Restorative Justice Commission",
+        "setting": "National Law Reform Hearing · Resultant Moral Luck in Reckless Harm",
+        "scenario": "Two drivers leave the same tavern at the exact same blood-alcohol level and swerve onto the exact same sidewalk at 70 km/h. Driver A miraculously hits an empty lamppost; Driver B strikes and kills a pedestrian who happened to walk past one second earlier. Your commission must decide whether criminal law should equalize penalties based strictly on reckless choice (honoring Nagel's Control Principle) or maintain dramatically harsher sentences for Driver B based on fatal outcome.",
+        "constraints": [
+          "The Control Principle insists morally identical choices deserve morally identical blame.",
+          "Victims' families and the public experience profound moral outrage if fatal negligence receives only a minor traffic ticket.",
+          "Enforcing harsh prison sentences for every near-miss drunk driver without an accident poses severe evidentiary, deterrence, and prison-capacity challenges."
+        ],
+        "options": [
+          {
+            "id": "phil_eth_dil2_a",
+            "label": "Raise baseline penalties for reckless endangerment while preserving distinct homicide accountability for fatal harm",
+            "tradeOffSummary": "Narrows the luck gap by taking near-miss culpability seriously, while acknowledging real-world harm to victims and public legitimacy.",
+            "consequence": "Reflects how most modern legal systems balance culpability and harm: rejecting pure moral-luck indifference while accepting that law serves deterrence, victim vindication, and social repair—not pure Kantian soul-grading.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_eth_dil2_b",
+            "label": "Eliminate outcome-based sentencing completely so attempted and completed crimes carry identical mandatory prison terms",
+            "tradeOffSummary": "Satisfies strict Control Principle purity on paper, while clashing violently with victim justice and practical prosecution incentives.",
+            "consequence": "Leaves wrongdoers with zero marginal legal incentive to abort an attempt once begun and sparks widespread public alienation from sentencing courts.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_eth_dil2_c",
+            "label": "Judge reckless conduct solely by actual damage caused, issuing only small fines whenever no one gets hurt",
+            "tradeOffSummary": "Maximizes administrative convenience while treating extreme recklessness as harmless unless tragedy strikes.",
+            "consequence": "Surrenders moral responsibility entirely to chance, weakening deterrence and failing to condemn dangerous disregard for human life.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Legal philosophers from H. L. A. Hart to Thomas Nagel observe that mature criminal justice systems deliberately live inside this tension—punishing reckless endangerment more seriously than before while preserving outcome-sensitive homicide charges for completed harm."
+      },
+      "codexConceptTitle": "Akrasia, Moral Luck, Moral Saints & Dual-Process Ethics",
+      "codexConceptSummary": "Moral psychology probes how weakness of will, luck beyond our control, non-moral personal ideals, and intuitive versus deliberative cognition shape real ethical agency."
+    }
+  ]
+}

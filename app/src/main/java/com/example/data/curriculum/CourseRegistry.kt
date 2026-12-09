@@ -16,6 +16,7 @@ object CourseRegistry {
     const val COURSE_CONSTITUTIONAL_THEORY = "constitutional_theory"
     const val COURSE_GOVERNANCE_GLOBAL = "governance_global_order"
     const val COURSE_LOGIC_EPISTEMOLOGY = "logic_epistemology"
+    const val COURSE_ETHICS_MORAL = "ethics_moral_philosophy"
 
     val mainTopics: List<MainTopic> = listOf(
         MainTopic(
@@ -121,15 +122,15 @@ object CourseRegistry {
                     accentHex = 0xFF6D28D9
                 ),
                 SubtopicCourse(
-                    id = "ethics_moral_philosophy",
+                    id = COURSE_ETHICS_MORAL,
                     mainTopicId = "philosophy",
                     title = "Ethics & Moral Philosophy",
-                    subtitle = "Virtue Ethics, Deontology, Utilitarianism, Care Ethics & Moral Dilemmas",
-                    eraCount = 4,
-                    lessonCount = 16,
-                    packAssetPath = "",
-                    isAvailable = false,
-                    accentHex = 0xFF9F1239
+                    subtitle = "Virtue, Duty, Utility, Care, Metaethics, Pluralism & Moral Psychology",
+                    eraCount = EthicsMoralCatalog.eras.size,
+                    lessonCount = EthicsMoralCatalog.allLessons.size,
+                    packAssetPath = "packs/ethics_moral_pack_v1.json",
+                    isAvailable = true,
+                    accentHex = 0xFF9A5B13
                 ),
                 SubtopicCourse(
                     id = "metaphysics_mind",
@@ -226,7 +227,8 @@ object CourseRegistry {
         ComparativePolityCatalog,
         ConstitutionalTheoryCatalog,
         GovernanceGlobalCatalog,
-        LogicEpistemologyCatalog
+        LogicEpistemologyCatalog,
+        EthicsMoralCatalog
     )
 
     val liveCourses: List<SubtopicCourse> = mainTopics
