@@ -201,7 +201,7 @@ half4 main(float2 fragCoord) {
 """
 
 /**
- * Shader 3: EMBER_RIBBON_AGSL (Petrol-Obsidian & Domain-Warped Rising S-Curve Ember Ribbons)
+ * Shader 3: EMBER_RIBBON_AGSL (Cool Petrol-Teal Upper Sky -> Ochre -> Lower Incandescent Thermal Horizon)
  */
 private const val EMBER_RIBBON_AGSL = """
 uniform float2 iResolution;
@@ -217,47 +217,52 @@ float hash21(float2 p) {
 half4 main(float2 fragCoord) {
     float2 uv = fragCoord / max(iResolution, float2(1.0));
     float t = iTime * 0.32;
-    // Rising upward coordinate (0 at bottom, 1 at top in Android AGSL)
-    float yUp = 1.0 - uv.y;
+    // Android AGSL coordinates: uv.y = 0.0 (top) -> uv.y = 1.0 (bottom)
+    float yDown = uv.y;
 
-    float3 obsidian  = float3(0.035, 0.043, 0.059); // #090B0F
-    float3 petrolVoid = float3(0.078, 0.106, 0.125); // #141B20
+    float3 obsidian   = float3(0.035, 0.043, 0.059); // #090B0F
+    float3 petrolDark = float3(0.078, 0.106, 0.125); // #141B20
     float3 petrolTeal = float3(0.071, 0.220, 0.231); // #12383B
     float3 ochreSand  = float3(0.537, 0.443, 0.318); // #897151
     float3 tangerine  = float3(0.980, 0.533, 0.247); // #FA883F
     float3 vermilion  = float3(0.910, 0.231, 0.118); // #E83B1E
-    float3 emberPeak  = float3(1.000, 0.820, 0.560); // Incandescent core
+    float3 emberPeak  = float3(1.000, 0.800, 0.520); // Incandescent core
 
-    // Two sinuous vertically rising S-curve ribbons via sinusoidal domain warping
-    float warpA = uv.x + 0.165 * sin(yUp * 3.9 - t) + 0.055 * cos(yUp * 2.2 + t * 0.7);
-    float warpB = uv.x - 0.145 * cos(yUp * 3.3 - t * 0.85) + 0.050 * sin(yUp * 4.8 - t * 0.55);
+    // Upper 45% cool petrol-teal sky -> warm ochre mid-band -> lower 40% thermal ember horizon
+    float upperMask = 1.0 - smoothstep(0.18, 0.62, yDown);
+    float ochreBand = exp(-pow((yDown - 0.56 + 0.07 * sin(uv.x * 3.2 + t * 0.8)) * 4.4, 2.0));
+    float thermalHorizon = smoothstep(0.46, 0.98, yDown + 0.07 * cos(uv.x * 2.8 - t * 0.65));
 
-    float d1 = abs(warpA - (0.64 + 0.05 * sin(t * 0.6)));
+    // Two sinuous domain-warped ribbons rising out of the lower thermal glow
+    float warpA = uv.x + 0.16 * sin((1.0 - yDown) * 3.8 - t) + 0.05 * cos(yDown * 2.3 + t * 0.7);
+    float warpB = uv.x - 0.14 * cos((1.0 - yDown) * 3.2 - t * 0.85) + 0.045 * sin(yDown * 4.6 - t * 0.55);
+
+    float d1 = abs(warpA - (0.64 + 0.06 * sin(t * 0.6)));
     float d2 = abs(warpB - (0.34 - 0.05 * cos(t * 0.5)));
 
-    float aura1 = exp(-pow(d1 * 3.0, 2.0));
-    float ribbon1 = exp(-pow(d1 * 5.6, 2.0));
-    float core1 = exp(-pow(d1 * 11.5, 2.0)) * (0.55 + 0.45 * sin(yUp * 2.8 - t * 1.1));
+    float ribbon1 = exp(-pow(d1 * 5.0, 2.0)) * smoothstep(0.18, 0.88, yDown);
+    float ribbon2 = exp(-pow(d2 * 5.8, 2.0)) * smoothstep(0.28, 0.95, yDown);
+    float core1 = exp(-pow(d1 * 10.5, 2.0)) * smoothstep(0.45, 0.98, yDown) * (0.60 + 0.40 * sin(yDown * 4.0 + t));
 
-    float aura2 = exp(-pow(d2 * 3.4, 2.0));
-    float ribbon2 = exp(-pow(d2 * 6.2, 2.0));
+    // Cool petrol-teal upper atmosphere
+    float3 col = mix(obsidian, petrolDark, 0.75 + 0.25 * (1.0 - uv.x));
+    float tealPlume = upperMask * (0.45 + 0.55 * exp(-pow((uv.x - 0.28 + 0.08 * sin(t * 0.5)) * 1.6, 2.0)));
+    col = mix(col, petrolTeal, clamp(tealPlume * 0.85, 0.0, 0.82) * iIntensity);
 
-    // Cool petrol-teal shadow wash on the left flank balancing warm embers
-    float petrolFlank = exp(-pow((uv.x - 0.14) * 2.4, 2.0)) * (0.35 + 0.65 * uv.y);
+    // Warm ochre bridge across the middle band (45%..65%)
+    col = mix(col, ochreSand, clamp((ochreBand * 0.68 + ribbon1 * 0.35), 0.0, 0.80) * iIntensity);
 
-    float3 col = mix(obsidian, petrolVoid, 0.72 * uv.x + 0.28 * yUp);
-    col = mix(col, petrolTeal, clamp(petrolFlank * 0.72, 0.0, 0.70) * iIntensity);
-    col = mix(col, ochreSand, clamp((aura1 * 0.68 + aura2 * 0.48), 0.0, 0.85) * iIntensity);
-    col = mix(col, tangerine, clamp(ribbon1 * 0.86 + aura1 * ribbon2 * 0.30, 0.0, 0.92) * iIntensity);
-    col = mix(col, vermilion, clamp(ribbon2 * 0.78 + pow(ribbon1, 2.2) * 0.35, 0.0, 0.90) * iIntensity);
-    col += emberPeak * clamp(core1 * 0.46, 0.0, 0.55) * iIntensity;
+    // Incandescent tangerine-vermilion lower 40% horizon & rising ribbons
+    col = mix(col, tangerine, clamp((thermalHorizon * 0.68 + ribbon1 * 0.65), 0.0, 0.92) * iIntensity);
+    col = mix(col, vermilion, clamp((pow(thermalHorizon, 1.55) * 0.76 + ribbon2 * 0.62), 0.0, 0.92) * iIntensity);
+    col += emberPeak * clamp(core1 * 0.48 + pow(thermalHorizon, 2.8) * 0.22, 0.0, 0.58) * iIntensity;
 
-    // Grounded dark edge vignette so foreground typography stays razor sharp
-    float vignette = smoothstep(0.0, 0.88, uv.x * 0.55 + yUp * 0.45);
-    col = mix(obsidian, col, 0.56 + 0.44 * vignette);
+    // Grounded top-left obsidian vignette for crisp typography
+    float topVignette = smoothstep(0.0, 0.75, length(uv - float2(0.08, 0.08)));
+    col = mix(obsidian, col, 0.62 + 0.38 * topVignette);
 
     // Subtle 35mm analog cinema grain (0.075)
-    float grain = (hash21(fragCoord) - 0.5) * (0.042 + 0.036 * iIntensity);
+    float grain = (hash21(fragCoord) - 0.5) * (0.042 + 0.035 * iIntensity);
     col = clamp(col + grain, 0.0, 1.0);
     return half4(col, 1.0);
 }
@@ -654,15 +659,21 @@ private fun buildCachedFallbackBrushes(
         grainAlpha = 0.14f
     )
     GradientTemplateStyle.EMBER_RIBBON -> CachedFallbackBrushes(
-        baseWash = Brush.linearGradient(
-            colors = listOf(Color(0xFF12383B).copy(alpha = 0.56f * intensity), voidColor.copy(alpha = 0.85f), ObsidianVoid),
-            start = Offset(0f, height * 0.15f),
-            end = Offset(width, height * 0.85f)
+        baseWash = Brush.verticalGradient(
+            colorStops = arrayOf(
+                0.0f to Color(0xFF141B20),
+                0.38f to Color(0xFF12383B).copy(alpha = 0.84f * intensity),
+                0.62f to Color(0xFF897151).copy(alpha = 0.52f * intensity),
+                0.86f to Color(0xFFFA883F).copy(alpha = 0.62f * intensity),
+                1.0f to Color(0xFFE83B1E).copy(alpha = 0.72f * intensity)
+            ),
+            startY = 0f,
+            endY = height.coerceAtLeast(1f)
         ),
-        plume1 = unitRadialBrush(midColor, 0.52f * intensity),
-        plume2 = unitRadialBrush(luminousColor, 0.58f * intensity),
-        plume3 = unitRadialBrush(Color(0xFFE83B1E), 0.42f * intensity),
-        plume4 = null,
+        plume1 = unitRadialBrush(midColor, 0.46f * intensity),
+        plume2 = unitRadialBrush(luminousColor, 0.60f * intensity),
+        plume3 = unitRadialBrush(Color(0xFFE83B1E), 0.50f * intensity),
+        plume4 = unitRadialBrush(Color(0xFF12383B), 0.52f * intensity),
         grainAlpha = 0.09f
     )
     GradientTemplateStyle.GOOGLE_PRISM -> CachedFallbackBrushes(
@@ -707,9 +718,12 @@ private fun DrawScope.drawCachedCanvasFallback(
             }
         }
         GradientTemplateStyle.EMBER_RIBBON -> {
-            drawUnitPlume(brushes.plume1, w * (0.54f + 0.11f * s), h * (0.50f + 0.08f * c), w * 0.38f, h * 0.68f, 14f + 6f * s)
-            drawUnitPlume(brushes.plume2, w * (0.68f + 0.09f * c), h * (0.42f - 0.09f * s), w * 0.24f, h * 0.64f, -12f + 5f * c)
-            drawUnitPlume(brushes.plume3, w * (0.34f - 0.08f * s), h * (0.64f + 0.08f * c), w * 0.22f, h * 0.58f, 18f - 4f * s)
+            brushes.plume4?.let {
+                drawUnitPlume(it, w * (0.28f + 0.09f * s), h * (0.22f + 0.05f * c), w * 0.62f, h * 0.34f, -10f)
+            }
+            drawUnitPlume(brushes.plume1, w * (0.56f + 0.12f * s), h * (0.58f + 0.06f * c), w * 0.68f, h * 0.24f, 6f + 4f * s)
+            drawUnitPlume(brushes.plume2, w * (0.66f + 0.10f * c), h * (0.78f - 0.06f * s), w * 0.52f, h * 0.32f, -10f + 5f * c)
+            drawUnitPlume(brushes.plume3, w * (0.34f - 0.10f * s), h * (0.88f - 0.04f * c), w * 0.56f, h * 0.28f, 12f - 4f * s)
         }
         GradientTemplateStyle.GOOGLE_PRISM -> {
             drawUnitPlume(brushes.plume1, w * (0.76f + 0.12f * c), h * (0.18f + 0.08f * s), w * 0.62f, h * 0.36f, 22f + 6f * s)
