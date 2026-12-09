@@ -86,6 +86,90 @@
         "phil_le_knowledge": "Edmund Gettier publishes a three-page paper shattering Justified True Belief with lucky counterexamples, sparking Reliabilism, Safety, Virtue Epistemology, and Foundherentism.",
         "phil_le_global": "Philosophers soon recognize that Indian Nyāya and Navya-Nyāya thinkers like Śrīharṣa and Gaṅgeśa had crafted Gettier-style epistemic-luck puzzles nearly a millennium earlier."
       }
+    },
+    {
+      "id": "phil_le_slice_200ce",
+      "yearNumeric": 200,
+      "yearLabel": "c. 200 CE",
+      "sliceTitle": "Nyāya Sūtra, Pramāṇa Epistemology & Jain Anekāntavāda",
+      "populationCenters": "Mithila, Taxila, Pataliputra, Nalanda, Alexandria",
+      "dominantTechnologies": "Palm-Leaf Sūtra Treatises, Formal Vāda Debate Halls, Commentarial Logic",
+      "activeTradeCorridors": "Subcontinental University Networks, Silk Road Monastic Exchanges & Indo-Mediterranean Routes",
+      "trackEvents": {
+        "phil_le_logic": "Akṣapāda Gautama's Nyāya Sūtra formalizes the five-step inferential syllogism (Pañcāvayava) anchored in invariable concomitance (vyāpti) and real-world corroborating examples.",
+        "phil_le_knowledge": "Nyāya establishes four valid means of cognition—perception (Pratyakṣa), inference (Anumāna), comparison (Upamāna), and expert testimony (Śabda)—provoked by Cārvāka empiricist skepticism.",
+        "phil_le_global": "Indian & Global Epistemology flourishes as Jain thinkers codify Anekāntavāda (many-sidedness) and Syādvāda (sevenfold conditional predication) alongside Sextus Empiricus's Mediterranean Pyrrhonism."
+      }
+    },
+    {
+      "id": "phil_le_slice_1763",
+      "yearNumeric": 1763,
+      "yearLabel": "1763",
+      "sliceTitle": "Bayes' Theorem & The Dawn of Probabilistic Epistemology",
+      "populationCenters": "London, Edinburgh, Paris, Geneva, Königsberg",
+      "dominantTechnologies": "Actuarial Tables, Probability Calculus, Royal Society Transactions",
+      "activeTradeCorridors": "North Atlantic Scientific Societies & Enlightenment Statistical Correspondence",
+      "trackEvents": {
+        "phil_le_logic": "Reverend Thomas Bayes' posthumous Essay (edited by Richard Price) translates uncertain evidence into inverse conditional probability—extending formal logic beyond binary true/false.",
+        "phil_le_knowledge": "Probabilistic credences begin answering Hume's skeptical doubts about induction by quantifying how fresh evidence shifts rational confidence away from starting priors.",
+        "phil_le_global": "Philosophy of Science gains its mathematical updating engine—later refined by Laplace, Frank Ramsey's 1926 Dutch Book proof, and modern clinical and AI diagnostics."
+      }
+    },
+    {
+      "id": "phil_le_slice_1892",
+      "yearNumeric": 1892,
+      "yearLabel": "1892",
+      "sliceTitle": "Gottlob Frege's Sense & Reference & The Analytic Linguistic Turn",
+      "populationCenters": "Jena, Cambridge, Vienna, Göttingen, Harvard",
+      "dominantTechnologies": "Symbolic Predicate Logic, Academic Philosophy Journals, Formal Axiomatics",
+      "activeTradeCorridors": "European Mathematical Logic Centers & Transatlantic Analytic Philosophy",
+      "trackEvents": {
+        "phil_le_logic": "Frege publishes 'On Sense and Reference,' proving meaning cannot collapse into bare pointing—followed by Bertrand Russell's 1905 logical unpacking of definite descriptions.",
+        "phil_le_knowledge": "Clarifying how words present objects unlocks puzzles of belief, identity, and empty names—preparing the stage for Ludwig Wittgenstein's later language games.",
+        "phil_le_global": "European semantics echoes centuries-old Indian Mīmāṃsā and Nyāya grammatical analyses separating literal denotation (abhidhā), metaphor (lakṣaṇā), and suggested meaning (vyañjanā)."
+      }
+    },
+    {
+      "id": "phil_le_slice_1934",
+      "yearNumeric": 1934,
+      "yearLabel": "1934",
+      "sliceTitle": "Karl Popper's Logic of Scientific Discovery & The Demarcation Problem",
+      "populationCenters": "Vienna, London, Berlin, Princeton, Cambridge",
+      "dominantTechnologies": "Relativistic Astronomy, Particle Accelerators, Statistical Hypothesis Testing",
+      "activeTradeCorridors": "Vienna Circle Seminars, London School of Economics & Global Physics Labs",
+      "trackEvents": {
+        "phil_le_logic": "Popper turns Modus Tollens into the centerpiece of scientific method, arguing that one falsifying observation deductively refutes a universal hypothesis where confirmations fail.",
+        "phil_le_knowledge": "Corroboration replaces infallible verification as science's goal, while Pierre Duhem and later W. V. O. Quine highlight how auxiliary assumptions complicate every laboratory test.",
+        "phil_le_global": "Philosophy of Science draws a sharp epistemic boundary between risky, testable empirical theories and elastic pseudoscientific dogmas immune to refutation."
+      }
+    },
+    {
+      "id": "phil_le_slice_1962",
+      "yearNumeric": 1962,
+      "yearLabel": "1962",
+      "sliceTitle": "Thomas Kuhn's Scientific Revolutions & The Paradigm Shift",
+      "populationCenters": "Berkeley, Chicago, London, Cambridge, Princeton",
+      "dominantTechnologies": "Big-Science Observatories, Molecular Genetics, Digital Mainframes",
+      "activeTradeCorridors": "International History & Philosophy of Science Departments",
+      "trackEvents": {
+        "phil_le_logic": "Kuhn challenges purely formal models of scientific progress, sparking Imre Lakatos to formulate progressive versus degenerating research programmes (1970).",
+        "phil_le_knowledge": "Normal puzzle-solving, accumulating anomalies, crisis, and paradigm shifts reveal how scientific communities interpret observation through shared disciplinary matrices.",
+        "phil_le_global": "Philosophy of Science integrates history and sociology of knowledge alongside Wittgenstein's language games and J. L. Austin's 1962 speech-act theory."
+      }
+    },
+    {
+      "id": "phil_le_slice_2007",
+      "yearNumeric": 2007,
+      "yearLabel": "2007 – 2026",
+      "sliceTitle": "Epistemic Injustice, Echo Chambers, Virtue & Frontier AI Knowing",
+      "populationCenters": "Oxford, Bengaluru, San Francisco, Toronto, London, Cambridge MA",
+      "dominantTechnologies": "Large Language Models, Global Social Networks, Formal Proof Assistants",
+      "activeTradeCorridors": "Global Digital Public Sphere, AI Safety Institutes & Open Science Networks",
+      "trackEvents": {
+        "phil_le_logic": "Formal verification, Bayesian superforecasting, and neuro-symbolic tool grounding combat statistical confabulation and base-rate neglect in high-stakes reasoning.",
+        "phil_le_knowledge": "Ernest Sosa and Linda Zagzebski's Virtue Epistemology unites anti-luck cognitive competence with lifelong intellectual humility, courage, and open-mindedness.",
+        "phil_le_global": "Social & AI Epistemology confronts Miranda Fricker's testimonial and hermeneutical injustice, C. Thi Nguyen's active-distrust echo chambers, and calibrated human trust in opaque AI."
+      }
     }
   ],
   "eraThesisDefenses": [
@@ -284,6 +368,204 @@
           "label": "There is no counter-argument because sensory perception never makes mistakes and needs zero conceptual interpretation.",
           "rigorPoints": 5,
           "feedback": "Ignores optical illusions, theory-laden observation, and Kant's demonstration that raw sensation without concepts is blind."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_le_mod3",
+      "debatePrompt": "Does scientific and empirical progress rest primarily on strict Popperian falsification—or on pluralistic paradigms, multi-channel Indian Pramāṇas, and calibrated Bayesian probability updating?",
+      "schoolsContext": "Weigh Karl Popper's falsifiability and Modus Tollens testing against the Duhem-Quine thesis, Thomas Kuhn's paradigms, Imre Lakatos's research programmes, classical Indian Nyāya Pramāṇas & Jain Anekāntavāda, and Bayesian credence updating.",
+      "claims": [
+        {
+          "id": "phil_le_t3_c1",
+          "slot": "CLAIM",
+          "label": "Mature inquiry integrates all four lenses: Popperian risky predictions keep theories honest, Lakatosian programmes manage Duhem-Quine anomalies, Nyāya-Jain pluralism audits diverse evidence channels, and Bayesian updating calibrates uncertainty quantitatively.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard philosophy-of-science synthesis uniting deductive falsifiability, historical research programmes, Indian Pramāṇa pluralism, and probabilistic calibration."
+        },
+        {
+          "id": "phil_le_t3_c2",
+          "slot": "CLAIM",
+          "label": "Bayesian updating paired with Lakatos's progressive research programmes best explains real science because single failed experiments rarely kill a core theory when auxiliary assumptions are uncertain.",
+          "rigorPoints": 36,
+          "feedback": "High-rigor contemporary philosophy-of-science thesis accurately handling Duhem-Quine holism and incremental probabilistic evidence."
+        },
+        {
+          "id": "phil_le_t3_c3",
+          "slot": "CLAIM",
+          "label": "Any theory that encounters even a single unexpected experimental anomaly must be discarded instantly without ever checking instruments or auxiliary assumptions.",
+          "rigorPoints": 17,
+          "feedback": "Commits naive falsificationism: had astronomers followed this rule in 1846, they would have scrapped Newtonian gravity instead of discovering Neptune."
+        },
+        {
+          "id": "phil_le_t3_c4",
+          "slot": "CLAIM",
+          "label": "Because paradigms are incommensurable and reality is many-sided, every scientific claim and pseudoscientific horoscope is equally true.",
+          "rigorPoints": 8,
+          "feedback": "Misreads both Thomas Kuhn and Jain Anekāntavāda: neither endorses lazy relativism; both uphold strict epistemic values and contextual precision."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_le_t3_e1",
+          "slot": "EVIDENCE",
+          "label": "Popper's Demarcation Problem (Eddington's 1919 eclipse test) paired with the Duhem-Quine thesis explaining why Neptune's discovery rescued Newton through a newly testable auxiliary hypothesis.",
+          "rigorPoints": 35,
+          "feedback": "Sharp evidence balancing risky falsifiability with real-world confirmation holism.",
+          "linkedLessonId": "phil_le_m3_popper_falsifiability"
+        },
+        {
+          "id": "phil_le_t3_e2",
+          "slot": "EVIDENCE",
+          "label": "Thomas Kuhn's normal-science-to-revolution cycle and Imre Lakatos's progressive vs. degenerating research programmes preserving rational comparison across paradigm shifts.",
+          "rigorPoints": 34,
+          "feedback": "Essential historical evidence explaining both disciplinary stability and conceptual revolutions.",
+          "linkedLessonId": "phil_le_m3_kuhn_paradigms"
+        },
+        {
+          "id": "phil_le_t3_e3",
+          "slot": "EVIDENCE",
+          "label": "Nyāya's four Pramāṇas (Pratyakṣa, Anumāna with vyāpti, Upamāna, Śabda), Cārvāka's induction challenge, and Jain Anekāntavāda demonstrating multi-channel epistemic discipline.",
+          "rigorPoints": 33,
+          "feedback": "Rich cross-cultural evidence proving rigorous multi-channel epistemology flourished globally millennia before modern Europe.",
+          "linkedLessonId": "phil_le_m3_indian_pramana"
+        },
+        {
+          "id": "phil_le_t3_e4",
+          "slot": "EVIDENCE",
+          "label": "Bayes' Theorem, Ramsey's Dutch Book coherence proof, and Philip Tetlock's calibrated superforecasting proving credences outperform flat binary guesswork under uncertainty.",
+          "rigorPoints": 34,
+          "feedback": "Decisive quantitative evidence grounding rational belief updating and base-rate hygiene.",
+          "linkedLessonId": "phil_le_m3_bayesian_uncertainty"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_le_t3_r1",
+          "slot": "REBUTTAL",
+          "label": "Still, Bayesian models face the problem of selecting sensible starting priors, and Lakatosian programmes can be judged degenerating only in hindsight—requiring open peer scrutiny and epistemic humility.",
+          "rigorPoints": 25,
+          "feedback": "Masterful counter-acknowledgment pinpointing the genuine limits of both Bayesian priors and retrospective research-programme evaluation."
+        },
+        {
+          "id": "phil_le_t3_r2",
+          "slot": "REBUTTAL",
+          "label": "Cārvāka empiricists rightly caution that hidden limiting conditions (upādhis) can quietly invalidate sweeping universal rules (vyāpti) unless constantly stress-tested against fresh experience.",
+          "rigorPoints": 23,
+          "feedback": "Sharp comparative rebuttal linking classical Indian upādhi analysis directly to modern scientific anomaly checking."
+        },
+        {
+          "id": "phil_le_t3_r3",
+          "slot": "REBUTTAL",
+          "label": "Even with Duhem-Quine holism, Popper's anti-ad-hoc rule remains vital: rescuing a theory with untestable excuses marks degeneration, whereas risky new predictions mark real progress.",
+          "rigorPoints": 21,
+          "feedback": "Precise methodological distinction preserving the core bite of falsifiability without naive dogmatism."
+        },
+        {
+          "id": "phil_le_t3_r4",
+          "slot": "REBUTTAL",
+          "label": "There is no counter-argument because gathering confirming anecdotes automatically proves any universal scientific law with 100% certainty.",
+          "rigorPoints": 5,
+          "feedback": "Repeats the exact inductivist error dismantled by both Hume's Problem of Induction and Popper's Demarcation Problem."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_le_mod4",
+      "debatePrompt": "In an age of algorithmic feeds, polarized echo chambers, and fluent AI models, should society protect truth primarily through technical verification tools—or through linguistic clarity, epistemic justice, and cultivated human intellectual virtues?",
+      "schoolsContext": "Compare Frege's semantic clarity, Wittgenstein's public language games, C. Thi Nguyen's echo-chamber diagnosis, and Miranda Fricker's epistemic injustice against neuro-symbolic AI grounding, Reliabilist track records, and Sosa/Zagzebski's Virtue Epistemology.",
+      "claims": [
+        {
+          "id": "phil_le_t4_c1",
+          "slot": "CLAIM",
+          "label": "Truth in the AI era demands both institutional guardrails and character: pair verifiable grounding tools and fair testimonial norms with human intellectual virtues—humility, courage, and disciplined skepticism—so technology serves rather than replaces human judgment.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard capstone synthesis uniting language precision, social epistemic health, calibrated AI verification, and Virtue Epistemology."
+        },
+        {
+          "id": "phil_le_t4_c2",
+          "slot": "CLAIM",
+          "label": "Social trust and intellectual character matter most because echo chambers actively weaponize distrust against technical fact-checks, and epistemic deskilling undermines even the best verification tools.",
+          "rigorPoints": 36,
+          "feedback": "Powerful social-epistemological thesis anchored in C. Thi Nguyen, Miranda Fricker, and Shannon Vallor's warning on deskilling."
+        },
+        {
+          "id": "phil_le_t4_c3",
+          "slot": "CLAIM",
+          "label": "Once Large Language Models write fluently enough, society can safely outsource all critical reasoning, journalism, and verification to AI oracles.",
+          "rigorPoints": 12,
+          "feedback": "Confuses statistical linguistic fluency with grounded truth-tracking knowledge—inviting ungrounded confabulation and severe epistemic deskilling."
+        },
+        {
+          "id": "phil_le_t4_c4",
+          "slot": "CLAIM",
+          "label": "Because social testimony and AI tools can both make errors, rational people should distrust every expert and rely strictly on solo personal observation.",
+          "rigorPoints": 8,
+          "feedback": "Destroys the division of cognitive labor that makes modern medicine, science, and civic life possible; rational trust is calibrated, not abolished."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_le_t4_e1",
+          "slot": "EVIDENCE",
+          "label": "C. Thi Nguyen's distinction between passive epistemic bubbles and active-distrust echo chambers alongside Miranda Fricker's testimonial and hermeneutical injustice.",
+          "rigorPoints": 35,
+          "feedback": "Flagship social-epistemology evidence explaining why fair listening and trust repair are essential to collective truth.",
+          "linkedLessonId": "phil_le_m4_social_epistemology"
+        },
+        {
+          "id": "phil_le_t4_e2",
+          "slot": "EVIDENCE",
+          "label": "Turing's Imitation Game, Stevan Harnad's Symbol Grounding Problem, black-box opacity, and LLM confabulation proving fluency never equals grounded belief without verification.",
+          "rigorPoints": 34,
+          "feedback": "Cutting-edge technological evidence anchoring calibrated trust in AI as an instrument rather than an oracle.",
+          "linkedLessonId": "phil_le_m4_ai_epistemology"
+        },
+        {
+          "id": "phil_le_t4_e3",
+          "slot": "EVIDENCE",
+          "label": "Ernest Sosa's AAA aptness model, Linda Zagzebski's intellectual virtues (humility, courage, open-mindedness), and Nyāya's Vāda truth-seeking debate.",
+          "rigorPoints": 35,
+          "feedback": "Capstone character evidence uniting anti-luck competence with truth-loving lifelong inquiry.",
+          "linkedLessonId": "phil_le_m4_intellectual_virtues"
+        },
+        {
+          "id": "phil_le_t4_e4",
+          "slot": "EVIDENCE",
+          "label": "Gottlob Frege's Sense vs. Reference, Wittgenstein's public language games, and Austin/Grice pragmatics showing how clear shared norms keep meaning accountable.",
+          "rigorPoints": 31,
+          "feedback": "Foundational linguistic evidence showing why public rule-governed meaning underpins honest dialogue.",
+          "linkedLessonId": "phil_le_m4_language_meaning"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_le_t4_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet expecting individual intellectual virtue alone to fix broken algorithmic incentives is unrealistic—structural transparency, verifiable citations, and fair institutional media norms must reinforce personal habits.",
+          "rigorPoints": 25,
+          "feedback": "Masterful counter-acknowledgment balancing personal virtue responsibilism with institutional social-epistemology design."
+        },
+        {
+          "id": "phil_le_t4_r2",
+          "slot": "REBUTTAL",
+          "label": "Blindly dismissing opaque AI instruments is also an epistemic mistake when domain-specific systems—like AlphaFold or calibrated diagnostics—demonstrate empirically audited reliability.",
+          "rigorPoints": 23,
+          "feedback": "Nuanced Reliabilist check preventing knee-jerk techno-cynicism while preserving strict verification standards."
+        },
+        {
+          "id": "phil_le_t4_r3",
+          "slot": "REBUTTAL",
+          "label": "Even high intelligence and logic training can amplify 'myside bias' unless thinkers deliberately practice testimonial justice and steel-manning toward unfamiliar viewpoints.",
+          "rigorPoints": 21,
+          "feedback": "Empirically grounded rebuttal integrating cognitive psychology with Fricker's and Zagzebski's ethics of knowing."
+        },
+        {
+          "id": "phil_le_t4_r4",
+          "slot": "REBUTTAL",
+          "label": "There is no counter-argument because posting one verified link immediately dissolves every polarized echo chamber online.",
+          "rigorPoints": 5,
+          "feedback": "Directly contradicts C. Thi Nguyen's core distinction: fact links pop passive bubbles, yet often trigger defensive reinforcement inside active echo chambers."
         }
       ]
     }
@@ -678,6 +960,396 @@
       },
       "codexConceptTitle": "Agrippa's Trilemma, Foundherentism & Reliabilism",
       "codexConceptSummary": "To escape infinite regress, circularity, and arbitrary dogma, modern epistemology pairs fallible experiential anchors with mutually reinforcing coherence (Haack's Crossword) and truth-tracking reliable processes (Goldman)."
+    },
+    {
+      "lessonId": "phil_le_m3_popper_falsifiability",
+      "masteryTier": 3,
+      "themeTags": ["Demarcation Problem", "Falsifiability", "Karl Popper", "Duhem-Quine Thesis"],
+      "yearStart": 1906,
+      "yearEnd": 1963,
+      "modernBridge": {
+        "headline": "Why Preregistered Clinical Trials & Null Hypotheses Enforce Popper's Risky-Prediction Rule",
+        "modernConnection": "Every time a medical journal demands researchers preregister their exact failure criteria before opening trial data—preventing post-hoc p-hacking excuses—it is enforcing Karl Popper's boundary between risky science and elastic pseudoscience.",
+        "everydayExample": "Next time someone pitches a grand diet, market, or political theory, ask one Popperian question: 'What specific observable outcome would make you admit this theory is wrong?' If nothing could ever count against it, you aren't hearing science."
+      },
+      "audioBriefingScript": "What separates real science like astrophysics from clever-sounding pseudoscience like newspaper astrology? In nineteen nineteen Vienna, young philosopher Karl Popper noticed something astonishing. Elastic ideologies and horoscopes seemed confirmed everywhere you looked—no matter what happened, their defenders had a smooth post-hoc explanation ready. Albert Einstein did the exact opposite. His general theory of relativity made a daring, ultra-specific prediction: starlight passing near the sun during a solar eclipse would bend by an exact measurable angle. If Arthur Eddington's nineteen nineteen eclipse photographs had missed that shift, Einstein's theory would have been refuted on the spot! That gave Popper his famous Demarcation Criterion: genuine science isn't defined by piling up cheap confirmations, but by falsifiability—sticking your neck out and specifying upfront what observable event would prove you wrong. Survive severe tests, and a theory earns provisional 'corroboration,' never absolute final proof. Yet French physicist Pierre Duhem and logician W. V. O. Quine added one crucial laboratory twist: no hypothesis faces nature alone! Every experiment tests a core theory bundled with auxiliary assumptions about instruments and background physics—which is why astronomers kept Newton when Uranus wobbled and triumphantly discovered Neptune instead.",
+      "forensicLab": {
+        "id": "phil_le_for_3",
+        "documentTitle": "Conjectures and Refutations: Science as Falsification",
+        "documentOrigin": "Karl R. Popper · Cambridge Lecture (1953) / Published 1963",
+        "fullExcerpt": "Confirmations should count only if they are the result of risky predictions; that is to say, if, unenlightened by the theory in question, we should have expected an event which was incompatible with the theory—an event which would have refuted the theory. Every 'good' scientific theory is a prohibition: it forbids certain things to happen. The more a theory forbids, the better it is. A theory which is not refutable by any conceivable event is non-scientific. Irrefutability is not a virtue of a theory (as people often think) but a vice.",
+        "phrases": [
+          {
+            "id": "phil_le_f3_p1",
+            "phrase": "the result of risky predictions",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Pinpoints Popper's positive rule for genuine corroboration: confirming evidence only carries scientific weight when the theory could genuinely have failed the test."
+          },
+          {
+            "id": "phil_le_f3_p2",
+            "phrase": "Every 'good' scientific theory is a prohibition: it forbids certain things to happen.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Captures Popper's core logical insight: empirical content grows in direct proportion to the observable states of affairs a theory rules out."
+          },
+          {
+            "id": "phil_le_f3_p3",
+            "phrase": "A theory which is not refutable by any conceivable event is non-scientific.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly confronts Logical Positivists and ideological theorists who treated endless confirming anecdotes as proof of scientific rigor."
+          },
+          {
+            "id": "phil_le_f3_p4",
+            "phrase": "Irrefutability is not a virtue of a theory (as people often think) but a vice.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Popper's signature polemical inversion—deliberately flipping everyday intuition ('unbeatable = strong') to expose immunizing ad hoc excuses."
+          }
+        ],
+        "historianTakeaway": "Popper reframed scientific honesty around intellectual risk: good theories forbid specific observations upfront—and when paired with Duhem-Quine awareness of auxiliary assumptions, falsifiability remains science's sharpest defense against self-deception."
+      },
+      "codexConceptTitle": "Falsifiability, Demarcation & Duhem-Quine Holism",
+      "codexConceptSummary": "Popper distinguishes science from pseudoscience by risky, falsifiable predictions and provisional corroboration, while the Duhem-Quine thesis proves experiments always test core hypotheses alongside revisable auxiliary assumptions."
+    },
+    {
+      "lessonId": "phil_le_m3_kuhn_paradigms",
+      "masteryTier": 3,
+      "themeTags": ["Thomas Kuhn", "Paradigm Shift", "Normal Science", "Incommensurability", "Lakatos"],
+      "yearStart": 1962,
+      "yearEnd": 1978,
+      "modernBridge": {
+        "headline": "From Plate Tectonics to Transformers: Recognizing Real Paradigm Shifts vs. Hype",
+        "modernConnection": "Every tech pitch deck claims a 'paradigm shift,' yet Thomas Kuhn reserved the term for rare crisis-driven revolutions—like moving from fixed continents to plate tectonics, or hand-crafted symbolic rules to transformer scaling—that rewrite a field's foundational questions.",
+        "everydayExample": "Notice why most breakthroughs happen during quiet 'normal science': measuring nature to extreme precision inside an accepted framework is the only way stubborn anomalies become unmistakable."
+      },
+      "audioBriefingScript": "Open a science textbook and progress looks like a tidy staircase: every generation simply stacks new facts atop the old ones. In nineteen sixty-two, physicist and historian Thomas Kuhn published The Structure of Scientific Revolutions and turned that tidy story upside down. Real mature science, Kuhn discovered, moves in dramatic cycles. Most of the time, researchers practice 'normal science' inside a shared 'paradigm'—a disciplinary matrix of core equations, laboratory instruments, and textbook exemplars like Newtonian physics. Far from constantly trying to overthrow their own foundation, normal scientists use the paradigm to solve intricate puzzles with astonishing precision. Ironically, that very precision eventually cracks the paradigm open! Stubborn 'anomalies'—like planetary orbits defying Ptolemy or light speeds defying classical ether—pile up until the field hits crisis. Then bold outsiders propose a totally new framework, triggering a revolutionary paradigm shift that rewrites textbooks from scratch. Critics feared Kuhn's 'incommensurability' made science look like mob psychology—yet Kuhn highlighted five shared epistemic values, while Imre Lakatos reconciled Popper and Kuhn by judging competing 'research programmes' on whether they keep predicting novel discoveries or merely invent degenerating excuses.",
+      "causalDomino": {
+        "id": "phil_le_dom_3",
+        "catalystTitle": "The Anatomy of a Kuhnian Scientific Revolution",
+        "catalystDate": "1543 – 1970 CE",
+        "orderedChain": [
+          {
+            "id": "phil_le_d3_1",
+            "title": "Normal Science Deepens Precision Inside a Shared Paradigm",
+            "role": "PRECONDITION",
+            "explanation": "Shared exemplars and instruments let a scientific community stop arguing over first principles and solve intricate empirical puzzles with extreme accuracy."
+          },
+          {
+            "id": "phil_le_d3_2",
+            "title": "Stubborn Anomalies Resist Standard Protective-Belt Patches",
+            "role": "TRIGGER",
+            "explanation": "Because predictions are so precise, persistent mismatches—like Mercury's perihelion or black-body radiation—stand out starkly and accumulate into disciplinary crisis."
+          },
+          {
+            "id": "phil_le_d3_3",
+            "title": "Revolutionary Paradigm Shift Redefines Core Concepts",
+            "role": "RIPPLE",
+            "explanation": "A rival framework (Copernicus, Einstein, Plate Tectonics) solves the crisis anomalies, reorganizes core terms, and launches a fresh era of normal science."
+          },
+          {
+            "id": "phil_le_d3_4",
+            "title": "Shared Epistemic Values & Lakatosian Progress Anchor Rationality",
+            "role": "RIPPLE",
+            "explanation": "Rather than collapsing into relativism, communities compare rival programmes by accuracy, scope, simplicity, and progressive prediction of novel corroborated facts."
+          }
+        ],
+        "socraticSynthesis": "Normal science and revolutionary crisis are not opposites—the disciplined precision of normal puzzle-solving is the exact engine that exposes anomalies and makes scientific revolutions rational."
+      },
+      "codexConceptTitle": "Kuhnian Paradigms, Anomalies & Research Programmes",
+      "codexConceptSummary": "Thomas Kuhn mapped science's cycle from normal puzzle-solving through anomaly-driven crisis to paradigm shifts, while Kuhn's epistemic values and Lakatos's progressive research programmes preserve rational theory choice."
+    },
+    {
+      "lessonId": "phil_le_m3_indian_pramana",
+      "masteryTier": 4,
+      "themeTags": ["Indian Epistemology", "Nyāya Pramāṇa", "Anumāna & Vyāpti", "Anekāntavāda", "Cārvāka"],
+      "yearStart": 200,
+      "yearEnd": 1350,
+      "modernBridge": {
+        "headline": "Why Nyāya's Four Pramāṇas & Jain Many-Sidedness Upgrade Modern Critical Thinking",
+        "modernConnection": "Every time a journalist cross-checks eyewitness observation (Pratyakṣa), causal inference (Anumāna), analogy (Upamāna), and vetted expert testimony (Śabda)—while asking what standpoint an opponent occupies (Jain Anekāntavāda)—they are practicing classical Indian epistemology.",
+        "everydayExample": "Before calling someone flatly wrong in a heated discussion, try the Jain Syādvāda check: 'Under what exact context, timeframe, or aspect is their statement partially true—and where does its boundary stop?'"
+      },
+      "audioBriefingScript": "Long before Enlightenment Europe debated empiricism and rationalism, classical Indian philosophers turned epistemology into an exact public science called Pramāṇa-śāstra—the study of valid instruments of knowing. Around the second century CE, Akṣapāda Gautama's Nyāya Sūtra mapped human knowledge onto four distinct channels: Pratyakṣa, direct sensory perception; Anumāna, structured inference; Upamāna, learning through rigorous comparison; and Śabda, the testimony of a competent, trustworthy expert. Look at Nyāya's iconic five-step syllogism—smoke on a distant hill implies fire, anchored by 'vyāpti,' an invariable real-world link corroborated by a familiar kitchen hearth. Yet India's ancient materialist Cārvāka school fired a razor-sharp challenge that anticipated David Hume by over a thousand years: since you can never inspect every unobserved fire in history, how can you prove vyāpti holds universally? Meanwhile, Jain logicians forged Anekāntavāda—many-sidedness—and Syādvāda, conditional predication. Far from lazy relativism, Jain logic teaches intellectual non-violence: complex realities look different from distinct standpoints, so disciplined thinkers state their exact context before declaring war on a rival view.",
+      "rashomon": {
+        "id": "phil_le_rash_3",
+        "eventTitle": "The Smoke-on-the-Hill Debate at an Ancient Indian Vāda Assembly",
+        "dateLabel": "c. 200 – 600 CE · Classical Indian Debate Hall",
+        "accounts": [
+          {
+            "id": "phil_le_r3_a1",
+            "speakerRole": "Nyāya Logician (Naiyāyika)",
+            "vantagePoint": "Defending four Pramāṇas and invariable concomitance (vyāpti)",
+            "accountText": "We see smoke rising from the distant mountain ridge. Through repeated observation of kitchen hearths and absence in lakes, we establish vyāpti—wherever there is smoke, there is fire. Combining Pratyakṣa perception with five-step Anumāna yields solid inferential knowledge, while trustworthy expert testimony (Śabda) extends knowing even further."
+          },
+          {
+            "id": "phil_le_r3_a2",
+            "speakerRole": "Cārvāka Materialist Empiricist",
+            "vantagePoint": "Accepting only direct perception (Pratyakṣa) and challenging universal inference",
+            "accountText": "Hold on! You saw a hundred kitchen fires, not every smoke plume across all space and future time! A hidden condition (upādhi)—like mist or chemical vapor—can break your universal vyāpti rule at any moment. Trust only what your eyes directly perceive; both sweeping inference and scriptural Śabda overreach the evidence."
+          },
+          {
+            "id": "phil_le_r3_a3",
+            "speakerRole": "Jain Anekāntavāda Scholar",
+            "vantagePoint": "Applying many-sidedness and Syādvāda standpoint discipline",
+            "accountText": "Both speakers grasp a vital aspect yet risk one-sided absolutism (ekānta)! Cārvāka rightly warns that unexamined generalizations hide limiting conditions; Nyāya rightly shows human life collapses without structured inference and reliable testimony. Qualify each claim by its exact conditions—syāt, from a specified standpoint—to preserve both rigor and humility."
+          }
+        ],
+        "factualConsensus": "All three schools agree that direct perception sees smoke on the hill and that genuine knowledge requires guarding against error and unjustified dogma.",
+        "valueDivergencePrompt": "How do the Nyāya, Cārvāka, and Jain epistemologists fundamentally diverge over the limits of human inference?",
+        "divergenceOptions": [
+          "All three schools reject sensory perception as a dream illusion.",
+          "Nyāya validates structured inference (vyāpti) and expert testimony as genuine Pramāṇas, Cārvāka anticipates Hume by questioning unobservable universal generalizations, and Jain Anekāntavāda requires qualifying claims by exact context to avoid one-sided dogma.",
+          "Jain Anekāntavāda declares that smoke simultaneously proves there is zero fire and infinite fire in the exact same respect.",
+          "Nyāya relies exclusively on private mysticism while Cārvāka relies strictly on ancient scripture."
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Classical India's debate between Nyāya's multi-channel realism, Cārvāka's radical empiricism, and Jain Anekāntavāda anticipates modern philosophy of induction, testimony, and perspectival realism."
+      },
+      "codexConceptTitle": "Nyāya Pramāṇas, Cārvāka Critique & Jain Anekāntavāda",
+      "codexConceptSummary": "Classical Indian epistemology pairs Nyāya's four Pramāṇas (Pratyakṣa, Anumāna/vyāpti, Upamāna, Śabda) with Cārvāka's pre-Humean empiricist critique and Jain Anekāntavāda/Syādvāda standpoint precision."
+    },
+    {
+      "lessonId": "phil_le_m3_bayesian_uncertainty",
+      "masteryTier": 4,
+      "themeTags": ["Bayesian Epistemology", "Credences", "Dutch Book", "Base Rates", "Calibration"],
+      "yearStart": 1763,
+      "yearEnd": 2015,
+      "modernBridge": {
+        "headline": "Why Medical Screening, Weather Apps & Superforecasters Think in Credences, Not Certainties",
+        "modernConnection": "Every time a doctor orders a confirmatory blood panel after a positive rare-disease screening, or a forecaster updates an election or hurricane probability incrementally as fresh data lands, they are executing Bayes' Theorem.",
+        "everydayExample": "Try putting actual numbers on your everyday predictions—'I'm 70% sure my flight boards on time'—and keep score for a month. Watching your calibration sharpens judgment faster than debating in vague words like 'maybe' or 'definitely.'"
+      },
+      "audioBriefingScript": "Most arguments get stuck because people treat belief like an ON-OFF light switch: either you're one hundred percent sure or you're clueless. Yet almost every high-stakes decision—diagnosing a rare illness, forecasting inflation, or weighing noisy scientific studies—lives in the gray zone of uncertainty. Bayesian epistemology upgrades your mind from binary switches to numerical 'credences' running smoothly from zero to one hundred percent. Published posthumously in seventeen sixty-three, Bayes' Theorem provides the exact gearbox for updating those credences: combine your starting base rate—the prior—with how strongly new evidence distinguishes competing hypotheses. Why must your credences obey strict probability rules? In nineteen twenty-six, Frank Ramsey and later Bruno de Finetti proved the dazzling Dutch Book Argument: if your probabilities contradict each other—like rating both 'rain' and 'no rain' at sixty percent—a sharp bookmaker can deal you a bundle of bets you think are fair that guarantees you lose money no matter what happens! Pair Bayesian coherence with honest calibration tracking, as Philip Tetlock's superforecasters proved, and you stop falling for dramatic base-rate traps while updating gracefully toward truth.",
+      "dilemma": {
+        "id": "phil_le_dil_3",
+        "roleTitle": "Chief Epidemiologist, Regional Public Health Triage Center",
+        "setting": "Rapid Screening Rollout · Rare Pathogen Alert",
+        "scenario": "A serious but rare pathogen currently affects 1 in 1,000 residents (0.1% prior base rate). Your clinics have a fast screening test that catches 99% of true infections, yet produces a 5% false-positive rate on healthy patients. Today, 51 residents tested positive out of 1,000 screened. The city council demands immediate drastic action.",
+        "constraints": [
+          "Unnecessarily administering toxic emergency antivirals to ~50 healthy people causes severe side effects and public panic.",
+          "Ignoring the screening altogether risks letting the ~1 genuinely infected patient spread the pathogen.",
+          "A high-precision secondary lab test takes 6 hours and has a 0.1% false-positive rate."
+        ],
+        "options": [
+          {
+            "id": "phil_le_d3_opt1",
+            "label": "Apply Bayes' Rule Transparently: Explain the ~2% Posterior Odds, Pause Toxic Treatment & Run the 6-Hour Confirmatory Test",
+            "tradeOffSummary": "Requires resisting instant media panic and educating officials on base rates, yet isolates the real case safely without harming ~50 healthy citizens.",
+            "consequence": "Bayesian updating shows a single positive screen raises odds twenty-fold (from 0.1% to ~2%)—huge enough to warrant brief precautionary isolation and the confirmatory test, while preventing ~50 healthy people from receiving toxic drugs.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_le_d3_opt2",
+            "label": "Treat All 51 Positive Residents Immediately with Emergency Antivirals Because the Test Is '99% Accurate'",
+            "tradeOffSummary": "Looks decisive on evening television, yet commits catastrophic base-rate neglect.",
+            "consequence": "Roughly 50 completely healthy citizens suffer toxic drug reactions from false alarms—shattering public trust in health authorities.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_le_d3_opt3",
+            "label": "Discard the Rapid Test Completely Because Most Positive Results Are False Alarms",
+            "tradeOffSummary": "Avoids false-positive treatment harm, yet wastes massive diagnostic information.",
+            "consequence": "The rapid test narrowed 1,000 residents down to 51 high-priority candidates (a 20x Bayesian odds boost); throwing it away lets the active case go undetected.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Modern clinical epidemiology runs directly on two-stage Bayesian screening: cheap high-sensitivity first screens multiply prior odds sharply, while targeted high-specificity confirmatory tests turn ~2% posteriors into >95% clinical certainty."
+      },
+      "codexConceptTitle": "Bayesian Credences, Dutch Books & Base-Rate Updating",
+      "codexConceptSummary": "Bayesian epistemology replaces binary certainty with calibrated probabilistic credences updated via Bayes' Rule, grounded in Ramsey/de Finetti's Dutch Book coherence proof and base-rate discipline."
+    },
+    {
+      "lessonId": "phil_le_m4_language_meaning",
+      "masteryTier": 3,
+      "themeTags": ["Gottlob Frege", "Sense vs Reference", "Wittgenstein", "Language Games", "Speech Acts"],
+      "yearStart": 1892,
+      "yearEnd": 1975,
+      "modernBridge": {
+        "headline": "Why Legal Drafting, Code Semantics & Everyday Diplomacy Hinge on Sense, Use & Implicature",
+        "modernConnection": "Whether a Supreme Court panel interprets how a statutory word is used in public practice (Wittgenstein), a software engineer resolves pointer aliasing (Frege's Sense vs. Reference), or a diplomat reads what a treaty deliberately leaves unsaid (Grice's implicature), philosophy of language governs real life.",
+        "everydayExample": "Think of a job reference saying only 'Always arrived punctually and typed neatly'—literally 100% true, yet Paul Grice's Cooperative Principle shows why every reader instantly hears a sharp negative warning."
+      },
+      "audioBriefingScript": "We swim in language every waking second, yet rarely stop to ask a deceptively simple question: how do tiny ink marks or air vibrations actually carry meaning? For centuries, philosophers assumed words just acted like name tags stuck onto physical objects. In eighteen ninety-two, German logician Gottlob Frege blew that picture apart with one crisp riddle. Ancient sky-watchers gave the bright dawn star one name—the Morning Star—and the dusk star another—the Evening Star—before discovering both were the exact same planet, Venus! If meaning were merely the object pointed to, then 'Morning Star equals Evening Star' would be as boring as 'Venus equals Venus.' Frege solved it by separating Reference—the external object—from Sense, the conceptual path through which we grasp it. Half a century later, Ludwig Wittgenstein sparked an even bigger earthquake by refuting his own early picture theory. In Philosophical Investigations, he revealed that human words aren't sterile museum labels—they are versatile tools inside social 'language games' like promising, joking, measuring, and commanding, where meaning is use. Add J. L. Austin's speech acts and Paul Grice's conversational implicature, and you begin reading both literal logic and living social nuance with surgical clarity.",
+      "causalDomino": {
+        "id": "phil_le_dom_4",
+        "catalystTitle": "The 20th-Century Linguistic Turn in Philosophy",
+        "catalystDate": "1892 – 1975 CE",
+        "orderedChain": [
+          {
+            "id": "phil_le_d4_1",
+            "title": "Frege Splits Sense (Sinn) from Reference (Bedeutung)",
+            "role": "PRECONDITION",
+            "explanation": "Proves meaning cannot reduce to bare object-pointing, explaining informative identity statements ('Morning Star = Evening Star') and belief puzzles."
+          },
+          {
+            "id": "phil_le_d4_2",
+            "title": "Russell's 'On Denoting' Unpacks Definite Descriptions",
+            "role": "PRECONDITION",
+            "explanation": "Translates tricky phrases like 'The present King of France' into formal quantified logic, launching rigorous analytic conceptual analysis."
+          },
+          {
+            "id": "phil_le_d4_3",
+            "title": "Wittgenstein's Investigations Pivots to Language Games & Use",
+            "role": "TRIGGER",
+            "explanation": "Overturns rigid picture theories of language, showing meaning grows out of shared, public, rule-governed social practices and family resemblances."
+          },
+          {
+            "id": "phil_le_d4_4",
+            "title": "Austin's Speech Acts & Grice's Implicature Map Pragmatics",
+            "role": "RIPPLE",
+            "explanation": "Demonstrates how utterances actively perform binding social deeds (promising, marrying) and convey rich implied meaning through conversational norms."
+          }
+        ],
+        "socraticSynthesis": "Philosophy of language evolved from treating words as lone logical pointers to recognizing speech as a rule-governed, action-performing social ecosystem."
+      },
+      "codexConceptTitle": "Sense vs. Reference, Language Games & Pragmatics",
+      "codexConceptSummary": "Frege's Sinn/Bedeutung, Wittgenstein's 'meaning is use' language games, Austin's performative speech acts, and Grice's conversational implicature reveal how logic and social context co-create meaning."
+    },
+    {
+      "lessonId": "phil_le_m4_social_epistemology",
+      "masteryTier": 4,
+      "themeTags": ["Social Epistemology", "Testimony", "Echo Chambers", "Epistemic Injustice", "Miranda Fricker"],
+      "yearStart": 1999,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Fact-Checking Feeds Polarized Echo Chambers—and How Epistemic Justice Protects Truth",
+        "modernConnection": "Online misinformation rarely persists simply because facts are hard to Google; C. Thi Nguyen's echo-chamber dynamics and Miranda Fricker's testimonial prejudice show how broken trust networks and silenced voices distort collective reality.",
+        "everydayExample": "Notice the difference between a friend who simply hasn't heard an opposing perspective yet (an epistemic bubble) versus one trained to view every outside journalist or scientist as a malicious conspirator (an echo chamber)."
+      },
+      "audioBriefingScript": "René Descartes imagined figuring out reality locked completely alone inside a quiet room. Yet pause and think honestly: did you personally sequence a virus, map the ocean floor, or verify the year you were born? Almost everything human beings know arrives through 'testimony'—a vast division of cognitive labor linking scientists, doctors, journalists, historians, and neighbors. Social epistemology asks what happens when those human trust networks break down. First, philosopher C. Thi Nguyen drew a razor-sharp line between two online traps people constantly confuse. An 'epistemic bubble' merely leaves outside voices out—like a narrow playlist—so sharing fresh evidence pops it cleanly. An 'echo chamber,' however, actively trains insiders to distrust every outside source as a liar or enemy—meaning cold fact-checks from strangers often backfire and deepen tribal loyalty! Second, Miranda Fricker exposed 'epistemic injustice': testimonial injustice unfairly discounts a speaker's word through identity prejudice, while hermeneutical injustice starves communities of the shared vocabulary needed to name real harms. Guarding truth isn't merely a solo IQ test—it requires building fair, trustworthy communities where credible voices actually get heard.",
+      "rashomon": {
+        "id": "phil_le_rash_4",
+        "eventTitle": "The Viral Health Rumor & The Town-Hall Credibility Clash",
+        "dateLabel": "21st-Century Information Ecosystem",
+        "accounts": [
+          {
+            "id": "phil_le_r4_a1",
+            "speakerRole": "Closed-Group Insider",
+            "vantagePoint": "Interpreting outside corrections through pre-emptive distrust",
+            "accountText": "Our forum leader warned us last month that mainstream hospital spokespeople would attack our remedies with fake charts! The fact that an outside fact-checker just flooded our comments with links only proves we struck a nerve and shouldn't trust outsiders."
+          },
+          {
+            "id": "phil_le_r4_a2",
+            "speakerRole": "Fact-Check Broadcaster",
+            "vantagePoint": "Assuming misinformation stems purely from missing information",
+            "accountText": "I posted twelve peer-reviewed links proving the rumor false, yet the group doubled down! Clearly these people are allergic to logic. Also, a local nurse with a strong regional accent tried raising a nuanced concern about clinic wait times, so I brushed past her to stay on script."
+          },
+          {
+            "id": "phil_le_r4_a3",
+            "speakerRole": "Social Epistemologist",
+            "vantagePoint": "Diagnosing echo-chamber inoculation and testimonial injustice simultaneously",
+            "accountText": "Look closely at two distinct failures. First, the forum isn't a mere epistemic bubble—it's an echo chamber (C. Thi Nguyen) where hostile outsider data dumps backfire until trusted local bridges rebuild credibility. Second, dismissing the local nurse because of her accent commits Miranda Fricker's testimonial injustice—blocking vital ground-level truth!"
+          }
+        ],
+        "factualConsensus": "An online group rejected external medical links while a public moderator dismissed a local nurse's firsthand clinic report during the same community debate.",
+        "valueDivergencePrompt": "Why does the Social Epistemologist diagnose TWO distinct failures in this town-hall clash?",
+        "divergenceOptions": [
+          "Because peer-reviewed medical studies are inherently unreliable forms of testimony.",
+          "Because the closed group exhibits an active-distrust echo chamber resistant to cold outsider fact-dumps, while brushing off the accented nurse commits testimonial injustice that deprives the public of credible local evidence.",
+          "Because hermeneutical injustice proves doctors and citizens cannot share any words at all.",
+          "Because David Hume proved nobody should ever listen to any expert or witness."
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Healthy collective knowledge demands BOTH escaping active-distrust echo chambers through earned trust AND practicing Miranda Fricker's testimonial justice so credible voices are never silenced by prejudice."
+      },
+      "codexConceptTitle": "Testimony, Echo Chambers & Epistemic Injustice",
+      "codexConceptSummary": "Human knowing relies on social testimony; C. Thi Nguyen separates passive epistemic bubbles from active-distrust echo chambers, while Miranda Fricker exposes testimonial and hermeneutical injustice."
+    },
+    {
+      "lessonId": "phil_le_m4_ai_epistemology",
+      "masteryTier": 5,
+      "themeTags": ["AI Epistemology", "Alan Turing", "Symbol Grounding", "Black-Box Opacity", "Confabulation"],
+      "yearStart": 1950,
+      "yearEnd": 2026,
+      "modernBridge": {
+        "headline": "Why Treating a Fluent LLM as an Unchecked Oracle Violates Every Rule of Epistemology",
+        "modernConnection": "Every time a student, lawyer, or coder accepts a polished AI answer without verifying citations or running tests, they mistake statistical next-token fluency for grounded truth-tracking knowledge—inviting seamless confabulation.",
+        "everydayExample": "Use AI like a high-powered laboratory instrument: trust it highest where outputs are tightly verifiable (code that passes unit tests, math proofs, cited primary texts you open yourself) and verify ruthlessly wherever fluency can mask invention."
+      },
+      "audioBriefingScript": "When a modern artificial intelligence writes a crisp, eloquent essay on Immanuel Kant—and then calmly invents a completely fake court ruling in the very next paragraph—does that machine actually 'know' anything? Back in nineteen fifty, Alan Turing launched this debate by replacing the slippery question 'Can machines think?' with a practical behavioral test called the Imitation Game. Early symbolic AI tried to pack explicit Aristotelian rules into code—transparent to inspect, yet hopelessly brittle outside neat toy worlds. Modern deep learning flipped the architecture: massive neural networks learn subtle statistical patterns across billions of examples, unlocking breakthroughs from protein folding to fluent conversation—yet introducing 'epistemic opacity,' where even creators cannot trace a clean human-readable justification inside billions of weights. Add John Searle's Chinese Room and Stevan Harnad's Symbol Grounding Problem, and the core lesson snaps into focus: statistical fluency is NOT grounded belief! Without tool grounding and active human auditing, ungrounded models confabulate smoothly while users suffer automation bias and epistemic deskilling. The wise thinker calibrates trust by domain reliability—wielding AI as a sharp instrument, never an unexamined oracle.",
+      "forensicLab": {
+        "id": "phil_le_for_4",
+        "documentTitle": "Computing Machinery and Intelligence (Opening Section)",
+        "documentOrigin": "Alan M. Turing · Mind, Vol. LIX, No. 236 (October 1950)",
+        "fullExcerpt": "I propose to consider the question, 'Can machines think?' This should begin with definitions of the meaning of the terms 'machine' and 'think.' Instead of attempting such a definition I shall replace the question by another, which is closely related to it and is expressed in relatively unambiguous words. The new form of the problem can be described in terms of a game which we call the 'imitation game.' The original question, 'Can machines think?' I believe to be too meaningless to deserve discussion.",
+        "phrases": [
+          {
+            "id": "phil_le_f4_p1",
+            "phrase": "definitions of the meaning of the terms 'machine' and 'think.'",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Acknowledges the standard philosophical starting point—conceptual analysis—before deliberately pivoting away from everyday dictionary ambiguity."
+          },
+          {
+            "id": "phil_le_f4_p2",
+            "phrase": "replace the question by another, which is closely related to it and is expressed in relatively unambiguous words.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Addresses skeptical philosophers and mathematicians in the journal Mind, persuading them to evaluate machine intelligence by an operational, testable benchmark."
+          },
+          {
+            "id": "phil_le_f4_p3",
+            "phrase": "described in terms of a game which we call the 'imitation game.'",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Introduces the historic behavioral test (the Turing Test)—which decades later forced modern AI thinkers to ask whether conversational imitation equals grounded knowing."
+          },
+          {
+            "id": "phil_le_f4_p4",
+            "phrase": "I believe to be too meaningless to deserve discussion.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Reflects Turing's crisp mid-century operationalist dismissal of metaphysical consciousness questions—a stance later challenged sharply by Searle's Chinese Room and Harnad's Symbol Grounding."
+          }
+        ],
+        "historianTakeaway": "Turing's 1950 operational pivot made machine intelligence scientifically testable—yet today's fluent LLMs prove that passing surface imitation does not automatically solve symbol grounding, opacity, or truth-tracking belief."
+      },
+      "codexConceptTitle": "AI Opacity, Symbol Grounding & Calibrated Trust",
+      "codexConceptSummary": "Deep learning achieves powerful pattern reliability alongside black-box opacity; Harnad's Symbol Grounding Problem explains why fluent LLM confabulation demands domain-calibrated trust and human verification."
+    },
+    {
+      "lessonId": "phil_le_m4_intellectual_virtues",
+      "masteryTier": 5,
+      "themeTags": ["Virtue Epistemology", "Ernest Sosa", "Linda Zagzebski", "Intellectual Humility", "Capstone"],
+      "yearStart": -340,
+      "yearEnd": 2026,
+      "modernBridge": {
+        "headline": "Why Intellectual Character—Not Raw IQ—Protects Clear Thinking in Polarized Times",
+        "modernConnection": "Cognitive studies prove that high intelligence without intellectual humility simply builds fancier defenses for tribal beliefs; cultivating Sosa's reliable competence and Zagzebski's truth-loving virtues turns every logical tool in this course into genuine wisdom.",
+        "everydayExample": "Next time you feel an instant adrenaline spike defending an opinion you love, treat it as a Virtue Epistemology cue: pause, steel-man the rival view, assign an honest Bayesian probability, and ask what evidence would change your mind."
+      },
+      "audioBriefingScript": "You have now traveled twenty-four hundred years across logic, science, Indian Pramāṇa, Bayesian math, language, and AI epistemology. Yet one final question decides whether any of these tools actually changes your life: why do brilliantly educated people who can recite every Latin fallacy still fall headlong into tribal blind spots? Cognitive psychologists call it 'myside bias'—raw intelligence without character simply turns logic into a hired lawyer defending whatever your ego already prefers! That is why contemporary Virtue Epistemology places the thinker's character right at the center of knowledge. Ernest Sosa compares genuine knowing to a master archer whose arrow hits the bullseye BECAUSE of disciplined skill, not a freak gust of wind—banishing Gettier luck through apt competence. Linda Zagzebski adds the moral engine of inquiry: intellectual humility to own your fallibility, intellectual courage to stand by strong evidence under social pressure, and open-mindedness to steel-man unfamiliar perspectives—echoing Aristotle's practical wisdom and India's Nyāya ideal of Vāda, collaborative truth-seeking debate. Together, logic, evidence, and character form one portable compass for thinking clearly for life.",
+      "dilemma": {
+        "id": "phil_le_dil_4",
+        "roleTitle": "Managing Editor, Global Science & Public Reasoning Review",
+        "setting": "High-Stakes Editorial Board · Controversial Replication Challenge",
+        "scenario": "A celebrated research paper your journal praised last year—written by an influential friend of the board—is challenged by a junior researcher from an underfunded regional university who found a subtle base-rate and auxiliary-assumption flaw. Publishing a transparent correction will embarrass your flagship issue; ignoring it keeps your powerful allies happy.",
+        "constraints": [
+          "The junior researcher's replication data is rigorous and open, yet politically unpopular with influential donors.",
+          "Your earlier praise was built on an unverified summary rather than checking raw auxiliary assumptions.",
+          "Both scientific integrity and fairness toward a lower-status knower are directly on the line."
+        ],
+        "options": [
+          {
+            "id": "phil_le_d4_opt1",
+            "label": "Practice Intellectual Courage, Humility & Testimonial Justice: Audit the Replication Openly, Credit the Junior Scholar & Publish a Clear Bayesian Correction",
+            "tradeOffSummary": "Causes short-term reputational sting and friction with powerful allies, yet embodies Sosa's aptness, Zagzebski's intellectual virtues, Fricker's testimonial justice, and Nyāya Vāda.",
+            "consequence": "The open correction strengthens long-term institutional credibility, models self-correcting science in action, and brings a vital overlooked scholar into the research community.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_le_d4_opt2",
+            "label": "Quietly Bury the Junior Researcher's Critique Using Ad Hoc Excuses to Protect Your Flagship Prestige",
+            "tradeOffSummary": "Avoids awkward headlines today, yet compounds testimonial injustice with Lakatosian degeneration.",
+            "consequence": "Independent labs eventually expose the flaw anyway—turning a minor honest error into a permanent scandal of epistemic arrogance and broken trust.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_le_d4_opt3",
+            "label": "Declare All Peer Review Hopelessly Broken and Retract Every Article Across the Entire Issue",
+            "tradeOffSummary": "Signals performative skepticism, yet collapses into reckless overreaction rather than calibrated updating.",
+            "consequence": "Conflating one specific fallible mistake with total radical skepticism destroys reliable knowledge along with the single flawed finding.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Across scientific revolutions, investigative journalism, and judicial reversals, enduring credibility belongs to thinkers and institutions who pair analytical rigor with the intellectual virtues of humility, courage, and open-minded self-correction."
+      },
+      "codexConceptTitle": "Virtue Epistemology & The Integrated Reasoner",
+      "codexConceptSummary": "Uniting Ernest Sosa's apt competence, Linda Zagzebski's intellectual virtues (humility, courage, open-mindedness), and Nyāya Vāda completes the journey from formal logic rules to lifelong wise judgment."
     }
   ]
 }

@@ -942,6 +942,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Twilight Plum-Gold · Epistemology"
     )
 
+    // Module III (Logic & Epistemology): Philosophy of Science & Indian Pramāṇas — Sapphire-Indigo Obsidian with Saffron-Silver Glow (AURORA_SILK)
+    "phil_le_mod3" -> EraAccentPalette(
+        primary = Color(0xFFFBBF24),
+        secondary = Color(0xFFE2E8F0),
+        gradientStart = Color(0xFF0A1026),
+        gradientMid = Color(0xFF1E3A8A),
+        gradientEnd = Color(0xFF92400E),
+        voidColor = Color(0xFF0A1026),
+        midColor = Color(0xFF1E3A8A),
+        luminousColor = Color(0xFFFDE68A),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer,
+        folderStock = FolderStockApricotDark,
+        paletteLabel = "Sapphire Saffron-Silver · Science & Pramāṇa"
+    )
+
+    // Module IV (Logic & Epistemology): Language, Social Epistemology & AI Knowledge — Midnight-Teal Obsidian with Violet-Cyan Glow (GOOGLE_PRISM)
+    "phil_le_mod4" -> EraAccentPalette(
+        primary = Color(0xFF67E8F9),
+        secondary = Color(0xFFC4B5FD),
+        gradientStart = Color(0xFF07161C),
+        gradientMid = Color(0xFF0E7490),
+        gradientEnd = Color(0xFF5B21B6),
+        voidColor = Color(0xFF07161C),
+        midColor = Color(0xFF0E7490),
+        luminousColor = Color(0xFFC4B5FD),
+        preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        container = GoogleSkyDarkContainer,
+        onContainer = OnGoogleSkyDarkContainer,
+        folderStock = FolderStockSageDark,
+        paletteLabel = "Midnight-Teal Violet-Cyan · Language & AI"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,

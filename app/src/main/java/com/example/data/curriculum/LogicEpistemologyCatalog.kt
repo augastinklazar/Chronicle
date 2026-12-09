@@ -11,12 +11,14 @@ object LogicEpistemologyCatalog : CourseCatalog {
 
     override val courseId: String = CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY
     override val title: String = "Logic, Reason & Epistemology"
-    override val subtitle: String = "Deductive Validity, Induction, Fallacies, Argument Craft, Gettier Knowledge, Radical Skepticism, Kantian Synthesis & Theories of Justification."
+    override val subtitle: String = "Deductive Validity, Induction, Gettier, Skepticism, Popper, Kuhn, Indian Pramāṇas, Bayesian Reasoning, Language, Social & AI Epistemology."
     override val spanLabel: String = "395 BCE – PRESENT"
 
     override val eras: List<HistoricalEra> = listOf(
         LogicEpistemologyModules1And2.module1,
-        LogicEpistemologyModules1And2.module2
+        LogicEpistemologyModules1And2.module2,
+        LogicEpistemologyModules3And4.module3,
+        LogicEpistemologyModules3And4.module4
     )
 
     override val allLessons: List<HistoryLesson> = eras.flatMap { it.lessons }
@@ -141,6 +143,114 @@ object LogicEpistemologyCatalog : CourseCatalog {
             summary = "Proves double epistemic luck can yield a justified true belief that is not knowledge—sparking Alvin Goldman's Reliabilism (1979) and Virtue Epistemology.",
             parallelContext = "Joined by Tversky & Kahneman's Heuristics and Biases (1974) and Hilary Putnam's Brain-in-a-Vat reply (1981).",
             linkedLessonId = "phil_le_m2_jtb_gettier"
+        ),
+        TimelineMilestone(
+            id = "phil_le_tm_nyaya_200ce",
+            yearNumeric = 190,
+            yearLabel = "c. 2nd c. CE",
+            eraId = "phil_le_mod3",
+            eraTitle = "Philosophy of Science & Indian Pramāṇas",
+            region = "Indian & Global Epistemology",
+            title = "Akṣapāda Gautama's Nyāya Sūtra Codifies Four Pramāṇas",
+            summary = "Systematizes perception (Pratyakṣa), five-step inference (Anumāna & vyāpti), comparison (Upamāna), and expert testimony (Śabda) alongside Jain Anekāntavāda.",
+            parallelContext = "Provoked Cārvāka materialists to challenge universal inference centuries before David Hume's Problem of Induction.",
+            linkedLessonId = "phil_le_m3_indian_pramana"
+        ),
+        TimelineMilestone(
+            id = "phil_le_tm_bayes_1763",
+            yearNumeric = 1763,
+            yearLabel = "1763",
+            eraId = "phil_le_mod3",
+            eraTitle = "Philosophy of Science & Indian Pramāṇas",
+            region = "Philosophy of Science",
+            title = "Thomas Bayes' Essay Launches Probabilistic Updating",
+            summary = "Introduces inverse probability linking prior base rates with fresh evidence—later anchored by Frank Ramsey's 1926 Dutch Book coherence argument.",
+            parallelContext = "Forms the mathematical backbone of modern medical diagnostics, superforecasting, and machine-learning inference.",
+            linkedLessonId = "phil_le_m3_bayesian_uncertainty"
+        ),
+        TimelineMilestone(
+            id = "phil_le_tm_frege_1892",
+            yearNumeric = 1892,
+            yearLabel = "1892",
+            eraId = "phil_le_mod4",
+            eraTitle = "Language, Social Epistemology & AI Knowledge",
+            region = "Argumentation & Method",
+            title = "Gottlob Frege's 'On Sense and Reference' Founds Modern Semantics",
+            summary = "Solves the Morning Star / Evening Star puzzle by separating conceptual Sense (Sinn) from external Reference (Bedeutung).",
+            parallelContext = "Followed by Bertrand Russell's 'On Denoting' (1905), inaugurating the analytic linguistic turn.",
+            linkedLessonId = "phil_le_m4_language_meaning"
+        ),
+        TimelineMilestone(
+            id = "phil_le_tm_popper_1934",
+            yearNumeric = 1934,
+            yearLabel = "1934",
+            eraId = "phil_le_mod3",
+            eraTitle = "Philosophy of Science & Indian Pramāṇas",
+            region = "Philosophy of Science",
+            title = "Karl Popper's Logic of Scientific Discovery Proposes Falsifiability",
+            summary = "Reframes the Demarcation Problem around risky, refutable predictions and provisional corroboration rather than cheap confirmations.",
+            parallelContext = "Qualified by Pierre Duhem (1906) and W. V. O. Quine (1951), who showed hypotheses face tests alongside auxiliary assumptions.",
+            linkedLessonId = "phil_le_m3_popper_falsifiability"
+        ),
+        TimelineMilestone(
+            id = "phil_le_tm_turing_1950",
+            yearNumeric = 1950,
+            yearLabel = "1950",
+            eraId = "phil_le_mod4",
+            eraTitle = "Language, Social Epistemology & AI Knowledge",
+            region = "Social & AI Epistemology",
+            title = "Alan Turing's 'Computing Machinery and Intelligence' Tests Machine Thought",
+            summary = "Introduces the Imitation Game, launching seven decades of debate over symbolic rules, John Searle's Chinese Room (1980), and Stevan Harnad's Symbol Grounding (1990).",
+            parallelContext = "Anticipates today's central puzzle over opaque neural networks and fluent LLM confabulation.",
+            linkedLessonId = "phil_le_m4_ai_epistemology"
+        ),
+        TimelineMilestone(
+            id = "phil_le_tm_wittgenstein_1953",
+            yearNumeric = 1953,
+            yearLabel = "1953",
+            eraId = "phil_le_mod4",
+            eraTitle = "Language, Social Epistemology & AI Knowledge",
+            region = "Argumentation & Method",
+            title = "Ludwig Wittgenstein's Philosophical Investigations Reframes Meaning as Use",
+            summary = "Overturns his own Tractatus picture theory by showing words live inside social language games, family resemblances, and public rule-following.",
+            parallelContext = "Inspires J. L. Austin's Speech Acts (1962) and H. P. Grice's conversational implicature (1975).",
+            linkedLessonId = "phil_le_m4_language_meaning"
+        ),
+        TimelineMilestone(
+            id = "phil_le_tm_kuhn_1962",
+            yearNumeric = 1962,
+            yearLabel = "1962",
+            eraId = "phil_le_mod3",
+            eraTitle = "Philosophy of Science & Indian Pramāṇas",
+            region = "Philosophy of Science",
+            title = "Thomas Kuhn's Structure of Scientific Revolutions Introduces Paradigm Shifts",
+            summary = "Shows science cycles through normal puzzle-solving, stubborn anomalies, crisis, and revolutionary paradigm replacement—sparking Imre Lakatos's research programmes.",
+            parallelContext = "Transforms how historians, sociologists, and scientists understand conceptual breakthroughs.",
+            linkedLessonId = "phil_le_m3_kuhn_paradigms"
+        ),
+        TimelineMilestone(
+            id = "phil_le_tm_virtue_1996",
+            yearNumeric = 1996,
+            yearLabel = "1996",
+            eraId = "phil_le_mod4",
+            eraTitle = "Language, Social Epistemology & AI Knowledge",
+            region = "Epistemology & Justification",
+            title = "Linda Zagzebski & Ernest Sosa Establish Modern Virtue Epistemology",
+            summary = "Unites skillful epistemic competence (aptness) with truth-loving character virtues—humility, courage, and open-mindedness.",
+            parallelContext = "Bridges ancient Aristotelian phronesis and Indian Nyāya Vāda with post-Gettier analytic epistemology.",
+            linkedLessonId = "phil_le_m4_intellectual_virtues"
+        ),
+        TimelineMilestone(
+            id = "phil_le_tm_fricker_2007",
+            yearNumeric = 2007,
+            yearLabel = "2007 – 2020",
+            eraId = "phil_le_mod4",
+            eraTitle = "Language, Social Epistemology & AI Knowledge",
+            region = "Social & AI Epistemology",
+            title = "Miranda Fricker's Epistemic Injustice & C. Thi Nguyen's Echo Chambers",
+            summary = "Exposes how testimonial prejudice, hermeneutical gaps, and active-distrust echo chambers corrupt collective truth-seeking in the digital age.",
+            parallelContext = "Directly informs modern AI governance, calibrated human-in-the-loop verification, and civic media literacy.",
+            linkedLessonId = "phil_le_m4_social_epistemology"
         )
     ).sortedBy { it.yearNumeric }
 

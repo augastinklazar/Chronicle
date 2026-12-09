@@ -1102,7 +1102,7 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `Logic Reason and Epistemology catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+    fun `Logic Reason and Epistemology catalog and pack have 4 modules 16 lessons zero ID collisions and complete Pro Labs`() {
         val pack = loadLogicEpistemologyPack()
         val philLessonIds = LogicEpistemologyCatalog.allLessons.map { it.id }.toSet()
         val philEraIds = LogicEpistemologyCatalog.eras.map { it.id }.toSet()
@@ -1142,44 +1142,45 @@ class ContentPackIntegrityTest {
         val philSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY)
         assertNotNull("Expected logic_epistemology in CourseRegistry", philSubtopic)
         assertTrue(philSubtopic!!.isAvailable)
-        assertEquals(2, philSubtopic.eraCount)
-        assertEquals(8, philSubtopic.lessonCount)
+        assertEquals(4, philSubtopic.eraCount)
+        assertEquals(16, philSubtopic.lessonCount)
 
         // All 7 live packs load cleanly
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
         assertEquals(7, allLoaded.size)
-        assertEquals(8, allLoaded[CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY]?.enrichmentsByLessonId?.size)
+        assertEquals(16, allLoaded[CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY]?.enrichmentsByLessonId?.size)
 
-        // Exact Step 1 module, lesson, card, scholar note, mythBust, quote counts
-        assertEquals(2, LogicEpistemologyCatalog.eras.size)
-        assertEquals(listOf("phil_le_mod1", "phil_le_mod2"), LogicEpistemologyCatalog.eras.map { it.id })
-        assertEquals(8, LogicEpistemologyCatalog.allLessons.size)
-        assertEquals(24, LogicEpistemologyCatalog.allLessons.sumOf { it.storyCards.size })
+        // Full 4 Modules · 16 Lessons · 48 StoryCards · 48 proScholarNotes · 16 mythBusts · >= 32 primarySourceQuotes
+        assertEquals(4, LogicEpistemologyCatalog.eras.size)
+        assertEquals(listOf("phil_le_mod1", "phil_le_mod2", "phil_le_mod3", "phil_le_mod4"), LogicEpistemologyCatalog.eras.map { it.id })
+        assertEquals(listOf(1, 2, 3, 4), LogicEpistemologyCatalog.eras.map { it.orderIndex })
+        assertEquals(16, LogicEpistemologyCatalog.allLessons.size)
+        assertEquals(48, LogicEpistemologyCatalog.allLessons.sumOf { it.storyCards.size })
         assertEquals(
-            "All 24 Logic & Epistemology StoryCards must have proScholarNote",
-            24,
+            "All 48 Logic & Epistemology StoryCards must have proScholarNote",
+            48,
             LogicEpistemologyCatalog.allLessons.flatMap { it.storyCards }.count { !it.proScholarNote.isNullOrBlank() }
         )
         assertEquals(
-            "All 8 Logic & Epistemology lessons must have exactly 1 mythBust",
-            8,
+            "All 16 Logic & Epistemology lessons must have exactly 1 mythBust",
+            16,
             LogicEpistemologyCatalog.allLessons.flatMap { it.storyCards }.count { it.mythBust != null }
         )
         assertTrue(
-            "Logic & Epistemology course must have >= 16 primarySourceQuotes",
+            "Logic & Epistemology course must have >= 32 primarySourceQuotes",
             LogicEpistemologyCatalog.allLessons.flatMap { it.storyCards }.count {
                 !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank()
-            } >= 16
+            } >= 32
         )
         assertEquals(philLessonIds, pack.enrichmentsByLessonId.keys)
 
-        // Dedicated non-fallback palettes in Theme.kt for phil_le_mod1 & phil_le_mod2
-        val modulePalettes = listOf("phil_le_mod1", "phil_le_mod2").map { eraAccentFor(it) }
+        // Dedicated distinct non-fallback palettes in Theme.kt for all 4 modules
+        val modulePalettes = listOf("phil_le_mod1", "phil_le_mod2", "phil_le_mod3", "phil_le_mod4").map { eraAccentFor(it) }
         val defaultPaletteLabel = eraAccentFor("unknown_fallback_era").paletteLabel
         modulePalettes.forEach { palette ->
             assertTrue("Expected dedicated palette rather than default fallback", palette.paletteLabel != defaultPaletteLabel)
         }
-        assertEquals(2, modulePalettes.map { it.paletteLabel }.toSet().size)
+        assertEquals(4, modulePalettes.map { it.paletteLabel }.toSet().size)
 
         LogicEpistemologyCatalog.eras.forEach { module ->
             assertEquals("Module ${module.id} should have 4 lessons", 4, module.lessons.size)
@@ -1224,11 +1225,16 @@ class ContentPackIntegrityTest {
                 assertTrue("Invalid linkedLessonId ${ev.linkedLessonId}", ev.linkedLessonId in philLessonIds)
             }
         }
-        assertEquals(2, pack.thesisByEraId.size)
+        assertEquals(4, pack.thesisByEraId.size)
 
-        // Exact case-sensitive forensic substrings across both Forensic Labs
+        // Balanced 4/4/4/4 Pro Labs across the full 16-lesson course & exact case-sensitive forensic substrings
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.causalDomino != null })
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.forensicLab != null })
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.rashomon != null })
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.dilemma != null })
+
         val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
-        assertEquals(2, forensicLabs.size)
+        assertEquals(4, forensicLabs.size)
         forensicLabs.forEach { lab ->
             assertTrue(lab.phrases.size >= 3)
             lab.phrases.forEach { phrase ->
@@ -1239,8 +1245,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // 6 strictly chronological time slices covering all 3 Logic & Epistemology tracks
-        assertEquals(6, pack.globalTimeSlices.size)
+        // 12 strictly chronological time slices covering all 3 Logic & Epistemology tracks
+        assertEquals(12, pack.globalTimeSlices.size)
         pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
             assertTrue("Philosophy slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
         }
@@ -1250,8 +1256,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // All 10 milestones & 8 lesson regions map to exactly one Logic & Epistemology track with zero orphans
-        assertEquals(10, LogicEpistemologyCatalog.timelineMilestones.size)
+        // All 19 milestones & 16 lesson regions map to exactly one Logic & Epistemology track with zero orphans
+        assertEquals(19, LogicEpistemologyCatalog.timelineMilestones.size)
         val allPhilRegions = ChronoRegionTrack.logicEpistemologyTracks.flatMap { it.regions }.toSet()
         LogicEpistemologyCatalog.timelineMilestones.forEach { m ->
             assertTrue("Philosophy milestone ${m.id} region ${m.region} unmapped", m.region in allPhilRegions)
@@ -1264,10 +1270,10 @@ class ContentPackIntegrityTest {
             LogicEpistemologyCatalog.timelineMilestones,
             pack.globalTimeSlices
         ).values.flatten()
-        assertEquals(10, assignedPhilMilestones.size)
-        assertEquals(10, assignedPhilMilestones.map { it.id }.toSet().size)
+        assertEquals(19, assignedPhilMilestones.size)
+        assertEquals(19, assignedPhilMilestones.map { it.id }.toSet().size)
 
-        // Philosophy glossary terms from Modules I–II are discoverable inline
+        // Philosophy glossary terms from Modules I–IV are discoverable inline
         val philMod1Matches = HistoricalGlossary.findMatches(
             "Validity, Soundness, Modus Ponens, Problem of Induction, Motte-and-Bailey, and Steel-Manning sharpen reasoning.",
             maxMatches = 6
@@ -1279,5 +1285,17 @@ class ContentPackIntegrityTest {
             maxMatches = 6
         )
         assertTrue("Expected Module II Epistemology glossary terms to match inline", philMod2Matches.size >= 6)
+
+        val philMod3Matches = HistoricalGlossary.findMatches(
+            "Demarcation Problem, Falsifiability, Duhem-Quine Thesis, Paradigm Shift, Pramāṇa, and Bayesian Credence anchor inquiry.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module III Philosophy of Science & Indian Pramāṇa glossary terms to match inline", philMod3Matches.size >= 6)
+
+        val philMod4Matches = HistoricalGlossary.findMatches(
+            "Sense vs. Reference, Language Game, Testimonial Injustice, Hermeneutical Injustice, Symbol Grounding Problem, and Virtue Epistemology guide modern thought.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module IV Language, Social & AI Epistemology glossary terms to match inline", philMod4Matches.size >= 6)
     }
 }

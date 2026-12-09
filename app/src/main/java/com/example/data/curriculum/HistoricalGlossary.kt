@@ -1919,6 +1919,150 @@ object HistoricalGlossary {
             plainDefinition = "Alvin Goldman's externalist theory holding that a belief is justified if it is produced by a cognitive process—like sharp vision or calibrated measurement—that reliably yields truth.",
             whyItMatters = "Explains how children, animals, and everyday observers hold real knowledge without reciting formal philosophical proofs.",
             eraAnchor = "Alvin Goldman · 1979"
+        ),
+        // ── Logic, Reason & Epistemology (Philosophy Modules III–IV) ──
+        GlossaryEntry(
+            term = "Demarcation Problem",
+            plainDefinition = "The core philosophy-of-science question of how to draw a principled boundary between genuine empirical science and pseudoscience or unfalsifiable ideology.",
+            whyItMatters = "Protects medicine, public policy, and inquiry from theories that wear scientific jargon while dodging risky empirical tests.",
+            eraAnchor = "Karl Popper · 1934"
+        ),
+        GlossaryEntry(
+            term = "Falsifiability",
+            aliases = listOf("falsifiable"),
+            plainDefinition = "Karl Popper's criterion that a claim is genuinely scientific only if it makes risky predictions that specify what observable evidence could prove it wrong.",
+            whyItMatters = "Shifts scientific rigor from hunting cheap confirmations to surviving severe, pre-specified attempts at refutation.",
+            eraAnchor = "Logic of Scientific Discovery · 1934"
+        ),
+        GlossaryEntry(
+            term = "Duhem-Quine Thesis",
+            aliases = listOf("confirmation holism"),
+            plainDefinition = "The insight that no scientific hypothesis ever faces an experimental test alone—it is always tested bundled with auxiliary assumptions about instruments, measurements, and background laws.",
+            whyItMatters = "Explains why astronomers kept Newton when Uranus wobbled and discovered Neptune instead of naively scrapping gravity.",
+            eraAnchor = "Duhem (1906) & Quine (1951)"
+        ),
+        GlossaryEntry(
+            term = "Paradigm Shift",
+            aliases = listOf("paradigm", "scientific revolution"),
+            plainDefinition = "Thomas Kuhn's term for a revolutionary transition—triggered by crisis-level anomalies—in which a scientific community replaces its foundational framework, exemplars, and core concepts.",
+            whyItMatters = "Explains historic leaps from Ptolemy to Copernicus, Newton to Einstein, and static continents to plate tectonics.",
+            eraAnchor = "Thomas S. Kuhn · 1962"
+        ),
+        GlossaryEntry(
+            term = "Incommensurability",
+            plainDefinition = "Kuhn's thesis that rival scientific paradigms define key concepts and standards so differently that there is no purely neutral, theory-free measuring stick to compare them mechanically.",
+            whyItMatters = "Spurred Kuhn's shared epistemic values and Imre Lakatos's progressive research programmes to defend rational comparison across revolutions.",
+            eraAnchor = "Structure of Scientific Revolutions · 1962"
+        ),
+        GlossaryEntry(
+            term = "Pramāṇa",
+            aliases = listOf("Pramāṇas", "Pramana"),
+            plainDefinition = "Classical Indian epistemology's foundational term for a valid, reliable instrument or source of veridical knowledge (pramā)—such as perception, inference, comparison, or trustworthy testimony.",
+            whyItMatters = "Organized two millennia of rigorous Indian philosophical debates across Nyāya, Buddhist, Jain, and Cārvāka schools.",
+            eraAnchor = "Nyāya Sūtra · c. 2nd c. CE"
+        ),
+        GlossaryEntry(
+            term = "Pratyakṣa",
+            aliases = listOf("Pratyaksha"),
+            plainDefinition = "Direct sensory perception—the foundational Pramāṇa accepted by every classical Indian philosophical school, and the sole valid knowledge source recognized by Cārvāka materialists.",
+            whyItMatters = "Anchors Indian epistemology directly in observable empirical contact with the world.",
+            eraAnchor = "Classical Indian Epistemology"
+        ),
+        GlossaryEntry(
+            term = "Anumāna",
+            aliases = listOf("Anumana", "Pañcāvayava"),
+            plainDefinition = "Structured inference in Indian Nyāya logic, formalized through a five-step proof (Pañcāvayava) uniting a claim, observed sign (smoke), universal rule with real example, application, and conclusion.",
+            whyItMatters = "Bridges formal deductive validity with real-world empirical corroboration.",
+            eraAnchor = "Nyāya Sūtra & Vātsyāyana"
+        ),
+        GlossaryEntry(
+            term = "Vyāpti",
+            aliases = listOf("Vyapti", "invariable concomitance"),
+            plainDefinition = "The universal, exception-free relationship linking an observed sign (like smoke) to an inferred property (like fire) that makes Nyāya inference reliable.",
+            whyItMatters = "Cārvāka's challenge to proving universal vyāpti from finite observations anticipated David Hume's Problem of Induction by over a millennium.",
+            eraAnchor = "Nyāya & Navya-Nyāya Logic"
+        ),
+        GlossaryEntry(
+            term = "Śabda",
+            aliases = listOf("Shabda", "āpta"),
+            plainDefinition = "Valid knowledge gained through the verbal testimony of a competent, truthful, non-deceptive expert (āpta)—recognized by Nyāya as an irreducible Pramāṇa.",
+            whyItMatters = "Anticipates modern analytic social epistemology's recognition that human knowledge depends heavily on trustworthy testimony.",
+            eraAnchor = "Nyāya Sūtra 1.1.7"
+        ),
+        GlossaryEntry(
+            term = "Anekāntavāda",
+            aliases = listOf("Anekantavada", "many-sidedness"),
+            plainDefinition = "The foundational Jain epistemological doctrine holding that complex reality has many distinct aspects, so rigid one-sided dogmatism (ekānta) always misses vital dimensions of truth.",
+            whyItMatters = "Cultivates intellectual non-violence (ahimsa) and disciplined perspective-taking without collapsing into lazy relativism.",
+            eraAnchor = "Classical Jain Philosophy"
+        ),
+        GlossaryEntry(
+            term = "Syādvāda",
+            aliases = listOf("Syadvada", "Saptabhaṅgī"),
+            plainDefinition = "Jain sevenfold conditional predication requiring thinkers to qualify claims with syāt ('from a specific standpoint, time, place, and aspect') to dissolve false contradictions.",
+            whyItMatters = "Teaches analytical precision by forcing speakers to specify exact boundary conditions before calling a rival flatly wrong.",
+            eraAnchor = "Jain Logic · Mallisena"
+        ),
+        GlossaryEntry(
+            term = "Bayesian Credence",
+            aliases = listOf("credences", "Bayes' Theorem", "Bayesian updating"),
+            plainDefinition = "A numerical degree of belief between 0% and 100% updated mathematically via Bayes' Theorem by combining starting base rates (priors) with diagnostic likelihood ratios of new evidence.",
+            whyItMatters = "Replaces rigid binary certainty with calibrated probabilistic judgment across medicine, forecasting, and machine learning.",
+            eraAnchor = "Thomas Bayes (1763) & Frank Ramsey (1926)"
+        ),
+        GlossaryEntry(
+            term = "Dutch Book Argument",
+            aliases = listOf("Dutch Book"),
+            plainDefinition = "Frank Ramsey and Bruno de Finetti's proof that anyone whose numerical beliefs violate the axioms of probability can be offered a combo of individually fair bets that guarantees a sure financial loss.",
+            whyItMatters = "Proves probability axioms are the exact logical laws of consistency for partial belief under uncertainty.",
+            eraAnchor = "Ramsey (1926) & de Finetti (1937)"
+        ),
+        GlossaryEntry(
+            term = "Sense vs. Reference",
+            aliases = listOf("Sinn", "Bedeutung", "Sense and Reference"),
+            plainDefinition = "Gottlob Frege's 1892 distinction between the external object a term points to (Reference / Bedeutung) and the conceptual angle or mode of presentation through which we grasp it (Sense / Sinn).",
+            whyItMatters = "Explains why 'Morning Star = Evening Star' is an informative astronomical discovery even though both names refer to Venus.",
+            eraAnchor = "Gottlob Frege · 1892"
+        ),
+        GlossaryEntry(
+            term = "Language Game",
+            aliases = listOf("Language Games", "meaning is use"),
+            plainDefinition = "Ludwig Wittgenstein's concept in Philosophical Investigations showing that words gain meaning not as static dictionary labels, but through their living, rule-governed social use.",
+            whyItMatters = "Transformed philosophy of language, linguistics, and cognitive science by grounding meaning in shared public practices.",
+            eraAnchor = "Ludwig Wittgenstein · 1953"
+        ),
+        GlossaryEntry(
+            term = "Epistemic Bubble vs. Echo Chamber",
+            aliases = listOf("Epistemic Bubble", "Echo Chamber"),
+            plainDefinition = "C. Thi Nguyen's distinction between a passive network that merely omits outside voices (epistemic bubble) and an active structure that pre-emptively discredits all outsiders as hostile liars (echo chamber).",
+            whyItMatters = "Explains why sharing facts pops bubbles easily yet often backfires inside echo chambers until personal trust is rebuilt.",
+            eraAnchor = "C. Thi Nguyen · 2020"
+        ),
+        GlossaryEntry(
+            term = "Testimonial Injustice",
+            plainDefinition = "Miranda Fricker's term for the epistemic harm inflicted when identity prejudice causes a listener to unfairly deflate a speaker's credibility before evaluating their evidence.",
+            whyItMatters = "Harms not only the silenced speaker, but also the listener and community by blocking accurate evidence from public view.",
+            eraAnchor = "Miranda Fricker · 2007"
+        ),
+        GlossaryEntry(
+            term = "Hermeneutical Injustice",
+            plainDefinition = "Miranda Fricker's term for a structural gap in society's shared interpretive vocabulary that prevents people from naming, understanding, or communicating a real lived experience.",
+            whyItMatters = "Shows why coining shared public concepts—like workplace harassment or postpartum depression—expands collective knowledge and justice.",
+            eraAnchor = "Miranda Fricker · 2007"
+        ),
+        GlossaryEntry(
+            term = "Symbol Grounding Problem",
+            aliases = listOf("Symbol Grounding", "confabulation"),
+            plainDefinition = "Stevan Harnad's challenge asking how abstract symbols inside a formal or statistical AI system anchor intrinsically to real-world meaning rather than merely pointing to other symbols.",
+            whyItMatters = "Explains why fluent Large Language Models can smoothly confabulate fake facts unless tethered to verifiable tools and human auditing.",
+            eraAnchor = "Stevan Harnad · 1990"
+        ),
+        GlossaryEntry(
+            term = "Virtue Epistemology",
+            aliases = listOf("intellectual virtues", "intellectual humility"),
+            plainDefinition = "A contemporary framework uniting Ernest Sosa's reliable cognitive competence (apt belief) with Linda Zagzebski's truth-loving character traits—intellectual humility, courage, and open-mindedness.",
+            whyItMatters = "Solves both Gettier luck and smart 'myside bias' by anchoring analytical rigor in honest, lifelong intellectual character.",
+            eraAnchor = "Sosa (1991) & Zagzebski (1996)"
         )
     )
 

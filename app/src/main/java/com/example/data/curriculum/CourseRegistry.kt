@@ -113,7 +113,7 @@ object CourseRegistry {
                     id = COURSE_LOGIC_EPISTEMOLOGY,
                     mainTopicId = "philosophy",
                     title = "Logic, Reason & Epistemology",
-                    subtitle = "Validity, Induction, Fallacies, Gettier, Skepticism & Justification",
+                    subtitle = "Validity, Gettier, Popper, Kuhn, Indian Pramāṇas, Bayes, Language & AI",
                     eraCount = LogicEpistemologyCatalog.eras.size,
                     lessonCount = LogicEpistemologyCatalog.allLessons.size,
                     packAssetPath = "packs/logic_epistemology_pack_v1.json",
