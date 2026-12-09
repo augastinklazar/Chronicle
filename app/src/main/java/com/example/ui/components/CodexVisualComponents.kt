@@ -38,8 +38,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.curriculum.CourseRegistry
 import com.example.data.curriculum.LoadedContentPack
-import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.data.local.CausalLinkEntity
 import com.example.data.local.LessonProgressEntity
 import com.example.data.local.MasteryTelemetryEntity
@@ -226,23 +226,25 @@ fun KnowledgeConstellationView(
     recommendedLessonId: String?,
     onSelectTheme: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    activeCourseId: String = CourseRegistry.COURSE_WORLD_HISTORY
 ) {
     val isDark = LocalChronicleDarkMode.current
     val primaryColor = MaterialTheme.colorScheme.primary
     val outlineColor = MaterialTheme.colorScheme.outline
     val completedColor = MaterialTheme.colorScheme.tertiary
+    val catalog = CourseRegistry.catalogById(activeCourseId)
 
-    val matchingLessons = WorldHistoryCatalog.allLessons.filter { lesson ->
+    val matchingLessons = catalog.allLessons.filter { lesson ->
         if (selectedTheme == "All Threads") true
         else {
             val tags = contentPack.enrichmentsByLessonId[lesson.id]?.themeTags.orEmpty()
             tags.any { tag ->
                 when (selectedTheme) {
-                    "Trade & Networks" -> tag.contains("Trade", true) || tag.contains("Silk", true) || tag.contains("Silver", true) || tag.contains("Global", true) || tag.contains("Maritime", true)
-                    "Science & Print" -> tag.contains("Science", true) || tag.contains("Print", true) || tag.contains("Engineering", true) || tag.contains("Writing", true) || tag.contains("Digital", true) || tag.contains("Innovation", true)
-                    "Law & Empire" -> tag.contains("Law", true) || tag.contains("Empire", true) || tag.contains("Governance", true) || tag.contains("State", true) || tag.contains("Bureaucracy", true)
-                    "Rights & Revolutions" -> tag.contains("Rights", true) || tag.contains("Revolution", true) || tag.contains("Decolonization", true) || tag.contains("Democracy", true) || tag.contains("Reform", true)
+                    "Trade & Networks" -> tag.contains("Trade", true) || tag.contains("Silk", true) || tag.contains("Silver", true) || tag.contains("Global", true) || tag.contains("Maritime", true) || tag.contains("Ocean", true) || tag.contains("Monsoon", true) || tag.contains("Guild", true) || tag.contains("Economy", true)
+                    "Science & Print" -> tag.contains("Science", true) || tag.contains("Print", true) || tag.contains("Engineering", true) || tag.contains("Writing", true) || tag.contains("Digital", true) || tag.contains("Innovation", true) || tag.contains("Astronomy", true) || tag.contains("Mathematics", true) || tag.contains("Metallurgy", true) || tag.contains("Urban", true) || tag.contains("Space", true)
+                    "Law & Empire" -> tag.contains("Law", true) || tag.contains("Empire", true) || tag.contains("Governance", true) || tag.contains("State", true) || tag.contains("Bureaucracy", true) || tag.contains("Constitution", true) || tag.contains("Administration", true) || tag.contains("Dharma", true) || tag.contains("Polity", true)
+                    "Rights & Revolutions" -> tag.contains("Rights", true) || tag.contains("Revolution", true) || tag.contains("Decolonization", true) || tag.contains("Democracy", true) || tag.contains("Reform", true) || tag.contains("Independence", true) || tag.contains("Satyagraha", true) || tag.contains("Bhakti", true) || tag.contains("Freedom", true) || tag.contains("Social", true)
                     else -> true
                 }
             }
@@ -314,7 +316,7 @@ fun KnowledgeConstellationView(
                     text = if (isThematicFilterActive) {
                         "Non-linear theme thread active — tap any connected story below to jump directly across eras."
                     } else {
-                        "Select a thematic thread to trace cross-era lineages and unlock direct jumps across all five eras."
+                        "Select a thematic thread to trace cross-era lineages and unlock direct jumps across all ${catalog.eras.size} eras."
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -325,12 +327,13 @@ fun KnowledgeConstellationView(
                         .fillMaxWidth()
                         .height(150.dp)
                 ) {
-                    val nodes = matchingLessons.take(15)
+                    val nodes = matchingLessons.take(18)
                     if (nodes.isEmpty()) return@Canvas
 
+                    val maxEraSpan = (catalog.eras.size - 1).coerceAtLeast(1).toFloat()
                     val coords = nodes.mapIndexed { idx, lesson ->
-                        val eraIdx = (WorldHistoryCatalog.findEra(lesson.eraId)?.orderIndex ?: 1) - 1
-                        val x = size.width * (0.09f + 0.82f * (eraIdx / 4f))
+                        val eraIdx = (catalog.eraById(lesson.eraId)?.orderIndex ?: 1) - 1
+                        val x = size.width * (0.09f + 0.82f * (eraIdx / maxEraSpan))
                         val withinEraIndex = nodes.take(idx).count { it.eraId == lesson.eraId }
                         val yBand = (0.18f + (withinEraIndex % 4) * 0.21f).coerceIn(0.15f, 0.85f)
                         Offset(x, size.height * yBand)
@@ -398,7 +401,7 @@ fun KnowledgeConstellationView(
         // Connected Lesson Cards — Non-linearly playable directly from the Constellation!
         matchingLessons.forEach { lesson ->
             val enrichment = contentPack.enrichmentsByLessonId[lesson.id]
-            val era = WorldHistoryCatalog.findEra(lesson.eraId)
+            val era = catalog.eraById(lesson.eraId)
             val accent = eraAccentFor(lesson.eraId, isDark)
             val isCompleted = progressMap[lesson.id]?.completed == true
             val isRecommended = lesson.id == recommendedLessonId

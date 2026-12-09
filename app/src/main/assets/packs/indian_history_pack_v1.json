@@ -1,0 +1,2272 @@
+{
+  "packId": "chronicle-indian-history-v1",
+  "packVersion": "1.0.0",
+  "license": "CC-BY-SA-4.0 / Open Education",
+  "globalTimeSlices": [
+    {
+      "id": "ind_slice_10000bce",
+      "yearNumeric": -10000,
+      "yearLabel": "10,000 BCE",
+      "sliceTitle": "Holocene Foragers & Painted Shelters",
+      "populationCenters": "Vindhya rock shelters, Narmada banks & Bolan foothills",
+      "dominantTechnologies": "Geometric microlith blades, mineral ochre pigments, early herding",
+      "activeTradeCorridors": "Overland flint, marine shell & turquoise exchanges across western passes",
+      "trackEvents": {
+        "ind_indo_gangetic": "Pre-ceramic communities gather wild barley along the Bolan Pass and Gangetic oxbow lakes like Lahuradewa.",
+        "ind_deccan_south": "Mesolithic bands paint vivid hunting and communal dance scenes across Bhimbetka's sandstone overhangs.",
+        "ind_east_ocean": "Foraging and early rice-gathering groups adapt to monsoon wetlands across the lower Ganga and Odisha."
+      }
+    },
+    {
+      "id": "ind_slice_2500bce",
+      "yearNumeric": -2500,
+      "yearLabel": "2500 BCE",
+      "sliceTitle": "The Harappan Urban Web",
+      "populationCenters": "Mohenjo-daro, Harappa, Rakhigarhi, Dholavira & Lothal",
+      "dominantTechnologies": "1:2:4 baked brick grids, covered drainage, binary chert weights, bronze metallurgy",
+      "activeTradeCorridors": "Arabian Sea coastal shipping from Lothal to Dilmun, Magan & Akkadian Sumer",
+      "trackEvents": {
+        "ind_indo_gangetic": "Mature Harappan grid cities flourish with Great Baths, steatite seals, and standardized civic water systems.",
+        "ind_deccan_south": "Deccan pastoralists build monumental burnt-dung ashmounds while sourcing southern gold and steatite.",
+        "ind_east_ocean": "Chalcolithic copper-hoard and wet-rice villages expand across the lower Ganga and Chotanagpur fringe."
+      }
+    },
+    {
+      "id": "ind_slice_1200bce",
+      "yearNumeric": -1200,
+      "yearLabel": "1200 BCE",
+      "sliceTitle": "Vedic Riverlands & Megalithic South",
+      "populationCenters": "Sapta Sindhu riverlands, Kuru-Panchala plains & Peninsular megalith belts",
+      "dominantTechnologies": "Oral Vedic mnemonic transmission, horse chariots, early iron smelting",
+      "activeTradeCorridors": "Pastoral transhumance across northwestern passes and copper networks from Rajasthan",
+      "trackEvents": {
+        "ind_indo_gangetic": "Rigvedic clans settle across Punjab and begin pushing eastward into the Ganga-Yamuna doab with iron tools.",
+        "ind_deccan_south": "Iron-using megalithic communities raise stone dolmens, urn burials, and tank-irrigated millet farms.",
+        "ind_east_ocean": "Agrarian clearings spread through Bihar and Bengal, tapping Chotanagpur iron veins."
+      }
+    },
+    {
+      "id": "ind_slice_500bce",
+      "yearNumeric": -500,
+      "yearLabel": "500 BCE",
+      "sliceTitle": "Mahajanapadas & The Shramana Spark",
+      "populationCenters": "Rajagriha, Vaishali, Shravasti, Taxila, Ujjain & Keezhadi",
+      "dominantTechnologies": "Punch-marked silver karshapanas, iron ploughshares, NBPW fine pottery, Tamil-Brahmi literacy",
+      "activeTradeCorridors": "Uttarapatha highway from Taxila to the Ganga delta & Dakshinapatha into the Deccan",
+      "trackEvents": {
+        "ind_indo_gangetic": "Sixteen Mahajanapadas compete as the Buddha and Mahavira preach egalitarian ethics in Pali and Prakrit.",
+        "ind_deccan_south": "Keezhadi's urban brick workshops flourish near Madurai alongside iron-rich Pandya and Chera chiefdoms.",
+        "ind_east_ocean": "Magadha annexes Anga's river port of Champa, opening Gangetic access to the Bay of Bengal."
+      }
+    },
+    {
+      "id": "ind_slice_250bce",
+      "yearNumeric": -250,
+      "yearLabel": "250 BCE",
+      "sliceTitle": "Ashoka's Empire of Stone Edicts",
+      "populationCenters": "Pataliputra, Taxila, Ujjain, Tosali & Suvarnagiri",
+      "dominantTechnologies": "Mirror-polished Chunar sandstone pillars, Brahmi & Kharoshthi epigraphy, imperial highways",
+      "activeTradeCorridors": "Royal Road from Kabul to Tamralipti plus Dhamma missions to Sri Lanka and the Hellenistic West",
+      "trackEvents": {
+        "ind_indo_gangetic": "Emperor Ashoka governs from wooden-walled Pataliputra, broadcasting Dhamma tolerance across rock and pillar edicts.",
+        "ind_deccan_south": "Independent Chola, Pandya, and Chera realms maintain friendly diplomacy beyond Ashoka's southern border.",
+        "ind_east_ocean": "After the devastating Kalinga War, Ashoka issues Separate Edicts in Odisha pledging compassionate governance."
+      }
+    },
+    {
+      "id": "ind_slice_100ce",
+      "yearNumeric": 100,
+      "yearLabel": "100 CE",
+      "sliceTitle": "Silk Road & Monsoon Pepper Boom",
+      "populationCenters": "Purushapura (Peshawar), Mathura, Pratishthana, Muziris & Madurai",
+      "dominantTechnologies": "Monsoon open-ocean navigation, Wootz crucible steel, gold dinaras, rock-cut Buddhist caves",
+      "activeTradeCorridors": "Kushana Silk Road branch meeting Red Sea–Roman pepper fleets at Bharuch and Muziris",
+      "trackEvents": {
+        "ind_indo_gangetic": "Kushana emperors mint cosmopolitan gold coins and catalyze Gandhara and Mathura Buddha sculpture.",
+        "ind_deccan_south": "Satavahana merchant guilds bankroll Karle caves while Sangam Tamilakam trades pepper for Roman bullion.",
+        "ind_east_ocean": "Tamralipti in Bengal dispatches ivory, fine cotton, and Buddhist monks across the Bay of Bengal."
+      }
+    },
+    {
+      "id": "ind_slice_400ce",
+      "yearNumeric": 400,
+      "yearLabel": "400 CE",
+      "sliceTitle": "Classical Science, Ajanta & Nalanda",
+      "populationCenters": "Pataliputra, Ujjain, Vakataka Deccan, Kanchipuram & Nalanda",
+      "dominantTechnologies": "Base-10 place value with zero, rust-resistant forge welding, fresco painting, Sanskrit drama",
+      "activeTradeCorridors": "Overland Buddhist scholar networks to China and maritime ties to Sri Lanka and Southeast Asia",
+      "trackEvents": {
+        "ind_indo_gangetic": "Chandragupta II patronizes Kalidasa and iron metallurgy as Chinese pilgrim Faxian tours hospitals and monasteries.",
+        "ind_deccan_south": "Vakataka courts commission Ajanta's luminous cave murals while early Pallavas rise at Kanchipuram.",
+        "ind_east_ocean": "Nalanda begins growing into Asia's premier residential university alongside Kamarupa in Assam."
+      }
+    },
+    {
+      "id": "ind_slice_800ce",
+      "yearNumeric": 800,
+      "yearLabel": "800 CE",
+      "sliceTitle": "Tripartite Rivals & Stone Monoliths",
+      "populationCenters": "Kannauj, Manyakheta, Pataliputra, Ellora & Kanchipuram",
+      "dominantTechnologies": "Top-down monolithic basalt carving, Nagara & Dravida temple architecture, copper-plate charters",
+      "activeTradeCorridors": "Abbasid Baghdad translation circuits, Konkan Arab merchant settlements & Tibet-Java Buddhist sea lanes",
+      "trackEvents": {
+        "ind_indo_gangetic": "Gurjara-Pratiharas contest Kannauj and shield western frontiers while nurturing central Indian sculpture.",
+        "ind_deccan_south": "Rashtrakutas carve Ellora's Kailasa monolith and protect coastal Arab merchant mosques in Konkan.",
+        "ind_east_ocean": "Pala Emperor Dharmapala founds Vikramashila University and links Bengal closely with Tibet and Srivijaya."
+      }
+    },
+    {
+      "id": "ind_slice_1025ce",
+      "yearNumeric": 1025,
+      "yearLabel": "1025 CE",
+      "sliceTitle": "Chola Seas & Frontier Upheaval",
+      "populationCenters": "Thanjavur, Gangaikonda Cholapuram, Kannauj, Somnath & Quanzhou Tamil enclave",
+      "dominantTechnologies": "Lost-wax bronze casting, ocean-going Tamil merchant fleets, stone temple ledgers",
+      "activeTradeCorridors": "Ayyavole 500 & Manigramam guild shipping straight through Malacca to Song China",
+      "trackEvents": {
+        "ind_indo_gangetic": "Rajput kingdoms contend with Mahmud of Ghazni's raids across the northwestern plains and Gujarat.",
+        "ind_deccan_south": "Imperial Cholas govern through audited village assemblies and raise granite masterworks across the Kaveri.",
+        "ind_east_ocean": "Rajendra Chola I launches his historic 1025 blue-water naval expedition across the Bay of Bengal to Srivijaya."
+      }
+    },
+    {
+      "id": "ind_slice_1340ce",
+      "yearNumeric": 1340,
+      "yearLabel": "1340 CE",
+      "sliceTitle": "Ibn Battuta's Delhi, Hampi & The Ahoms",
+      "populationCenters": "Delhi, Daulatabad, Vijayanagara (Hampi), Gaur & Charaideo",
+      "dominantTechnologies": "Iqta revenue finance, paper manufacture, spinning wheel, lime-mortar domes, Paik embankments",
+      "activeTradeCorridors": "Horse-import trade from Arabia/Persia to Deccan ports and overland relays across northern India",
+      "trackEvents": {
+        "ind_indo_gangetic": "Ibn Battuta marvels at Tughlaq Delhi's size as Sufi khanqahs and Hindavi poetry spread across North India.",
+        "ind_deccan_south": "Harihara and Bukka fortify Hampi on the Tungabhadra just before the Bahmani Sultanate rises in 1347.",
+        "ind_east_ocean": "The Ahom Kingdom consolidates wet-rice agriculture and Buranji chronicles across Assam's Brahmaputra valley."
+      }
+    },
+    {
+      "id": "ind_slice_1580ce",
+      "yearNumeric": 1580,
+      "yearLabel": "1580 CE",
+      "sliceTitle": "Akbar's Empire & Global Silver Inflow",
+      "populationCenters": "Fatehpur Sikri, Agra, Lahore, Surat, Goa & Dhaka",
+      "dominantTechnologies": "Standardized silver Rupiya, bamboo-chain Dahsala land survey, matchlock infantry, Hundi bills",
+      "activeTradeCorridors": "New World silver flowing through Europe and West Asia to buy Indian textiles and spices",
+      "trackEvents": {
+        "ind_indo_gangetic": "Akbar and Todar Mal institute the ten-year Dahsala tax system alongside Fatehpur Sikri's Sulh-i-Kul debates.",
+        "ind_deccan_south": "Bijapur and Golconda diamond courts thrive after Talikota while Portuguese caravels patrol Goa.",
+        "ind_east_ocean": "Bengal integrates into Mughal trade networks, turning Dhaka muslin into the world's premier luxury fabric."
+      }
+    },
+    {
+      "id": "ind_slice_1757ce",
+      "yearNumeric": 1757,
+      "yearLabel": "1757 CE",
+      "sliceTitle": "Maratha Zenith & The Plassey Pivot",
+      "populationCenters": "Pune, Murshidabad, Calcutta, Delhi, Seringapatam & Lahore",
+      "dominantTechnologies": "Flintlock drilled sepoys, Mysorean iron rockets, European corporate credit, maritime fortresses",
+      "activeTradeCorridors": "Bengal revenue shift begins replacing silver bullion imports with tax-funded colonial exports",
+      "trackEvents": {
+        "ind_indo_gangetic": "Mughal authority shrinks around Delhi as Maratha armies push toward Punjab ahead of Panipat (1761).",
+        "ind_deccan_south": "Peshwa Pune dominates central India while Hyder Ali rises in Mysore and Travancore holds off the Dutch.",
+        "ind_east_ocean": "Robert Clive's secret pact with Mir Jafar wins Plassey, giving the East India Company political control of Bengal."
+      }
+    },
+    {
+      "id": "ind_slice_1857ce",
+      "yearNumeric": 1857,
+      "yearLabel": "1857 CE",
+      "sliceTitle": "The Great Uprising & Reform Ferment",
+      "populationCenters": "Delhi, Lucknow, Jhansi, Calcutta, Bombay & Pune",
+      "dominantTechnologies": "Electric telegraph, early steam railways, Enfield rifles, vernacular printing presses",
+      "activeTradeCorridors": "Export-oriented rail trunks hauling raw cotton and grain to Bombay, Calcutta & Madras ports",
+      "trackEvents": {
+        "ind_indo_gangetic": "Meerut sepoys, peasants, Rani Lakshmibai, and Begum Hazrat Mahal shake British rule across North India.",
+        "ind_deccan_south": "Savitribai and Jyotirao Phule expand girls' schools in Pune while southern provinces remain largely outside the uprising.",
+        "ind_east_ocean": "After the 1855 Santhal Hul and 1857 shock, Britain abolishes Company rule and shifts Calcutta to Crown Raj."
+      }
+    },
+    {
+      "id": "ind_slice_1930ce",
+      "yearNumeric": 1930,
+      "yearLabel": "1930 CE",
+      "sliceTitle": "Dandi Salt March & Mass Nationalism",
+      "populationCenters": "Sabarmati, Dandi, Lahore, Bombay, Madras & Calcutta",
+      "dominantTechnologies": "Khadi hand-spinning, nationwide newspapers, radio broadcasts, mass non-violent Satyagraha",
+      "activeTradeCorridors": "Swadeshi boycotts slash British cloth imports as Indian mills and labor unions organize nationwide",
+      "trackEvents": {
+        "ind_indo_gangetic": "Congress proclaims Purna Swaraj at Lahore while Khan Abdul Ghaffar Khan mobilizes the Northwest Frontier.",
+        "ind_deccan_south": "Gandhi walks 241 miles to Dandi as women lead Dharasana raids and Dr. Ambedkar presses for Dalit equality.",
+        "ind_east_ocean": "Revolutionary youth in Chittagong and mass civil resisters across Bengal and Odisha challenge colonial monopolies."
+      }
+    },
+    {
+      "id": "ind_slice_1991ce",
+      "yearNumeric": 1991,
+      "yearLabel": "1991 CE",
+      "sliceTitle": "Economic Opening & Digital Horizon",
+      "populationCenters": "New Delhi, Mumbai, Bengaluru, Hyderabad, Chennai & Kolkata",
+      "dominantTechnologies": "Satellite telecom, fiber networks, software engineering, indigenous space launch vehicles",
+      "activeTradeCorridors": "Post-License Raj global services, pharmaceuticals & modern Digital Public Infrastructure exports",
+      "trackEvents": {
+        "ind_indo_gangetic": "Narasimha Rao and Manmohan Singh dismantle the License Raj in July 1991 amid coalition democracy.",
+        "ind_deccan_south": "Bengaluru, Hyderabad, Pune, and Chennai emerge as global hubs for software engineering and ISRO spaceflight.",
+        "ind_east_ocean": "India's Look East policy reconnects eastern ports and northeastern states with booming Southeast Asian trade."
+      }
+    }
+  ],
+  "eraThesisDefenses": [
+    {
+      "eraId": "ind_era1",
+      "debatePrompt": "Was the rise of urban civilization and philosophical revolutions in ancient India driven primarily by ecological/technological shifts or by new social institutions?",
+      "schoolsContext": "Archaeologists (Kenoyer, Possehl) emphasize climate, river basins, and metallurgy, while social historians (Thapar, Sharma) highlight trade guilds, assemblies, and ideological breakthroughs.",
+      "claims": [
+        {
+          "id": "ind_e1_cl_1",
+          "slot": "CLAIM",
+          "label": "Ecological endowments (monsoon rivers, alluvial plains, iron ore) created the material surplus, while civic and ethical institutions decided how societies organized that surplus.",
+          "rigorPoints": 35,
+          "feedback": "Synthesizes environmental enablement with human institutional choice across Harappa, Magadha, and the Shramana age."
+        },
+        {
+          "id": "ind_e1_cl_2",
+          "slot": "CLAIM",
+          "label": "Iron metallurgy alone automatically produced every ancient city and empire in South Asia.",
+          "rigorPoints": 15,
+          "feedback": "Overstates technological determinism—Mature Harappa built monumental cities over a millennium before widespread iron use."
+        },
+        {
+          "id": "ind_e1_cl_3",
+          "slot": "CLAIM",
+          "label": "Ancient Indian transitions were purely philosophical debates disconnected from trade, coins, or agriculture.",
+          "rigorPoints": 12,
+          "feedback": "Misses how punch-marked silver coinage, urban merchants, and plough agriculture directly fueled Shramana ethics."
+        },
+        {
+          "id": "ind_e1_cl_4",
+          "slot": "CLAIM",
+          "label": "Early South Asian change resulted solely from foreign military invasions replacing local populations.",
+          "rigorPoints": 8,
+          "feedback": "Refuted by Mehrgarh-to-Harappa archaeological continuity and paleoclimate evidence for Harappan localization."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "ind_e1_ev_1",
+          "slot": "EVIDENCE",
+          "label": "Harappan standardized 1:2:4 bricks, covered drains, and Dholavira reservoirs show collective civic coordination without royal palaces.",
+          "rigorPoints": 35,
+          "feedback": "Strong archaeological proof that institutional organization mattered just as much as river floodplains.",
+          "linkedLessonId": "ind_era1_harappa"
+        },
+        {
+          "id": "ind_e1_ev_2",
+          "slot": "EVIDENCE",
+          "label": "Magadha combined Chotanagpur iron ore, elephant forests, and river-junction tolls at Pataliputra with centralized Nanda taxation.",
+          "rigorPoints": 32,
+          "feedback": "Demonstrates how geography and fiscal statecraft reinforced each other.",
+          "linkedLessonId": "ind_era1_magadha"
+        },
+        {
+          "id": "ind_e1_ev_3",
+          "slot": "EVIDENCE",
+          "label": "Urban merchant guilds (sreshthins) endowed Buddhist and Jain monasteries preaching in vernacular Prakrit and Pali.",
+          "rigorPoints": 30,
+          "feedback": "Links Second Urbanization commerce directly to the Shramana ethical revolution.",
+          "linkedLessonId": "ind_era1_shramana"
+        },
+        {
+          "id": "ind_e1_ev_4",
+          "slot": "EVIDENCE",
+          "label": "Mehrgarh's mud-brick granaries and marine shells prove long-distance exchange predated cities by millennia.",
+          "rigorPoints": 24,
+          "feedback": "Valuable prehistoric context, though pairing it with urban-era evidence sharpens the argument.",
+          "linkedLessonId": "ind_era1_prehistory"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "ind_e1_rb_1",
+          "slot": "REBUTTAL",
+          "label": "While paleoclimate drought triggered Harappa's urban contraction around 1900 BCE, regional cultures survived and later re-urbanized eastward once iron and wet-rice adapted to the Ganga basin.",
+          "rigorPoints": 30,
+          "feedback": "Nuanced counter-check acknowledging environmental shocks without falling into simplistic collapse myths."
+        },
+        {
+          "id": "ind_e1_rb_2",
+          "slot": "REBUTTAL",
+          "label": "Even in the Ganga valley, political organization wasn't uniform: Gana-Sangha republics like the Vajjis coexisted beside hereditary monarchies like Magadha.",
+          "rigorPoints": 28,
+          "feedback": "Sharp institutional qualification that undermines one-size-fits-all environmental determinism."
+        },
+        {
+          "id": "ind_e1_rb_3",
+          "slot": "REBUTTAL",
+          "label": "Harappan cities disappeared overnight because everyone abandoned farming forever.",
+          "rigorPoints": 8,
+          "feedback": "Contradicted by Late Harappan village continuity across Haryana and Gujarat."
+        },
+        {
+          "id": "ind_e1_rb_4",
+          "slot": "REBUTTAL",
+          "label": "Alexander's brief Punjab campaign created all sixteen Mahajanapadas.",
+          "rigorPoints": 6,
+          "feedback": "Anachronistic—the Mahajanapadas emerged nearly three centuries before 326 BCE."
+        }
+      ]
+    },
+    {
+      "eraId": "ind_era2",
+      "debatePrompt": "Was India's Classical Age (321 BCE–750 CE) defined more by centralized northern empires or by a decentralized web of maritime trade, regional courts, and scholarly networks?",
+      "schoolsContext": "Imperial-centered narratives spotlight Mauryan and Gupta capitals, whereas subcontinental network historians highlight Sangam Tamilakam, Kushana crossroads, Vakataka-Chalukya art, and guild banking.",
+      "claims": [
+        {
+          "id": "ind_e2_cl_1",
+          "slot": "CLAIM",
+          "label": "Central empires like the Mauryas and Guptas set powerful cultural benchmarks, yet India's true classical vitality thrived across multipolar regional kingdoms and ocean-to-Silk-Road trade networks.",
+          "rigorPoints": 35,
+          "feedback": "Captures both imperial statecraft and the vibrant regional dynamism of Tamilakam, the Deccan, and the Northwest."
+        },
+        {
+          "id": "ind_e2_cl_2",
+          "slot": "CLAIM",
+          "label": "Indian trade, art, and science only functioned when a single emperor controlled Pataliputra.",
+          "rigorPoints": 12,
+          "feedback": "Contradicted by the booming Indo-Roman monsoon trade and Gandhara-Mathura art of the post-Mauryan era."
+        },
+        {
+          "id": "ind_e2_cl_3",
+          "slot": "CLAIM",
+          "label": "The Gupta period was an unblemished Golden Age enjoyed equally by every social group.",
+          "rigorPoints": 14,
+          "feedback": "Overlooks Faxian's testimony on untouchability and tightening social restrictions alongside elite science."
+        },
+        {
+          "id": "ind_e2_cl_4",
+          "slot": "CLAIM",
+          "label": "Ancient South India remained isolated from northern and Mediterranean exchanges.",
+          "rigorPoints": 8,
+          "feedback": "Directly refuted by Muziris pepper contracts, Keezhadi literacy, and Pallava cultural reach."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "ind_e2_ev_1",
+          "slot": "EVIDENCE",
+          "label": "Pliny the Elder's 77 CE lament and Muziris contracts prove post-Mauryan regional kingdoms (Satavahanas, Cheras, Kushanas) led peak global commerce.",
+          "rigorPoints": 35,
+          "feedback": "Decisive cross-cultural evidence breaking the myth that 'fragmentation' equaled economic decline.",
+          "linkedLessonId": "ind_era2_crossroads"
+        },
+        {
+          "id": "ind_e2_ev_2",
+          "slot": "EVIDENCE",
+          "label": "Ashoka's edicts in Brahmi, Kharoshthi, Greek, and Aramaic show even the Mauryan Empire governed by adapting to regional diversity.",
+          "rigorPoints": 32,
+          "feedback": "Demonstrates sophisticated imperial pluralism across linguistic frontiers.",
+          "linkedLessonId": "ind_era2_maurya"
+        },
+        {
+          "id": "ind_e2_ev_3",
+          "slot": "EVIDENCE",
+          "label": "Sangam poetry from 473 diverse poets and Chalukya-Pallava temple labs prove independent southern excellence.",
+          "rigorPoints": 30,
+          "feedback": "Centers peninsular innovation rather than treating the South as an afterthought.",
+          "linkedLessonId": "ind_era2_sangam"
+        },
+        {
+          "id": "ind_e2_ev_4",
+          "slot": "EVIDENCE",
+          "label": "Aryabhata's 499 CE Earth-rotation model and Nalanda's international campus show how institutional patronage multiplied science.",
+          "rigorPoints": 28,
+          "feedback": "Strong intellectual proof, best paired with a qualification on Gupta social inequality.",
+          "linkedLessonId": "ind_era2_gupta"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "ind_e2_rb_1",
+          "slot": "REBUTTAL",
+          "label": "Even at classical peaks, cultural brilliance had limits: Gupta-era science coexisted with sharper caste exclusion recorded by Faxian and growing land-grant feudalization.",
+          "rigorPoints": 30,
+          "feedback": "Exemplary critical balance—praising real breakthroughs without romanticizing social hierarchy."
+        },
+        {
+          "id": "ind_e2_rb_2",
+          "slot": "REBUTTAL",
+          "label": "Imperial infrastructure still mattered: Mauryan highways and standardized Brahmi script built enduring corridors that later regional states inherited.",
+          "rigorPoints": 27,
+          "feedback": "Acknowledges how imperial unification and regional flourishing reinforced one another over centuries."
+        },
+        {
+          "id": "ind_e2_rb_3",
+          "slot": "REBUTTAL",
+          "label": "Harsha conquered all of South India and replaced Tamil with Sanskrit.",
+          "rigorPoints": 7,
+          "feedback": "Incorrect—Pulakeshin II halted Harsha at the Narmada, and Tamil flourished independently."
+        },
+        {
+          "id": "ind_e2_rb_4",
+          "slot": "REBUTTAL",
+          "label": "Roman ships never reached India until Vasco da Gama in 1498.",
+          "rigorPoints": 5,
+          "feedback": "Over 100 Roman-Egyptian ships sailed monsoon routes to India annually in the 1st century CE."
+        }
+      ]
+    },
+    {
+      "eraId": "ind_era3",
+      "debatePrompt": "Should Early Medieval India (750–1526 CE) be viewed as a period of political fragmentation and clash, or as an age of extraordinary regional institution-building and cultural synthesis?",
+      "schoolsContext": "Older colonial histories framed medieval India strictly as dynastic collapse and religious clash, whereas modern scholarship highlights Chola local democracy, Indo-Islamic urbanism, Deccan cosmopolitanism, Ahom statecraft, and Bhakti-Sufi vernaculars.",
+      "claims": [
+        {
+          "id": "ind_e3_cl_1",
+          "slot": "CLAIM",
+          "label": "Despite fierce dynastic warfare, 750–1526 CE was India's great crucible of regional institutions, Indian Ocean commerce, Indo-Persian urban tech, and grassroots Bhakti–Sufi cultural synthesis.",
+          "rigorPoints": 35,
+          "feedback": "Captures both military competition and the deep creative synthesis that forged modern Indian languages and cities."
+        },
+        {
+          "id": "ind_e3_cl_2",
+          "slot": "CLAIM",
+          "label": "Medieval Indian kingdoms interacted only through perpetual religious war with zero cultural borrowing.",
+          "rigorPoints": 10,
+          "feedback": "Disproved by Vijayanagara's Persianate court styles, Konkan Arab guilds, and Bhakti-Sufi shared idioms."
+        },
+        {
+          "id": "ind_e3_cl_3",
+          "slot": "CLAIM",
+          "label": "Everything important between 750 and 1526 happened strictly inside the city walls of Delhi.",
+          "rigorPoints": 12,
+          "feedback": "Ignores Chola maritime power, Hampi's half-million metropolis, Ellora, and Assam's 600-year Ahom kingdom."
+        },
+        {
+          "id": "ind_e3_cl_4",
+          "slot": "CLAIM",
+          "label": "Medieval India experienced zero technological, literary, or administrative innovation.",
+          "rigorPoints": 7,
+          "feedback": "Ignores spinning wheels, paper, Kudavolai audits, Iqta finance, and the birth of modern regional literatures."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "ind_e3_ev_1",
+          "slot": "EVIDENCE",
+          "label": "Uttaramerur's Kudavolai audit inscriptions and Rajendra Chola's 1025 Srivijaya fleet prove sophisticated Tamil civic and naval power.",
+          "rigorPoints": 35,
+          "feedback": "Demonstrates high institutional maturity completely outside the Gangetic heartland.",
+          "linkedLessonId": "ind_era3_chola"
+        },
+        {
+          "id": "ind_e3_ev_2",
+          "slot": "EVIDENCE",
+          "label": "Vijayanagara kings adopted Persianate titles and Muslim cavalry while Assam's Ahoms maintained secular Buranji histories.",
+          "rigorPoints": 33,
+          "feedback": "Compelling proof of pragmatic cosmopolitanism and regional resilience.",
+          "linkedLessonId": "ind_era3_vijayanagara"
+        },
+        {
+          "id": "ind_e3_ev_3",
+          "slot": "EVIDENCE",
+          "label": "Bhakti and Sufi voices—Basavanna, Kabir, Mirabai, Baba Farid, Guru Nanak—turned spoken vernaculars into egalitarian literature.",
+          "rigorPoints": 34,
+          "feedback": "Highlights grassroots social transformation felt by ordinary artisans and women.",
+          "linkedLessonId": "ind_era3_bhakti_sufi"
+        },
+        {
+          "id": "ind_e3_ev_4",
+          "slot": "EVIDENCE",
+          "label": "Alauddin Khalji's logistics shielded Delhi from Mongol devastation, turning it into a sanctuary of craft and learning.",
+          "rigorPoints": 29,
+          "feedback": "Strong geopolitical evidence, especially when balanced with the rural tax burden on Doab peasants.",
+          "linkedLessonId": "ind_era3_sultanate"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "ind_e3_rb_1",
+          "slot": "REBUTTAL",
+          "label": "Cultural synthesis never erased harsh power realities: Alauddin's 50% rural grain taxes, Razia's noble overthrow, and Hampi's 1565 sack prove violence and hierarchy persisted alongside creativity.",
+          "rigorPoints": 30,
+          "feedback": "Balanced historian's voice—refusing both rosy nostalgia and simplistic clash narratives."
+        },
+        {
+          "id": "ind_e3_rb_2",
+          "slot": "REBUTTAL",
+          "label": "Even participatory institutions had boundaries: Chola Sabha voting required landownership, showing medieval autonomy was not yet modern universal democracy.",
+          "rigorPoints": 28,
+          "feedback": "Sharp primary-source nuance demonstrating true Tier 5 historical discipline."
+        },
+        {
+          "id": "ind_e3_rb_3",
+          "slot": "REBUTTAL",
+          "label": "Mongol armies conquered Delhi permanently in 1303.",
+          "rigorPoints": 6,
+          "feedback": "Incorrect—the Delhi Sultanate repelled repeated Chagatai Mongol invasions."
+        },
+        {
+          "id": "ind_e3_rb_4",
+          "slot": "REBUTTAL",
+          "label": "Bhakti poets wrote exclusively in classical Sanskrit for royal courts.",
+          "rigorPoints": 6,
+          "feedback": "Opposite of the historical record—Bhakti championed Tamil, Kannada, Marathi, Hindi, Punjabi, and Bengali."
+        }
+      ]
+    },
+    {
+      "eraId": "ind_era4",
+      "debatePrompt": "Why did the Mughal Empire unravel after 1707—was it primarily Aurangzeb's religious and Deccan policies, or deeper structural crises in the Jagirdari agrarian system?",
+      "schoolsContext": "Traditional historians blamed individual royal ideology; the Aligarh School (Irfan Habib, Athar Ali) pointed to systemic Jagirdari land-shortage and peasant strain; Revisionists (Bayly, Alam) emphasize thriving regional states pulling wealth away from Delhi.",
+      "claims": [
+        {
+          "id": "ind_e4_cl_1",
+          "slot": "CLAIM",
+          "label": "Mughal decline was a multi-causal convergence: protracted Deccan warfare triggered a structural Jagirdari shortage while eroding Akbar's inclusive coalition and empowering vibrant regional successor states.",
+          "rigorPoints": 35,
+          "feedback": "Masterfully integrates the Aligarh structural model, policy choices, and Revisionist regional dynamism."
+        },
+        {
+          "id": "ind_e4_cl_2",
+          "slot": "CLAIM",
+          "label": "The Mughal Empire fell purely because India's economy was poor and technologically backward in 1700.",
+          "rigorPoints": 10,
+          "feedback": "Refuted by global GDP data: India generated ~24% of world output and drained European silver in 1700."
+        },
+        {
+          "id": "ind_e4_cl_3",
+          "slot": "CLAIM",
+          "label": "Britain's East India Company conquered Akbar's empire directly in 1600.",
+          "rigorPoints": 6,
+          "feedback": "Anachronistic by 157 years—British merchants operated as humble tenants until Bengal's 1757 Plassey coup."
+        },
+        {
+          "id": "ind_e4_cl_4",
+          "slot": "CLAIM",
+          "label": "Only a single ruler's personal temperament mattered; fiscal institutions and regional trade played zero role.",
+          "rigorPoints": 14,
+          "feedback": "Too narrow—ignores how Mansabdari inflation and thriving banking houses reshaped 18th-century power."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "ind_e4_ev_1",
+          "slot": "EVIDENCE",
+          "label": "Mansabdari expansion during 26 years of Deccan wars outstripped fertile jagirs ('one pomegranate, a hundred sick men'), squeezing peasants and sparking agrarian revolts.",
+          "rigorPoints": 35,
+          "feedback": "Core Aligarh School structural proof grounded in Mughal court records.",
+          "linkedLessonId": "ind_era4_zenith_crisis"
+        },
+        {
+          "id": "ind_e4_ev_2",
+          "slot": "EVIDENCE",
+          "label": "Akbar's earlier durability rested on broad Rajput partnerships, Todar Mal's predictable Dahsala survey, and Sulh-i-Kul—pillars strained after 1679.",
+          "rigorPoints": 32,
+          "feedback": "Highlights how coalition legitimacy directly affected administrative compliance.",
+          "linkedLessonId": "ind_era4_akbar"
+        },
+        {
+          "id": "ind_e4_ev_3",
+          "slot": "EVIDENCE",
+          "label": "Maratha hill-fort swarajya, the Sikh Khalsa, and Mysorean rockets proved vibrant regional polities could outmaneuver imperial armies.",
+          "rigorPoints": 31,
+          "feedback": "Shows indigenous agency driving the shift from a single empire to a regional chessboard.",
+          "linkedLessonId": "ind_era4_maratha_sikh"
+        },
+        {
+          "id": "ind_e4_ev_4",
+          "slot": "EVIDENCE",
+          "label": "At Plassey (1757), Bengal's Jagat Seth bankers and disaffected commanders sided with Clive—proving regional commercial elites now held kingmaking power.",
+          "rigorPoints": 30,
+          "feedback": "Links 18th-century commercial wealth directly to the fateful British takeover.",
+          "linkedLessonId": "ind_era4_companies"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "ind_e4_rb_1",
+          "slot": "REBUTTAL",
+          "label": "Crucially, imperial decentralization after 1707 did NOT mean economic collapse: Bengal, Pune, Mysore, and Hyderabad stayed commercially dynamic until British colonial extraction after 1765.",
+          "rigorPoints": 30,
+          "feedback": "Refutes the colonial '18th-century dark age' stereotype with crisp Revisionist scholarship."
+        },
+        {
+          "id": "ind_e4_rb_2",
+          "slot": "REBUTTAL",
+          "label": "Nor did the Marathas vanish after 1761 Panipat—they rebounded under Madhavrao I and Mahadji Scindia, remaining Britain's fiercest rival until 1818.",
+          "rigorPoints": 27,
+          "feedback": "Corrects an overly neat deterministic timeline of British conquest."
+        },
+        {
+          "id": "ind_e4_rb_3",
+          "slot": "REBUTTAL",
+          "label": "Sher Shah Suri's silver Rupiya stopped circulating the moment Akbar took power.",
+          "rigorPoints": 7,
+          "feedback": "Incorrect—Akbar scaled and standardized Sher Shah's Rupiya across the entire empire."
+        },
+        {
+          "id": "ind_e4_rb_4",
+          "slot": "REBUTTAL",
+          "label": "No European company ever lost a battle against an Indian state.",
+          "rigorPoints": 6,
+          "feedback": "Refuted by Travancore's 1741 defeat of the Dutch at Colachel and Mysorean victories."
+        }
+      ]
+    },
+    {
+      "eraId": "ind_era5",
+      "debatePrompt": "What ultimately ended British rule in India—moral-political mass Satyagraha, revolutionary and armed resistance (INA/RIN), or Britain's own post-World War II imperial exhaustion?",
+      "schoolsContext": "Nationalist, Subaltern, and Imperial historians debate the relative weight of Gandhian mass hegemony, Ambedkarite social awakening, armed challenges like Bose's INA, and Britain's 1945 economic crisis.",
+      "claims": [
+        {
+          "id": "ind_e5_cl_1",
+          "slot": "CLAIM",
+          "label": "Decades of nationalist economic critique and Gandhian mass Satyagraha destroyed Britain's moral legitimacy to rule by consent, while 1942 Quit India, the INA/RIN mutiny, and WWII exhaustion destroyed its capacity to rule by force.",
+          "rigorPoints": 35,
+          "feedback": "Gold-standard multi-stream synthesis honoring every major force behind 1947."
+        },
+        {
+          "id": "ind_e5_cl_2",
+          "slot": "CLAIM",
+          "label": "Britain left India purely out of spontaneous generosity with no pressure from Indian resistance.",
+          "rigorPoints": 8,
+          "feedback": "Directly contradicted by Attlee's own admissions, 1942 martial law, and the 1946 naval mutiny."
+        },
+        {
+          "id": "ind_e5_cl_3",
+          "slot": "CLAIM",
+          "label": "Only urban lawyers writing polite petitions mattered; peasants, women, tribals, and soldiers had no impact.",
+          "rigorPoints": 10,
+          "feedback": "Erases Santhal Hul, Savitribai Phule, Dandi's women marchers, Quit India villages, and the INA."
+        },
+        {
+          "id": "ind_e5_cl_4",
+          "slot": "CLAIM",
+          "label": "Social reform against caste and gender injustice was unrelated to the meaning of Indian freedom.",
+          "rigorPoints": 12,
+          "feedback": "Misses the transformative insistence of Phule, Gandhi, and Dr. Ambedkar that political freedom required social justice."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "ind_e5_ev_1",
+          "slot": "EVIDENCE",
+          "label": "The 1930 Dandi Salt March mobilized 60,000+ peaceful resisters—including women leaders and frontier Khudai Khidmatgars—shattering imperial moral authority worldwide.",
+          "rigorPoints": 34,
+          "feedback": "Powerfully proves how Gandhian symbols converted scattered grievance into mass hegemony.",
+          "linkedLessonId": "ind_era5_gandhi"
+        },
+        {
+          "id": "ind_e5_ev_2",
+          "slot": "EVIDENCE",
+          "label": "The 1945 Red Fort INA trials and 1946 Royal Indian Navy Mutiny across 78 ships proved London could no longer rely on Indian armed forces.",
+          "rigorPoints": 35,
+          "feedback": "Crucial military-political proof cited later by British Prime Minister Attlee himself.",
+          "linkedLessonId": "ind_era5_independence"
+        },
+        {
+          "id": "ind_e5_ev_3",
+          "slot": "EVIDENCE",
+          "label": "Dadabhai Naoroji's Drain Theory and the 1905 Swadeshi Boycott armed Indian nationalism with irrefutable economic data and mass protest tools.",
+          "rigorPoints": 31,
+          "feedback": "Traces the vital intellectual and economic backbone of anti-colonialism.",
+          "linkedLessonId": "ind_era5_company_raj"
+        },
+        {
+          "id": "ind_e5_ev_4",
+          "slot": "EVIDENCE",
+          "label": "Reformers from Savitribai Phule to Dr. Ambedkar forced the freedom movement to confront caste and gender oppression alongside British rule.",
+          "rigorPoints": 32,
+          "feedback": "Broadens liberation from mere transfer of flags to democratic equality.",
+          "linkedLessonId": "ind_era5_reform_inc"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "ind_e5_rb_1",
+          "slot": "REBUTTAL",
+          "label": "Yet independence arrived shadowed by Partition: colonial separate electorates since 1909, failed 1946 Cabinet Mission federalism, and Mountbatten's rushed exit turned liberation into tragedy for millions.",
+          "rigorPoints": 30,
+          "feedback": "Honest, unflinching engagement with both the triumph and trauma of 1947."
+        },
+        {
+          "id": "ind_e5_rb_2",
+          "slot": "REBUTTAL",
+          "label": "Even the 1857 Uprising showed that military defiance without broad modern political organization could be crushed—explaining why 20th-century mass mobilization was decisive.",
+          "rigorPoints": 27,
+          "feedback": "Connects 1857's structural lessons directly to the strategy of the 1920s–40s."
+        },
+        {
+          "id": "ind_e5_rb_3",
+          "slot": "REBUTTAL",
+          "label": "British railways eliminated famines completely across 19th-century India.",
+          "rigorPoints": 6,
+          "feedback": "Refuted by devastating 1876–78, 1899, and 1943 Bengal famines where grain moved out of drought zones."
+        },
+        {
+          "id": "ind_e5_rb_4",
+          "slot": "REBUTTAL",
+          "label": "Quit India in 1942 immediately stopped when top Congress leaders were jailed.",
+          "rigorPoints": 6,
+          "feedback": "Incorrect—grassroots citizens, underground radio, and parallel village governments carried it forward."
+        }
+      ]
+    },
+    {
+      "eraId": "ind_era6",
+      "debatePrompt": "Why did post-1947 India survive and thrive as a united, continuous democracy when skeptics worldwide predicted rapid fragmentation or authoritarian collapse?",
+      "schoolsContext": "Political historians (Ramachandra Guha, Granville Austin, Ornit Shani) examine the interplay of constitutional design, linguistic federalism, peaceful state integration, scientific self-reliance, and voter agency.",
+      "claims": [
+        {
+          "id": "ind_e6_cl_1",
+          "slot": "CLAIM",
+          "label": "India defied doom predictions by combining visionary institutional design—Patel's state integration, Ambedkar's Constitution, linguistic federalism—with fiercely independent voters and post-1991 economic dynamism.",
+          "rigorPoints": 35,
+          "feedback": "Captures both elite constitutional craft and the democratic vitality of ordinary Indian citizens."
+        },
+        {
+          "id": "ind_e6_cl_2",
+          "slot": "CLAIM",
+          "label": "India stayed united solely by enforcing one uniform language and banning regional political parties.",
+          "rigorPoints": 8,
+          "feedback": "Exact opposite of history—the 1956 States Reorganization Act and regional coalitions strengthened unity."
+        },
+        {
+          "id": "ind_e6_cl_3",
+          "slot": "CLAIM",
+          "label": "Everything achieved after 1991 happened with zero foundations from India's first four decades.",
+          "rigorPoints": 14,
+          "feedback": "Overlooks the IITs, Green Revolution food security, ISRO, and constitutional stability built between 1950 and 1990."
+        },
+        {
+          "id": "ind_e6_cl_4",
+          "slot": "CLAIM",
+          "label": "India's democracy never faced serious internal or external tests after 1950.",
+          "rigorPoints": 9,
+          "feedback": "Ignores 1962/1971 wars, severe 1960s droughts, the 1975–77 Emergency, and the 1991 foreign-exchange crisis."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "ind_e6_ev_1",
+          "slot": "EVIDENCE",
+          "label": "The 1950 Constitution launched universal adult franchise for 173 million citizens, and the 1956 linguistic states defused separatism through democratic pluralism.",
+          "rigorPoints": 35,
+          "feedback": "Cornerstone institutional proof of accommodative democracy.",
+          "linkedLessonId": "ind_era6_constitution"
+        },
+        {
+          "id": "ind_e6_ev_2",
+          "slot": "EVIDENCE",
+          "label": "Sardar Patel and V. P. Menon peacefully integrated 565 princely states via Instruments of Accession while preserving civilian supremacy over the military.",
+          "rigorPoints": 33,
+          "feedback": "Explains how India avoided the territorial fragmentation that broke other post-colonial maps.",
+          "linkedLessonId": "ind_era6_partition_union"
+        },
+        {
+          "id": "ind_e6_ev_3",
+          "slot": "EVIDENCE",
+          "label": "Voters peacefully defeated the 1975–77 Emergency at the ballot box, reinforced by Kesavananda Bharati's Basic Structure guardrail and grassroots movements like Chipko.",
+          "rigorPoints": 34,
+          "feedback": "Proves democracy belonged to ordinary rural and urban citizens, not just elites.",
+          "linkedLessonId": "ind_era6_emergency_coalition"
+        },
+        {
+          "id": "ind_e6_ev_4",
+          "slot": "EVIDENCE",
+          "label": "The 1991 reforms built atop IIT human capital and Green Revolution food security to spark global IT growth, UPI digital rails, and Chandrayaan-3.",
+          "rigorPoints": 32,
+          "feedback": "Connects long-term public institution building with modern economic and scientific leaps.",
+          "linkedLessonId": "ind_era6_1991_modern"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "ind_e6_rb_1",
+          "slot": "REBUTTAL",
+          "label": "Yet Ambedkar's 1949 warning still resonates: political equality alone does not automatically erase economic inequality, regional disparities, or ecological stress from groundwater depletion.",
+          "rigorPoints": 30,
+          "feedback": "Mature, honest contemporary historiography connecting past triumphs to ongoing civic work."
+        },
+        {
+          "id": "ind_e6_rb_2",
+          "slot": "REBUTTAL",
+          "label": "Democracy survived precisely because crises—like 1966 grain deficits, 1975 censorship, and 1991 near-default—forced institutional course corrections rather than permanent breakdown.",
+          "rigorPoints": 28,
+          "feedback": "Shows resilience as an active, contested process rather than effortless destiny."
+        },
+        {
+          "id": "ind_e6_rb_3",
+          "slot": "REBUTTAL",
+          "label": "India still depends on foreign wheat aid to avoid famine every monsoon.",
+          "rigorPoints": 6,
+          "feedback": "Incorrect—the Green Revolution made India a major net grain producer and exporter."
+        },
+        {
+          "id": "ind_e6_rb_4",
+          "slot": "REBUTTAL",
+          "label": "Indian women were only allowed to vote beginning in 1991.",
+          "rigorPoints": 5,
+          "feedback": "Incorrect—Indian women held full universal voting rights from the Republic's first election in 1951–52."
+        }
+      ]
+    }
+  ],
+  "lessonEnrichments": [
+    {
+      "lessonId": "ind_era1_prehistory",
+      "masteryTier": 1,
+      "themeTags": ["Environment", "Migration", "Agriculture", "Art"],
+      "yearStart": -30000,
+      "yearEnd": -3300,
+      "modernBridge": {
+        "headline": "From Mehrgarh's Cotton Threads to Your Wardrobe",
+        "modernConnection": "Early South Asian farmers at Mehrgarh domesticated cotton and humped zebu cattle—two biological breakthroughs that still anchor global textiles and tropical agriculture across four continents.",
+        "everydayExample": "Every time you slip on a breathable cotton shirt, you wear a plant domesticated in South Asian river valleys seven thousand years ago."
+      },
+      "audioBriefingScript": "Close your eyes and imagine central India twenty thousand years ago. Monsoon rain patters outside a towering sandstone overhang at Bhimbetka. Inside, by flickering firelight, an artist grinds red hematite stone into powder, mixes it with water, and paints a leaping wild bison on the rock wall—right beside paintings left by ancestors thousands of years earlier. Bhimbetka is South Asia's oldest shared memory board. Now travel northwest to the Bolan Pass around seven thousand BCE, to a sunlit village called Mehrgarh. Here humanity flipped the switch from foraging to settled farming. Families planted barley and cotton, herded sturdy humped zebu cattle, and stacked grain inside neat mud-brick storerooms. Astonishingly, archaeologists even found tiny precision holes drilled into human molars with flint micro-drills—the earliest dentistry on Earth! Meanwhile, Kashmiri settlers at Burzahom dug cozy winter pit-houses, and Deccan herders raised towering cattle ashmounds. Long before kings, borders, or scripts existed, South Asia was already a patchwork of inventive communities turning monsoon landscapes into home.",
+      "codexConceptTitle": "South Asian Neolithic Pluralism",
+      "codexConceptSummary": "Independent regional transitions from Paleolithic Bhimbetka shelters to Mehrgarh barley/cotton granaries, Burzahom pit-houses, and Lahuradewa rice farming.",
+      "causalDomino": {
+        "id": "ind_cd_prehistory",
+        "catalystTitle": "From Monsoon Foraging to Early Harappan Towns",
+        "catalystDate": "c. 10,000 – 3300 BCE",
+        "orderedChain": [
+          {
+            "id": "ind_cd_pre_1",
+            "title": "Holocene Warming & Microlith Toolkits",
+            "role": "PRECONDITION",
+            "explanation": "Warmer post-Ice Age monsoons expanded grasslands and wild grain stands, prompting nimble chert microliths for harvesting."
+          },
+          {
+            "id": "ind_cd_pre_2",
+            "title": "Mehrgarh Barley, Cotton & Zebu Domestication",
+            "role": "TRIGGER",
+            "explanation": "Settled farming at the Bolan Pass created predictable grain surpluses stored in compartmentalized mud-brick granaries."
+          },
+          {
+            "id": "ind_cd_pre_3",
+            "title": "Overland Lapis, Turquoise & Copper Networks",
+            "role": "RIPPLE",
+            "explanation": "Food security freed craft specialists to smelt copper, spin wheel-thrown pottery, and trade across Afghanistan and the Arabian Sea."
+          },
+          {
+            "id": "ind_cd_pre_4",
+            "title": "Early Harappan Walled Towns Emerge",
+            "role": "RIPPLE",
+            "explanation": "Connected farming villages evolved into planned proto-urban centers along the Indus and Ghaggar-Hakra valleys."
+          }
+        ],
+        "socraticSynthesis": "Notice how Indian civilization did not drop from the sky fully formed—cities grew organically out of four millennia of village experimentation and peaceful regional trade."
+      }
+    },
+    {
+      "lessonId": "ind_era1_harappa",
+      "masteryTier": 2,
+      "themeTags": ["Urbanism", "Trade", "Engineering", "Environment"],
+      "yearStart": -2600,
+      "yearEnd": -1900,
+      "modernBridge": {
+        "headline": "Municipal Sanitation as a Public Right",
+        "modernConnection": "While contemporary Bronze Age empires spent labor on royal tombs, Harappan cities engineered standardized brick drains, household baths, and rainwater-harvesting stone reservoirs for ordinary citizens.",
+        "everydayExample": "Modern urban storm drains with removable maintenance covers and standardized modular building bricks echo design principles perfected in Mohenjo-daro 4,500 years ago."
+      },
+      "audioBriefingScript": "Picture walking down a straight, brick-paved street in Mohenjo-daro around twenty-four hundred BCE. No towering golden statue of a god-king looms over you. No boastful palace dominates the skyline. Instead, look down at your feet: neatly fitted fired bricks—every single one matching an exact one-to-two-to-four ratio—cover an underground street drain fed by terracotta pipes from almost every house on the block! Inside the citadel rises the Great Bath, sealed waterproof with natural bitumen. Far south in arid Gujarat, Dholavira's engineers carved giant stepped stone reservoirs to capture every precious drop of monsoon rain, while Lothal's brick tidal dock launched ships carrying carnelian beads, ivory, and cotton across the Arabian Sea to Sumer, where King Sargon boasted of Meluhhan vessels docking at Akkad. Yet around nineteen hundred BCE, a two-century weakening of the summer monsoon and shifting river channels stressed this urban web. People did not vanish in a massacre—they dispersed eastward into smaller farming villages, carrying Harappan craft memory straight into India's future.",
+      "codexConceptTitle": "Harappan Civic Standardization",
+      "codexConceptSummary": "1:2:4 bricks, binary stone weights, municipal drainage, and Meluhha maritime trade operating without visible royal autocracy.",
+      "forensicLab": {
+        "id": "ind_fl_harappa",
+        "documentTitle": "Royal Inscription of Sargon of Akkad & Meluhha Trade Ledger",
+        "documentOrigin": "Mesopotamia (Akkad) · c. 2334–2279 BCE",
+        "fullExcerpt": "Sargon, king of the universe, victor in thirty-four battles, caused the ships of Meluhha, the ships of Magan, and the ships of Dilmun to moor at the quay of Akkad. From Meluhha come carnelian of deep red, lapis lazuli, dark timber, and ivory birds, weighed by cubical stone standards.",
+        "phrases": [
+          {
+            "id": "ind_fl_har_p1",
+            "phrase": "Sargon, king of the universe, victor in thirty-four battles",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Royal Mesopotamian propaganda magnifying Sargon's cosmic dominance to awe rival city-states."
+          },
+          {
+            "id": "ind_fl_har_p2",
+            "phrase": "caused the ships of Meluhha, the ships of Magan, and the ships of Dilmun to moor at the quay of Akkad",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Addressed to Mesopotamian temple elites and merchants to prove the king commanded international sea wealth."
+          },
+          {
+            "id": "ind_fl_har_p3",
+            "phrase": "carnelian of deep red, lapis lazuli, dark timber, and ivory birds",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Lists the high-value luxury exports driving Arabian Sea voyages from Harappan ports like Lothal."
+          },
+          {
+            "id": "ind_fl_har_p4",
+            "phrase": "weighed by cubical stone standards",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Archaeologically verified by thousands of precision Harappan cubical chert weights unearthed from Gujarat to Bahrain."
+          }
+        ],
+        "historianTakeaway": "Because the Indus script remains undeciphered, Mesopotamian cuneiform trade tablets act as an invaluable external mirror confirming Harappa's maritime reach."
+      }
+    },
+    {
+      "lessonId": "ind_era1_vedic",
+      "masteryTier": 2,
+      "themeTags": ["Language", "Governance", "Agriculture", "Philosophy"],
+      "yearStart": -1500,
+      "yearEnd": -600,
+      "modernBridge": {
+        "headline": "Republics, Assemblies & Living Linguistic Roots",
+        "modernConnection": "Words and institutions born in the Vedic-to-Mahajanapada millennium—Sabha, Samiti, Sanskrit grammar, and the Upanishadic quest for inner inquiry—still name India's Parliament (Lok Sabha) and philosophical vocabulary.",
+        "everydayExample": "Every time India's Parliament convenes as the Lok Sabha and Rajya Sabha, it carries forward the 3,500-year-old Rigvedic word for a public deliberative assembly."
+      },
+      "audioBriefingScript": "Imagine preserving over ten thousand poetic verses for a thousand years without writing a single letter down. That was the astonishing feat of Early Vedic oral tradition in the riverlands of Punjab around fifteen hundred BCE. Rigvedic families lived as semi-nomadic cattle herders where wealth was counted in herds, women poets like Gargi and Lopamudra debated philosophy, and clan elders gathered in public assemblies called Sabha and Samiti to choose leaders and settle disputes. Then came a massive geographical and technological shift. Moving eastward into the lush, monsoon-soaked Ganga-Yamuna plains after one thousand BCE, settlers combined iron axes and iron-tipped ploughshares with wet-rice cultivation. Food surpluses soared! Mobile tribes anchored into fixed territories called Janapadas, chiefs evolved into tax-collecting kings, and social ranks hardened into hereditary varnas. Yet not everyone accepted unchecked monarchy or costly animal sacrifices: by six hundred BCE, sixteen great realms spanned northern India—including self-governing clan republics like the Vajjis—while Upanishadic thinkers turned away from outer ritual to ask the deepest question of all: who is the self?",
+      "codexConceptTitle": "Lineage-to-State Transition",
+      "codexConceptSummary": "How iron ploughs and wet-rice surpluses turned Rigvedic pastoral assemblies into Later Vedic kingdoms, Upanishadic inquiry, and sixteen Mahajanapadas.",
+      "rashomon": {
+        "id": "ind_rm_vedic",
+        "eventTitle": "The Eastward Agrarian Shift in the Ganga Basin",
+        "dateLabel": "c. 900 – 600 BCE",
+        "accounts": [
+          {
+            "id": "ind_rm_ved_a1",
+            "speakerRole": "Royal Priest of Kuru-Panchala",
+            "vantagePoint": "Court Ritualist",
+            "accountText": "Grand Ashvamedha and Rajasuya sacrifices consecrate the king as protector of cosmic order, uniting scattered clans under stable territorial law and grain granaries."
+          },
+          {
+            "id": "ind_rm_ved_a2",
+            "speakerRole": "Small Peasant & Herder",
+            "vantagePoint": "Village Cultivator",
+            "accountText": "Once our Sabha chose leaders freely and cattle grazed open meadows. Now royal officers demand a sixth of our rice harvest, and endless sacrifices slaughter the very oxen we need to plough."
+          },
+          {
+            "id": "ind_rm_ved_a3",
+            "speakerRole": "Forest Upanishadic Seeker",
+            "vantagePoint": "Philosophical Dissenter",
+            "accountText": "Elaborate sacrifices are leaky boats! True liberation comes not from smoke and gold fees, but from disciplined inquiry into the unity of Atman and Brahman."
+          }
+        ],
+        "factualConsensus": "All three voices witness the exact same historical shift: rising iron-age grain surplus transforming pastoral clans into hierarchical territorial monarchies.",
+        "valueDivergencePrompt": "Why do these three witnesses judge the rise of Later Vedic kingdoms so differently?",
+        "divergenceOptions": [
+          "They occupy different positions in the new order—royal legitimation versus peasant tax burden versus spiritual critique",
+          "They lived two thousand years apart on different continents",
+          "Only the peasant knew that iron tools existed",
+          "None of them had ever seen rice agriculture"
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "State formation always produces winners, taxpayers, and critics—and the tension between royal ritual and Upanishadic dissent directly paved the road for the Shramana Revolution."
+      }
+    },
+    {
+      "lessonId": "ind_era1_shramana",
+      "masteryTier": 3,
+      "themeTags": ["Philosophy", "Ethics", "Urbanism", "Trade"],
+      "yearStart": -600,
+      "yearEnd": -400,
+      "modernBridge": {
+        "headline": "Non-Violence, Pluralism & Mindfulness Go Global",
+        "modernConnection": "Born in eastern India's booming 6th-century BCE market towns, Jain Ahimsa and Anekantavada alongside Buddhist mindfulness and compassion shaped Asian civilization and inspired Mahatma Gandhi's Satyagraha.",
+        "everydayExample": "Modern secular mindfulness practices and vegetarian ethics trace an unbroken 2,500-year lineage back to the Shramana debates of Bihar and eastern Uttar Pradesh."
+      },
+      "audioBriefingScript": "Step into the bustling marketplace of Rajagriha or Vaishali around five hundred thirty BCE. Silver punch-marked coins clink on wooden counters. Silk caravans arrive from the northwest; bankers finance river barges loaded with grain. Yet this new urban society felt trapped by rigid birth-based status and costly animal sacrifices that drained farmers of cattle. Into this electric atmosphere walked fearless wandering philosophers called Shramanas—strivers who rejected inherited privilege and argued that your character is defined solely by your actions. Vardhamana Mahavira, the twenty-fourth Jain Tirthankara, taught radical Ahimsa—non-violence toward every breathing creature—and Anekantavada, the profound intellectual humility that truth has many sides. Nearby, Siddhartha Gautama left palace luxury behind, discovered the Middle Path beneath the Bodhi tree, and organized the Sangha—a democratic monastic fellowship open across caste and gender. Crucially, both teachers spoke not in elite ritual Sanskrit, but in warm, everyday Prakrit and Pali—igniting an ethical revolution that reshaped all of Asia.",
+      "codexConceptTitle": "Shramana Vernacular Ethics",
+      "codexConceptSummary": "Buddhism, Jainism, Ajivikas, and Lokayata challenging birth hierarchy with Ahimsa, Anekantavada, and democratic Sangha institutions.",
+      "dilemma": {
+        "id": "ind_dl_shramana",
+        "roleTitle": "Head of a Vaishali Merchant Guild (Sreshthin)",
+        "setting": "Vaishali Market Quarter · c. 510 BCE",
+        "scenario": "Your caravan guild has earned a record silver surplus trading iron tools and cotton across the Ganga. Local elders urge you to spend it on a massive traditional cattle sacrifice for status, while wandering Shramana monks ask for a mango grove monastery open to travelers and artisans of all backgrounds.",
+        "constraints": [
+          "Your guild relies on reliable oxen carts and peaceful roads across kingdoms.",
+          "Many of your finest weavers and metalworkers feel excluded from hereditary ritual assemblies.",
+          "Your endowment will shape your guild's reputation across northern trade routes for generations."
+        ],
+        "options": [
+          {
+            "id": "ind_dl_shr_o1",
+            "label": "Endow a Shramana monastery grove & roadside rest-house",
+            "tradeOffSummary": "Breaks with conservative ritual expectations but aligns with commercial ethics, preserves plough cattle, and earns respect across classes.",
+            "consequence": "Caravans gain safe rest stops along trade routes, artisans rally to your guild, and your patronage enters enduring Pali and Jain chronicles.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "ind_dl_shr_o2",
+            "label": "Spend the entire surplus on a lavish royal cattle sacrifice",
+            "tradeOffSummary": "Wins brief aristocratic prestige but depletes local draft cattle and alienates urban artisans.",
+            "consequence": "Transport costs rise as oxen grow scarce, and rising merchant rivals capture the goodwill of city craft guilds.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "ind_dl_shr_o3",
+            "label": "Hoard the silver underground and withdraw from civic life",
+            "tradeOffSummary": "Avoids controversy in the short run but forfeits public trust and political protection.",
+            "consequence": "Without civic alliances in Vaishali's assembly, rival guilds secure the best river tolls and market stalls.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Historically, urban sreshthins like Anathapindika and Ambapali famously endowed parks, caves, and monasteries for Buddhist and Jain orders—turning trade networks into the physical arteries of Shramana ideas."
+      }
+    },
+    {
+      "lessonId": "ind_era1_magadha",
+      "masteryTier": 2,
+      "themeTags": ["Statecraft", "Environment", "Warfare", "Trade"],
+      "yearStart": -544,
+      "yearEnd": -321,
+      "modernBridge": {
+        "headline": "Why Logistics and Geography Decide Superpowers",
+        "modernConnection": "Magadha won the sixteen-way contest not by luck, but by pairing Chotanagpur mineral resources, river-freight arteries, and centralized taxation—the exact geopolitical triad behind modern industrial states.",
+        "everydayExample": "Modern Patna still sits at the strategic confluence of the Ganga, Son, and Gandak rivers where King Ajatashatru raised Pataliputra's wooden water-fort."
+      },
+      "audioBriefingScript": "Out of sixteen fiercely competing kingdoms across northern India in five hundred BCE, why did one—Magadha in southern Bihar—swallow all the others? Look at the map like a strategist and the answer leaps off the page. To Magadha's south lay the Chotanagpur plateau, bursting with rich iron ore for sharper weapons and sturdier ploughs, plus dense forests teeming with wild elephants—the armored tanks of ancient warfare. To its north rolled the mighty Ganga river highway, where King Ajatashatru fortified Pataliputra right at the junction of three rivers, taxing every passing boat. Under the Nanda dynasty in the fourth century BCE, Magadha scaled up into a fiscal juggernaut with irrigation canals, uniform weights, and a colossal salaried army with thousands of war elephants. So when Alexander the Great crossed into Punjab in three twenty-six BCE, fought a fierce rain-soaked battle with King Porus on the Jhelum, and heard rumors of the Nanda elephant legions waiting eastward, his exhausted Macedonian veterans mutinied on the Beas River and refused to march one step further.",
+      "codexConceptTitle": "Magadhan Resource Hegemony",
+      "codexConceptSummary": "Iron ore, war elephants, Pataliputra's river-fort logistics, and Nanda fiscal centralization forging India's first imperial core.",
+      "causalDomino": {
+        "id": "ind_cd_magadha",
+        "catalystTitle": "How Magadha Became South Asia's First Imperial Launchpad",
+        "catalystDate": "544 – 321 BCE",
+        "orderedChain": [
+          {
+            "id": "ind_cd_mag_1",
+            "title": "Iron Ore, Elephant Forests & Alluvial Rice Surplus",
+            "role": "PRECONDITION",
+            "explanation": "Southern Bihar combined unmatched mineral wealth, dense war-elephant habitats, and fertile river floodplains."
+          },
+          {
+            "id": "ind_cd_mag_2",
+            "title": "Pataliputra Fortified & Anga River Port Annexed",
+            "role": "TRIGGER",
+            "explanation": "Controlling the Ganga-Son junction and Champa gave Magadha dominance over eastern river trade tolls."
+          },
+          {
+            "id": "ind_cd_mag_3",
+            "title": "Nanda Centralized Treasury & Massive Elephant Corps",
+            "role": "RIPPLE",
+            "explanation": "Salaried forces deterred Alexander's mutinous army at the Beas River in 326 BCE."
+          },
+          {
+            "id": "ind_cd_mag_4",
+            "title": "Northwest Power Vacuum Meets Nanda Resentment",
+            "role": "RIPPLE",
+            "explanation": "Chandragupta Maurya and Kautilya swept up both fractured Punjab and the Nanda administrative engine in 321 BCE."
+          }
+        ],
+        "socraticSynthesis": "Alexander's raid and Nanda centralization unwittingly worked together—weakening small western realms while leaving an imperial treasury ready for Chandragupta Maurya."
+      }
+    },
+    {
+      "lessonId": "ind_era2_maurya",
+      "masteryTier": 3,
+      "themeTags": ["Statecraft", "Ethics", "Epigraphy", "Empire"],
+      "yearStart": -321,
+      "yearEnd": -185,
+      "modernBridge": {
+        "headline": "The Lion Capital & Ashoka Chakra in Modern India",
+        "modernConnection": "When independent India chose its national emblem and flag wheel in 1947, it bypassed conquerors' swords and chose Ashoka's Sarnath Lions and 24-spoke Wheel of Dhamma—anchoring the Republic in pluralistic civic ethics.",
+        "everydayExample": "Every Indian rupee note, passport, and national flag carries Ashoka's 2,270-year-old symbols of moral governance and peaceful coexistence."
+      },
+      "audioBriefingScript": "Few moments in world history feel as startlingly human as Emperor Ashoka standing in the mud of Kalinga around two sixty-one BCE. His grandfather Chandragupta Maurya—guided by the sharp realist statecraft of Kautilya's Arthashastra—had built South Asia's first pan-subcontinental empire, stretching from Afghanistan to Karnataka, governed from bustling wooden-walled Pataliputra. Ashoka fought one fierce war to conquer coastal Kalinga—and won completely. Yet instead of carving triumphant boasts like other ancient emperors, he carved raw grief into solid granite: mourning a hundred thousand dead and vowing that true victory comes only through Dhamma. Ashoka's Dhamma was not a forced religion; it was a civic code of compassion, religious harmony, medical clinics for humans and animals, shade trees along highways, and fair courts. Even better, he spoke in the local scripts people actually read—Brahmi across India, Kharoshthi in the northwest, and Greek and Aramaic in Kandahar. Empires rise and fall, yet Ashoka's stone voice still speaks directly across twenty-two centuries.",
+      "codexConceptTitle": "Ashoka's Imperial Dhamma",
+      "codexConceptSummary": "Multilingual public rock and pillar edicts promoting interfaith concord, public welfare, and ethical legitimacy across a diverse empire.",
+      "forensicLab": {
+        "id": "ind_fl_maurya",
+        "documentTitle": "Emperor Ashoka · Major Rock Edict XII (Girnar & Shahbazgarhi)",
+        "documentOrigin": "Mauryan Imperial Chancellery · c. 256 BCE",
+        "fullExcerpt": "King Priyadarshi, Beloved of the Gods, honors men of all faiths, ascetics and householders alike, with gifts and honors. Whoever praises his own sect and disparages another's sect out of devotion to his own actually inflicts the greatest harm on his own sect. Concord alone is meritorious, so that all may listen to each other's Dhamma, and the Dhamma-Mahamatras shall report compliance across every province.",
+        "phrases": [
+          {
+            "id": "ind_fl_mau_p1",
+            "phrase": "King Priyadarshi, Beloved of the Gods",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Imperial royal titulature framing Ashoka's directives with sacred moral authority."
+          },
+          {
+            "id": "ind_fl_mau_p2",
+            "phrase": "honors men of all faiths, ascetics and householders alike",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Explicitly addresses Brahmins, Buddhists, Jains, Ajivikas, and lay taxpayers simultaneously to reassure diverse communities."
+          },
+          {
+            "id": "ind_fl_mau_p3",
+            "phrase": "with gifts and honors",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "State patronage and tax-exempt endowments functioned as tangible fiscal tools keeping religious groups loyal to imperial peace."
+          },
+          {
+            "id": "ind_fl_mau_p4",
+            "phrase": "the Dhamma-Mahamatras shall report compliance across every province",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Confirms Ashoka created a specialized corps of imperial welfare and ethics inspectors reporting back to Pataliputra."
+          }
+        ],
+        "historianTakeaway": "Ashoka's edicts show how genuine ethical conviction and pragmatic imperial governance reinforced each other in holding a vast, multicultural state together."
+      }
+    },
+    {
+      "lessonId": "ind_era2_crossroads",
+      "masteryTier": 3,
+      "themeTags": ["Trade", "Art", "Globalization", "Finance"],
+      "yearStart": -185,
+      "yearEnd": 300,
+      "modernBridge": {
+        "headline": "India's Saka Calendar & Early Global Supply Chains",
+        "modernConnection": "The post-Mauryan age connected South Asia simultaneously to the overland Silk Road and Roman Red Sea shipping—while Kushana 78 CE chronology still serves as India's official national Saka calendar.",
+        "everydayExample": "Whenever you hear black pepper called 'black gold' or see a serene Greco-Buddhist sculpture in a museum, you are seeing the post-Mauryan global crossroads."
+      },
+      "audioBriefingScript": "Open an old textbook and you might think that once the Mauryan Empire ended in one eighty-five BCE, India slipped into chaos. Nothing could be further from the truth! The next five centuries were actually one of India's richest explosions of global trade, urban banking, and artistic fusion. In the northwest, the Central Asian Kushanas—led by Emperor Kanishka—straddled both the Silk Road and Arabian Sea routes, minting gold dinaras that honored Greek, Iranian, Hindu, and Buddhist deities on the same series and inspiring the first human sculptures of the Buddha in Gandhara and Mathura. Across the Deccan, the Satavahanas guarded the western mountain passes while craft guilds called Shrenis operated like modern banks—taking deposits and paying perpetual interest to carve luminous Buddhist caves at Karle and Ajanta. Meanwhile, Roman captains harnessed the monsoon winds to haul away Malabar black pepper, Wootz steel, and fine cottons—making Roman Senator Pliny the Elder grumble in seventy-seven CE that India drained fifty million sesterces of Roman gold every single year!",
+      "codexConceptTitle": "Post-Mauryan Monsoon & Silk Crossroads",
+      "codexConceptSummary": "Kushana Silk Road coinage, Satavahana guild banking (shrenis), Gandhara-Mathura art, and massive Indo-Roman bullion inflows.",
+      "causalDomino": {
+        "id": "ind_cd_crossroads",
+        "catalystTitle": "How Monsoon Winds & Guilds Turned India Into Eurasia's Trade Pivot",
+        "catalystDate": "c. 100 BCE – 200 CE",
+        "orderedChain": [
+          {
+            "id": "ind_cd_cro_1",
+            "title": "Mastery of Seasonal Indian Ocean Monsoon Reversals",
+            "role": "PRECONDITION",
+            "explanation": "Predictable summer-east and winter-west winds cut Red Sea-to-India voyages to just forty days."
+          },
+          {
+            "id": "ind_cd_cro_2",
+            "title": "Kushana Silk Road Security & Satavahana Port Passes",
+            "role": "TRIGGER",
+            "explanation": "Regional kingdoms connected inland workshops safely to ports like Barbarikon, Bharuch, and Sopara."
+          },
+          {
+            "id": "ind_cd_cro_3",
+            "title": "Roman Gold Inflow & Guild Banking Expansion",
+            "role": "RIPPLE",
+            "explanation": "Massive export surpluses enriched merchant shrenis who financed rock-cut monasteries and civic endowments."
+          },
+          {
+            "id": "ind_cd_cro_4",
+            "title": "Gandhara–Mathura Sculpture & Mahayana Spread",
+            "role": "RIPPLE",
+            "explanation": "Cosmopolitan trade hubs carried Indian art, script, and Buddhism straight across Central Asia to Han China."
+          }
+        ],
+        "socraticSynthesis": "Political decentralization never meant economic collapse: competing regional kingdoms had every incentive to protect merchants, coin pure gold, and welcome global traffic."
+      }
+    },
+    {
+      "lessonId": "ind_era2_sangam",
+      "masteryTier": 3,
+      "themeTags": ["Literature", "Maritime", "Ecology", "Gender"],
+      "yearStart": -300,
+      "yearEnd": 300,
+      "modernBridge": {
+        "headline": "World's Longest-Living Classical Vernacular Cosmopolitanism",
+        "modernConnection": "Kaniyan Pungundranar's 2,000-year-old Tamil line 'Yaadhum Oore Yaavarum Kelir' ('Every town is our hometown, every person our kin') was even quoted at the United Nations as a timeless vision of global citizenship.",
+        "everydayExample": "Tamil remains one of the rare classical languages spoken daily by over 80 million people—directly connecting modern Chennai streets to ancient Sangam poetry."
+      },
+      "audioBriefingScript": "Leave the northern river plains and step onto the spice-scented docks of Muziris on Kerala's coast around fifty CE. Huge Yavana ships from Roman Egypt unload olive oil, coral, and shiny gold coins, and haul away mountains of Malabar black pepper and shimmering pearls. You have entered Tamilakam—the vibrant southern world of the Three Crowned Kings: Cheras, Cholas, and Pandyas. What makes early Tamilakam unforgettable is its secular, deeply human poetry compiled in the Sangam anthologies. Nearly five hundred poets—including blacksmiths, farmers, merchants, princes, and at least thirty celebrated women like Avvaiyar—mapped every shade of human love and courage onto five distinct ecological landscapes called Tinai, from misty mountain lovers to anxious coastal dunes. Recent digs at Keezhadi near Madurai have even turned up everyday clay pots etched with Tamil-Brahmi names from the sixth century BCE, proving ordinary artisans were literate! Together with the epic Silappadikaram and the ethical Tirukkural, Sangam Tamilakam stands as a dazzling, sea-facing pillar of ancient Indian civilization.",
+      "codexConceptTitle": "Sangam Tinai Ecology & Maritime South",
+      "codexConceptSummary": "Classical Tamilakam's Chera-Chola-Pandya ports (Muziris, Puhar), Keezhadi literacy, five poetic landscapes, and diverse secular authorship.",
+      "forensicLab": {
+        "id": "ind_fl_sangam",
+        "documentTitle": "Akananuru 149 & The Vienna Muziris Maritime Contract",
+        "documentOrigin": "Malabar Coast (Muziris / Pattanam) & Alexandria · c. 1st–2nd Century CE",
+        "fullExcerpt": "In the flourishing port of Muchiri of the mighty Chera king, the large handsome vessels of the Yavanas arrive churning the white foam of the Periyar, bringing gold coins and departing laden with sacks of black pepper. One single cargo recorded on papyrus carried sixty chests of Gangetic nard, ivory tusks, and fine cloth valued at nearly seven million sesterces.",
+        "phrases": [
+          {
+            "id": "ind_fl_san_p1",
+            "phrase": "flourishing port of Muchiri of the mighty Chera king",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Poetic royal praise celebrating the Chera monarch's prestige as guarantor of maritime prosperity."
+          },
+          {
+            "id": "ind_fl_san_p2",
+            "phrase": "large handsome vessels of the Yavanas",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Signals to Tamil listeners that wealthy Mediterranean buyers traveled across oceans to court South Indian goods."
+          },
+          {
+            "id": "ind_fl_san_p3",
+            "phrase": "bringing gold coins and departing laden with sacks of black pepper",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Captures the exact asymmetric bullion-for-spices trade engine enriching the Malabar coast."
+          },
+          {
+            "id": "ind_fl_san_p4",
+            "phrase": "valued at nearly seven million sesterces",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Corroborated by the surviving 2nd-century Greek Muziris Papyrus preserved in Vienna—worth an entire Roman senatorial estate."
+          }
+        ],
+        "historianTakeaway": "Pairing Tamil Sangam verse with a Greek shipping contract from Egypt lets historians verify ancient South India's staggering commercial scale from two oceans at once."
+      }
+    },
+    {
+      "lessonId": "ind_era2_gupta",
+      "masteryTier": 4,
+      "themeTags": ["Science", "Art", "Historiography", "Society"],
+      "yearStart": 320,
+      "yearEnd": 550,
+      "modernBridge": {
+        "headline": "Zero, Place Value & The Power of Critical History",
+        "modernConnection": "The base-10 positional system and zero crystallized in classical India power every line of computer code and financial calculation on Earth today—while critiquing the 'Golden Age' label sharpens how we judge prosperity today.",
+        "everydayExample": "Look at the numbers on your phone screen: 0 through 9 traveled from Gupta-era Indian mathematicians to Baghdad and onward to the whole world."
+      },
+      "audioBriefingScript": "In the year four ninety-nine CE, a twenty-three-year-old astronomer in Patna named Aryabhata finished a crisp Sanskrit treatise that quietly shook science. He calculated pi to four decimal places, proved solar and lunar eclipses are cast shadows rather than mythical monsters swallowing the sky, and declared that the Earth spins daily on its own axis—just as a passenger in a moving riverboat sees stationary trees gliding backward! Around him, Gupta-era India perfected base-ten place value with zero, forged the rust-free Iron Pillar of Delhi, applauded Kalidasa's dramas, endowed Nalanda University, and teamed with the Deccan Vakatakas to paint the breathtaking Buddhist murals of Ajanta. So why do modern historians put the famous phrase 'Golden Age' inside careful quotation marks? Read Chinese pilgrim Faxian's very same glowing eyewitness journal closely: alongside free hospitals and flourishing art, he records untouchable Chandalas forced to strike wooden clappers when entering town. True historical maturity holds both facts together—celebrating genuine intellectual brilliance without erasing who paid the social price.",
+      "codexConceptTitle": "Gupta Scientific Synthesis & Historiographical Audit",
+      "codexConceptSummary": "Aryabhata's astronomy, decimal zero, Kalidasa, Ajanta, and Nalanda evaluated honestly alongside hardening caste and gender inequalities.",
+      "rashomon": {
+        "id": "ind_rm_gupta",
+        "eventTitle": "Evaluating the Gupta 'Golden Age'",
+        "dateLabel": "c. 400 – 510 CE",
+        "accounts": [
+          {
+            "id": "ind_rm_gup_a1",
+            "speakerRole": "Court Astronomer at Kusumapura",
+            "vantagePoint": "Intellectual Elite",
+            "accountText": "Royal patronage, peaceful trade guilds, and Nalanda's libraries have unleashed breakthroughs in zero-based mathematics, planetary motion, surgery, and Sanskrit drama unmatched anywhere on Earth."
+          },
+          {
+            "id": "ind_rm_gup_a2",
+            "speakerRole": "Chinese Pilgrim Faxian",
+            "vantagePoint": "Foreign Eyewitness",
+            "accountText": "The roads of Madhyadesha are safe, hospitals heal the poor for free, and monasteries bustle—yet I was startled to see Chandalas forced to strike wooden boards so townsfolk can avoid touching them."
+          },
+          {
+            "id": "ind_rm_gup_a3",
+            "speakerRole": "Rural Peasant on a Brahmadeya Land Grant",
+            "vantagePoint": "Village Cultivator",
+            "accountText": "When the king hands our village's taxes and judicial rights to a local lord or samanta, we owe more unpaid labor and face stricter caste rules than our grandparents knew."
+          }
+        ],
+        "factualConsensus": "All three accounts describe the same Gupta-era society in which elite artistic and scientific flowering occurred alongside intensifying rural feudalization and caste stratification.",
+        "valueDivergencePrompt": "What methodological rule does comparing these three accounts teach a Pro historian?",
+        "divergenceOptions": [
+          "Never treat an era's elite cultural achievements as automatic proof that everyday life was 'golden' for marginalized groups",
+          "Ignore scientific achievements whenever social inequality exists",
+          "Trust foreign travelogues only when they praise kings",
+          "Assume rural peasants wrote all Sanskrit court dramas"
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Just like Periclean Athens or Renaissance Florence, classical India combined luminous human genius with real structural inequalities—requiring nuance rather than simple slogans."
+      }
+    },
+    {
+      "lessonId": "ind_era2_postgupta",
+      "masteryTier": 3,
+      "themeTags": ["Architecture", "Diplomacy", "Education", "Regionalism"],
+      "yearStart": 550,
+      "yearEnd": 750,
+      "modernBridge": {
+        "headline": "Nagara, Dravida & Asia's First Global University",
+        "modernConnection": "Every major classical temple silhouette across India—curved northern Nagara spires, stepped southern Dravida pyramids, and hybrid Deccan Vesara shrines—took canonical form during the Chalukya-Pallava-Harsha century.",
+        "everydayExample": "Travelers visiting Mahabalipuram's Shore Temple or Pattadakal's World Heritage shrines still walk through the 7th-century architectural laboratories of the Pallavas and Chalukyas."
+      },
+      "audioBriefingScript": "By the early seventh century CE, the Gupta empire had dissolved, yet India was bursting with energy across three rival power centers. In the north, young Emperor Harsha ruled from Kannauj—writing three Sanskrit plays himself and funding Nalanda University, where visiting Chinese scholar-monk Xuanzang marveled at ten thousand students debating logic, medicine, and philosophy from sunrise to midnight. Flush with northern success, Harsha marched south expecting easy conquest—until Chalukya King Pulakeshin II crushed his war elephants along the Narmada River! Pulakeshin's court poet Ravikirti couldn't resist a pun in stone at Aihole, boasting that Harsha's very joy—harsha—melted away in fear. Farther south on the sunlit Coromandel coast, the Pallava kings of Kanchipuram chiseled whole granite hills at Mahabalipuram into monolithic stone chariots and raised the salt-sprayed Shore Temple, while exporting Pallava script across the sea to Java and Cambodia. Seventh-century India proves a timeless rule: multipolar competition often sparks the boldest breakthroughs in architecture and diplomacy.",
+      "codexConceptTitle": "Multipolar 7th-Century India",
+      "codexConceptSummary": "Harsha of Kannauj, Pulakeshin II's Badami Chalukyas, and Pallava Kanchipuram pioneering Nagara/Vesara/Dravida temples and pan-Asian ties.",
+      "dilemma": {
+        "id": "ind_dl_postgupta",
+        "roleTitle": "Chief Strategist to Chalukya King Pulakeshin II",
+        "setting": "Badami Royal Council · c. 618 CE",
+        "scenario": "Emperor Harsha's massive northern elephant army is marching toward the Narmada River while the rival Pallavas of Kanchipuram watch from your southern flank. How should the Chalukya kingdom secure its sovereignty?",
+        "constraints": [
+          "Fighting a full-scale two-front war simultaneously will drain your Deccan treasury.",
+          "The rugged Narmada river crossings and Vindhya passes favor agile Deccan defenders over heavy elephant columns.",
+          "Diplomatic prestige across both India and Sassanian Persia depends on holding the Narmada frontier."
+        ],
+        "options": [
+          {
+            "id": "ind_dl_pos_o1",
+            "label": "Fortify the Narmada passes to halt Harsha defensively, then turn diplomacy and patronage southward",
+            "tradeOffSummary": "Avoids reckless northern overreach while proving Deccan equality and protecting trade wealth.",
+            "consequence": "Harsha's advance stalls at the Narmada, securing Chalukya prestige from Kannauj to Persia and funding temple artistry at Aihole and Pattadakal.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "ind_dl_pos_o2",
+            "label": "Abandon the Narmada and march straight into Kannauj leaving Badami unguarded",
+            "tradeOffSummary": "Risks total defeat if Pallava forces strike your exposed capital from the south.",
+            "consequence": "Overextended supply lines collapse, and Kanchipuram's armies occupy Badami before you can return.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "ind_dl_pos_o3",
+            "label": "Submit as a tributary vassal to Harsha without contesting the river",
+            "tradeOffSummary": "Avoids battle casualties initially but forfeits Deccan autonomy and western port revenues.",
+            "consequence": "Chalukya feudatories defect, ending Badami's role as an independent cultural powerhouse.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Pulakeshin II held the Narmada line brilliantly around 618 CE, establishing a stable northern boundary that let both Kannauj and the Deccan flourish—though later Pallava king Narasimhavarman I did raid Badami in 642 CE, underscoring the two-front danger."
+      }
+    },
+    {
+      "lessonId": "ind_era3_tripartite",
+      "masteryTier": 3,
+      "themeTags": ["Architecture", "Trade", "Empire", "Education"],
+      "yearStart": 750,
+      "yearEnd": 1000,
+      "modernBridge": {
+        "headline": "Pan-Asian Bridges From Tibet to Baghdad",
+        "modernConnection": "Pala monastic scholars shaped Tibetan Buddhism while Rashtrakuta coastal ports welcomed Arab merchants and Abbasid Baghdad translated Indian mathematical tables—anchoring India at the heart of medieval Eurasian exchange.",
+        "everydayExample": "Ellora's Kailasa Temple remains the largest monolithic rock excavation on Earth—a reminder of astonishing 8th-century structural planning."
+      },
+      "audioBriefingScript": "Picture a two-hundred-year chess match played across the entire Indian subcontinent for a single coveted square: the imperial city of Kannauj on the Ganga. From the east came the Palas of Bengal—founded when regional notables actually elected Gopala to restore order, and famed for building Vikramashila University and sending Buddhist scholars over the Himalayas into Tibet. From the west rode the cavalry-strong Gurjara-Pratiharas of Rajasthan and Malwa. And sweeping up from the Deccan charged the fearless Rashtrakutas, whom Arab traveler Sulaiman ranked in eight fifty-one CE as one of the four great monarchs of the whole world alongside the Abbasid Caliph and Tang Emperor! Even amid fierce battles, creative audacity soared: Rashtrakuta sculptors carved Ellora's colossal Kailasa Temple from the top down out of a single solid basalt cliff, removing two hundred thousand tons of rock! Meanwhile, along the Rashtrakuta Konkan coast, Arab merchants settled peacefully and built mosques—proving early medieval India was deeply cosmopolitan, never isolated.",
+      "codexConceptTitle": "The Tripartite Struggle & Cosmopolitan Hubs",
+      "codexConceptSummary": "Palas, Pratiharas, and Rashtrakutas contesting Kannauj while building Ellora, Vikramashila, Kannada literature, and Arab-Indian coastal trade.",
+      "causalDomino": {
+        "id": "ind_cd_tripartite",
+        "catalystTitle": "How the Two-Century Battle for Kannauj Reshaped Medieval India",
+        "catalystDate": "750 – 1000 CE",
+        "orderedChain": [
+          {
+            "id": "ind_cd_tri_1",
+            "title": "Kannauj Emerges as Symbol of Gangetic Sovereignty",
+            "role": "PRECONDITION",
+            "explanation": "Controlling the fertile middle Ganga doab promised immense land revenue and east-west caravan tolls."
+          },
+          {
+            "id": "ind_cd_tri_2",
+            "title": "Palas, Pratiharas & Rashtrakutas Lock in Tripartite Wars",
+            "role": "TRIGGER",
+            "explanation": "Three regional superpowers repeatedly seized and lost Kannauj across eight generations."
+          },
+          {
+            "id": "ind_cd_tri_3",
+            "title": "Monumental Patronage & Pan-Asian Cultural Ties",
+            "role": "RIPPLE",
+            "explanation": "Rival prestige drove Ellora's Kailasa monolith, Vikramashila's Tibetan missions, and early Kannada literature."
+          },
+          {
+            "id": "ind_cd_tri_4",
+            "title": "Mutual Exhaustion Births Regional Successor Kingdoms",
+            "role": "RIPPLE",
+            "explanation": "Overstretched treasuries fragmented into agile regional Rajput, Sena, Paramara, and Western Chalukya courts."
+          }
+        ],
+        "socraticSynthesis": "Prolonged prestige warfare exhausted all three imperial houses, yet their cultural patronage permanently internationalized Indian art, Buddhism, and vernacular poetry."
+      }
+    },
+    {
+      "lessonId": "ind_era3_chola",
+      "masteryTier": 4,
+      "themeTags": ["Governance", "Maritime", "Art", "Trade"],
+      "yearStart": 850,
+      "yearEnd": 1279,
+      "modernBridge": {
+        "headline": "Local Audits, Public Works & Maritime Connectivity",
+        "modernConnection": "Uttaramerur's thousand-year-old Kudavolai committee accountability rules anticipated modern municipal transparency and Panchayati Raj local self-government, while Chola maritime ties still echo across Tamil communities in Singapore and Malaysia.",
+        "everydayExample": "The Chola bronze Nataraja—blending scientific alloy casting with cosmic rhythm—even stands outside CERN's particle physics headquarters in Geneva."
+      },
+      "audioBriefingScript": "Walk up to the stone temple wall of Uttaramerur village in Tamil Nadu, carved in the year nine twenty-one CE, and read something that will make your jaw drop. Carved into solid granite is a working village constitution! Every year, residents wrote qualified candidates' names on palm-leaf tickets, dropped them into a clay pot—Kudavolai—and had a young child draw members for irrigation tank, garden, and gold-audit committees. Any official who failed to submit honest accounts—along with their entire extended family—was permanently barred from office! That bedrock of local agrarian governance fueled the mighty Imperial Cholas. Under Rajaraja I, engineers raised Thanjavur's sixty-six-meter granite Brihadishvara Temple and cast luminous lost-wax Nataraja bronzes. Then in ten twenty-five CE, his son Rajendra I launched India's boldest blue-water naval strike across the Bay of Bengal, raiding fourteen ports of Srivijaya in Sumatra to clear maritime bottlenecks so powerful Tamil merchant guilds could trade straight to Song China!",
+      "codexConceptTitle": "Chola Civic Assemblies & Maritime Empire",
+      "codexConceptSummary": "Uttaramerur's Kudavolai village lottery audits, Thanjavur temple banking, lost-wax bronzes, and Rajendra I's 1025 Bay of Bengal naval reach.",
+      "forensicLab": {
+        "id": "ind_fl_chola",
+        "documentTitle": "Uttaramerur Sabha Constitution of Parantaka Chola I",
+        "documentOrigin": "Vaikunda Perumal Temple Wall, Tamil Nadu · 921 CE",
+        "fullExcerpt": "In the fourteenth year of King Madiraikonda Parakesarivarman, our Sabha assembly resolved in public meeting to draw thirty ward tickets from the clay pot for the Tank, Garden, and Annual Supervision Committees. No candidate who owns less than a quarter veli of tax-paying land may stand, and any former member who failed to render true accounts shall be disqualified forever along with his relatives.",
+        "phrases": [
+          {
+            "id": "ind_fl_cho_p1",
+            "phrase": "King Madiraikonda Parakesarivarman",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Royal victor title ('conqueror of Madurai') anchoring local village autonomy beneath sovereign Chola prestige."
+          },
+          {
+            "id": "ind_fl_cho_p2",
+            "phrase": "our Sabha assembly resolved in public meeting to draw thirty ward tickets from the clay pot",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Documents the concrete Kudavolai lottery mechanism rotating village citizens into civic service."
+          },
+          {
+            "id": "ind_fl_cho_p3",
+            "phrase": "owns less than a quarter veli of tax-paying land may stand",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Reveals a crucial historical nuance: eligibility was restricted to landholding taxpayers, blending local democracy with property hierarchy."
+          },
+          {
+            "id": "ind_fl_cho_p4",
+            "phrase": "failed to render true accounts shall be disqualified forever along with his relatives",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Inscribed publicly on temple stone to warn current and future village stewards against embezzling irrigation funds."
+          }
+        ],
+        "historianTakeaway": "Forensic reading reveals both the remarkable anti-corruption sophistication of Chola village governance AND its real property-based limits."
+      }
+    },
+    {
+      "lessonId": "ind_era3_sultanate",
+      "masteryTier": 3,
+      "themeTags": ["Statecraft", "Economy", "Technology", "Urbanism"],
+      "yearStart": 1206,
+      "yearEnd": 1526,
+      "modernBridge": {
+        "headline": "Paper, Spinning Wheels & Indo-Islamic Cities",
+        "modernConnection": "The Delhi Sultanate era popularized papermaking, the charkha spinning wheel, lime-mortar domes, and Hindavi-Persian musical fusion like Qawwali—technologies and art forms woven into everyday South Asian life.",
+        "everydayExample": "Amir Khusrau's 14th-century riddles and songs in Hindavi remain playfully recited across northern India seven hundred years later."
+      },
+      "audioBriefingScript": "When Moroccan world-traveler Ibn Battuta walked through the gates of Delhi in thirteen thirty-four CE, he gasped—calling it the largest city in the entire eastern Islamic world. How had Delhi transformed from a regional fort into an Afro-Eurasian metropolis in just over a century? After twelve hundred six, five Delhi Sultanate dynasties introduced the Iqta system—granting non-hereditary revenue territories to officers in exchange for cavalry—and witnessed the trailblazing reign of Razia Sultan, who dropped the veil, rode into battle, and struck coins in her own name three centuries before Elizabeth I. When terrifying Mongol armies that had flattened Baghdad and China stormed into India around thirteen hundred, Alauddin Khalji pulled off a breathtaking logistical gamble: fixing grain and cloth prices across Delhi's bazaars, branding warhorses to halt fraud, and funding a giant standing army that kept India safe from Mongol conquest! Even Muhammad bin Tughlaq's wild copper token-currency experiment—copied from Kublai Khan's China—left enduring lessons in monetary trust.",
+      "codexConceptTitle": "Delhi Sultanate Fiscal & Military Statecraft",
+      "codexConceptSummary": "Iqta administration, Razia Sultan's sovereignty, Alauddin Khalji's anti-Mongol market controls, and Indo-Islamic urban technology.",
+      "dilemma": {
+        "id": "ind_dl_sultanate",
+        "roleTitle": "Imperial Treasurer under Sultan Alauddin Khalji",
+        "setting": "Siri Fortress, Delhi · c. 1303 CE",
+        "scenario": "Chagatai Mongol armies have besieged Delhi twice in four years. You must double the standing cavalry immediately, yet paying full inflated market salaries in silver tankas will empty the imperial treasury within two seasons.",
+        "constraints": [
+          "If Delhi's army shrinks, northern India faces the same devastation Baghdad suffered in 1258.",
+          "Debasing silver coins will ruin merchant trust and spark runaway inflation.",
+          "Enforcing strict price ceilings requires heavy grain collection from surrounding Doab villages."
+        ],
+        "options": [
+          {
+            "id": "ind_dl_sul_o1",
+            "label": "Fix urban grain, cloth & horse prices via state granaries, brand horses (dagh), and collect Doab grain in kind",
+            "tradeOffSummary": "Saves the treasury and halts Mongol invasions, though heavy rural taxation severely burdens Doab peasants.",
+            "consequence": "Affordable food lets you sustain a massive, disciplined standing army that defeats repeated Mongol invasions and turns Delhi into a safe refuge for scholars.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "ind_dl_sul_o2",
+            "label": "Issue unbacked copper coins declaring them equal to silver tankas",
+            "tradeOffSummary": "Offers quick cash on paper, but invites mass backyard counterfeiting.",
+            "consequence": "Merchants refuse copper tokens, supply chains freeze, and soldiers mutiny—the exact fate Muhammad bin Tughlaq later suffered.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "ind_dl_sul_o3",
+            "label": "Disband half the standing army and rely purely on distant provincial governors",
+            "tradeOffSummary": "Cuts immediate expenses but leaves Delhi exposed to fast Mongol cavalry raids.",
+            "consequence": "Without a rapid-response force at Siri, frontier forts fall and northern trade collapses.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Alauddin Khalji enforced his famous Shahna-i-Mandi price-control network and state granaries, successfully shielding India from the Mongols—though his harsh 50% rural Doab tax was swiftly relaxed after his death."
+      }
+    },
+    {
+      "lessonId": "ind_era3_vijayanagara",
+      "masteryTier": 4,
+      "themeTags": ["Cosmopolitanism", "Regionalism", "Trade", "Historiography"],
+      "yearStart": 1336,
+      "yearEnd": 1565,
+      "modernBridge": {
+        "headline": "Placing the Deccan and Northeast at the Center of History",
+        "modernConnection": "Hampi's boulder-framed canals and Assam's six-century Ahom Buranji chronicles prove Indian history was never a single Delhi monologue—its brilliance lived across every region from Karnataka to the Brahmaputra.",
+        "everydayExample": "Every year on Lachit Divas in Assam, citizens still honor Ahom commander Lachit Borphukan's river-warfare defense of the Brahmaputra valley."
+      },
+      "audioBriefingScript": "When Portuguese merchant Domingo Paes climbed a granite hill overlooking Vijayanagara—modern Hampi—around fifteen twenty, he could scarcely believe his eyes: a dazzling southern metropolis as vast as Rome, ringed by seven concentric stone walls enclosing green canal-fed rice fields and bustling diamond markets! Founded in thirteen thirty-six by brothers Harihara and Bukka, Vijayanagara reached its zenith under Emperor Krishnadevaraya, who patronized Telugu, Kannada, Tamil, and Sanskrit poets while proudly calling himself 'Sultan among Hindu Kings' and employing thousands of skilled Muslim cavalrymen alongside Dravida temple builders. Across the Krishna River stood its dynamic rivals and occasional allies, the Bahmani and Deccan Sultanates of Bijapur and Golconda—famed for diamond mines and Indo-Persian learning. Meanwhile, far to the northeast in Assam, the Ahom Kingdom—founded in twelve twenty-eight by Sukaphaa—built wet-rice embankments, kept crisp dated historical chronicles called Buranjis, and defended the Brahmaputra valley for six unbroken centuries. Seeing Hampi, Bidar, and Assam together reveals medieval India in full widescreen color.",
+      "codexConceptTitle": "Vijayanagara, Deccan & Ahom Regional Power",
+      "codexConceptSummary": "Hampi's cosmopolitan empire, Deccan Sultanate horse-and-diamond rivalries, and Assam's 600-year Ahom Paik statecraft.",
+      "rashomon": {
+        "id": "ind_rm_vijayanagara",
+        "eventTitle": "Rivalry and Cosmopolitanism in the 16th-Century Deccan",
+        "dateLabel": "c. 1520 – 1565 CE",
+        "accounts": [
+          {
+            "id": "ind_rm_vij_a1",
+            "speakerRole": "Portuguese Horse Trader Domingo Paes",
+            "vantagePoint": "European Coastal Merchant",
+            "accountText": "Vijayanagara is the best-provided city on Earth; the Emperor buys every Arabian warhorse we land at Goa to keep dominance over the rich Raichur Doab."
+          },
+          {
+            "id": "ind_rm_vij_a2",
+            "speakerRole": "Deccan Cavalry Captain in Vijayanagara Service",
+            "vantagePoint": "Cross-Faith Soldier",
+            "accountText": "Our royal quarter in Hampi has its own mosque, and the king honors our oath with a Quran placed beside his throne—we fight for honor and pay, not simple sectarian hatred."
+          },
+          {
+            "id": "ind_rm_vij_a3",
+            "speakerRole": "Envoy of the Bijapur & Golconda Coalition (1565)",
+            "vantagePoint": "Deccan Rival Diplomat",
+            "accountText": "Regent Rama Raya played our Sultanates against one another for twenty years; only by uniting our artillery at Talikota could we break Hampi's grip on the Raichur valley."
+          }
+        ],
+        "factualConsensus": "All three perspectives confirm that Deccan power struggles revolved around warhorse supply, fertile river valleys like the Raichur Doab, and shifting political coalitions.",
+        "valueDivergencePrompt": "Why does reading these three voices overturn the stereotype that Vijayanagara vs. the Deccan Sultanates was purely a rigid religious war?",
+        "divergenceOptions": [
+          "Both sides hired cross-faith commanders, shared Persianate court culture, and repeatedly forged pragmatic alliances over territory and trade",
+          "Vijayanagara and the Deccan Sultanates never fought any battles",
+          "Portuguese merchants ruled both Hampi and Golconda directly",
+          "Warhorses were never used in South Indian armies"
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Even catastrophic conflicts like Talikota (1565) grew out of hard-edged Deccan balance-of-power politics—not a timeless wall dividing communities."
+      }
+    },
+    {
+      "lessonId": "ind_era3_bhakti_sufi",
+      "masteryTier": 4,
+      "themeTags": ["Culture", "Language", "Social Reform", "Music"],
+      "yearStart": 800,
+      "yearEnd": 1600,
+      "modernBridge": {
+        "headline": "The Birth of India's Modern Languages & Shared Music",
+        "modernConnection": "Every time someone sings a Mirabai bhajan, recites a Kabir couplet, shares an egalitarian Langar meal at a Gurdwara, or listens to Qawwali, they step inside the living legacy of India's Bhakti-Sufi vernacular revolution.",
+        "everydayExample": "Modern literary Tamil, Kannada, Marathi, Gujarati, Bengali, Assamese, Punjabi, and Hindi all matured through Bhakti and Sufi song-poets."
+      },
+      "audioBriefingScript": "Kings wrote laws in scholarly Sanskrit and court Persian—so who actually created the warm, shared emotional heart of India? Not emperors, but weavers, shoemakers, princesses, and wandering mystics! Starting with Tamil Alvars and Nayanars in the south, the Bhakti wave rolled north into twelfth-century Karnataka, where Basavanna and Akka Mahadevi welcomed artisans and women into the Hall of Spiritual Experience to compose fiery Kannada poems questioning caste pride. Alongside them, Chishti Sufi saints like Muinuddin Chishti, Baba Farid, and Nizamuddin Auliya opened hospices called Khanqahs where rich and poor shared free community kitchens—Langars—and listened to soulful Hindavi music. By the fifteenth century, Banaras weaver Kabir fearlessly teased rigid orthodoxy in crisp Hindi couplets, Mirabai defied palace patriarchy to sing Krishna devotion, and Guru Nanak walked thousands of miles founding Sikhism on One Universal Creator, honest work, gender dignity, and equal communal dining. Together, they democratized spirituality and birthed India's modern languages.",
+      "codexConceptTitle": "Bhakti–Sufi Vernacular Democratization",
+      "codexConceptSummary": "Tamil Alvars/Nayanars, Basavanna, Chishti Sufis, Kabir, Mirabai, and Guru Nanak challenging hierarchy and crystallizing regional languages.",
+      "forensicLab": {
+        "id": "ind_fl_bhakti",
+        "documentTitle": "Kabir's Bijak Couplet & Guru Nanak's Asa di Var Verse",
+        "documentOrigin": "Banaras & Punjab · c. 1480–1530 CE",
+        "fullExcerpt": "Pandit, look in your own heart for knowledge! Tell me where untouchability came from, since you believe in it: we eat by touching, we wash by touching, from a touch the whole world was born. And in Punjab, Guru Nanak sang to householders and peasants: why call woman inferior, when from her kings are born? In the community kitchen of Langar, all sit in a single equal row.",
+        "phrases": [
+          {
+            "id": "ind_fl_bha_p1",
+            "phrase": "Pandit, look in your own heart for knowledge!",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly confronts learned ritual authorities in everyday spoken speech rather than hidden academic treatises."
+          },
+          {
+            "id": "ind_fl_bha_p2",
+            "phrase": "from a touch the whole world was born",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Expresses Kabir's passionate egalitarian moral stance dismantling purity-and-pollution ideology through sharp wit."
+          },
+          {
+            "id": "ind_fl_bha_p3",
+            "phrase": "why call woman inferior, when from her kings are born?",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Challenges the material and social subordination of women's unpaid domestic and life-giving labor in medieval society."
+          },
+          {
+            "id": "ind_fl_bha_p4",
+            "phrase": "In the community kitchen of Langar, all sit in a single equal row",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Documents the concrete institutional innovation of Pangat-and-Langar practiced continuously in Sikh Gurdwaras for over 500 years."
+          }
+        ],
+        "historianTakeaway": "Bhakti and Sufi poetry was not escapist mysticism—it was a fearless, vernacular social critique that reshaped Indian ethics and everyday institutions."
+      }
+    },
+    {
+      "lessonId": "ind_era4_babur_shershah",
+      "masteryTier": 3,
+      "themeTags": ["Warfare", "Infrastructure", "Finance", "Statecraft"],
+      "yearStart": 1526,
+      "yearEnd": 1556,
+      "modernBridge": {
+        "headline": "The Silver Rupiya & Grand Trunk Road Still Serve South Asia",
+        "modernConnection": "Sher Shah Suri's 1542 currency standard gave modern India, Pakistan, Sri Lanka, and Nepal the Rupee, while his tree-lined Sadak-e-Azam remains India's iconic National Highway backbone (NH-19 / NH-44).",
+        "everydayExample": "Every time you pay in Rupees or drive down India's Grand Trunk highway corridor from Bengal to Punjab, you travel through Sher Shah Suri's five-year administrative miracle."
+      },
+      "audioBriefingScript": "On a dusty April morning in fifteen twenty-six north of Delhi, an outnumbered Central Asian prince named Babur faced Sultan Ibrahim Lodi's colossal hundred-thousand-strong army at Panipat. Babur had barely twelve thousand men—so how did he win by noon? Tactics and gunpowder! He chained seven hundred wooden supply carts into a fortified screen with gaps for Ottoman-trained brass cannons and matchlockmen, while agile mounted archers swept around both enemy flanks in a textbook Tulughma pincer. Yet battlefield victory alone never builds an empire. Babur's son Humayun was soon outsmarted by an astonishing Bihar-based Afghan general named Sher Shah Suri. Ruling Delhi for barely five years before dying in a siege explosion, Sher Shah rebuilt the twenty-five-hundred-kilometer Grand Trunk Road from Bengal to Peshawar with fortified inns every eight kilometers, launched rapid horse-relay mail, surveyed peasants' fields with written tax deeds, and minted the uniform silver Rupiya. When Humayun later returned from Persian exile bringing master miniature painters, his young heir Akbar inherited both Timurid flair and Sher Shah's administrative engine.",
+      "codexConceptTitle": "Gunpowder Transition & Suri Fiscal Blueprint",
+      "codexConceptSummary": "Babur's artillery tactics at Panipat (1526) fused with Sher Shah Suri's silver Rupiya, Grand Trunk Road sarais, and surveyed land deeds.",
+      "causalDomino": {
+        "id": "ind_cd_babur_shershah",
+        "catalystTitle": "From Panipat Artillery to the Administrative Mughal State",
+        "catalystDate": "1526 – 1556 CE",
+        "orderedChain": [
+          {
+            "id": "ind_cd_bab_1",
+            "title": "Babur Pairs Chained Carts, Cannon & Tulughma at Panipat",
+            "role": "PRECONDITION",
+            "explanation": "Coordinated field artillery shattered traditional heavy cavalry and elephant charges, founding Mughal rule."
+          },
+          {
+            "id": "ind_cd_bab_2",
+            "title": "Sher Shah Suri Ousts Humayun & Reforms Empire (1540–45)",
+            "role": "TRIGGER",
+            "explanation": "Sher Shah standardized the silver Rupiya, measured crop yields, and fortified the Grand Trunk Road."
+          },
+          {
+            "id": "ind_cd_bab_3",
+            "title": "Monetized Highways & Postal Sarais Knit Markets Together",
+            "role": "RIPPLE",
+            "explanation": "Safe inns, uniform coinage, and rapid courier relays slashed trade risk from Bengal to Punjab."
+          },
+          {
+            "id": "ind_cd_bab_4",
+            "title": "Humayun's Restoration Hands Akbar a Ready Fiscal Engine",
+            "role": "RIPPLE",
+            "explanation": "Akbar and Todar Mal scaled Sher Shah's blueprint across the entire subcontinent for the next 150 years."
+          }
+        ],
+        "socraticSynthesis": "Conquerors make headlines, yet Sher Shah Suri's five years of roads, fair tax receipts, and honest silver coins shaped South Asia far more deeply than any single battle."
+      }
+    },
+    {
+      "lessonId": "ind_era4_akbar",
+      "masteryTier": 4,
+      "themeTags": ["Statecraft", "Pluralism", "Finance", "Culture"],
+      "yearStart": 1556,
+      "yearEnd": 1605,
+      "modernBridge": {
+        "headline": "Coalition Governance & Sulh-i-Kul Pluralism",
+        "modernConnection": "Akbar demonstrated four centuries before modern democracies that governing a continent-sized, multi-faith society sustainably requires inclusive power-sharing, predictable data-driven taxation, and state neutrality among religions.",
+        "everydayExample": "Fatehpur Sikri's red-sandstone Ibadat Khana and the Persian translation of the Mahabharata remain symbols of India's deep dialogic tradition."
+      },
+      "audioBriefingScript": "Take a moment to appreciate an astonishing paradox: Emperor Akbar, who ruled over a hundred million people and kept a palace library of twenty-four thousand manuscripts read aloud to him nightly, could neither read nor write! Yet he engineered one of the sixteenth century's most sophisticated, prosperous states. How? Instead of crushing proud local dynasties, Akbar turned former adversaries into imperial co-owners—forming respectful marriage alliances with Rajput houses like Amber without demanding conversion and promoting brilliant commanders such as Raja Man Singh and finance wizard Raja Todar Mal. Together, Akbar and Todar Mal built the Mansabdari officer system and the ten-year Dahsala tax survey—measuring actual fields with iron-linked bamboo rods and averaging a decade of harvests so peasants paid predictable cash taxes in silver rupees with automatic drought relief! Abolishing the jizya poll tax in fifteen sixty-four, Akbar opened Fatehpur Sikri's Ibadat Khana to Hindus, Muslims, Jains, Parsis, and Jesuits alike—proclaiming Sulh-i-Kul, Universal Peace with All, while Europe tore itself apart in religious wars.",
+      "codexConceptTitle": "Akbar's Mansabdari, Dahsala & Sulh-i-Kul",
+      "codexConceptSummary": "Inclusive Rajput coalitions, unified non-hereditary Mansab ranks, ten-year scientific land revenue surveys, and universal interfaith peace.",
+      "forensicLab": {
+        "id": "ind_fl_akbar",
+        "documentTitle": "Abul Fazl · Ain-i-Akbari on Revenue & Sulh-i-Kul",
+        "documentOrigin": "Mughal Imperial Court, Agra · c. 1595 CE",
+        "fullExcerpt": "His Majesty, Shadow of God and source of light, abolished the jizya and pilgrimage taxes so every community might live in Sulh-i-Kul without fear. Under Raja Todar Mal, surveyors measured cultivated fields with bamboo rods joined by iron rings and averaged ten years of crop prices so collectors demand one-third of the produce in silver rupees, granting immediate remission whenever drought strikes.",
+        "phrases": [
+          {
+            "id": "ind_fl_akb_p1",
+            "phrase": "His Majesty, Shadow of God and source of light",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Abul Fazl's panegyric court prose elevating Akbar as a divinely illuminated philosopher-king."
+          },
+          {
+            "id": "ind_fl_akb_p2",
+            "phrase": "every community might live in Sulh-i-Kul without fear",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Reassures Hindu Rajputs, Jain merchants, Shia nobles, and Sunni courtiers alike that imperial law protects all subjects."
+          },
+          {
+            "id": "ind_fl_akb_p3",
+            "phrase": "measured cultivated fields with bamboo rods joined by iron rings",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Documents the concrete Jarib surveying upgrade preventing rope shrinkage or stretching fraud during land measurement."
+          },
+          {
+            "id": "ind_fl_akb_p4",
+            "phrase": "collectors demand one-third of the produce in silver rupees",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Cash revenue assessment monetized villages, stabilized imperial payrolls, and integrated rural harvests into market towns."
+          }
+        ],
+        "historianTakeaway": "Even inside an admiring court chronicle like the Ain-i-Akbari, separating royal flattery from concrete surveying mechanics reveals how Mughal administration actually worked."
+      }
+    },
+    {
+      "lessonId": "ind_era4_zenith_crisis",
+      "masteryTier": 4,
+      "themeTags": ["Economy", "Art", "Empire", "Historiography"],
+      "yearStart": 1605,
+      "yearEnd": 1707,
+      "modernBridge": {
+        "headline": "When India Was 24% of Global Output",
+        "modernConnection": "Understanding how 17th-century Indian textiles, Hundi banking, and artisanal guilds dominated world trade—and how fiscal overstretch fractured imperial rule—explains the real baseline of global economic history.",
+        "everydayExample": "Everyday English words like calico, chintz, khaki, shawl, and pajamas entered global vocabulary through 17th-century Mughal India's unstoppable textile exports."
+      },
+      "audioBriefingScript": "In the year seventeen hundred, Mughal India stood as the manufacturing powerhouse of the entire planet—generating nearly a quarter of global economic output! Ultra-fine Dhaka muslins woven like mist, vibrant Gujarati chintz, and Coromandel cottons clothed households from Japan to London, pulling rivers of New World silver into Indian banks via cashless Hundi bills of exchange. At court, Jahangir's extraordinary Empress Nur Jahan signed imperial decrees, struck coins in her own name, and traded indigo ships, while Shah Jahan raised the white-marble Taj Mahal and Old Delhi. Yet beneath that glittering surface, a structural storm gathered during Emperor Aurangzeb's twenty-six-year military campaign in the Deccan. Fighting relentless Maratha guerrilla armies drained the treasury, while abandoning Akbar's inclusive coalition fractured Rajput and Sikh trust. Worst of all came the Jagirdari Crisis: handing out too many noble ranks left too few fertile revenue lands to pay them—summed up by a grim court proverb, 'one pomegranate and a hundred sick men.' Squeezed jagirdars overtaxed peasants, and after seventeen hundred seven, the empire's center swiftly unraveled.",
+      "codexConceptTitle": "Mughal Proto-Industrial Peak & Jagirdari Crisis",
+      "codexConceptSummary": "India's 24% global GDP share, Nur Jahan's sovereignty, and how Deccan overextension plus shrinking fertile jagirs fractured imperial authority.",
+      "rashomon": {
+        "id": "ind_rm_zenith",
+        "eventTitle": "Explaining the Unraveling of the Mughal Empire After 1707",
+        "dateLabel": "c. 1680 – 1730 CE",
+        "accounts": [
+          {
+            "id": "ind_rm_zen_a1",
+            "speakerRole": "Mughal Court Chronicler Bhimsen (Deccan Camp)",
+            "vantagePoint": "Structural-Fiscal Observer",
+            "accountText": "Twenty-six years of Deccan sieges multiplied Mansabdars faster than productive lands—leaving nobles scrambling over shrinking jagirs while exhausted peasants abandon fields or join revolts."
+          },
+          {
+            "id": "ind_rm_zen_a2",
+            "speakerRole": "Rathore Rajput Envoy",
+            "vantagePoint": "Alienated Imperial Ally",
+            "accountText": "Akbar made us partners in the realm through honor and Sulh-i-Kul. Reimposing jizya in 1679 and intervening in Marwar succession broke the trust that held northern India together."
+          },
+          {
+            "id": "ind_rm_zen_a3",
+            "speakerRole": "Jagat Seth Banker of Murshidabad (Bengal)",
+            "vantagePoint": "Thriving Regional Financier",
+            "accountText": "Delhi may be weak, yet Bengal's textile looms, river ports, and Hundi credit houses have never been richer! Regional governors now have every incentive to keep our silver right here."
+          }
+        ],
+        "factualConsensus": "All three accounts confirm that imperial authority in Delhi collapsed rapidly after 1707 even while regional commerce in provinces like Bengal stayed vibrant.",
+        "valueDivergencePrompt": "How do modern historians synthesize these three contemporary testimonies?",
+        "divergenceOptions": [
+          "Fiscal Jagirdari overstretch, broken political coalitions, and booming autonomous regional economies reinforced one another to decentralize the empire",
+          "Only one single cause existed and the other two accounts are fabricated",
+          "Bengal went completely bankrupt in 1707",
+          "The Mughal Empire had no textile trade with the outside world"
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Multi-causal thinking—holding the Aligarh structural crisis alongside political choices and regional commercialization—is the gold standard of early modern Indian historiography."
+      }
+    },
+    {
+      "lessonId": "ind_era4_maratha_sikh",
+      "masteryTier": 4,
+      "themeTags": ["Statecraft", "Maritime", "Resistance", "Technology"],
+      "yearStart": 1650,
+      "yearEnd": 1761,
+      "modernBridge": {
+        "headline": "Indigenous Naval Vision & Mysorean Rocketry",
+        "modernConnection": "Chhatrapati Shivaji foresaw that whoever controlled India's seas would control its destiny—building an indigenous Konkan navy—while Mysore's iron-cased rockets directly catalyzed modern military rocketry.",
+        "everydayExample": "India's modern naval ensign explicitly incorporates Shivaji Maharaj's octagonal royal seal, honoring his 17th-century coastal maritime foresight."
+      },
+      "audioBriefingScript": "Forget the outdated colonial myth that eighteenth-century India was simply waiting helplessly to be conquered. Across the subcontinent, bold indigenous states were innovating furiously! In the rugged Western Ghats of Maharashtra, Chhatrapati Shivaji turned mountain topography into asymmetric genius—linking over three hundred hill forts with lightning-fast cavalry, governing through an eight-minister Ashtapradhan council, protecting peasant harvests, and—uniquely among major Indian kings—building a formidable coastal navy at Sindhudurg to check European warships. Under dynamic Peshwas like Baji Rao I, the Maratha Confederacy swept from Odisha to Attock in Punjab until stretched supply lines and missing allies led to tragedy against Ahmad Shah Abdali at the Third Battle of Panipat in seventeen sixty-one. Meanwhile, in Punjab, Guru Gobind Singh forged the casteless Sikh Khalsa in sixteen ninety-nine—laying the bedrock for Maharaja Ranjit Singh's powerful secular kingdom. And down in Mysore, Hyder Ali and Tipu Sultan engineered iron-cased war rockets so effective they inspired British Congreve rockets and echoed right into America's national anthem!",
+      "codexConceptTitle": "Maratha Swarajya, Sikh Khalsa & 18th-Century States",
+      "codexConceptSummary": "Shivaji's hill-fort strategy, Ashtapradhan ministers, Konkan navy, Panipat (1761), Guru Gobind Singh's Khalsa, and Mysorean rockets.",
+      "dilemma": {
+        "id": "ind_dl_maratha_sikh",
+        "roleTitle": "Strategic Counselor to Chhatrapati Shivaji Maharaj",
+        "setting": "Raigad Fort Council · c. 1674 CE",
+        "scenario": "Your growing Swarajya faces massive imperial land armies from the interior AND heavily armed Portuguese, Siddi, and English ships controlling Arabian Sea trade along the Konkan coast. Your treasury cannot build giant heavy field armies like Delhi's.",
+        "constraints": [
+          "Open-plain pitched battles favor huge imperial artillery and heavy cavalry.",
+          "Without coastal forts and warships, European companies can blockade Konkan trade and salt supplies.",
+          "Peasant loyalty in Maharashtra depends on replacing hereditary tax extortion with disciplined cash salaries."
+        ],
+        "options": [
+          {
+            "id": "ind_dl_mar_o1",
+            "label": "Invest in mobile hill-fort cavalry (Ganimi Kava), cash-paid soldiers, and a dedicated Konkan island navy",
+            "tradeOffSummary": "Avoids costly pitched battles while defending both mountain passes and sea trade simultaneously.",
+            "consequence": "Fast cavalry raids drain enemy supply lines, peasants support honest revenue collectors, and sea forts like Sindhudurg check European maritime monopolies for decades.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "ind_dl_mar_o2",
+            "label": "Ignore the coastline entirely and pour all funds into heavy slow artillery for open-plain battles",
+            "tradeOffSummary": "Matches imperial armies on their strongest terrain while handing coastal trade to foreign powers.",
+            "consequence": "Larger imperial armies crush heavy formations on flat ground while coastal blockades starve Swarajya's treasury.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "ind_dl_mar_o3",
+            "label": "Hand permanent hereditary land grants to warlords in exchange for unpaid peasant militias",
+            "tradeOffSummary": "Saves immediate treasury cash but fractures central discipline and abuses farmers.",
+            "consequence": "Local chiefs fight one another and peasants lose faith in Swarajya's promise of fair governance.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Shivaji pursued the exact asymmetric triad: disciplined cash-paid troops under Ashtapradhan ministers, hill-fort mobility, and an indigenous navy whose admirals later defied European squadrons along the western coast."
+      }
+    },
+    {
+      "lessonId": "ind_era4_companies",
+      "masteryTier": 3,
+      "themeTags": ["Colonialism", "Finance", "Trade", "Empire"],
+      "yearStart": 1498,
+      "yearEnd": 1757,
+      "modernBridge": {
+        "headline": "Corporate Power, Financial Markets & Sovereign Capture",
+        "modernConnection": "The East India Company's transformation from a London merchant guild into Bengal's tax-collecting ruler stands as world history's starkest warning about unaccountable corporate-military power.",
+        "everydayExample": "Modern corporate governance laws and parliamentary oversight over monopolies grew directly out of Britain's shock at East India Company plunder after Plassey."
+      },
+      "audioBriefingScript": "How on Earth did a private London trading corporation—which first arrived at Mughal courts humbly begging for warehouse permits—end up conquering one of the richest realms on the planet? Trace the slow pivot carefully. When Vasco da Gama reached Calicut in fourteen ninety-eight, Portuguese ships introduced armed sea passes to a largely open Indian Ocean. Soon richer joint-stock rivals arrived—Dutch, English, and French—operating for a century inside modest coastal factories, even losing major battles like Travancore's stunning seventeen forty-one victory over the Dutch at Colachel! The earthquake struck in Bengal in seventeen fifty-seven. When young Nawab Siraj-ud-Daulah confronted British traders abusing duty-free passes and fortifying Calcutta, Robert Clive didn't defeat him in fair battle—he struck a secret deal with Bengal's richest Jagat Seth bankers and Siraj's commander Mir Jafar, whose troops stood still in the mango groves of Plassey! Seven years later at Buxar, the Company won the Diwani—the legal right to collect Bengal's land taxes. Suddenly, Britain stopped importing silver and bought Indian textiles using Indian peasants' own taxes.",
+      "codexConceptTitle": "Corporate Coup: Plassey to Bengal Diwani",
+      "codexConceptSummary": "How European joint-stock armed commerce leveraged Bengal court conspiracies at Plassey (1757) and Buxar (1764) to seize sovereign tax collection.",
+      "causalDomino": {
+        "id": "ind_cd_companies",
+        "catalystTitle": "How a Trading Corporation Seized Sovereign Tax Power in Bengal",
+        "catalystDate": "1717 – 1765 CE",
+        "orderedChain": [
+          {
+            "id": "ind_cd_com_1",
+            "title": "Abuse of Duty-Free Dastak Permits & Calcutta Fortification",
+            "role": "PRECONDITION",
+            "explanation": "Private Company merchants cheated Bengal's customs treasury and fortified Calcutta without Nawab Siraj-ud-Daulah's approval."
+          },
+          {
+            "id": "ind_cd_com_2",
+            "title": "Clive's Secret Pact with Mir Jafar & Jagat Seths at Plassey (1757)",
+            "role": "TRIGGER",
+            "explanation": "Elite court defection handed Bengal's throne to a British-backed puppet Nawab without a decisive military contest."
+          },
+          {
+            "id": "ind_cd_com_3",
+            "title": "Company Defeats Combined Indian Coalition at Buxar (1764)",
+            "role": "RIPPLE",
+            "explanation": "Disciplined Company sepoys defeated Bengal, Awadh, and Mughal Emperor Shah Alam II on the battlefield."
+          },
+          {
+            "id": "ind_cd_com_4",
+            "title": "Treaty of Allahabad (1765) Grants Bengal Diwani",
+            "role": "RIPPLE",
+            "explanation": "The Company collected Bengal's land taxes directly, ending bullion inflows and self-financing Britain's conquest of India."
+          }
+        ],
+        "socraticSynthesis": "Plassey opened the door through conspiracy, while Buxar and the Diwani locked in the financial machine that turned India's centuries-old trade surplus upside down."
+      }
+    },
+    {
+      "lessonId": "ind_era5_company_raj",
+      "masteryTier": 4,
+      "themeTags": ["Economy", "Colonialism", "Resistance", "Infrastructure"],
+      "yearStart": 1757,
+      "yearEnd": 1857,
+      "modernBridge": {
+        "headline": "Economic Literacy as a Tool of Civic Freedom",
+        "modernConnection": "Dadabhai Naoroji's Drain Theory proved that data journalism and forensic accounting can dismantle imperial propaganda—laying the intellectual foundation for modern development economics.",
+        "everydayExample": "Whenever economists analyze unequal trade terms or export-only infrastructure in developing nations, they echo the analytical lens forged by Naoroji and R. C. Dutt."
+      },
+      "audioBriefingScript": "Between seventeen fifty and nineteen hundred, something unprecedented happened to India's economy: its share of global manufacturing plunged from nearly twenty-five percent down to less than two percent! How did the world's premier textile exporter become a famine-haunted raw-material colony? First, colonial land settlements—like Cornwallis's seventeen ninety-three Permanent Settlement in Bengal—turned flexible monsoon-adjusted taxes into rigid cash demands enforced by harsh sunset laws, driving peasants into permanent debt. Second, Britain slapped steep seventy-to-eighty percent tariffs on Indian handloom fabrics while flooding Indian markets with duty-free Lancashire machine cloth. Third, even celebrated railways were financed with guaranteed five-percent profits paid to London investors out of Indian taxes, routed straight from raw-cotton fields to export ports. In London itself, Indian economist Dadabhai Naoroji used Britain's own Treasury tables to expose this systematic Drain of Wealth! Meanwhile, ordinary Indians never stayed passive: in eighteen fifty-five, brothers Sidhu and Kanhu Murmu rallied tens of thousands of Adivasi Santhals against moneylenders and land seizure—proving resistance started in India's fields and forests.",
+      "codexConceptTitle": "Deindustrialization, Drain Theory & Tribal Resistance",
+      "codexConceptSummary": "Permanent Settlement, discriminatory textile tariffs, Dadabhai Naoroji's Drain audit, and grassroots uprisings like the 1855 Santhal Hul.",
+      "forensicLab": {
+        "id": "ind_fl_company_raj",
+        "documentTitle": "Dadabhai Naoroji · Poverty and Un-British Rule in India (Audit Extract)",
+        "documentOrigin": "London & Bombay · 1901 (Synthesizing 1867–1895 Parliamentary Evidence)",
+        "fullExcerpt": "British officials boast that railways and peace prove India grows richer every season. Yet their own customs ledgers show over twenty million pounds a year flowing out of India in Home Charges, official pensions, and guaranteed five-percent railway interest paid in sterling—an unrequited export surplus that leaves the Indian cultivator starving while Lancashire mills prosper.",
+        "phrases": [
+          {
+            "id": "ind_fl_raj_p1",
+            "phrase": "British officials boast that railways and peace prove India grows richer every season",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Summarizes imperial apologist framing that Naoroji explicitly sets out to test against fiscal data."
+          },
+          {
+            "id": "ind_fl_raj_p2",
+            "phrase": "over twenty million pounds a year flowing out of India in Home Charges, official pensions, and guaranteed five-percent railway interest",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Quantifiable fiscal items taken directly from official British Parliamentary and India Office revenue accounts."
+          },
+          {
+            "id": "ind_fl_raj_p3",
+            "phrase": "unrequited export surplus that leaves the Indian cultivator starving while Lancashire mills prosper",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Exposes the structural mechanism of colonial extraction—Indian taxes funding British industrial capital and returns."
+          },
+          {
+            "id": "ind_fl_raj_p4",
+            "phrase": "their own customs ledgers show",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Strategically appeals to British parliamentarians and educated Indian readers using Britain's own official statistics so it cannot be dismissed as rumor."
+          }
+        ],
+        "historianTakeaway": "Early nationalists defeated colonial economic myths not by empty slogans, but by mastering Britain's own trade ledgers and balance sheets."
+      }
+    },
+    {
+      "lessonId": "ind_era5_1857",
+      "masteryTier": 4,
+      "themeTags": ["Resistance", "Historiography", "Empire", "Gender"],
+      "yearStart": 1857,
+      "yearEnd": 1858,
+      "modernBridge": {
+        "headline": "Why Historical Labels Carry Political Power",
+        "modernConnection": "Whether someone calls 1857 a 'Sepoy Mutiny', 'First War of Independence', or 'Great Uprising' reveals how memory shapes national identity—and why primary sources like the Azamgarh Proclamation are essential.",
+        "everydayExample": "The shift from Company rule to British Crown Raj in 1858 created the Viceregal bureaucracy, Indian Penal Code, and 'Divide and Rule' army structure that shaped South Asia for ninety years."
+      },
+      "audioBriefingScript": "On the warm evening of May tenth, eighteen fifty-seven, Indian sepoys in Meerut broke open their barracks, freed imprisoned comrades, and rode overnight toward Delhi's Red Fort—igniting the greatest armed challenge any European empire faced in the nineteenth century. Yes, rumors of cow- and pig-greased Enfield rifle cartridges lit the fuse, yet decades of peasant debt, weavers' ruin, and Lord Dalhousie's annexation of Awadh had packed the powder keg to the brim! Within weeks, northern and central India blazed with Hindu-Muslim solidarity: rebels proclaimed poet-emperor Bahadur Shah Zafar as symbolic leader, Rani Lakshmibai rode fiercely into battle defending Jhansi, Begum Hazrat Mahal commanded Lucknow's resistance, and eighty-year-old Kunwar Singh outmaneuvered British columns in Bihar. The remarkable Azamgarh Proclamation addressed weavers, merchants, landlords, and clerks alike. Though superior telegraphs, reinforcements, and the abstention of Punjab and South India let Britain crush the revolt by eighteen fifty-eight, the shock was irreversible: Parliament abolished the East India Company forever and placed India directly under Queen Victoria's Crown.",
+      "codexConceptTitle": "The 1857 Uprising & The 1858 Crown Watershed",
+      "codexConceptSummary": "Sepoy-peasant convergence, Azamgarh Proclamation, Rani Lakshmibai and Begum Hazrat Mahal, ending Company rule and triggering Divide & Rule.",
+      "rashomon": {
+        "id": "ind_rm_1857",
+        "eventTitle": "What Was 1857? Competing Historical Perspectives",
+        "dateLabel": "1857 – 1858 CE",
+        "accounts": [
+          {
+            "id": "ind_rm_57_a1",
+            "speakerRole": "British Colonial Dispatch Writer (London, 1857)",
+            "vantagePoint": "Imperial Administrator",
+            "accountText": "This disturbance is merely a localized Sepoy Mutiny sparked by superstitious rumors over greased Enfield cartridges among disloyal Bengal regiments."
+          },
+          {
+            "id": "ind_rm_57_a2",
+            "speakerRole": "Author of the Azamgarh Proclamation (Awadh, Aug 1857)",
+            "vantagePoint": "Rebel Coalition Manifesto",
+            "accountText": "Merchants choked by British monopolies, weavers ruined by foreign cloth, zamindars stripped of land, and sepoys treated with contempt—Hindus and Muslims rise together to reclaim Hindustan."
+          },
+          {
+            "id": "ind_rm_57_a3",
+            "speakerRole": "Modern Social Historian (Regional Archive Study)",
+            "vantagePoint": "Analytical Synthesis",
+            "accountText": "In Awadh, Rohilkhand, and Bundelkhand it became a sweeping civil-peasant war; yet Punjab, Bengal, and South India stayed largely quiet, and rebels lacked a unified national program."
+          }
+        ],
+        "factualConsensus": "All three accounts agree that the revolt began in the Bengal Army in May 1857, engulfed northern and central India violently, and forced Britain to end East India Company rule in 1858.",
+        "valueDivergencePrompt": "Why do historians today prefer calling 1857 'The Great Uprising' rather than simply 'Sepoy Mutiny'?",
+        "divergenceOptions": [
+          "Because 'Sepoy Mutiny' minimizes massive civilian peasant, artisan, and royal participation—while 'Great Uprising' captures its scale without ignoring its regional limits",
+          "Because no Indian soldiers participated in 1857",
+          "Because 1857 happened exclusively inside southern Tamil Nadu",
+          "Because the East India Company continued ruling India until 1947"
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Labels are arguments in miniature: reading colonial dispatches alongside the Azamgarh Proclamation lets you see both the breadth of 1857 resistance and why Britain pivoted to Divide and Rule afterward."
+      }
+    },
+    {
+      "lessonId": "ind_era5_reform_inc",
+      "masteryTier": 3,
+      "themeTags": ["Social Reform", "Gender", "Nationalism", "Education"],
+      "yearStart": 1828,
+      "yearEnd": 1915,
+      "modernBridge": {
+        "headline": "Girls' Education, Free Press & Civic Conscience",
+        "modernConnection": "Every girls' school, anti-caste constitutional safeguard, and independent newspaper in modern India stands directly upon the courage of Savitribai Phule, Ram Mohan Roy, Vidyasagar, and early Swadeshi organizers.",
+        "everydayExample": "Savitribai Phule's birthday (January 3) is celebrated across India as Balika Din, honoring the woman who walked through thrown mud to teach girls to read."
+      },
+      "audioBriefingScript": "Long before millions marched for independence from Britain, a fearless generation asked an even harder question: can a society demand freedom from foreign rulers while denying dignity to women and oppressed castes at home? In Bengal, Raja Ram Mohan Roy founded the Brahmo Samaj and fought to abolish sati, while scholar Ishwar Chandra Vidyasagar championed widow remarriage. In Pune in eighteen forty-eight, Jyotirao and Savitribai Phule opened India's first modern girls' school—Savitribai literally carried an extra sari in her bag because orthodox hecklers threw mud and stones as she walked to teach! Alongside them, Tarabai Shinde wrote blazing feminist critique, Narayana Guru preached human unity in Kerala, and Sir Syed Ahmad Khan built Aligarh for modern scientific learning. By eighteen eighty-five, seventy-two delegates founded the Indian National Congress in Bombay. And when Viceroy Curzon cynically partitioned Bengal along communal lines in nineteen hundred five, India erupted in its first mass boycott—the Swadeshi Movement—proving newspapers, students, women, and indigenous enterprises could force an empire to blink!",
+      "codexConceptTitle": "Social Renaissance & The 1905 Swadeshi Pivot",
+      "codexConceptSummary": "Phule, Ram Mohan Roy, Vidyasagar, and INC pioneers linking social justice with Swadeshi mass boycott against Curzon's Bengal Partition.",
+      "causalDomino": {
+        "id": "ind_cd_reform_inc",
+        "catalystTitle": "From 19th-Century Reform Schools to India's First Mass Boycott",
+        "catalystDate": "1828 – 1911 CE",
+        "orderedChain": [
+          {
+            "id": "ind_cd_ref_1",
+            "title": "Vernacular Press, Reform Societies & Girls' Schools Spread",
+            "role": "PRECONDITION",
+            "explanation": "Reformers from Roy to Savitribai Phule created an awakened, literate civic public debating rights and justice."
+          },
+          {
+            "id": "ind_cd_ref_2",
+            "title": "INC (1885) & Drain Theory Expose Colonial Economics",
+            "role": "PRECONDITION",
+            "explanation": "All-India annual sessions linked regional leaders and armed them with hard economic critiques of British rule."
+          },
+          {
+            "id": "ind_cd_ref_3",
+            "title": "Lord Curzon Partitions Bengal Along Communal Lines (1905)",
+            "role": "TRIGGER",
+            "explanation": "Britain's blatant attempt to divide nationalist Calcutta outraged students, women, and artisans nationwide."
+          },
+          {
+            "id": "ind_cd_ref_4",
+            "title": "Swadeshi Boycott & Indigenous Mills Force 1911 Annulment",
+            "role": "RIPPLE",
+            "explanation": "Mass cloth boycotts, rakhis of solidarity, and national colleges forged the exact protest toolkit Gandhi later scaled nationwide."
+          }
+        ],
+        "socraticSynthesis": "Social reform wasn't a footnote to political nationalism—it created the moral vocabulary, women's participation, and print public sphere that made mass movements possible."
+      }
+    },
+    {
+      "lessonId": "ind_era5_gandhi",
+      "masteryTier": 4,
+      "themeTags": ["Civil Rights", "Ethics", "Nationalism", "Social Justice"],
+      "yearStart": 1915,
+      "yearEnd": 1934,
+      "modernBridge": {
+        "headline": "Satyagraha & Social Democracy Reshape the Modern World",
+        "modernConnection": "Mahatma Gandhi's non-violent civil resistance inspired Martin Luther King Jr. and Nelson Mandela globally, while Dr. B. R. Ambedkar's fearless insistence on caste abolition ensured Indian freedom meant constitutional equality.",
+        "everydayExample": "Peaceful marches, consumer boycotts, and constitutional affirmative action worldwide still draw directly from the strategies and debates of 1917–1932 India."
+      },
+      "audioBriefingScript": "Picture British Viceroy Lord Irwin chuckling in March nineteen thirty when he read a polite letter from Mahatma Gandhi announcing plans to walk to the sea and boil saltwater. A pinch of salt? Surely that couldn't threaten the mighty British Empire! Yet Gandhi understood ordinary India better than any viceroy ever could. Since returning from South Africa in nineteen fifteen—riding third-class trains across villages, backing Champaran indigo farmers, and mobilizing millions after the horror of the nineteen nineteen Jallianwala Bagh massacre—he had turned freedom into an everyday personal act. Everybody needed salt; taxing it exposed imperial injustice in every single kitchen. Over twenty-four days, Gandhi and seventy-eight marchers walked two hundred forty-one miles to Dandi as the world's cameras watched. Lifting natural salt on April sixth ignited nationwide Civil Disobedience—with women like Sarojini Naidu leading raids and Khan Abdul Ghaffar Khan's non-violent Pathans defying rifles in the Northwest! Meanwhile, Dr. B. R. Ambedkar asked the era's deepest moral question, leading to the nineteen thirty-two Poona Pact and ensuring social equality stood beside political independence.",
+      "codexConceptTitle": "Satyagraha, Dandi & The Gandhi–Ambedkar Debate",
+      "codexConceptSummary": "Mass non-violent mobilization from Champaran to Dandi (1930), paired with Dr. Ambedkar's transformative push for Dalit dignity and the Poona Pact.",
+      "dilemma": {
+        "id": "ind_dl_gandhi",
+        "roleTitle": "Campaign Strategist at Sabarmati Ashram",
+        "setting": "Ahmedabad · February 1930",
+        "scenario": "Congress has just proclaimed Purna Swaraj (Complete Independence). You need a single non-violent civil disobedience action that will mobilize poor peasants, factory workers, women, and urban students simultaneously without triggering uncontrollable violence.",
+        "constraints": [
+          "Complex constitutional demands rarely inspire non-literate villagers or international press.",
+          "Armed attacks play directly into Britain's overwhelming military superiority.",
+          "The chosen issue must unite communities across caste, language, and religious lines."
+        ],
+        "options": [
+          {
+            "id": "ind_dl_gan_o1",
+            "label": "March 241 miles to the coast to peacefully defy the British salt tax monopoly",
+            "tradeOffSummary": "Looks deceptively modest at first, yet builds suspense daily and empowers anyone on India's coast or markets to join peacefully.",
+            "consequence": "Global journalists follow every step to Dandi; over 60,000 peaceful resisters fill prisons, stripping away Britain's moral claim to rule.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "ind_dl_gan_o2",
+            "label": "Publish a 400-page legal petition demanding reform of tariff schedules in London",
+            "tradeOffSummary": "Polite and scholarly, but invisible to everyday Indian villages.",
+            "consequence": "Parliament files the petition away in committee while popular momentum fizzles out.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "ind_dl_gan_o3",
+            "label": "Launch scattered surprise attacks on rural police outposts",
+            "tradeOffSummary": "Signals anger immediately, yet invites sweeping martial law and alienates peaceful supporters.",
+            "consequence": "British troops declare emergency crackdowns, silencing newspapers and splitting mass coalitions.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Gandhi's 1930 Dandi Salt March became one of history's masterworks of non-violent strategy—turning a daily kitchen necessity into a worldwide moral referendum on empire."
+      }
+    },
+    {
+      "lessonId": "ind_era5_independence",
+      "masteryTier": 5,
+      "themeTags": ["Decolonization", "Diplomacy", "Resistance", "Historiography"],
+      "yearStart": 1935,
+      "yearEnd": 1947,
+      "modernBridge": {
+        "headline": "Midnight Freedom & The Global Domino of Decolonization",
+        "modernConnection": "India's independence on August 15, 1947 cracked open the entire global colonial system—inspiring liberation across Asia and Africa—while Partition's tragedy remains an urgent lesson in protecting pluralism.",
+        "everydayExample": "Nehru's 'Tryst with Destiny' address and the tricolour bearing Ashoka's wheel still anchor India's annual Independence Day civic reflections."
+      },
+      "audioBriefingScript": "In the final five years before nineteen forty-seven, multiple unstoppable rivers converged to end nearly two centuries of British rule. On August eighth, nineteen forty-two, Gandhi issued his thunderous 'Do or Die' Quit India call; Britain locked up the entire top leadership overnight—only to watch ordinary Indians, underground Congress Radio run by Usha Mehta, and self-declared village republics keep defiance burning! Simultaneously, Netaji Subhas Chandra Bose escaped Calcutta to lead the Indian National Army in Southeast Asia—including Captain Lakshmi Sahgal's all-women Rani of Jhansi Regiment. When Britain put a Hindu, a Muslim, and a Sikh INA officer on joint trial at Delhi's Red Fort in nineteen forty-five, India erupted in united outrage—followed within months by the nineteen forty-six Royal Indian Navy Mutiny across seventy-eight ships! Bankrupted by World War II and unable to trust its own Indian troops, London knew its empire was finished. Yet after the nineteen forty-six Cabinet Mission's federal compromise collapsed amid horrific communal violence, Viceroy Mountbatten rushed departure by ten months—bringing triumphant midnight freedom on August fifteenth, nineteen forty-seven, shadowed forever by the pain of Partition.",
+      "codexConceptTitle": "Multi-Stream Liberation & Partition's Shadow",
+      "codexConceptSummary": "Quit India (1942), Netaji's INA & 1946 RIN mutiny collapsing imperial coercion, Cabinet Mission failure, and August 15, 1947 sovereignty.",
+      "rashomon": {
+        "id": "ind_rm_independence",
+        "eventTitle": "Why Did Britain Exit India in August 1947?",
+        "dateLabel": "1942 – 1947 CE",
+        "accounts": [
+          {
+            "id": "ind_rm_ind_a1",
+            "speakerRole": "Underground Quit India Activist (Bombay, 1942)",
+            "vantagePoint": "Mass Civil Resistance",
+            "accountText": "Even with Gandhi and Nehru jailed, millions refused to obey colonial authority—proving Britain could only hold India by permanent wartime martial law."
+          },
+          {
+            "id": "ind_rm_ind_a2",
+            "speakerRole": "Indian Naval Signalman at HMIS Talwar (Feb 1946)",
+            "vantagePoint": "Armed Forces Awakening",
+            "accountText": "After the Red Fort INA trials united Hindu, Muslim, and Sikh officers as patriots, 20,000 ratings across 78 ships struck together—showing London its sword had turned."
+          },
+          {
+            "id": "ind_rm_ind_a3",
+            "speakerRole": "British Cabinet Official in Post-War London (1946)",
+            "vantagePoint": "Bankrupt Imperial Center",
+            "accountText": "War debt owes India over a billion pounds sterling, British voters are exhausted, and without loyal Indian troops we cannot police a subcontinent spiraling into communal fire."
+          }
+        ],
+        "factualConsensus": "All three accounts verify that by 1946 Britain had lost both moral consent and reliable coercive power while facing deep post-war economic exhaustion.",
+        "valueDivergencePrompt": "What does combining all three accounts reveal about Indian independence?",
+        "divergenceOptions": [
+          "No single faction acted alone: decades of mass Satyagraha, 1942 grassroots resistance, INA/RIN military erosion, and Britain's WWII crisis converged together",
+          "Only London's budget mattered and Indian protests played no role",
+          "The Indian armed forces remained completely unaffected by the INA trials",
+          "Partition had already been settled peacefully in 1942"
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Freedom was won by a symphony of courage—honoring Gandhi's mass awakening, Netaji's Azad Hind, underground women activists, and mutinous sailors without shrinking history to a single slogan."
+      }
+    },
+    {
+      "lessonId": "ind_era6_partition_union",
+      "masteryTier": 4,
+      "themeTags": ["Nation Building", "Diplomacy", "Migration", "Governance"],
+      "yearStart": 1947,
+      "yearEnd": 1950,
+      "modernBridge": {
+        "headline": "How 565 Princely Realms Became One Federal Map",
+        "modernConnection": "Every seamless train journey across Rajasthan, Gujarat, Karnataka, and Kerala today exists because Sardar Patel and V. P. Menon stitched 565 separate princely sovereignties into one unified nation without permanent civil war.",
+        "everydayExample": "The All-India Services (IAS & IPS) championed by Patel as a unified non-partisan administrative frame still knit 28 states and 8 union territories together."
+      },
+      "audioBriefingScript": "Look at a political map of India in July nineteen forty-seven and hold your breath: painted across forty percent of the subcontinent like a shattered jigsaw puzzle were five hundred sixty-five semi-autonomous princely states! Foreign commentators confidently predicted independent India would splinter into dozens of warring mini-kingdoms within five years—especially while coping with Partition's agonizing displacement of fourteen million refugees across Sir Cyril Radcliffe's hurriedly drawn borders in Punjab and Bengal. Yet Deputy Prime Minister Sardar Vallabhbhai Patel and his brilliant civil-service partner V. P. Menon pulled off one of modern history's greatest diplomatic feats. Working around the clock with patience, empathy, and quiet iron resolve, they offered rulers a practical three-subject Instrument of Accession—joining India on defense, foreign affairs, and communications while preserving initial dignity and privy purses. Almost every single princely state acceded peacefully before August fifteenth! Three tough holdouts—Junagadh via plebiscite, Hyderabad via Operation Polo, and Jammu and Kashmir amid tribal invasion—were brought into the Union. Amid grief over Mahatma Gandhi's nineteen forty-eight assassination, the fragile patchwork became one indivisible Republic.",
+      "codexConceptTitle": "Partition Recovery & Integrating 565 States",
+      "codexConceptSummary": "Refugee rehabilitation alongside Sardar Patel and V. P. Menon's Instrument of Accession diplomacy unifying India's princely jigsaw.",
+      "dilemma": {
+        "id": "ind_dl_partition_union",
+        "roleTitle": "States Department Negotiator under Sardar Patel",
+        "setting": "New Delhi · July 1947",
+        "scenario": "With independence just weeks away, over 560 princely rulers legally regain full technical sovereignty when British paramountcy lapses. Demanding immediate total abolition of their titles could push dozens into declaring rival independent states or hostile alliances.",
+        "constraints": [
+          "Partition violence in Punjab and Bengal is already stretching the young Indian Army to its limit.",
+          "Even a handful of independent enclaves in central India would slice rail, postal, and customs networks apart.",
+          "Most princely subjects eagerly desire democratic rights inside a united India."
+        ],
+        "options": [
+          {
+            "id": "ind_dl_par_o1",
+            "label": "Offer a concise three-subject Instrument of Accession (Defense, Foreign Affairs, Communications) with respectful honors and privy purses",
+            "tradeOffSummary": "Grants princes temporary financial cushions, yet locks in national unity rapidly and peacefully before August 15.",
+            "consequence": "Over 550 states sign peacefully within weeks, preventing Balkanization and opening the door to full democratic merger soon after.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "ind_dl_par_o2",
+            "label": "Send troops simultaneously into all 565 princely states on August 1",
+            "tradeOffSummary": "Asserts instant total control on paper, but spreads a small army impossibly thin during Partition.",
+            "consequence": "Widespread armed resistance erupts across Rajasthan and central India while refugee relief collapses.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "ind_dl_par_o3",
+            "label": "Allow every princely state to become a separate UN-recognized country indefinitely",
+            "tradeOffSummary": "Avoids negotiation friction in July, but permanently shatters South Asia's economy and security.",
+            "consequence": "Tariff walls, rival armies, and fragmented rail lines cripple the young nation from birth.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Patel and V. P. Menon's pragmatic three-subject accession formula secured the peaceful integration of nearly the entire subcontinent before independence dawn—an achievement historians compare favorably to Bismarck's unification of Germany."
+      }
+    },
+    {
+      "lessonId": "ind_era6_constitution",
+      "masteryTier": 4,
+      "themeTags": ["Democracy", "Law", "Federalism", "Human Rights"],
+      "yearStart": 1946,
+      "yearEnd": 1964,
+      "modernBridge": {
+        "headline": "The World's Boldest Experiment in Universal Democracy",
+        "modernConnection": "Launching universal adult voting for 173 million citizens in 1950—including every woman and formerly oppressed citizen—plus 1956 linguistic federalism created the durable bedrock of India's modern democracy.",
+        "everydayExample": "Every modern Indian election's pictographic party symbols trace back to Sukumar Sen's ingenious 1951–52 design ensuring non-literate voters could cast independent, secret ballots."
+      },
+      "audioBriefingScript": "When India's Constitution took effect on January twenty-sixth, nineteen fifty, skeptical foreign journalists called it the biggest gamble in world history. How could a newly independent, deeply diverse, eighty-percent non-literate nation dare give every single adult—woman or man, rich or landless—an equal vote on day one, fifteen years before America's Voting Rights Act? Inside the Constituent Assembly, two hundred ninety-nine framers—including fifteen trailblazing women like Hansa Mehta and Dakshayani Velayudhan, guided in drafting by Dr. B. R. Ambedkar—refused to wait for perfection. They outlawed untouchability in Article Seventeen, enshrined Fundamental Rights, and warned that political equality must be paired with social democracy. Chief Election Commissioner Sukumar Sen engineered the monumental nineteen fifty-one to fifty-two elections for one hundred seventy-three million voters—and women insisted on registering in their own names! Soon after, the nineteen fifty-six States Reorganization Act proved another masterstroke: redrawing state borders around spoken languages didn't divide India—it quenched separatism by letting citizens run local democracy in their mother tongues.",
+      "codexConceptTitle": "Constitutional Democracy & Linguistic Federalism",
+      "codexConceptSummary": "Ambedkar's Fundamental Rights, 15 women framers, universal adult suffrage (1951–52), and how 1956 linguistic states strengthened national unity.",
+      "forensicLab": {
+        "id": "ind_fl_constitution",
+        "documentTitle": "Dr. B. R. Ambedkar · Final Address to the Constituent Assembly",
+        "documentOrigin": "Constituent Assembly Hall, New Delhi · November 25, 1949",
+        "fullExcerpt": "On the 26th of January 1950, we are going to enter into a life of contradictions. In politics we will have equality and in social and economic life we will have inequality. In politics we will be recognizing the principle of one man one vote and one vote one value. How long shall we continue to deny equality in our social and economic life? If we continue to deny it for long, we will do so only by putting our political democracy in peril.",
+        "phrases": [
+          {
+            "id": "ind_fl_con_p1",
+            "phrase": "On the 26th of January 1950",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Marks the exact historic Republic Day date when India's Constitution entered into force, echoing the 1930 Purna Swaraj pledge."
+          },
+          {
+            "id": "ind_fl_con_p2",
+            "phrase": "one man one vote and one vote one value",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Addresses fellow lawmakers and citizens alike to celebrate universal adult franchise as an unprecedented egalitarian breakthrough."
+          },
+          {
+            "id": "ind_fl_con_p3",
+            "phrase": "deny equality in our social and economic life",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Pinpoints caste and class material disparities that could hollow out paper rights unless actively reformed."
+          },
+          {
+            "id": "ind_fl_con_p4",
+            "phrase": "putting our political democracy in peril",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Reflects Ambedkar's urgent constitutionalist conviction that social democracy is the indispensable safeguard of political liberty."
+          }
+        ],
+        "historianTakeaway": "Ambedkar's closing speech proves India's founders were neither naive nor complacent—they built constitutional tools meant to empower citizens to narrow social inequality generation after generation."
+      }
+    },
+    {
+      "lessonId": "ind_era6_green_1971",
+      "masteryTier": 4,
+      "themeTags": ["Science", "Agriculture", "Geopolitics", "Nation Building"],
+      "yearStart": 1962,
+      "yearEnd": 1974,
+      "modernBridge": {
+        "headline": "From Famine Vulnerability to Food & Space Sovereignty",
+        "modernConnection": "The scientific triad of the 1960s—Swaminathan's wheat, Kurien's Amul dairy co-ops, and Sarabhai's early Thumba rockets—transformed India from a grain-aid recipient into a food exporter and lunar-landing space power.",
+        "everydayExample": "Every Amul cooperative butter packet and every ISRO satellite launch connects directly back to the determined institution-building of 1963–1974."
+      },
+      "audioBriefingScript": "Stand in New Delhi in nineteen sixty-six and feel the weight pressing on the young Republic. Four years earlier, the bitter nineteen sixty-two border war with China had shaken national confidence. Then came the nineteen sixty-five conflict with Pakistan AND two back-to-back monsoon failures that left India living 'ship-to-mouth' on American wheat aid! Humble Prime Minister Lal Bahadur Shastri coined the rallying cry 'Jai Jawan, Jai Kisan'—Hail the Soldier, Hail the Farmer—and India bet big on science. Agricultural geneticist M. S. Swaminathan partnered with Norman Borlaug to introduce high-yielding dwarf wheat and rice across irrigated Punjab and Haryana, tripling wheat harvests in a decade and banishing colonial-era famines forever—though careful historians also note its long-term groundwater toll. Simultaneously, Verghese Kurien's Operation Flood empowered millions of village dairy farmers through Amul cooperatives, while Vikram Sarabhai launched ISRO's first sounding rocket from Kerala! By December nineteen seventy-one, faced with ten million refugees fleeing East Pakistan's crackdown, India executed a lightning thirteen-day campaign birthing independent Bangladesh—emerging with hard-won food and strategic self-reliance.",
+      "codexConceptTitle": "Green Revolution, Operation Flood & 1971",
+      "codexConceptSummary": "Overcoming 1962–66 shocks via Swaminathan's high-yield grain, Kurien's dairy co-ops, Sarabhai's ISRO, and the 1971 liberation of Bangladesh.",
+      "causalDomino": {
+        "id": "ind_cd_green_1971",
+        "catalystTitle": "How 1960s Crises Forged India's Food & Strategic Sovereignty",
+        "catalystDate": "1962 – 1974 CE",
+        "orderedChain": [
+          {
+            "id": "ind_cd_grn_1",
+            "title": "1962 War, Back-to-Back Droughts & PL-480 Grain Dependency",
+            "role": "PRECONDITION",
+            "explanation": "Military shock and 'ship-to-mouth' wheat imports exposed acute vulnerabilities in national sovereignty."
+          },
+          {
+            "id": "ind_cd_grn_2",
+            "title": "Green Revolution Seeds, Minimum Support Prices & Operation Flood",
+            "role": "TRIGGER",
+            "explanation": "Swaminathan's high-yield wheat and Kurien's dairy cooperatives rapidly multiplied domestic food and milk output."
+          },
+          {
+            "id": "ind_cd_grn_3",
+            "title": "Food Buffer & Diplomatic Alignment Prepare India for 1971",
+            "role": "RIPPLE",
+            "explanation": "Domestic grain resilience helped India shelter nearly 10 million refugees and lead the 13-day liberation of Bangladesh."
+          },
+          {
+            "id": "ind_cd_grn_4",
+            "title": "Pokhran-I (1974) & ISRO Launch Long-Term Scientific Autonomy",
+            "role": "RIPPLE",
+            "explanation": "Indigenous capability in agriculture, space, and defense redefined India's regional and global standing—while signaling future groundwater sustainability tasks."
+          }
+        ],
+        "socraticSynthesis": "Severe vulnerability catalyzed India's greatest wave of applied science—ending famine for hundreds of millions while creating new ecological responsibilities for the next generation."
+      }
+    },
+    {
+      "lessonId": "ind_era6_emergency_coalition",
+      "masteryTier": 5,
+      "themeTags": ["Democracy", "Law", "Environment", "Civil Society"],
+      "yearStart": 1975,
+      "yearEnd": 1990,
+      "modernBridge": {
+        "headline": "Basic Structure, PIL & Citizen-Owned Democracy",
+        "modernConnection": "The 1973 Kesavananda Bharati Basic Structure doctrine, the 1977 voter rebuke of the Emergency, Chipko eco-feminism, and Public Interest Litigation remain the active constitutional armor protecting Indian citizens today.",
+        "everydayExample": "Whenever India's Supreme Court shields fundamental rights or village communities defend local forests, they stand on precedents forged between 1973 and 1989."
+      },
+      "audioBriefingScript": "Could democracy survive its darkest test in independent India? On June twenty-fifth, nineteen seventy-five, amid economic turmoil, Jayaprakash Narayan's protest rallies, and a court verdict disqualifying her election, Prime Minister Indira Gandhi declared a twenty-one-month National Emergency. Press censorship descended—The Indian Express famously printed a stark blank editorial in silent protest—over a hundred thousand opponents were detained without trial, and coercive drives angered ordinary families. Yet two remarkable shields stood tall. Two years earlier, in the landmark Kesavananda Bharati verdict, the Supreme Court had ruled that Parliament can never destroy the Constitution's Basic Structure! And when Indira Gandhi called free elections in March nineteen seventy-seven, ordinary Indian voters—including millions of rural citizens skeptics claimed cared nothing for press freedom—voted her out peacefully and passed the Forty-Fourth Amendment to guard civil liberties! Meanwhile, Uttarakhand village women hugged mountain trees in the Chipko Movement, courts pioneered Public Interest Litigation, and by nineteen eighty-nine vibrant regional coalitions and Mandal social mobilization widened Indian democracy from the ground up.",
+      "codexConceptTitle": "The 1975–77 Emergency & Democratic Deepening",
+      "codexConceptSummary": "Kesavananda Bharati Basic Structure, 1977 peaceful ballot restoration, Chipko environmentalism, PIL, and India's coalition era.",
+      "rashomon": {
+        "id": "ind_rm_emergency",
+        "eventTitle": "The 1975–77 Emergency & The 1977 Election Verdict",
+        "dateLabel": "1975 – 1977 CE",
+        "accounts": [
+          {
+            "id": "ind_rm_eme_a1",
+            "speakerRole": "Pro-Emergency Official Broadcast (1975)",
+            "vantagePoint": "Executive Authority",
+            "accountText": "Strikes and street protests threatened national discipline; suspending normal politics lets trains run on time and speeds up twenty-point anti-poverty programs."
+          },
+          {
+            "id": "ind_rm_eme_a2",
+            "speakerRole": "Independent Newspaper Editor Leaving a Blank Editorial",
+            "vantagePoint": "Censored Press & Civil Liberties",
+            "accountText": "Without press freedom, habeas corpus, and open dissent, nobody can check executive abuse—efficiency bought by silencing citizens quickly turns into coercion."
+          },
+          {
+            "id": "ind_rm_eme_a3",
+            "speakerRole": "Rural North Indian Voter Casting a Ballot (March 1977)",
+            "vantagePoint": "Ordinary Citizen",
+            "accountText": "Officials treated our villages like subjects instead of citizens during forced drives. Today our secret ballot proves leaders answer to us, not the other way around."
+          }
+        ],
+        "factualConsensus": "All three perspectives confirm that civil liberties and press freedoms were suspended for 21 months in 1975–77 and restored via a decisive, peaceful general election in March 1977.",
+        "valueDivergencePrompt": "What enduring political truth did the 1977 election prove to the world?",
+        "divergenceOptions": [
+          "Ordinary Indian citizens deeply valued civil dignity and accountability—refuting the myth that poor democracies gladly trade freedom for authoritarian order",
+          "Rural voters were barred from participating in the 1977 election",
+          "The Supreme Court abolished India's Constitution in 1973",
+          "Single-party dominance grew permanent after 1989"
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "The 1977 ballot box—reinforced by Kesavananda Bharati, Chipko, and the 44th Amendment—demonstrated that India's democracy belonged not to rulers, but to its citizens."
+      }
+    },
+    {
+      "lessonId": "ind_era6_1991_modern",
+      "masteryTier": 5,
+      "themeTags": ["Economy", "Technology", "Space", "Globalization"],
+      "yearStart": 1991,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "From Harappan Brick Grids to UPI & The Lunar South Pole",
+        "modernConnection": "Contemporary India fuses 1991 economic openness, 1950s scientific campuses, open Digital Public Infrastructure (UPI), and frugal spaceflight—carrying a 5,000-year civilization straight into the 21st-century frontier.",
+        "everydayExample": "Scanning a street-side UPI QR code or tracking Chandrayaan-3's lunar lander connects daily life directly to the final arc of Indian history."
+      },
+      "audioBriefingScript": "In July nineteen ninety-one, India stood barely two weeks away from defaulting on its international bills—forced to airlift forty-seven tons of Reserve Bank gold to London as emergency collateral! Yet out of that razor-edge crisis came a historic turning point. Prime Minister P. V. Narasimha Rao and Finance Minister Dr. Manmohan Singh dismantled the stifling License Raj—scrapping production permits, lowering tariff walls, welcoming global trade, and quoting Victor Hugo in Parliament: 'No power on earth can stop an idea whose time has come.' Standing on the shoulders of the IITs and public engineering colleges built since the nineteen fifties, India's software and pharmaceutical industries surged onto the world stage, lifting hundreds of millions out of extreme poverty. Then came two iconic twenty-first-century leaps: open Digital Public Infrastructure like UPI—empowering street vendors and students to send instant zero-fee digital payments billions of times a month—and ISRO's frugal brilliance, reaching Mars with Mangalyaan in twenty fourteen and soft-landing Chandrayaan-3 near the Moon's uncharted south pole in August twenty twenty-three!",
+      "codexConceptTitle": "1991 Reforms, Digital Rails & Lunar Spaceflight",
+      "codexConceptSummary": "Dismantling the License Raj, scaling IT & poverty reduction atop public STEM institutions, UPI public digital rails, and Chandrayaan-3.",
+      "causalDomino": {
+        "id": "ind_cd_1991_modern",
+        "catalystTitle": "From the 1991 Balance-of-Payments Crisis to Digital & Space Frontiers",
+        "catalystDate": "1991 – 2023 CE",
+        "orderedChain": [
+          {
+            "id": "ind_cd_91_1",
+            "title": "Gulf War Oil Shock & Depleted 1991 Foreign Reserves",
+            "role": "PRECONDITION",
+            "explanation": "Two weeks of remaining import cover made the old permit-heavy License Raj financially unsustainable."
+          },
+          {
+            "id": "ind_cd_91_2",
+            "title": "July 1991 Budget Dismantles License Raj & Opens Trade",
+            "role": "TRIGGER",
+            "explanation": "Narasimha Rao and Manmohan Singh unleashed private enterprise, telecom expansion, and global integration."
+          },
+          {
+            "id": "ind_cd_91_3",
+            "title": "IIT Talent Meets Global Markets: IT Boom & Poverty Drop",
+            "role": "RIPPLE",
+            "explanation": "Bengaluru, Hyderabad, Pune, and Chennai became global technology hubs while hundreds of millions exited extreme poverty."
+          },
+          {
+            "id": "ind_cd_91_4",
+            "title": "UPI Public Digital Infrastructure & Chandrayaan-3 South Pole",
+            "role": "RIPPLE",
+            "explanation": "India pioneered open population-scale digital payments and frugal interplanetary science while confronting climate and job-creation frontiers."
+          }
+        ],
+        "socraticSynthesis": "Modern India's leap rests on layering bold 1991 market reforms atop earlier public foundations in education, democracy, and indigenous space research."
+      }
+    }
+  ]
+}

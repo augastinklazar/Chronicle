@@ -31,28 +31,43 @@ data class LoadedContentPack(
 
 object ContentPackLoader {
     private const val TAG = "ContentPackLoader"
-    private const val CORE_PACK_ASSET = "packs/core_pack_v2.json"
+    const val CORE_WORLD_PACK_ASSET = "packs/core_pack_v2.json"
+    const val INDIAN_HISTORY_PACK_ASSET = "packs/indian_history_pack_v1.json"
 
-    @Volatile
-    private var cachedPack: LoadedContentPack? = null
+    private val cacheByAssetPath = java.util.concurrent.ConcurrentHashMap<String, LoadedContentPack>()
 
-    fun getPack(context: Context? = null): LoadedContentPack {
-        cachedPack?.let { return it }
+    fun getPack(context: Context? = null): LoadedContentPack =
+        loadPack(context, CORE_WORLD_PACK_ASSET)
+
+    fun getPackForCourse(context: Context? = null, courseId: String): LoadedContentPack {
+        val assetPath = CourseRegistry.subtopicById(courseId)?.packAssetPath
+            ?.takeIf { it.isNotBlank() }
+            ?: CORE_WORLD_PACK_ASSET
+        return loadPack(context, assetPath)
+    }
+
+    fun loadAllLivePacks(context: Context): Map<String, LoadedContentPack> =
+        CourseRegistry.liveCourses.associate { course ->
+            course.id to loadPack(context, course.packAssetPath)
+        }
+
+    fun loadPack(context: Context?, assetPath: String): LoadedContentPack {
+        cacheByAssetPath[assetPath]?.let { return it }
         if (context == null) return LoadedContentPack()
         return synchronized(this) {
-            cachedPack?.let { return it }
-            val loaded = parseFromAssets(context.applicationContext)
-            cachedPack = loaded
+            cacheByAssetPath[assetPath]?.let { return it }
+            val loaded = parseFromAssets(context.applicationContext, assetPath)
+            cacheByAssetPath[assetPath] = loaded
             loaded
         }
     }
 
-    private fun parseFromAssets(context: Context): LoadedContentPack {
+    private fun parseFromAssets(context: Context, assetPath: String): LoadedContentPack {
         return try {
-            val rawJson = context.assets.open(CORE_PACK_ASSET).bufferedReader().use { it.readText() }
+            val rawJson = context.assets.open(assetPath).bufferedReader().use { it.readText() }
             parseFromJsonString(rawJson)
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to parse bundled content pack", e)
+            Log.e(TAG, "Failed to parse bundled content pack: $assetPath", e)
             LoadedContentPack()
         }
     }

@@ -163,47 +163,140 @@ data class GlobalTimeSlice(
     val trackEvents: Map<String, String> // RegionTrackId -> short summary
 )
 
-enum class ChronoRegionTrack(val id: String, val shortLabel: String, val regions: Set<String>) {
-    MEDITERRANEAN_EUROPE(
-        "med_europe",
-        "Med & Europe",
-        setOf(
-            "Mediterranean",
-            "Mediterranean & Europe",
-            "Europe & East Asia",
-            "Atlantic World",
-            "Europe, Asia & Global"
+data class MainTopic(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val iconKey: String,
+    val isAvailable: Boolean,
+    val subtopics: List<SubtopicCourse>
+)
+
+data class SubtopicCourse(
+    val id: String,
+    val mainTopicId: String,
+    val title: String,
+    val subtitle: String,
+    val eraCount: Int,
+    val lessonCount: Int,
+    val packAssetPath: String,
+    val isAvailable: Boolean,
+    val accentHex: Long
+)
+
+interface CourseCatalog {
+    val courseId: String
+    val title: String
+    val subtitle: String
+    val spanLabel: String
+    val eras: List<HistoricalEra>
+    val allLessons: List<HistoryLesson>
+    val timelineMilestones: List<TimelineMilestone>
+    val regionTracks: List<ChronoRegionTrack>
+    val distinctRegions: List<String>
+    fun lessonById(id: String): HistoryLesson?
+    fun eraById(id: String): HistoricalEra?
+    fun storyCardWithLesson(cardId: String): Pair<HistoryLesson, StoryCard>?
+}
+
+data class ChronoRegionTrack(
+    val id: String,
+    val shortLabel: String,
+    val regions: Set<String>
+) {
+    companion object {
+        val MEDITERRANEAN_EUROPE = ChronoRegionTrack(
+            id = "med_europe",
+            shortLabel = "Med & Europe",
+            regions = setOf(
+                "Mediterranean",
+                "Mediterranean & Europe",
+                "Europe & East Asia",
+                "Atlantic World",
+                "Europe, Asia & Global"
+            )
         )
-    ),
-    ASIA_MIDDLE_EAST(
-        "asia_mena",
-        "Asia & West Asia",
-        setOf(
-            "Mesopotamia",
-            "South Asia",
-            "East Asia",
-            "East & Central Asia",
-            "West Asia & North Africa",
-            "East & Southeast Asia",
-            "Asia & Africa",
-            "Eurasian Steppe"
+        val ASIA_MIDDLE_EAST = ChronoRegionTrack(
+            id = "asia_mena",
+            shortLabel = "Asia & West Asia",
+            regions = setOf(
+                "Mesopotamia",
+                "South Asia",
+                "East Asia",
+                "East & Central Asia",
+                "West Asia & North Africa",
+                "East & Southeast Asia",
+                "Asia & Africa",
+                "Eurasian Steppe"
+            )
         )
-    ),
-    AFRICA_AMERICAS_GLOBAL(
-        "africa_americas",
-        "Africa, Americas & Global",
-        setOf(
-            "East Africa & Fertile Crescent",
-            "Northeast Africa",
-            "West Africa",
-            "The Americas",
-            "Mesoamerica",
-            "Global / Atlantic & Pacific",
-            "Global / Britain to Japan",
-            "Global",
-            "Global & Orbital"
+        val AFRICA_AMERICAS_GLOBAL = ChronoRegionTrack(
+            id = "africa_americas",
+            shortLabel = "Africa, Americas & Global",
+            regions = setOf(
+                "East Africa & Fertile Crescent",
+                "Northeast Africa",
+                "West Africa",
+                "The Americas",
+                "Mesoamerica",
+                "Global / Atlantic & Pacific",
+                "Global / Britain to Japan",
+                "Global",
+                "Global & Orbital"
+            )
         )
-    )
+
+        val worldTracks: List<ChronoRegionTrack> = listOf(
+            MEDITERRANEAN_EUROPE,
+            ASIA_MIDDLE_EAST,
+            AFRICA_AMERICAS_GLOBAL
+        )
+
+        // Preserves backwards compatibility with existing references to ChronoRegionTrack.entries
+        val entries: List<ChronoRegionTrack> = worldTracks
+
+        val IND_INDO_GANGETIC = ChronoRegionTrack(
+            id = "ind_indo_gangetic",
+            shortLabel = "Indo-Gangetic & NW",
+            regions = setOf(
+                "Indus & Northwest",
+                "Indo-Gangetic Plains",
+                "Magadha & Ganga Basin",
+                "Delhi & North India",
+                "Punjab & Northwest",
+                "Pan-Indian / New Delhi"
+            )
+        )
+        val IND_DECCAN_SOUTH = ChronoRegionTrack(
+            id = "ind_deccan_south",
+            shortLabel = "Deccan & South",
+            regions = setOf(
+                "Central India & Deccan",
+                "Deccan Plateau",
+                "Tamilakam & Peninsular South",
+                "Deccan & Karnataka",
+                "Western Deccan & Maharashtra",
+                "South India & Mysore"
+            )
+        )
+        val IND_EAST_OCEAN = ChronoRegionTrack(
+            id = "ind_east_ocean",
+            shortLabel = "East, NE & Ocean",
+            regions = setOf(
+                "Bengal & Bihar",
+                "Kalinga & Odisha",
+                "Assam & Northeast",
+                "Indian Ocean & Maritime",
+                "Bengal, East & Maritime"
+            )
+        )
+
+        val indianTracks: List<ChronoRegionTrack> = listOf(
+            IND_INDO_GANGETIC,
+            IND_DECCAN_SOUTH,
+            IND_EAST_OCEAN
+        )
+    }
 }
 
 data class HistoricalEra(
@@ -213,7 +306,7 @@ data class HistoricalEra(
     val title: String,
     val subtitle: String,
     val dateRange: String,
-    @DrawableRes val bannerResId: Int?, // null for Era V bespoke orbital canvas engraving
+    @DrawableRes val bannerResId: Int?, // null for bespoke editorial canvas engraving
     val artifactName: String,
     val artifactOrigin: String,
     val artifactDescription: String,
@@ -245,7 +338,8 @@ data class StoryCard(
     val narrative: String,
     val primarySourceQuote: String? = null,
     val primarySourceAuthor: String? = null,
-    val globalContextNote: String
+    val globalContextNote: String,
+    val proScholarNote: String? = null
 )
 
 sealed interface HistoryChallenge {

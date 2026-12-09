@@ -74,18 +74,24 @@ import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import com.example.data.cloud.signInWithGoogleInteractive
 import com.example.data.cloud.signOutGoogle
+import com.example.data.curriculum.CourseRegistry
 import com.example.data.curriculum.LoadedContentPack
-import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.data.local.CausalLinkEntity
 import com.example.data.local.FsrsRating
+import com.example.model.LessonEnrichment
 import com.example.model.ThemePolarity
+import com.example.ui.components.AnimatedLivingPrismHero
 import com.example.ui.components.CircularArchivalStamp
+import com.example.ui.components.GoogleFourColorDots
 import com.example.ui.components.HairlineCenterDotDivider
 import com.example.ui.components.InkHairlineCard
 import com.example.ui.components.KineticHeadline
 import com.example.ui.components.ManilaFolderTabItem
 import com.example.ui.components.MasteryPentagonRadarCard
 import com.example.ui.components.StackedManilaFolderTabs
+import com.example.ui.components.TopographicContourCanvas
+import com.example.ui.components.contextualMultiColorBackdrop
+import com.example.ui.components.staggeredMotionReveal
 import com.example.ui.theme.FolderStockApricot
 import com.example.ui.theme.FolderStockApricotDark
 import com.example.ui.theme.FolderStockRose
@@ -94,6 +100,7 @@ import com.example.ui.theme.FolderStockSage
 import com.example.ui.theme.FolderStockSageDark
 import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.eraAccentFor
+import com.example.ui.theme.pagePaletteFor
 import com.example.viewmodel.ChronicleUiState
 import com.example.viewmodel.CloudAccountUiState
 import com.example.viewmodel.CloudSyncStatus
@@ -118,7 +125,8 @@ fun ArchiveScreen(
     onRemoveBookmark: (String) -> Unit,
     onManualSync: () -> Unit,
     onAuthError: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enrichmentLookup: (String) -> LessonEnrichment? = { contentPack.enrichmentsByLessonId[it] }
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -136,12 +144,15 @@ fun ArchiveScreen(
     var showBriefingAnswer by remember { mutableStateOf(false) }
 
     val isDark = LocalChronicleDarkMode.current
+    val codexPalette = remember(isDark) { pagePaletteFor("codex", isDark) }
     val causalLinksByEra = remember(uiState.causalLinks) {
         uiState.causalLinks.groupBy { it.eraId }
     }
 
     Box(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .contextualMultiColorBackdrop(colors = codexPalette.colors),
         contentAlignment = Alignment.TopCenter
     ) {
         LazyColumn(
@@ -153,38 +164,65 @@ fun ArchiveScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item(key = "archive_header") {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                AnimatedLivingPrismHero(
+                    shape = RoundedCornerShape(28.dp),
+                    overrideColors = codexPalette.colors,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .staggeredMotionReveal(index = 0, key = "codex_hero")
+                ) {
+                    TopographicContourCanvas(
+                        lineColor = androidx.compose.ui.graphics.Color.White,
+                        ridgeCount = 4,
+                        alphaBase = 0.18f,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(105.dp)
+                            .align(Alignment.BottomCenter)
+                    )
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp, vertical = 20.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "FSRS-4.5 PERSONAL CODEX & FOLIO",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                GoogleFourColorDots(dotSize = 5.dp)
+                                Text(
+                                    text = "FSRS-4.5 PERSONAL CODEX",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.90f),
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(6.dp))
                             KineticHeadline(
                                 text = "Personal Codex",
                                 style = MaterialTheme.typography.displayMedium,
-                                color = MaterialTheme.colorScheme.onBackground,
+                                color = androidx.compose.ui.graphics.Color.White,
                                 staggerDelayMs = 40L
                             )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = "${uiState.activeTier.title} · Spaced memory, causal threads & annotations",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f)
+                            )
                         }
+                        Spacer(modifier = Modifier.width(10.dp))
                         CircularArchivalStamp(
                             topLabel = "FSRS",
                             bottomLabel = "4.5",
-                            inkColor = MaterialTheme.colorScheme.onBackground,
-                            accentColor = MaterialTheme.colorScheme.secondary,
-                            size = 60.dp
+                            inkColor = androidx.compose.ui.graphics.Color.White,
+                            accentColor = androidx.compose.ui.graphics.Color.White,
+                            size = 62.dp
                         )
                     }
-                    HairlineCenterDotDivider(
-                        lineColor = MaterialTheme.colorScheme.outline,
-                        dotColor = MaterialTheme.colorScheme.primary
-                    )
                 }
             }
 
@@ -236,19 +274,22 @@ fun ArchiveScreen(
                             id = CodexTab.REVIEW_QUEUE.name.lowercase(),
                             label = "Review",
                             badge = "${uiState.codexItems.size}",
-                            stockColor = if (isDark) FolderStockApricotDark else FolderStockApricot
+                            stockColor = if (isDark) FolderStockApricotDark else FolderStockApricot,
+                            gradientColors = eraAccentFor("era_3", isDark).gradientColors
                         ),
                         ManilaFolderTabItem(
                             id = CodexTab.CAUSAL_WEB.name.lowercase(),
                             label = "Causal Web",
                             badge = "${uiState.causalLinks.size}",
-                            stockColor = if (isDark) FolderStockSageDark else FolderStockSage
+                            stockColor = if (isDark) FolderStockSageDark else FolderStockSage,
+                            gradientColors = eraAccentFor("era_2", isDark).gradientColors
                         ),
                         ManilaFolderTabItem(
                             id = CodexTab.NOTEBOOK.name.lowercase(),
                             label = "Notebook",
                             badge = "${uiState.sourceAnnotations.size}",
-                            stockColor = if (isDark) FolderStockRoseDark else FolderStockRose
+                            stockColor = if (isDark) FolderStockRoseDark else FolderStockRose,
+                            gradientColors = codexPalette.colors
                         )
                     )
                 }
@@ -399,7 +440,7 @@ fun ArchiveScreen(
                             }
                         }
                     } else {
-                        WorldHistoryCatalog.eras.forEach { era ->
+                        CourseRegistry.allCatalogs.flatMap { it.eras }.forEach { era ->
                             val eraLinks = causalLinksByEra[era.id].orEmpty()
                             if (eraLinks.isNotEmpty()) {
                                 val accent = eraAccentFor(era.id, isDark)
@@ -613,8 +654,9 @@ fun ArchiveScreen(
 
             // Era Artifacts Collection
             item(key = "artifacts_section_header") {
+                val masteredInActiveCourse = uiState.eras.count { it.isMastered }
                 Text(
-                    text = "COLLECTED ERA ARTIFACTS (${uiState.unlockedArtifacts.size}/${uiState.eras.size})",
+                    text = "${uiState.activeCourseTitle.uppercase()} ARTIFACTS ($masteredInActiveCourse/${uiState.eras.size})",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.secondary
                 )
@@ -646,30 +688,37 @@ fun ArchiveScreen(
                 }
             }
 
-            // Reading Polarity Switcher
+            // Obsidian Dark Theme Card
             item(key = "polarity_card") {
                 InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text("PAPER POLARITY", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(
-                                ThemePolarity.LIGHT to "Parchment",
-                                ThemePolarity.DARK to "Nocturne",
-                                ThemePolarity.SYSTEM to "System"
-                            ).forEach { (polarity, label) ->
-                                FilterChip(
-                                    selected = uiState.themePolarity == polarity,
-                                    onClick = { onSetThemePolarity(polarity) },
-                                    label = { Text(label) },
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = MaterialTheme.colorScheme.primary,
-                                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary
-                                    ),
-                                    modifier = Modifier.testTag("theme_${polarity.name.lowercase()}")
-                                )
-                            }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "APPEARANCE",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(
+                                text = "Obsidian Dark · Material 3",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "Adaptive dark jewel-tone gradients tuned for clear contrast.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        GoogleFourColorDots(dotSize = 6.dp)
                     }
                 }
             }
@@ -697,7 +746,7 @@ fun ArchiveScreen(
     // Causal Link Inspector Sheet — Links back to Personal Codex concept
     val selectedLink = inspectedCausalLink
     if (selectedLink != null) {
-        val lesson = WorldHistoryCatalog.findLesson(selectedLink.fromLessonId)
+        val lesson = CourseRegistry.findLesson(selectedLink.fromLessonId)
         val codexEntry = uiState.codexItems.firstOrNull { it.entity.lessonId == selectedLink.fromLessonId }
         val accent = eraAccentFor(selectedLink.eraId, isDark)
         ModalBottomSheet(
@@ -815,7 +864,7 @@ fun ArchiveScreen(
                         modifier = Modifier.fillMaxWidth().height(48.dp)
                     ) { Text("Done") }
                 } else {
-                    val enrichment = contentPack.enrichmentsByLessonId[currentItem.entity.lessonId]
+                    val enrichment = enrichmentLookup(currentItem.entity.lessonId)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween

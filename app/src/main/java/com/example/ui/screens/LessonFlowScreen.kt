@@ -83,10 +83,11 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.data.curriculum.CourseRegistry
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.model.HistoryChallenge
 import com.example.model.StoryCard
+import com.example.ui.components.AnimatedLivingPrismHero
 import com.example.ui.components.AudioBriefingPlayer
 import com.example.ui.components.CircularArchivalStamp
 import com.example.ui.components.EditorialSpecRuleRow
@@ -100,12 +101,13 @@ import com.example.ui.components.KineticDateBadge
 import com.example.ui.components.KineticHeadline
 import com.example.ui.components.TopographicContourCanvas
 import com.example.ui.components.WaxSealBadge
+import com.example.ui.components.contextualMultiColorBackdrop
+import com.example.ui.components.multiColorGradientBorder
 import com.example.ui.theme.DeepExhibitionCharcoal
 import com.example.ui.theme.EraAccentPalette
-import com.example.ui.theme.ExhibitionMarigold
 import com.example.ui.theme.LocalChronicleDarkMode
-import com.example.ui.theme.LuminousMarigold
 import com.example.ui.theme.eraAccentFor
+import com.example.ui.theme.lessonBlockPaletteFor
 import com.example.viewmodel.LessonBlock
 import com.example.viewmodel.LessonSessionUiState
 import com.example.viewmodel.LessonSessionViewModel
@@ -120,7 +122,8 @@ fun LessonFlowScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val bookmarkedIds by viewModel.bookmarkedCardIds.collectAsStateWithLifecycle()
-    val eraAccent = eraAccentFor(state.era.id, LocalChronicleDarkMode.current)
+    val isDark = LocalChronicleDarkMode.current
+    val eraAccent = eraAccentFor(state.era.id, isDark)
     var lastIndex by remember { mutableIntStateOf(0) }
     val movingForward = state.currentBlockIndex >= lastIndex || state.celebrationBlock != null
     SideEffect { lastIndex = state.currentBlockIndex }
@@ -135,8 +138,23 @@ fun LessonFlowScreen(
     val currentStep = if (state.celebrationBlock != null) totalSteps else (state.currentBlockIndex + 1)
     val activeBlock = state.activeBlock
 
+    val activeBlockPaletteKey = when (activeBlock) {
+        is LessonBlock.Rashomon -> "rashomon"
+        is LessonBlock.LivingLegacy -> "legacy"
+        is LessonBlock.CausalDomino -> "domino"
+        is LessonBlock.ForensicLab -> "forensic"
+        is LessonBlock.ConstraintDilemma -> "dilemma"
+        is LessonBlock.Celebration -> "celebration"
+        else -> "narrative"
+    }
+    val activeBlockColors = remember(activeBlockPaletteKey, eraAccent, isDark) {
+        lessonBlockPaletteFor(activeBlockPaletteKey, eraAccent, isDark)
+    }
+
     Box(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .contextualMultiColorBackdrop(colors = activeBlockColors, intensity = 1.05f),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -181,7 +199,9 @@ fun LessonFlowScreen(
                     Spacer(modifier = Modifier.height(6.dp))
                     GradientProgressBar(
                         progress = currentStep.toFloat() / totalSteps.toFloat(),
-                        gradientColors = listOf(eraAccent.gradientStart, eraAccent.gradientEnd),
+                        gradientColors = activeBlockColors.map {
+                            androidx.compose.ui.graphics.lerp(it, androidx.compose.ui.graphics.Color.White, 0.38f)
+                        },
                         height = 6.dp
                     )
                 }
@@ -308,9 +328,16 @@ private fun PrologueBlockView(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         InkHairlineCard(
-            modifier = Modifier.fillMaxWidth(),
-            borderColor = eraAccent.primary.copy(alpha = 0.55f),
-            gradientOverlay = eraAccent.softWashBrush(alphaStart = 0.14f, alphaEnd = 0.02f)
+            modifier = Modifier
+                .fillMaxWidth()
+                .multiColorGradientBorder(
+                    colors = eraAccent.gradientColors,
+                    width = 1.4.dp,
+                    shape = RoundedCornerShape(24.dp),
+                    alpha = 0.65f
+                ),
+            borderColor = androidx.compose.ui.graphics.Color.Transparent,
+            gradientOverlay = eraAccent.softWashBrush(alphaStart = 0.18f, alphaMid = 0.11f, alphaEnd = 0.04f)
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 TopographicContourCanvas(
@@ -480,13 +507,12 @@ private fun PrologueBlockView(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        val isDark = LocalChronicleDarkMode.current
         ExhibitionTicketFooter(
             catalogCode = "FOLIO CHAPTER · ERA ${state.era.romanNumeral}",
             dateStamp = state.lesson.dateLabel,
             ctaText = "Begin the Story",
-            ticketColor = if (isDark) LuminousMarigold else ExhibitionMarigold,
-            inkColor = DeepExhibitionCharcoal,
+            gradientColors = eraAccent.gradientColors,
+            inkColor = androidx.compose.ui.graphics.Color.White,
             onClick = onBeginStory,
             modifier = Modifier.testTag("begin_story_button")
         )
@@ -729,6 +755,31 @@ private fun NarrativeBlockView(
                         modifier = Modifier.padding(top = 10.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
+                        val scholarNote = card.proScholarNote
+                        if (!scholarNote.isNullOrBlank()) {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = eraAccent.container.copy(alpha = 0.45f),
+                                border = BorderStroke(1.dp, eraAccent.primary.copy(alpha = 0.35f)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(modifier = Modifier.padding(13.dp)) {
+                                    Text(
+                                        text = "PRO SCHOLAR SYNTHESIS",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = eraAccent.primary,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = scholarNote,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        }
+
                         Surface(
                             shape = RoundedCornerShape(10.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
@@ -797,6 +848,7 @@ private fun NarrativeBlockView(
                 text = if (cardIndex == totalCards - 1) "Enter Interactive Lab" else "Continue Story",
                 gradientStart = eraAccent.gradientStart,
                 gradientEnd = eraAccent.gradientEnd,
+                gradientColors = eraAccent.gradientColors,
                 trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
                 onClick = onNext,
                 height = 52.dp,
@@ -1096,7 +1148,7 @@ private fun CelebrationBlockView(
     onLaunchThesisDefense: () -> Unit
 ) {
     val nextSequentialLesson = remember(state.lesson.id) {
-        val all = WorldHistoryCatalog.allLessons
+        val all = CourseRegistry.catalogForLesson(state.lesson.id).allLessons
         val idx = all.indexOfFirst { it.id == state.lesson.id }
         if (idx >= 0 && idx < all.lastIndex) all[idx + 1] else null
     }
@@ -1108,44 +1160,52 @@ private fun CelebrationBlockView(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+        AnimatedLivingPrismHero(
+            shape = RoundedCornerShape(28.dp),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            WaxSealBadge(
-                icon = Icons.Default.WorkspacePremium,
-                contentDescription = "Lesson sealed",
-                backgroundColor = eraAccent.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-                ringColor = eraAccent.gradientEnd,
-                size = 76.dp,
-                pulseHalo = true
-            )
-            CircularArchivalStamp(
-                topLabel = "SEAL",
-                bottomLabel = "ERA ${state.era.romanNumeral}",
-                inkColor = MaterialTheme.colorScheme.onBackground,
-                accentColor = eraAccent.primary,
-                size = 72.dp
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 22.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    WaxSealBadge(
+                        icon = Icons.Default.WorkspacePremium,
+                        contentDescription = "Lesson sealed",
+                        backgroundColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.22f),
+                        contentColor = androidx.compose.ui.graphics.Color.White,
+                        ringColor = androidx.compose.ui.graphics.Color.White,
+                        size = 76.dp,
+                        pulseHalo = true
+                    )
+                    CircularArchivalStamp(
+                        topLabel = "SEAL",
+                        bottomLabel = "ERA ${state.era.romanNumeral}",
+                        inkColor = androidx.compose.ui.graphics.Color.White,
+                        accentColor = androidx.compose.ui.graphics.Color.White,
+                        size = 72.dp
+                    )
+                }
+                KineticHeadline(
+                    text = "Chronicle Entry Sealed",
+                    style = MaterialTheme.typography.headlineLarge,
+                    color = androidx.compose.ui.graphics.Color.White,
+                    centerAligned = true
+                )
+                Text(
+                    text = state.lesson.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.90f),
+                    textAlign = TextAlign.Center
+                )
+            }
         }
-        KineticHeadline(
-            text = "Chronicle Entry Sealed",
-            style = MaterialTheme.typography.headlineLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-            centerAligned = true
-        )
-        Text(
-            text = state.lesson.title,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
-        HairlineCenterDotDivider(
-            lineColor = eraAccent.primary.copy(alpha = 0.45f),
-            dotColor = eraAccent.primary
-        )
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -1247,13 +1307,13 @@ private fun CelebrationBlockView(
         }
 
         if (nextSequentialLesson != null) {
-            val isDark = LocalChronicleDarkMode.current
+            val nextEraAccent = eraAccentFor(nextSequentialLesson.eraId, LocalChronicleDarkMode.current)
             ExhibitionTicketFooter(
                 catalogCode = "UP NEXT · ${nextSequentialLesson.dateLabel}",
                 dateStamp = "+${nextSequentialLesson.xpReward} XP",
                 ctaText = nextSequentialLesson.title,
-                ticketColor = if (isDark) LuminousMarigold else ExhibitionMarigold,
-                inkColor = DeepExhibitionCharcoal,
+                gradientColors = nextEraAccent.gradientColors,
+                inkColor = androidx.compose.ui.graphics.Color.White,
                 onClick = { onOpenNextLesson(nextSequentialLesson.id) },
                 modifier = Modifier.testTag("celebration_binge_next_story")
             )

@@ -1,0 +1,192 @@
+package com.example.data.curriculum
+
+import com.example.model.CourseCatalog
+import com.example.model.HistoricalEra
+import com.example.model.HistoryLesson
+import com.example.model.MainTopic
+import com.example.model.StoryCard
+import com.example.model.SubtopicCourse
+
+object CourseRegistry {
+
+    const val COURSE_WORLD_HISTORY = "world_history"
+    const val COURSE_INDIAN_HISTORY = "indian_history"
+
+    val mainTopics: List<MainTopic> = listOf(
+        MainTopic(
+            id = "history",
+            title = "History",
+            subtitle = "Civilizations, trade webs, primary sources & historiographical debates.",
+            iconKey = "history",
+            isAvailable = true,
+            subtopics = listOf(
+                SubtopicCourse(
+                    id = COURSE_WORLD_HISTORY,
+                    mainTopicId = "history",
+                    title = "World History",
+                    subtitle = "5 Global Eras · Neolithic Dawn to the Orbital Century",
+                    eraCount = WorldHistoryCatalog.eras.size,
+                    lessonCount = WorldHistoryCatalog.allLessons.size,
+                    packAssetPath = "packs/core_pack_v2.json",
+                    isAvailable = true,
+                    accentHex = 0xFF0B57D0
+                ),
+                SubtopicCourse(
+                    id = COURSE_INDIAN_HISTORY,
+                    mainTopicId = "history",
+                    title = "Indian History",
+                    subtitle = "6 Subcontinental Eras · Bhimbetka & Harappa to Digital India",
+                    eraCount = IndianHistoryCatalog.eras.size,
+                    lessonCount = IndianHistoryCatalog.allLessons.size,
+                    packAssetPath = "packs/indian_history_pack_v1.json",
+                    isAvailable = true,
+                    accentHex = 0xFFB06000
+                )
+            )
+        ),
+        MainTopic(
+            id = "philosophy",
+            title = "Philosophy & Ideologies",
+            subtitle = "Political theories, ethical traditions & schools of thought across civilizations.",
+            iconKey = "philosophy",
+            isAvailable = false,
+            subtopics = listOf(
+                SubtopicCourse(
+                    id = "political_ideologies",
+                    mainTopicId = "philosophy",
+                    title = "Political Ideologies",
+                    subtitle = "Liberalism, Constitutionalism, Socialism & Realism",
+                    eraCount = 4,
+                    lessonCount = 20,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF3B634A
+                ),
+                SubtopicCourse(
+                    id = "eastern_western_ethics",
+                    mainTopicId = "philosophy",
+                    title = "Eastern & Western Ethics",
+                    subtitle = "Upanishads, Nyaya, Stoicism & Moral Reasoning",
+                    eraCount = 4,
+                    lessonCount = 20,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF2B4C59
+                )
+            )
+        ),
+        MainTopic(
+            id = "economics",
+            title = "Economics & Geopolitics",
+            subtitle = "How money, trade corridors, central banks & strategic alliances move nations.",
+            iconKey = "economics",
+            isAvailable = false,
+            subtopics = listOf(
+                SubtopicCourse(
+                    id = "global_macroeconomics",
+                    mainTopicId = "economics",
+                    title = "Global Macroeconomics",
+                    subtitle = "Gold Standards, Central Banks, Trade & Inflation",
+                    eraCount = 4,
+                    lessonCount = 20,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF9C4654
+                ),
+                SubtopicCourse(
+                    id = "modern_geopolitics",
+                    mainTopicId = "economics",
+                    title = "Modern Geopolitics",
+                    subtitle = "Chokepoints, Energy Corridors & Multipolar Order",
+                    eraCount = 4,
+                    lessonCount = 20,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF2D4573
+                )
+            )
+        ),
+        MainTopic(
+            id = "science",
+            title = "Science & Discovery",
+            subtitle = "From ancient astronomy and decimal zero to quantum physics and molecular biology.",
+            iconKey = "science",
+            isAvailable = false,
+            subtopics = listOf(
+                SubtopicCourse(
+                    id = "history_of_science",
+                    mainTopicId = "science",
+                    title = "History of Science",
+                    subtitle = "Experiments, Paradigms & Paradigm Shifts",
+                    eraCount = 5,
+                    lessonCount = 25,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF245C50
+                ),
+                SubtopicCourse(
+                    id = "space_computing",
+                    mainTopicId = "science",
+                    title = "Space & Computing",
+                    subtitle = "From Mechanical Looms & Rockets to Neural Networks",
+                    eraCount = 4,
+                    lessonCount = 20,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF2B4C59
+                )
+            )
+        )
+    )
+
+    val allCatalogs: List<CourseCatalog> = listOf(
+        WorldHistoryCatalog,
+        IndianHistoryCatalog
+    )
+
+    val liveCourses: List<SubtopicCourse> = mainTopics
+        .flatMap { it.subtopics }
+        .filter { it.isAvailable }
+
+    private val catalogsById: Map<String, CourseCatalog> =
+        allCatalogs.associateBy { it.courseId }
+
+    fun catalogById(courseId: String): CourseCatalog =
+        catalogsById[courseId] ?: WorldHistoryCatalog
+
+    fun subtopicById(courseId: String): SubtopicCourse? =
+        mainTopics.flatMap { it.subtopics }.firstOrNull { it.id == courseId }
+
+    fun findLesson(lessonId: String): HistoryLesson? {
+        for (catalog in allCatalogs) {
+            catalog.lessonById(lessonId)?.let { return it }
+        }
+        return null
+    }
+
+    fun findEra(eraId: String): HistoricalEra? {
+        for (catalog in allCatalogs) {
+            catalog.eraById(eraId)?.let { return it }
+        }
+        return null
+    }
+
+    fun findStoryCardWithLesson(cardId: String): Pair<HistoryLesson, StoryCard>? {
+        for (catalog in allCatalogs) {
+            catalog.storyCardWithLesson(cardId)?.let { return it }
+        }
+        return null
+    }
+
+    fun catalogForLesson(lessonId: String): CourseCatalog =
+        allCatalogs.firstOrNull { it.lessonById(lessonId) != null } ?: WorldHistoryCatalog
+
+    fun catalogForEra(eraId: String): CourseCatalog =
+        allCatalogs.firstOrNull { it.eraById(eraId) != null } ?: WorldHistoryCatalog
+
+    fun courseIdForLesson(lessonId: String): String =
+        catalogForLesson(lessonId).courseId
+
+    fun courseIdForEra(eraId: String): String =
+        catalogForEra(eraId).courseId
+}

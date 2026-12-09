@@ -48,14 +48,17 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.ThesisDefenseResult
+import com.example.data.curriculum.CourseRegistry
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.data.local.ThesisDefenseEntity
 import com.example.model.SocraticThesisData
 import com.example.model.ThesisArgumentPiece
 import com.example.ui.components.InkHairlineCard
 import com.example.ui.components.WaxSealBadge
+import com.example.ui.components.contextualMultiColorBackdrop
 import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.eraAccentFor
+import com.example.ui.theme.pagePaletteFor
 
 @Composable
 fun ThesisDefenseScreen(
@@ -78,8 +81,10 @@ fun ThesisDefenseScreen(
 ) {
     BackHandler { onBack() }
     val haptic = LocalHapticFeedback.current
-    val era = WorldHistoryCatalog.findEra(eraId) ?: WorldHistoryCatalog.eras.first()
-    val eraAccent = eraAccentFor(era.id, LocalChronicleDarkMode.current)
+    val isDark = LocalChronicleDarkMode.current
+    val era = CourseRegistry.findEra(eraId) ?: WorldHistoryCatalog.eras.first()
+    val eraAccent = eraAccentFor(era.id, isDark)
+    val seminarPalette = remember(isDark) { pagePaletteFor("thesis", isDark) }
 
     var selectedClaim by remember { mutableStateOf<ThesisArgumentPiece?>(null) }
     var selectedEvidence by remember { mutableStateOf<ThesisArgumentPiece?>(null) }
@@ -87,7 +92,9 @@ fun ThesisDefenseScreen(
     var evaluatedScore by remember { mutableStateOf<Int?>(null) }
 
     Box(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .contextualMultiColorBackdrop(colors = seminarPalette.colors),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(

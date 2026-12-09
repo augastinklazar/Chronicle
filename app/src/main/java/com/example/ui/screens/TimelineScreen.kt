@@ -61,7 +61,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.model.ChronoRegionTrack
 import com.example.model.GlobalTimeSlice
 import com.example.model.TimelineMilestone
@@ -69,12 +68,12 @@ import com.example.ui.components.EditorialSpecRuleRow
 import com.example.ui.components.HairlineCenterDotDivider
 import com.example.ui.components.InkHairlineCard
 import com.example.ui.components.KineticHeadline
+import com.example.ui.components.contextualMultiColorBackdrop
+import com.example.ui.components.multiColorGradientBorder
 import com.example.ui.theme.CormorantDisplayFamily
-import com.example.ui.theme.DeepExhibitionCharcoal
-import com.example.ui.theme.ExhibitionMarigold
 import com.example.ui.theme.LocalChronicleDarkMode
-import com.example.ui.theme.LuminousMarigold
 import com.example.ui.theme.eraAccentFor
+import com.example.ui.theme.pagePaletteFor
 import com.example.viewmodel.TimelineUiState
 import kotlin.math.abs
 
@@ -115,11 +114,15 @@ fun TimelineScreen(
     modifier: Modifier = Modifier
 ) {
     val haptic = LocalHapticFeedback.current
+    val isDark = LocalChronicleDarkMode.current
+    val atlasPalette = remember(isDark) { pagePaletteFor("timeline", isDark) }
     var inspectedMilestone by remember { mutableStateOf<TimelineMilestone?>(null) }
     var inspectedSlice by remember { mutableStateOf<GlobalTimeSlice?>(null) }
 
     Box(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .contextualMultiColorBackdrop(colors = atlasPalette.colors),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -141,16 +144,16 @@ fun TimelineScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = if (state.isMultiTrackAtlas) {
-                                "SYNCHRONIZED CHRONO-ATLAS · TIER 3"
+                                "SYNCHRONIZED CHRONO-ATLAS · ${state.activeCourseTitle.uppercase()}"
                             } else {
-                                "CHRONOLOGICAL SPINE · 70,000 YEARS"
+                                "CHRONOLOGICAL SPINE · ${state.activeCourseSpanLabel}"
                             },
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.SemiBold
                         )
                         KineticHeadline(
-                            text = if (state.isMultiTrackAtlas) "Chrono-Atlas" else "World Timeline",
+                            text = if (state.isMultiTrackAtlas) "Chrono-Atlas" else "${state.activeCourseTitle} Timeline",
                             style = MaterialTheme.typography.displayMedium,
                             color = MaterialTheme.colorScheme.onBackground,
                             staggerDelayMs = 40L
@@ -203,7 +206,7 @@ fun TimelineScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        items(ChronoRegionTrack.entries, key = { it.id }) { track ->
+                        items(state.availableTracks, key = { it.id }) { track ->
                             val pinned = track in state.pinnedTracks
                             FilterChip(
                                 selected = pinned,
@@ -256,7 +259,7 @@ fun TimelineScreen(
                                 modifier = Modifier.testTag("timeline_era_all")
                             )
                         }
-                        items(WorldHistoryCatalog.eras, key = { it.id }) { era ->
+                        items(state.catalogEras, key = { it.id }) { era ->
                             FilterChip(
                                 selected = state.selectedEraId == era.id,
                                 onClick = {
@@ -276,7 +279,7 @@ fun TimelineScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        items(WorldHistoryCatalog.distinctRegions, key = { it }) { region ->
+                        items(state.distinctRegions, key = { it }) { region ->
                             FilterChip(
                                 selected = state.selectedRegion == region,
                                 onClick = { onSelectRegion(region) },
@@ -294,8 +297,8 @@ fun TimelineScreen(
             if (state.isMultiTrackAtlas) {
                 MultiTrackChronoAtlasList(
                     slices = state.globalTimeSlices,
-                    milestones = WorldHistoryCatalog.timelineMilestones,
-                    pinnedTracks = ChronoRegionTrack.entries.filter { it in state.pinnedTracks },
+                    milestones = state.allCatalogMilestones,
+                    pinnedTracks = state.availableTracks.filter { it in state.pinnedTracks },
                     onInspectSlice = { slice ->
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         onTimeSliceExplored()
@@ -355,7 +358,7 @@ fun TimelineScreen(
                         )
                     }
                     Text(
-                        text = "GLOBAL TIME SLICE SNAPSHOT",
+                        text = "TIME SLICE SNAPSHOT",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.secondary,
                         fontWeight = FontWeight.Bold
@@ -379,7 +382,7 @@ fun TimelineScreen(
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
-                ChronoRegionTrack.entries.forEach { track ->
+                state.availableTracks.forEach { track ->
                     val summary = activeSlice.trackEvents[track.id] ?: return@forEach
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
@@ -510,37 +513,45 @@ private fun MultiTrackChronoAtlasList(
 
         items(slices, key = { it.id }) { slice ->
             val sliceMilestones = milestonesBySliceId[slice.id].orEmpty()
+            val primarySliceEraId = sliceMilestones.firstOrNull()?.eraId ?: "era_1"
+            val sliceAccent = eraAccentFor(primarySliceEraId, isDark)
 
             InkHairlineCard(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .multiColorGradientBorder(
+                        colors = sliceAccent.gradientColors,
+                        width = 1.25.dp,
+                        shape = RoundedCornerShape(24.dp),
+                        alpha = 0.50f
+                    )
                     .testTag("time_slice_${slice.id}"),
-                borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
+                borderColor = androidx.compose.ui.graphics.Color.Transparent
             ) {
-                // Tappable Time Slice Header Bar with Editorial Cormorant Date Stamp
-                val marigold = if (isDark) LuminousMarigold else ExhibitionMarigold
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                // Tappable Time Slice Header Bar with Multi-Color Era Gradient Pill
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .background(sliceAccent.softWashBrush(alphaStart = 0.20f, alphaMid = 0.12f, alphaEnd = 0.05f))
                         .clickable(role = Role.Button) { onInspectSlice(slice) }
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = marigold
+                        Box(
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .background(sliceAccent.horizontalBrush())
                         ) {
                             Text(
                                 text = slice.yearLabel,
                                 fontFamily = CormorantDisplayFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 18.sp,
-                                lineHeight = 20.sp,
-                                color = DeepExhibitionCharcoal,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 15.sp,
+                                lineHeight = 18.sp,
+                                color = androidx.compose.ui.graphics.Color.White,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                             )
                         }
                         Spacer(modifier = Modifier.width(12.dp))
@@ -552,16 +563,16 @@ private fun MultiTrackChronoAtlasList(
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
-                                text = "TAP FOR GLOBAL SNAPSHOT",
+                                text = "TAP FOR TIME SLICE SNAPSHOT",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = sliceAccent.primary,
                                 fontWeight = FontWeight.Bold
                             )
                         }
                         Icon(
                             imageVector = Icons.Default.Layers,
                             contentDescription = "Inspect time slice",
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = sliceAccent.primary,
                             modifier = Modifier.size(18.dp)
                         )
                     }

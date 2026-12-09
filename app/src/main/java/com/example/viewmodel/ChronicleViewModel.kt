@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.ChronicleRepository
 import com.example.data.ThesisDefenseResult
+import com.example.data.curriculum.CourseRegistry
 import com.example.data.curriculum.LoadedContentPack
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.data.local.BookmarkedSourceEntity
@@ -17,6 +18,7 @@ import com.example.data.local.SourceAnnotationEntity
 import com.example.data.local.ThesisDefenseEntity
 import com.example.data.local.UserStatsEntity
 import com.example.model.ChronoRegionTrack
+import com.example.model.CourseCatalog
 import com.example.model.EraProgressState
 import com.example.model.GlobalTimeSlice
 import com.example.model.HistoricalEra
@@ -55,8 +57,12 @@ data class CodexReviewItem(
 )
 
 data class ChronicleUiState(
+    val activeCourseId: String = CourseRegistry.COURSE_WORLD_HISTORY,
+    val activeCourseTitle: String = WorldHistoryCatalog.title,
+    val activeCourseSpanLabel: String = WorldHistoryCatalog.spanLabel,
     val eras: List<EraProgressState> = emptyList(),
     val progressByLessonId: Map<String, LessonProgressEntity> = emptyMap(),
+    val courseProgressByCourseId: Map<String, Pair<Int, Int>> = emptyMap(),
     val stats: UserStatsEntity = UserStatsEntity(),
     val bookmarks: List<BookmarkedSourceEntity> = emptyList(),
     val unlockedArtifacts: List<HistoricalEra> = emptyList(),
@@ -76,9 +82,16 @@ data class ChronicleUiState(
 )
 
 data class TimelineUiState(
+    val activeCourseId: String = CourseRegistry.COURSE_WORLD_HISTORY,
+    val activeCourseTitle: String = WorldHistoryCatalog.title,
+    val activeCourseSpanLabel: String = WorldHistoryCatalog.spanLabel,
     val isMultiTrackAtlas: Boolean = true,
-    val pinnedTracks: Set<ChronoRegionTrack> = ChronoRegionTrack.entries.toSet(),
+    val availableTracks: List<ChronoRegionTrack> = WorldHistoryCatalog.regionTracks,
+    val pinnedTracks: Set<ChronoRegionTrack> = WorldHistoryCatalog.regionTracks.toSet(),
     val globalTimeSlices: List<GlobalTimeSlice> = emptyList(),
+    val catalogEras: List<HistoricalEra> = WorldHistoryCatalog.eras,
+    val distinctRegions: List<String> = WorldHistoryCatalog.distinctRegions,
+    val allCatalogMilestones: List<TimelineMilestone> = WorldHistoryCatalog.timelineMilestones,
     val selectedEraId: String? = null,
     val selectedRegion: String = "All Regions",
     val searchQuery: String = "",
@@ -103,8 +116,18 @@ class ChronicleViewModel(
     private val repository: ChronicleRepository
 ) : ViewModel() {
 
+    private val _activeCourseId = MutableStateFlow(CourseRegistry.COURSE_WORLD_HISTORY)
+    val activeCourseId: StateFlow<String> = _activeCourseId.asStateFlow()
+
+    val activeCatalog: CourseCatalog
+        get() = CourseRegistry.catalogById(_activeCourseId.value)
+
     val contentPack: LoadedContentPack
-        get() = repository.contentPack
+        get() = repository.packForCourse(_activeCourseId.value)
+
+    fun thesisForEra(eraId: String) = repository.thesisForEra(eraId)
+
+    fun packForCourse(courseId: String): LoadedContentPack = repository.packForCourse(courseId)
 
     private val coreBundleFlow = combine(
         repository.allProgressFlow,
@@ -125,15 +148,18 @@ class ChronicleViewModel(
     }
 
     val chronicleState: StateFlow<ChronicleUiState> = combine(
+        _activeCourseId,
         coreBundleFlow,
         codexBundleFlow
-    ) { core, codexBundle ->
+    ) { courseId, core, codexBundle ->
+        val catalog = CourseRegistry.catalogById(courseId)
+        val pack = repository.packForCourse(courseId)
         val progressMap = core.progressMap
         val stats = core.stats
         val erasWithStatus = mutableListOf<EraProgressState>()
         var previousEraCompleted = true
 
-        for (era in WorldHistoryCatalog.eras) {
+        for (era in catalog.eras) {
             val completedCount = era.lessons.count { progressMap[it.id]?.completed == true }
             val firstLessonCompleted = era.lessons.firstOrNull()?.let { progressMap[it.id]?.completed == true } ?: false
             // Non-linear exploration: Era 1 is unlocked, prior mastered eras unlock the next,
@@ -141,7 +167,7 @@ class ChronicleViewModel(
             val isUnlocked = era.orderIndex == 1 || previousEraCompleted || firstLessonCompleted
             val isMastered = completedCount == era.lessons.size && era.lessons.isNotEmpty()
             val requirement = if (!isUnlocked) {
-                val prevEra = WorldHistoryCatalog.eras.firstOrNull { it.orderIndex == era.orderIndex - 1 }
+                val prevEra = catalog.eras.firstOrNull { it.orderIndex == era.orderIndex - 1 }
                 "Begin Lesson 1 of Era ${era.romanNumeral} (Open Entry) or master Era ${prevEra?.romanNumeral ?: ""} to unlock all lessons"
             } else {
                 null
@@ -159,12 +185,24 @@ class ChronicleViewModel(
             previousEraCompleted = isMastered
         }
 
-        // Guided "Recommended Path" always points to the next sequential uncompleted lesson
-        val nextLessonId = WorldHistoryCatalog.eras
+        // Guided "Recommended Path" always points to the next sequential uncompleted lesson in active course
+        val nextLessonId = catalog.eras
             .flatMap { it.lessons }
             .firstOrNull { progressMap[it.id]?.completed != true }
             ?.id
-            ?: WorldHistoryCatalog.allLessons.firstOrNull()?.id
+            ?: catalog.allLessons.firstOrNull()?.id
+
+        val courseProgressMap = CourseRegistry.allCatalogs.associate { c ->
+            val done = c.allLessons.count { progressMap[it.id]?.completed == true }
+            c.courseId to (done to c.allLessons.size)
+        }
+        val activeCompletedCount = courseProgressMap[catalog.courseId]?.first ?: 0
+
+        val allUnlockedArtifacts = CourseRegistry.allCatalogs.flatMap { c ->
+            c.eras.filter { era ->
+                era.lessons.isNotEmpty() && era.lessons.all { progressMap[it.id]?.completed == true }
+            }
+        }
 
         val todayEpochDay = (System.currentTimeMillis() / 86_400_000L).toInt()
         val codexItems = codexBundle.codex.map { entity ->
@@ -180,14 +218,18 @@ class ChronicleViewModel(
         }
 
         ChronicleUiState(
+            activeCourseId = catalog.courseId,
+            activeCourseTitle = catalog.title,
+            activeCourseSpanLabel = catalog.spanLabel,
             eras = erasWithStatus,
             progressByLessonId = progressMap,
+            courseProgressByCourseId = courseProgressMap,
             stats = stats,
             bookmarks = core.bookmarks,
-            unlockedArtifacts = erasWithStatus.filter { it.isMastered }.map { it.era },
+            unlockedArtifacts = allUnlockedArtifacts,
             nextRecommendedLessonId = nextLessonId,
-            totalCompletedLessons = progressMap.values.count { it.completed },
-            totalLessonsCount = WorldHistoryCatalog.allLessons.size,
+            totalCompletedLessons = activeCompletedCount,
+            totalLessonsCount = catalog.allLessons.size,
             themePolarity = ThemePolarity.fromStored(stats.themePolarity),
             codexItems = codexItems,
             dueCodexCount = codexItems.count { it.isDue },
@@ -196,7 +238,7 @@ class ChronicleViewModel(
             masteryTelemetry = codexBundle.telemetry,
             thesisDefensesByEra = codexBundle.thesisDefenses,
             activeTier = MasteryTier.fromLevel(codexBundle.telemetry.activeTier),
-            contentPackVersion = repository.contentPack.packVersion
+            contentPackVersion = pack.packVersion
         )
     }.stateIn(
         scope = viewModelScope,
@@ -205,9 +247,43 @@ class ChronicleViewModel(
     )
 
     private val _timelineFilter = MutableStateFlow(
-        TimelineUiState(globalTimeSlices = repository.contentPack.globalTimeSlices)
+        buildTimelineStateForCourse(CourseRegistry.COURSE_WORLD_HISTORY)
     )
     val timelineState: StateFlow<TimelineUiState> = _timelineFilter.asStateFlow()
+
+    private fun buildTimelineStateForCourse(
+        courseId: String,
+        preserveAtlasMode: Boolean = true
+    ): TimelineUiState {
+        val catalog = CourseRegistry.catalogById(courseId)
+        val pack = repository.packForCourse(courseId)
+        return TimelineUiState(
+            activeCourseId = catalog.courseId,
+            activeCourseTitle = catalog.title,
+            activeCourseSpanLabel = catalog.spanLabel,
+            isMultiTrackAtlas = preserveAtlasMode,
+            availableTracks = catalog.regionTracks,
+            pinnedTracks = catalog.regionTracks.toSet(),
+            globalTimeSlices = pack.globalTimeSlices,
+            catalogEras = catalog.eras,
+            distinctRegions = catalog.distinctRegions,
+            allCatalogMilestones = catalog.timelineMilestones,
+            selectedEraId = null,
+            selectedRegion = "All Regions",
+            searchQuery = "",
+            milestones = catalog.timelineMilestones
+        )
+    }
+
+    fun selectCourse(courseId: String) {
+        if (_activeCourseId.value == courseId) return
+        val catalog = CourseRegistry.catalogById(courseId)
+        _activeCourseId.value = catalog.courseId
+        _timelineFilter.value = buildTimelineStateForCourse(
+            courseId = catalog.courseId,
+            preserveAtlasMode = _timelineFilter.value.isMultiTrackAtlas
+        )
+    }
 
     private val _cloudState = MutableStateFlow(CloudAccountUiState())
     val cloudState: StateFlow<CloudAccountUiState> = _cloudState.asStateFlow()
@@ -263,7 +339,8 @@ class ChronicleViewModel(
 
     private fun applyTimelineFilters(state: TimelineUiState): List<TimelineMilestone> {
         val q = state.searchQuery.trim().lowercase()
-        return WorldHistoryCatalog.timelineMilestones.filter { m ->
+        val sourceMilestones = CourseRegistry.catalogById(state.activeCourseId).timelineMilestones
+        return sourceMilestones.filter { m ->
             val matchesEra = state.selectedEraId == null || m.eraId == state.selectedEraId
             val matchesRegion = state.selectedRegion == "All Regions" || m.region == state.selectedRegion
             val matchesQuery = q.isEmpty() ||

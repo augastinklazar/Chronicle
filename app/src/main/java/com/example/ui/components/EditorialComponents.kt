@@ -63,9 +63,9 @@ import kotlin.math.sin
 @Composable
 fun InkHairlineCard(
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surface,
-    borderColor: Color = MaterialTheme.colorScheme.outline,
-    cornerRadius: Dp = 16.dp,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    borderColor: Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+    cornerRadius: Dp = 24.dp,
     gradientOverlay: Brush? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -74,7 +74,7 @@ fun InkHairlineCard(
         shape = RoundedCornerShape(cornerRadius),
         color = containerColor,
         border = BorderStroke(1.dp, borderColor),
-        tonalElevation = 0.dp
+        tonalElevation = 1.dp
     ) {
         val innerMod = if (gradientOverlay != null) {
             Modifier.background(gradientOverlay)
@@ -178,73 +178,88 @@ fun EraIllustrationBanner(
     val inkColor = MaterialTheme.colorScheme.onSurface
     val numeral = era.orderIndex.toString().padStart(2, '0')
 
+    val bannerWash = Brush.linearGradient(
+        colors = listOf(
+            accent.gradientStart.copy(alpha = if (isDark) 0.28f else 0.18f),
+            accent.gradientMid.copy(alpha = if (isDark) 0.22f else 0.13f),
+            accent.gradientEnd.copy(alpha = if (isDark) 0.20f else 0.14f)
+        )
+    )
+
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(accent.folderStock.copy(alpha = 0.45f))
-            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .background(bannerWash)
+            .padding(horizontal = 18.dp, vertical = 16.dp)
     ) {
-        // Subtle topographic contour lines behind the arched frame
+        // Subtle Material 3 wave lines behind the artwork
         TopographicContourCanvas(
-            lineColor = accent.primary,
-            ridgeCount = 5,
+            lineColor = accent.gradientMid,
+            ridgeCount = 4,
             alphaBase = 0.22f,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(140.dp)
+                .height(130.dp)
                 .align(Alignment.BottomCenter)
         )
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Left editorial index column (Image 5 '01 HISTORICAL SCIENCE' aesthetic)
             Column(
-                modifier = Modifier.weight(0.46f),
+                modifier = Modifier.weight(0.48f),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
                     text = numeral,
                     fontFamily = CormorantDisplayFamily,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 56.sp,
-                    lineHeight = 52.sp,
-                    color = inkColor
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 44.sp,
+                    lineHeight = 46.sp,
+                    color = accent.primary
                 )
-                Surface(
-                    shape = RoundedCornerShape(6.dp),
-                    color = if (isMastered) MaterialTheme.colorScheme.tertiary else accent.primary
+                Box(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(
+                            if (isMastered) {
+                                Brush.horizontalGradient(
+                                    listOf(MaterialTheme.colorScheme.tertiary, accent.gradientMid)
+                                )
+                            } else {
+                                accent.horizontalBrush()
+                            }
+                        )
                 ) {
                     Text(
-                        text = if (isMastered) "SEALED · ERA ${era.romanNumeral}" else "ERA ${era.romanNumeral}",
+                        text = if (isMastered) "Sealed · Era ${era.romanNumeral}" else "Era ${era.romanNumeral}",
                         style = MaterialTheme.typography.labelSmall,
                         color = Color.White,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
                 Text(
                     text = era.dateRange,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = inkColor.copy(alpha = 0.80f),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = inkColor.copy(alpha = 0.88f),
                     fontWeight = FontWeight.Medium
                 )
                 Text(
-                    text = accent.paletteLabel.uppercase(),
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                    text = accent.paletteLabel,
+                    style = MaterialTheme.typography.labelSmall,
                     color = accent.primary,
                     fontWeight = FontWeight.SemiBold
                 )
             }
 
-            // Right tall arched exhibition frame (Image 3 Artmea arched engraving!)
             ArchedExhibitionFrame(
-                borderColor = inkColor.copy(alpha = 0.65f),
+                borderColor = accent.gradientMid.copy(alpha = 0.45f),
                 modifier = Modifier
-                    .weight(0.54f)
-                    .aspectRatio(0.95f)
+                    .weight(0.52f)
+                    .aspectRatio(1.0f)
             ) {
                 val grayscaleFilter = if (!isUnlocked) {
                     ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.18f) })

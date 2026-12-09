@@ -2,67 +2,52 @@ package com.example
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
@@ -70,7 +55,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -82,24 +66,23 @@ import com.example.data.cloud.CloudSyncDataSource
 import com.example.data.cloud.attemptSilentGoogleSignIn
 import com.example.data.cloud.authStateFlow
 import com.example.data.curriculum.ContentPackLoader
+import com.example.data.curriculum.CourseRegistry
 import com.example.data.local.ChronicleDatabase
 import com.example.ui.components.vintagePaperBackdrop
 import com.example.ui.screens.ArchiveScreen
+import com.example.ui.screens.CatalogScreen
 import com.example.ui.screens.JourneyMapScreen
 import com.example.ui.screens.LessonFlowScreen
 import com.example.ui.screens.ThesisDefenseScreen
 import com.example.ui.screens.TimelineScreen
 import com.example.ui.theme.ChronicleTheme
-import com.example.ui.theme.DeepExhibitionCharcoal
-import com.example.ui.theme.ExhibitionMarigold
-import com.example.ui.theme.LuminousMarigold
-import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.viewmodel.ChronicleViewModel
 import com.example.viewmodel.LessonSessionViewModel
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.launch
 
+private const val ROUTE_CATALOG = "catalog"
 private const val ROUTE_JOURNEY = "journey"
 private const val ROUTE_TIMELINE = "timeline"
 private const val ROUTE_ARCHIVE = "archive"
@@ -122,14 +105,19 @@ private val TopDestinations = listOf(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        )
 
         val appContext = applicationContext
-        val contentPack = ContentPackLoader.getPack(appContext)
+        val allPacks = ContentPackLoader.loadAllLivePacks(appContext)
+        val worldPack = allPacks[CourseRegistry.COURSE_WORLD_HISTORY] ?: ContentPackLoader.getPack(appContext)
         val repository = ChronicleRepository(
             dao = ChronicleDatabase.getInstance(appContext).chronicleDao(),
             cloudSync = CloudSyncDataSource(appContext),
-            contentPack = contentPack
+            contentPack = worldPack,
+            packsByCourseId = allPacks
         )
 
         setContent {
@@ -210,7 +198,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                             currentRoute = currentRoute,
                             onNavigate = { route ->
                                 navController.navigate(route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
+                                    popUpTo(ROUTE_JOURNEY) {
                                         saveState = true
                                     }
                                     launchSingleTop = true
@@ -227,14 +215,31 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                         .padding(innerPadding)
                 ) {
                     if (showPrimaryNav && useNavigationRail) {
-                        NavigationRail(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)) {
+                        NavigationRail(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                            header = {
+                                IconButton(
+                                    onClick = {
+                                        navController.navigate(ROUTE_CATALOG) {
+                                            launchSingleTop = true
+                                        }
+                                    },
+                                    modifier = Modifier.testTag("rail_catalog")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.AutoStories,
+                                        contentDescription = "Chronicle Library"
+                                    )
+                                }
+                            }
+                        ) {
                             TopDestinations.forEach { dest ->
                                 val selected = currentRoute == dest.route
                                 NavigationRailItem(
                                     selected = selected,
                                     onClick = {
                                         navController.navigate(dest.route) {
-                                            popUpTo(navController.graph.findStartDestination().id) {
+                                            popUpTo(ROUTE_JOURNEY) {
                                                 saveState = true
                                             }
                                             launchSingleTop = true
@@ -248,6 +253,13 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                         )
                                     },
                                     label = { Text(dest.label) },
+                                    colors = NavigationRailItemDefaults.colors(
+                                        indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                                        selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    ),
                                     modifier = Modifier.testTag("rail_${dest.route}")
                                 )
                             }
@@ -257,12 +269,58 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                     Box(modifier = Modifier.weight(1f)) {
                         NavHost(
                             navController = navController,
-                            startDestination = ROUTE_JOURNEY
+                            startDestination = ROUTE_CATALOG,
+                            enterTransition = {
+                                androidx.compose.animation.fadeIn(
+                                    animationSpec = androidx.compose.animation.core.tween(320)
+                                ) + androidx.compose.animation.scaleIn(
+                                    initialScale = 0.96f,
+                                    animationSpec = androidx.compose.animation.core.tween(320)
+                                )
+                            },
+                            exitTransition = {
+                                androidx.compose.animation.fadeOut(
+                                    animationSpec = androidx.compose.animation.core.tween(220)
+                                )
+                            },
+                            popEnterTransition = {
+                                androidx.compose.animation.fadeIn(
+                                    animationSpec = androidx.compose.animation.core.tween(280)
+                                ) + androidx.compose.animation.scaleIn(
+                                    initialScale = 0.97f,
+                                    animationSpec = androidx.compose.animation.core.tween(280)
+                                )
+                            },
+                            popExitTransition = {
+                                androidx.compose.animation.fadeOut(
+                                    animationSpec = androidx.compose.animation.core.tween(200)
+                                )
+                            }
                         ) {
+                            composable(ROUTE_CATALOG) {
+                                CatalogScreen(
+                                    uiState = uiState,
+                                    cloudStatus = cloudState.syncStatus,
+                                    onSelectCourse = { courseId ->
+                                        chronicleViewModel.selectCourse(courseId)
+                                        navController.navigate(ROUTE_JOURNEY) {
+                                            launchSingleTop = true
+                                        }
+                                    },
+                                    onComingSoonClicked = { topicTitle ->
+                                        scope.launch {
+                                            snackbarHostState.showSnackbar(
+                                                "$topicTitle is currently in archival curation — coming soon."
+                                            )
+                                        }
+                                    }
+                                )
+                            }
+
                             composable(ROUTE_JOURNEY) {
                                 JourneyMapScreen(
                                     uiState = uiState,
-                                    contentPack = chronicleViewModel.contentPack,
+                                    contentPack = chronicleViewModel.packForCourse(uiState.activeCourseId),
                                     cloudStatus = cloudState.syncStatus,
                                     onOpenLesson = { lessonId ->
                                         navController.navigate("lesson/$lessonId")
@@ -273,6 +331,11 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                     },
                                     onLockedEraClicked = { message ->
                                         scope.launch { snackbarHostState.showSnackbar(message) }
+                                    },
+                                    onOpenCatalog = {
+                                        navController.navigate(ROUTE_CATALOG) {
+                                            launchSingleTop = true
+                                        }
                                     }
                                 )
                             }
@@ -299,7 +362,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                             composable(ROUTE_ARCHIVE) {
                                 ArchiveScreen(
                                     uiState = uiState,
-                                    contentPack = chronicleViewModel.contentPack,
+                                    contentPack = chronicleViewModel.packForCourse(uiState.activeCourseId),
                                     cloudState = cloudState,
                                     onReviewCodex = chronicleViewModel::reviewCodexConcept,
                                     onDeleteAnnotation = chronicleViewModel::deleteSourceAnnotation,
@@ -309,7 +372,8 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                     onAuthError = { msg ->
                                         chronicleViewModel.reportAuthError(msg)
                                         scope.launch { snackbarHostState.showSnackbar(msg) }
-                                    }
+                                    },
+                                    enrichmentLookup = repository::enrichmentForLesson
                                 )
                             }
 
@@ -361,7 +425,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                 }
                                 ThesisDefenseScreen(
                                     eraId = eraId,
-                                    thesis = chronicleViewModel.contentPack.thesisByEraId[eraId],
+                                    thesis = chronicleViewModel.thesisForEra(eraId),
                                     isPreviewMode = isPreview,
                                     unlockedCodexLessonIds = unlockedCodexLessonIds,
                                     existingDefense = uiState.thesisDefensesByEra[eraId],
@@ -396,103 +460,43 @@ private fun ExhibitionNavigationDock(
     onNavigate: (String) -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
-    val isDark = LocalChronicleDarkMode.current
-    val marigold = if (isDark) LuminousMarigold else ExhibitionMarigold
-    val activeInk = DeepExhibitionCharcoal
 
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(horizontal = 18.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center
+    NavigationBar(
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        tonalElevation = 2.dp,
+        windowInsets = NavigationBarDefaults.windowInsets
     ) {
-        Surface(
-            shape = RoundedCornerShape(22.dp),
-            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.97f),
-            border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.85f)),
-            shadowElevation = 6.dp,
-            modifier = Modifier
-                .fillMaxWidth()
-                .widthIn(max = 420.dp)
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 7.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                TopDestinations.forEach { dest ->
-                    val selected = currentRoute == dest.route
-                    val interactionSource = remember { MutableInteractionSource() }
-                    val scale by animateFloatAsState(
-                        targetValue = if (selected) 1.03f else 0.97f,
-                        animationSpec = spring(
-                            dampingRatio = Spring.DampingRatioMediumBouncy,
-                            stiffness = Spring.StiffnessMedium
-                        ),
-                        label = "dock_item_scale"
-                    )
-                    val contentColor by animateColorAsState(
-                        targetValue = if (selected) activeInk else MaterialTheme.colorScheme.onSurfaceVariant,
-                        label = "dock_item_color"
-                    )
-
-                    val pillMod = if (selected) {
-                        Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(
-                                Brush.linearGradient(
-                                    colors = listOf(
-                                        marigold,
-                                        marigold.copy(alpha = 0.88f)
-                                    )
-                                )
-                            )
-                    } else {
-                        Modifier.clip(RoundedCornerShape(16.dp))
+        TopDestinations.forEach { dest ->
+            val selected = currentRoute == dest.route
+            NavigationBarItem(
+                selected = selected,
+                onClick = {
+                    if (!selected) {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onNavigate(dest.route)
                     }
-
-                    Row(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(48.dp)
-                            .graphicsLayer {
-                                scaleX = scale
-                                scaleY = scale
-                            }
-                            .then(pillMod)
-                            .clickable(
-                                interactionSource = interactionSource,
-                                indication = null,
-                                role = Role.Tab
-                            ) {
-                                if (!selected) {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    onNavigate(dest.route)
-                                }
-                            }
-                            .testTag("nav_${dest.route}"),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                            contentDescription = dest.label,
-                            tint = contentColor,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = dest.label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = contentColor,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                        )
-                    }
-                }
-            }
+                },
+                icon = {
+                    Icon(
+                        imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                        contentDescription = dest.label
+                    )
+                },
+                label = {
+                    Text(
+                        text = dest.label,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+                    )
+                },
+                colors = NavigationBarItemDefaults.colors(
+                    indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                    selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                ),
+                modifier = Modifier.testTag("nav_${dest.route}")
+            )
         }
     }
 }

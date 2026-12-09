@@ -3,6 +3,7 @@ package com.example.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.ChronicleRepository
+import com.example.data.curriculum.CourseRegistry
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.model.CausalDominoData
 import com.example.model.ConstraintDilemmaData
@@ -124,11 +125,12 @@ class LessonSessionViewModel(
     private val repository: ChronicleRepository
 ) : ViewModel() {
 
-    private val lesson: HistoryLesson = WorldHistoryCatalog.findLesson(lessonId)
+    private val catalog = CourseRegistry.catalogForLesson(lessonId)
+    private val lesson: HistoryLesson = CourseRegistry.findLesson(lessonId)
         ?: WorldHistoryCatalog.allLessons.first()
-    private val era: HistoricalEra = WorldHistoryCatalog.findEra(lesson.eraId)
-        ?: WorldHistoryCatalog.eras.first()
-    private val enrichment: LessonEnrichment? = repository.contentPack.enrichmentsByLessonId[lesson.id]
+    private val era: HistoricalEra = CourseRegistry.findEra(lesson.eraId)
+        ?: catalog.eras.first()
+    private val enrichment: LessonEnrichment? = repository.enrichmentForLesson(lesson.id)
 
     private val blockDeck: List<LessonBlock> = buildBlockDeck()
 
@@ -543,7 +545,7 @@ class LessonSessionViewModel(
             val updatedProgress = repository.allProgressFlow.first()
             val allInEraCompleted = era.lessons.all { updatedProgress[it.id]?.completed == true }
             val unlockedNextEra = if (allInEraCompleted) {
-                WorldHistoryCatalog.eras.firstOrNull { it.orderIndex == era.orderIndex + 1 }
+                catalog.eras.firstOrNull { it.orderIndex == era.orderIndex + 1 }
             } else null
 
             val earnedArtifact = if (allInEraCompleted) era else null

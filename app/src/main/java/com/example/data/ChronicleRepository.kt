@@ -2,8 +2,8 @@ package com.example.data
 
 import com.example.data.cloud.CloudSyncDataSource
 import com.example.data.curriculum.ContentPackLoader
+import com.example.data.curriculum.CourseRegistry
 import com.example.data.curriculum.LoadedContentPack
-import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.data.local.BookmarkedSourceEntity
 import com.example.data.local.CausalLinkEntity
 import com.example.data.local.ChronicleDao
@@ -45,9 +45,29 @@ class ChronicleRepository(
     private val dao: ChronicleDao,
     private val cloudSync: CloudSyncDataSource,
     val contentPack: LoadedContentPack = ContentPackLoader.getPack(),
+    private val packsByCourseId: Map<String, LoadedContentPack> = mapOf(
+        CourseRegistry.COURSE_WORLD_HISTORY to contentPack
+    ),
     private val auth: FirebaseAuth? = runCatching { Firebase.auth }.getOrNull()
 ) {
     private val backgroundSyncScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    fun packForCourse(courseId: String): LoadedContentPack =
+        packsByCourseId[courseId] ?: contentPack
+
+    fun enrichmentForLesson(lessonId: String): com.example.model.LessonEnrichment? {
+        val courseId = CourseRegistry.courseIdForLesson(lessonId)
+        return packsByCourseId[courseId]?.enrichmentsByLessonId?.get(lessonId)
+            ?: packsByCourseId.values.firstNotNullOfOrNull { it.enrichmentsByLessonId[lessonId] }
+            ?: contentPack.enrichmentsByLessonId[lessonId]
+    }
+
+    fun thesisForEra(eraId: String): com.example.model.SocraticThesisData? {
+        val courseId = CourseRegistry.courseIdForEra(eraId)
+        return packsByCourseId[courseId]?.thesisByEraId?.get(eraId)
+            ?: packsByCourseId.values.firstNotNullOfOrNull { it.thesisByEraId[eraId] }
+            ?: contentPack.thesisByEraId[eraId]
+    }
 
     private fun triggerOpportunisticCloudSync() {
         val signedInUid = auth?.currentUser?.uid
@@ -163,8 +183,8 @@ class ChronicleRepository(
         todayEpochDay: Int,
         nowMs: Long
     ) {
-        val lesson = WorldHistoryCatalog.findLesson(lessonId) ?: return
-        val enrichment = contentPack.enrichmentsByLessonId[lessonId]
+        val lesson = CourseRegistry.findLesson(lessonId) ?: return
+        val enrichment = enrichmentForLesson(lessonId)
         val conceptId = "codex_$lessonId"
         val existingCodex = dao.getCodexMemoryById(conceptId)
 
@@ -523,7 +543,7 @@ class ChronicleRepository(
         val todayEpochDay = (nowMs / 86_400_000L).toInt()
 
         val missingLocally = (cloudCompletedIds - localCompletedIds).mapNotNull { lessonId ->
-            val lesson = WorldHistoryCatalog.findLesson(lessonId) ?: return@mapNotNull null
+            val lesson = CourseRegistry.findLesson(lessonId) ?: return@mapNotNull null
             LessonProgressEntity(
                 lessonId = lessonId,
                 completed = true,
@@ -603,7 +623,7 @@ class ChronicleRepository(
         val mergedBookmarkIds = (localBookmarkIds + cloudBookmarkIds).sorted()
 
         (cloudBookmarkIds - localBookmarkIds).forEach { cardId ->
-            val found = WorldHistoryCatalog.findStoryCardWithLesson(cardId) ?: return@forEach
+            val found = CourseRegistry.findStoryCardWithLesson(cardId) ?: return@forEach
             val (lesson, card) = found
             val quote = card.primarySourceQuote ?: return@forEach
             dao.upsertBookmark(

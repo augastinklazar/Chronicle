@@ -61,8 +61,15 @@ import com.example.model.ForensicSourceLabData
 import com.example.model.ForensicTagType
 import com.example.model.LivingLegacyBridge
 import com.example.model.RashomonBriefingData
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import com.example.ui.components.GradientActionButton
 import com.example.ui.components.InkHairlineCard
+import com.example.ui.components.multiColorGradientBorder
 import com.example.ui.theme.EraAccentPalette
+import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.lessonBlockPaletteFor
 import com.example.viewmodel.LessonSessionUiState
 
 @Composable
@@ -71,7 +78,9 @@ fun LivingLegacyBlockView(
     eraAccent: EraAccentPalette,
     onContinue: () -> Unit
 ) {
-    val haptic = LocalHapticFeedback.current
+    val isDark = LocalChronicleDarkMode.current
+    val legacyColors = lessonBlockPaletteFor("legacy", eraAccent, isDark)
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -79,31 +88,42 @@ fun LivingLegacyBlockView(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         InkHairlineCard(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .multiColorGradientBorder(
+                    colors = legacyColors,
+                    width = 1.4.dp,
+                    shape = RoundedCornerShape(24.dp),
+                    alpha = 0.60f
+                ),
             containerColor = MaterialTheme.colorScheme.surface,
-            borderColor = eraAccent.primary.copy(alpha = 0.5f)
+            borderColor = Color.Transparent,
+            gradientOverlay = Brush.linearGradient(
+                legacyColors.mapIndexed { i, c -> c.copy(alpha = if (i == 0) 0.14f else 0.05f) }
+            )
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
-                Surface(
-                    shape = RoundedCornerShape(6.dp),
-                    color = eraAccent.container
+                Box(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(Brush.horizontalGradient(legacyColors))
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             imageVector = Icons.Default.Public,
                             contentDescription = null,
-                            tint = eraAccent.primary,
+                            tint = Color.White,
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "BRIDGE TO TODAY · LIVING LEGACY",
                             style = MaterialTheme.typography.labelSmall,
-                            color = eraAccent.primary,
-                            fontWeight = FontWeight.SemiBold
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
                         )
                     }
                 }
@@ -123,16 +143,16 @@ fun LivingLegacyBlockView(
 
                 Spacer(modifier = Modifier.height(16.dp))
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                    border = BorderStroke(1.dp, legacyColors.first().copy(alpha = 0.35f))
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text(
                             text = "SPOT IT IN YOUR LIFE TODAY",
                             style = MaterialTheme.typography.labelSmall,
-                            color = eraAccent.secondary,
-                            fontWeight = FontWeight.SemiBold
+                            color = legacyColors.first(),
+                            fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
@@ -147,29 +167,18 @@ fun LivingLegacyBlockView(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        Button(
-            onClick = {
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                onContinue()
-            },
+        GradientActionButton(
+            text = "Enter Historical Reasoning Lab",
+            gradientStart = legacyColors.first(),
+            gradientEnd = legacyColors.last(),
+            gradientColors = legacyColors,
+            trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
+            onClick = onContinue,
+            height = 54.dp,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(54.dp)
-                .testTag("living_legacy_continue"),
-            shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = eraAccent.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        ) {
-            Text(
-                text = "Enter Historical Reasoning Lab",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
-        }
+                .testTag("living_legacy_continue")
+        )
         Spacer(modifier = Modifier.height(10.dp))
     }
 }

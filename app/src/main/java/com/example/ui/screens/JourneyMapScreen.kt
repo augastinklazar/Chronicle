@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.Explore
@@ -73,18 +74,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.curriculum.CourseRegistry
 import com.example.data.curriculum.LoadedContentPack
-import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.data.local.LessonProgressEntity
 import com.example.data.local.ThesisDefenseEntity
 import com.example.model.EraProgressState
 import com.example.model.HistoryLesson
 import com.example.model.LessonEnrichment
 import com.example.ui.components.AbsoluteBasicsPrimerSheet
+import com.example.ui.components.AnimatedLivingPrismHero
 import com.example.ui.components.CircularArchivalStamp
 import com.example.ui.components.EditorialSpecRuleRow
 import com.example.ui.components.EraIllustrationBanner
 import com.example.ui.components.ExhibitionTicketFooter
+import com.example.ui.components.GoogleFourColorDots
 import com.example.ui.components.GradientProgressBar
 import com.example.ui.components.HairlineCenterDotDivider
 import com.example.ui.components.KineticCounterText
@@ -94,14 +97,14 @@ import com.example.ui.components.ManilaFolderTabItem
 import com.example.ui.components.StackedManilaFolderTabs
 import com.example.ui.components.TopographicContourCanvas
 import com.example.ui.components.WaxSealBadge
+import com.example.ui.components.contextualMultiColorBackdrop
+import com.example.ui.components.multiColorGradientBorder
+import com.example.ui.components.staggeredMotionReveal
 import com.example.ui.components.tactileSpringPress
 import com.example.ui.theme.CormorantDisplayFamily
-import com.example.ui.theme.DeepExhibitionCharcoal
 import com.example.ui.theme.EraAccentPalette
-import com.example.ui.theme.ExhibitionMarigold
 import com.example.ui.theme.LocalChronicleDarkMode
-import com.example.ui.theme.TerracottaClay
-import com.example.ui.theme.WarmCreamInk
+import com.example.ui.theme.coursePaletteFor
 import com.example.ui.theme.eraAccentFor
 import com.example.viewmodel.ChronicleUiState
 import com.example.viewmodel.CloudSyncStatus
@@ -114,6 +117,7 @@ fun JourneyMapScreen(
     onOpenLesson: (String) -> Unit,
     onOpenThesisDefense: (eraId: String, isPreview: Boolean) -> Unit,
     onLockedEraClicked: (String) -> Unit,
+    onOpenCatalog: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val haptic = LocalHapticFeedback.current
@@ -122,16 +126,22 @@ fun JourneyMapScreen(
     var selectedConstellationTheme by remember { mutableStateOf("All Threads") }
     var showBeginnerPrimer by remember { mutableStateOf(false) }
 
-    val nextLesson = uiState.nextRecommendedLessonId?.let { WorldHistoryCatalog.findLesson(it) }
-    val defaultEraId = nextLesson?.eraId ?: uiState.eras.firstOrNull()?.era?.id ?: "era_1"
-    var selectedFolderEraId by rememberSaveable { mutableStateOf(defaultEraId) }
-    var showAllErasStacked by rememberSaveable { mutableStateOf(false) }
+    val activeCatalog = remember(uiState.activeCourseId) {
+        CourseRegistry.catalogById(uiState.activeCourseId)
+    }
+    val nextLesson = uiState.nextRecommendedLessonId?.let {
+        activeCatalog.lessonById(it) ?: CourseRegistry.findLesson(it)
+    }
+    val defaultEraId = nextLesson?.eraId ?: uiState.eras.firstOrNull()?.era?.id ?: activeCatalog.eras.first().id
+    var selectedFolderEraId by rememberSaveable(uiState.activeCourseId) { mutableStateOf(defaultEraId) }
+    var showAllErasStacked by rememberSaveable(uiState.activeCourseId) { mutableStateOf(false) }
 
     if (showBeginnerPrimer) {
         AbsoluteBasicsPrimerSheet(
+            activeCourseId = uiState.activeCourseId,
             onDismiss = { showBeginnerPrimer = false },
             onStartFromBeginning = {
-                onOpenLesson(WorldHistoryCatalog.allLessons.first().id)
+                onOpenLesson(activeCatalog.allLessons.first().id)
             }
         )
     }
@@ -143,16 +153,22 @@ fun JourneyMapScreen(
                 id = eraState.era.id,
                 label = "ERA ${eraState.era.romanNumeral}",
                 badge = "${eraState.completedLessons}/${eraState.totalLessons}",
-                stockColor = accent.folderStock
+                stockColor = accent.folderStock,
+                gradientColors = accent.gradientColors
             )
         }
     }
 
     val activeEraState = uiState.eras.firstOrNull { it.era.id == selectedFolderEraId }
         ?: uiState.eras.firstOrNull()
+    val activeEraAccent = remember(activeEraState?.era?.id, isDark) {
+        eraAccentFor(activeEraState?.era?.id ?: defaultEraId, isDark)
+    }
 
     Box(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .contextualMultiColorBackdrop(colors = activeEraAccent.gradientColors),
         contentAlignment = Alignment.TopCenter
     ) {
         LazyColumn(
@@ -166,12 +182,19 @@ fun JourneyMapScreen(
             // 1. Deep Exhibition Charcoal Masthead + Circular Ink Stamp (Wild Deer + bloom + Artmea)
             item(key = "masthead") {
                 ExhibitionCharcoalMasthead(
+                    courseId = uiState.activeCourseId,
+                    courseTitle = uiState.activeCourseTitle,
+                    courseSpanLabel = uiState.activeCourseSpanLabel,
                     streakDays = uiState.stats.currentStreakDays,
                     totalXp = uiState.stats.totalXp,
                     completedLessons = uiState.totalCompletedLessons,
                     totalLessons = uiState.totalLessonsCount,
                     cloudStatus = cloudStatus,
                     activeTierLabel = "${uiState.activeTier.title} · ${uiState.activeTier.identity}",
+                    onOpenCatalog = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onOpenCatalog()
+                    },
                     onOpenBeginnerGuide = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         showBeginnerPrimer = true
@@ -186,7 +209,7 @@ fun JourneyMapScreen(
                         lesson = nextLesson,
                         enrichment = contentPack.enrichmentsByLessonId[nextLesson.id],
                         isFirstLaunch = uiState.totalCompletedLessons == 0,
-                        lessonNumber = (WorldHistoryCatalog.allLessons.indexOfFirst { it.id == nextLesson.id } + 1)
+                        lessonNumber = (activeCatalog.allLessons.indexOfFirst { it.id == nextLesson.id } + 1)
                             .coerceAtLeast(1),
                         totalLessons = uiState.totalLessonsCount,
                         onOpenLesson = { onOpenLesson(nextLesson.id) }
@@ -208,12 +231,12 @@ fun JourneyMapScreen(
                             showConstellation = false
                             showAllErasStacked = false
                         },
-                        label = { Text("Era Folders") },
+                        label = { Text("Eras") },
                         leadingIcon = { Icon(Icons.Default.Route, contentDescription = null, modifier = Modifier.size(16.dp)) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.onBackground,
-                            selectedLabelColor = MaterialTheme.colorScheme.background,
-                            selectedLeadingIconColor = MaterialTheme.colorScheme.background
+                            selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer
                         ),
                         modifier = Modifier.testTag("map_mode_path")
                     )
@@ -226,26 +249,26 @@ fun JourneyMapScreen(
                         label = { Text("Constellation") },
                         leadingIcon = { Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp)) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.onBackground,
-                            selectedLabelColor = MaterialTheme.colorScheme.background,
-                            selectedLeadingIconColor = MaterialTheme.colorScheme.background
+                            selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer
                         ),
                         modifier = Modifier.testTag("map_mode_constellation")
                     )
                     Spacer(modifier = Modifier.weight(1f))
                     if (!showConstellation) {
                         Text(
-                            text = if (showAllErasStacked) "Folder View" else "All 5 Eras",
-                            style = MaterialTheme.typography.labelSmall,
+                            text = if (showAllErasStacked) "Tab View" else "All ${uiState.eras.size} Eras",
+                            style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(16.dp))
                                 .clickable {
                                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     showAllErasStacked = !showAllErasStacked
                                 }
-                                .padding(horizontal = 8.dp, vertical = 6.dp)
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
                                 .testTag("toggle_all_eras_view")
                         )
                     }
@@ -261,7 +284,8 @@ fun JourneyMapScreen(
                         causalLinks = uiState.causalLinks,
                         recommendedLessonId = uiState.nextRecommendedLessonId,
                         onSelectTheme = { selectedConstellationTheme = it },
-                        onOpenLesson = onOpenLesson
+                        onOpenLesson = onOpenLesson,
+                        activeCourseId = uiState.activeCourseId
                     )
                 }
             } else if (!showAllErasStacked && activeEraState != null) {
@@ -322,199 +346,240 @@ fun JourneyMapScreen(
 
 @Composable
 private fun ExhibitionCharcoalMasthead(
+    courseId: String,
+    courseTitle: String,
+    courseSpanLabel: String,
     streakDays: Int,
     totalXp: Int,
     completedLessons: Int,
     totalLessons: Int,
     cloudStatus: CloudSyncStatus,
     activeTierLabel: String,
+    onOpenCatalog: () -> Unit,
     onOpenBeginnerGuide: () -> Unit
 ) {
-    val mastheadBg = DeepExhibitionCharcoal
-    val cream = WarmCreamInk
-    val marigold = ExhibitionMarigold
+    val isIndianCourse = courseId == CourseRegistry.COURSE_INDIAN_HISTORY
+    val isDark = LocalChronicleDarkMode.current
+    val coursePalette = remember(courseId, isDark) { coursePaletteFor(courseId, isDark) }
+    val headerShape = RoundedCornerShape(28.dp)
 
     Surface(
-        shape = RoundedCornerShape(22.dp),
-        color = mastheadBg,
-        border = BorderStroke(1.dp, cream.copy(alpha = 0.14f)),
-        modifier = Modifier.fillMaxWidth()
+        shape = headerShape,
+        color = MaterialTheme.colorScheme.surface.copy(alpha = if (isDark) 0.90f else 0.94f),
+        tonalElevation = 1.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .staggeredMotionReveal(index = 0, key = courseId)
+            .multiColorGradientBorder(
+                colors = coursePalette.colors,
+                width = 1.25.dp,
+                shape = headerShape,
+                alpha = 0.55f
+            )
     ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-            // Subtle topographic contour whisper along bottom edge
-            TopographicContourCanvas(
-                lineColor = marigold,
-                ridgeCount = 4,
-                alphaBase = 0.16f,
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(90.dp)
-                    .align(Alignment.BottomCenter)
+                    .height(4.dp)
+                    .background(coursePalette.horizontalBrush())
             )
-
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .background(coursePalette.softWash(alpha = 0.12f))
                     .padding(horizontal = 18.dp, vertical = 16.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    modifier = Modifier
+                        .clickable(role = Role.Button, onClick = onOpenCatalog)
+                        .testTag("switch_course_library_button")
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "EXHIBITION FOLIO · 70,000 YEARS",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = marigold,
-                            fontWeight = FontWeight.Bold
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AutoStories,
+                            contentDescription = "Open Chronicle Library",
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.size(15.dp)
                         )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        KineticHeadline(
-                            text = "Chronicle",
-                            style = MaterialTheme.typography.displayLarge,
-                            color = cream,
-                            staggerDelayMs = 45L
+                        Text(
+                            text = "Library · Switch",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
+                }
 
-                    CircularArchivalStamp(
-                        topLabel = "CHR",
-                        bottomLabel = "70K",
-                        inkColor = cream,
-                        accentColor = marigold,
-                        size = 62.dp
+                GoogleFourColorDots(dotSize = 5.dp)
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = courseSpanLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    KineticHeadline(
+                        text = courseTitle,
+                        style = MaterialTheme.typography.displayMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        staggerDelayMs = 40L
                     )
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
-                HairlineCenterDotDivider(
-                    lineColor = cream.copy(alpha = 0.22f),
-                    dotColor = marigold
+                Spacer(modifier = Modifier.width(8.dp))
+
+                CircularArchivalStamp(
+                    topLabel = if (isIndianCourse) "IND" else "WLD",
+                    bottomLabel = if (isIndianCourse) "30K+" else "70K",
+                    inkColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    accentColor = MaterialTheme.colorScheme.primary,
+                    size = 58.dp
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+            }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh
                 ) {
-                    // Warm Apricot/Marigold Streak Ribbon
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = marigold.copy(alpha = 0.18f),
-                        border = BorderStroke(1.dp, marigold.copy(alpha = 0.45f))
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.LocalFireDepartment,
-                                contentDescription = "Streak",
-                                tint = marigold,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            KineticCounterText(
-                                targetValue = streakDays,
-                                suffix = "d",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = cream
-                            )
-                        }
-                    }
-
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = cream.copy(alpha = 0.10f),
-                        border = BorderStroke(1.dp, cream.copy(alpha = 0.22f))
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Stars,
-                                contentDescription = "Scholar XP",
-                                tint = marigold,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            KineticCounterText(
-                                targetValue = totalXp,
-                                suffix = " XP",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = cream
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = marigold,
-                        modifier = Modifier
-                            .clickable(role = Role.Button, onClick = onOpenBeginnerGuide)
-                            .testTag("open_beginner_primer_button")
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.HelpOutline,
-                                contentDescription = "History in 60 seconds starter guide",
-                                tint = DeepExhibitionCharcoal,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Text(
-                                text = "60s Guide",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = DeepExhibitionCharcoal,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        val syncIcon = if (cloudStatus == CloudSyncStatus.SYNCED) Icons.Default.CloudDone else Icons.Default.OfflinePin
                         Icon(
-                            imageVector = syncIcon,
-                            contentDescription = null,
-                            tint = marigold,
+                            imageVector = Icons.Default.LocalFireDepartment,
+                            contentDescription = "Streak",
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(14.dp)
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = activeTierLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = cream.copy(alpha = 0.78f)
+                        KineticCounterText(
+                            targetValue = streakDays,
+                            suffix = "d",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
-                    Text(
-                        text = "$completedLessons / $totalLessons SEALED",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = cream.copy(alpha = 0.72f)
-                    )
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Stars,
+                            contentDescription = "Scholar XP",
+                            tint = MaterialTheme.colorScheme.tertiary,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        KineticCounterText(
+                            targetValue = totalXp,
+                            suffix = " XP",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.weight(1f))
+
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier
+                        .clickable(role = Role.Button, onClick = onOpenBeginnerGuide)
+                        .testTag("open_beginner_primer_button")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.HelpOutline,
+                            contentDescription = "History in 60 seconds starter guide",
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = "60s Guide",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val syncIcon = if (cloudStatus == CloudSyncStatus.SYNCED) Icons.Default.CloudDone else Icons.Default.OfflinePin
+                    Icon(
+                        imageVector = syncIcon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = activeTierLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Text(
+                    text = "$completedLessons / $totalLessons sealed",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = coursePalette.primary,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
         }
     }
 }
 
 /**
- * ReVillage Terracotta Clay + Topographic Contour Hills + Artmea Marigold Exhibition Ticket CTA
+ * Animated Multi-Color Living Prism Featured Continue Card driven by the next lesson's Era palette.
  */
 @Composable
 private fun ExhibitionFeaturedHeroCard(
@@ -525,90 +590,94 @@ private fun ExhibitionFeaturedHeroCard(
     totalLessons: Int,
     onOpenLesson: () -> Unit
 ) {
-    val claySurface = TerracottaClay
-    val cream = WarmCreamInk
+    val isDark = LocalChronicleDarkMode.current
+    val eraAccent = remember(lesson.eraId, isDark) { eraAccentFor(lesson.eraId, isDark) }
     val folioIndex = lessonNumber.toString().padStart(2, '0')
 
-    Surface(
-        shape = RoundedCornerShape(22.dp),
-        color = claySurface,
-        border = BorderStroke(1.dp, DeepExhibitionCharcoal.copy(alpha = 0.25f)),
+    AnimatedLivingPrismHero(
+        shape = RoundedCornerShape(28.dp),
+        overrideColors = eraAccent.gradientColors,
         modifier = Modifier
             .fillMaxWidth()
+            .staggeredMotionReveal(index = 1, key = lesson.id)
             .testTag("continue_story_card")
     ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-            // Iconic ReVillage hand-drawn contour hills rising behind the card
-            TopographicContourCanvas(
-                lineColor = DeepExhibitionCharcoal,
-                ridgeCount = 7,
-                alphaBase = 0.28f,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(170.dp)
-                    .align(Alignment.BottomCenter)
-            )
+        TopographicContourCanvas(
+            lineColor = Color.White,
+            ridgeCount = 5,
+            alphaBase = 0.22f,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(155.dp)
+                .align(Alignment.BottomCenter)
+        )
 
-            Column(modifier = Modifier.padding(18.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = Color.White.copy(alpha = 0.20f)
+                    ) {
                         Text(
-                            text = if (isFirstLaunch) "CURATED ENTRY · START FROM ZERO" else "FEATURED EXHIBITION · UP NEXT",
+                            text = if (isFirstLaunch) "START FROM ZERO" else "CONTINUE LEARNING",
                             style = MaterialTheme.typography.labelSmall,
-                            color = cream.copy(alpha = 0.85f),
-                            fontWeight = FontWeight.Bold
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        KineticHeadline(
-                            text = lesson.title,
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = cream,
-                            staggerDelayMs = 34L
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = folioIndex,
-                        fontFamily = CormorantDisplayFamily,
-                        fontSize = 44.sp,
-                        lineHeight = 42.sp,
-                        color = cream.copy(alpha = 0.90f)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = lesson.hookQuestion,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = cream.copy(alpha = 0.92f)
-                )
-
-                if (enrichment != null) {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "${lesson.region.uppercase()}  ·  ${lesson.readMinutes} MIN STORY  ·  90S AUDIO",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = cream.copy(alpha = 0.78f),
-                        fontWeight = FontWeight.SemiBold
+                    KineticHeadline(
+                        text = lesson.title,
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = Color.White,
+                        staggerDelayMs = 34L
                     )
                 }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                ExhibitionTicketFooter(
-                    catalogCode = "FOLIO $folioIndex / $totalLessons · ${lesson.region}",
-                    dateStamp = lesson.dateLabel,
-                    ctaText = if (isFirstLaunch) "Begin First Story" else "Continue Story",
-                    ticketColor = ExhibitionMarigold,
-                    inkColor = DeepExhibitionCharcoal,
-                    onClick = onOpenLesson,
-                    modifier = Modifier.testTag("open_next_story_button")
+                Spacer(modifier = Modifier.width(10.dp))
+                Text(
+                    text = folioIndex,
+                    fontFamily = CormorantDisplayFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 40.sp,
+                    lineHeight = 42.sp,
+                    color = Color.White.copy(alpha = 0.80f)
                 )
             }
+
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = lesson.hookQuestion,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White.copy(alpha = 0.92f)
+            )
+
+            if (enrichment != null) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "${lesson.region}  ·  ${lesson.readMinutes} min read  ·  90s audio",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White.copy(alpha = 0.80f),
+                    fontWeight = FontWeight.Medium
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            ExhibitionTicketFooter(
+                catalogCode = "Chapter $folioIndex of $totalLessons",
+                dateStamp = lesson.dateLabel,
+                ctaText = if (isFirstLaunch) "Begin First Story" else "Continue Story",
+                ticketColor = Color(0xFF0B0E16).copy(alpha = 0.88f),
+                inkColor = Color.White,
+                onClick = onOpenLesson,
+                modifier = Modifier.testTag("open_next_story_button")
+            )
         }
     }
 }
@@ -631,18 +700,16 @@ private fun EraDossierCard(
         eraState.completedLessons.toFloat() / eraState.totalLessons.toFloat()
     } else 0f
 
-    val cardShape = if (attachedToFolderTabs) {
-        RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 20.dp, bottomEnd = 20.dp)
-    } else {
-        RoundedCornerShape(20.dp)
-    }
+    val cardShape = RoundedCornerShape(26.dp)
 
     Surface(
         shape = cardShape,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.1.dp, MaterialTheme.colorScheme.outline),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
+        tonalElevation = 1.dp,
         modifier = Modifier
             .fillMaxWidth()
+            .padding(top = if (attachedToFolderTabs) 10.dp else 0.dp)
             .testTag("era_card_${era.id}")
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -685,11 +752,7 @@ private fun EraDossierCard(
                 Spacer(modifier = Modifier.height(8.dp))
                 GradientProgressBar(
                     progress = progressFraction,
-                    gradientColors = if (eraState.isMastered) {
-                        listOf(MaterialTheme.colorScheme.tertiary, ExhibitionMarigold)
-                    } else {
-                        listOf(accent.gradientStart, accent.gradientEnd)
-                    },
+                    gradientColors = listOf(accent.primary, accent.secondary, accent.gradientEnd),
                     height = 6.dp
                 )
 
@@ -756,11 +819,11 @@ private fun EraDossierCard(
                 if (contentPack.thesisByEraId.containsKey(era.id)) {
                     if (eraState.isMastered) {
                         ExhibitionTicketFooter(
-                            catalogCode = "TIER 5 CAPSTONE · ERA ${era.romanNumeral}",
-                            dateStamp = if (thesisDefense != null) "BEST ${thesisDefense.bestRigorScore}/100" else "UNSEALED",
+                            catalogCode = "Tier 5 Capstone · Era ${era.romanNumeral}",
+                            dateStamp = if (thesisDefense != null) "Best ${thesisDefense.bestRigorScore}/100" else "Unlocked",
                             ctaText = "Socratic Thesis Defense",
-                            ticketColor = ExhibitionMarigold,
-                            inkColor = DeepExhibitionCharcoal,
+                            ticketColor = MaterialTheme.colorScheme.primary,
+                            inkColor = MaterialTheme.colorScheme.onPrimary,
                             onClick = { onOpenThesisDefense(era.id, false) },
                             modifier = Modifier.testTag("thesis_capstone_${era.id}")
                         )
@@ -872,20 +935,20 @@ private fun ExhibitionChapterNodeRow(
     val interactionSource = remember { MutableInteractionSource() }
     val sealBg = when {
         isCompleted -> MaterialTheme.colorScheme.tertiary
-        isRecommended -> ExhibitionMarigold
-        isUnlocked -> MaterialTheme.colorScheme.surface
+        isRecommended -> MaterialTheme.colorScheme.primary
+        isUnlocked -> MaterialTheme.colorScheme.surfaceContainerLowest
         else -> MaterialTheme.colorScheme.surfaceVariant
     }
     val sealFg = when {
         isCompleted -> MaterialTheme.colorScheme.onTertiary
-        isRecommended -> DeepExhibitionCharcoal
+        isRecommended -> MaterialTheme.colorScheme.onPrimary
         isUnlocked -> MaterialTheme.colorScheme.onSurface
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     val sealRing = when {
         isCompleted -> MaterialTheme.colorScheme.tertiary
         isRecommended -> eraAccent.primary
-        isUnlocked -> eraAccent.primary.copy(alpha = 0.48f)
+        isUnlocked -> eraAccent.primary.copy(alpha = 0.42f)
         else -> MaterialTheme.colorScheme.outlineVariant
     }
     val sealIcon = when {
@@ -912,25 +975,25 @@ private fun ExhibitionChapterNodeRow(
                 onClick = onClick
             )
             .testTag("lesson_node_${lesson.id}"),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(20.dp),
         color = when {
-            isRecommended -> eraAccent.folderStock.copy(alpha = 0.78f)
-            isCompleted -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.30f)
-            else -> MaterialTheme.colorScheme.background.copy(alpha = 0.62f)
+            isRecommended -> eraAccent.container.copy(alpha = 0.58f)
+            isCompleted -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.36f)
+            else -> MaterialTheme.colorScheme.surface
         },
         border = BorderStroke(
-            width = if (isRecommended) 1.6.dp else 1.dp,
+            width = if (isRecommended) 1.5.dp else 1.dp,
             color = when {
                 isRecommended -> eraAccent.primary
                 isCompleted -> MaterialTheme.colorScheme.tertiary.copy(alpha = 0.45f)
-                else -> MaterialTheme.colorScheme.outline
+                else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
             }
         )
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 13.dp, vertical = 13.dp),
+                .padding(horizontal = 14.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -955,11 +1018,11 @@ private fun ExhibitionChapterNodeRow(
                         text = chapterNumber.toString().padStart(2, '0'),
                         fontFamily = CormorantDisplayFamily,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp,
+                        fontSize = 16.sp,
                         color = eraAccent.primary
                     )
                     Text(
-                        text = "${lesson.region.uppercase()} · $labBadge",
+                        text = "${lesson.region} · $labBadge",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -969,15 +1032,15 @@ private fun ExhibitionChapterNodeRow(
                 if (isRecommended || isOpenEntry) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Surface(
-                        shape = RoundedCornerShape(5.dp),
-                        color = if (isRecommended) ExhibitionMarigold else eraAccent.container
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (isRecommended) MaterialTheme.colorScheme.primary else eraAccent.container
                     ) {
                         Text(
-                            text = if (isRecommended) "RECOMMENDED PATH" else "OPEN ENTRY · TIER 1",
+                            text = if (isRecommended) "Recommended next" else "Open preview",
                             style = MaterialTheme.typography.labelSmall,
-                            color = if (isRecommended) DeepExhibitionCharcoal else eraAccent.onContainer,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                            color = if (isRecommended) MaterialTheme.colorScheme.onPrimary else eraAccent.onContainer,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                         )
                     }
                 }
@@ -1029,10 +1092,10 @@ private fun CartographicPathConnector(
         if (isCompletedTrail) {
             drawPath(
                 path = path,
-                brush = Brush.linearGradient(listOf(tertiary, ExhibitionMarigold)),
-                style = Stroke(width = 2.8.dp.toPx())
+                brush = Brush.linearGradient(listOf(accent.primary, accent.secondary)),
+                style = Stroke(width = 3.dp.toPx())
             )
-            drawCircle(color = ExhibitionMarigold, radius = 3.5.dp.toPx(), center = Offset(size.width * 0.5f, size.height * 0.5f))
+            drawCircle(color = accent.primary, radius = 3.8.dp.toPx(), center = Offset(size.width * 0.5f, size.height * 0.5f))
         } else {
             drawPath(
                 path = path,

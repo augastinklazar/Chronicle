@@ -14,6 +14,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -41,6 +42,8 @@ import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +51,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
+import com.example.data.curriculum.CourseRegistry
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -244,6 +248,7 @@ fun GradientActionButton(
     gradientEnd: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    gradientColors: List<Color>? = null,
     leadingIcon: ImageVector? = null,
     trailingIcon: ImageVector? = Icons.AutoMirrored.Filled.ArrowForward,
     enabled: Boolean = true,
@@ -254,16 +259,17 @@ fun GradientActionButton(
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (isPressed && enabled) 0.975f else 1f,
+        targetValue = if (isPressed && enabled) 0.972f else 1f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessMedium
         ),
         label = "cta_press_scale"
     )
+    val activeColors = gradientColors?.takeIf { it.size >= 2 } ?: listOf(gradientStart, gradientEnd)
     val resolvedContentColor = contentColor ?: run {
-        val avgLuminance = (gradientStart.luminance() + gradientEnd.luminance()) / 2f
-        if (avgLuminance > 0.36f) DeepExhibitionCharcoal else Color.White
+        val avgLuminance = activeColors.map { it.luminance() }.average().toFloat()
+        if (avgLuminance > 0.42f) DeepExhibitionCharcoal else Color.White
     }
 
     Box(
@@ -275,11 +281,14 @@ fun GradientActionButton(
                 scaleY = scale
                 alpha = if (enabled) 1f else 0.45f
             }
-            .clip(RoundedCornerShape(12.dp))
+            .clip(CircleShape)
             .background(
-                Brush.linearGradient(
-                    colors = listOf(gradientStart, gradientEnd)
-                )
+                Brush.horizontalGradient(colors = activeColors)
+            )
+            .border(
+                width = 1.dp,
+                color = Color.White.copy(alpha = 0.22f),
+                shape = CircleShape
             )
             .clickable(
                 enabled = enabled,
@@ -355,9 +364,13 @@ fun Modifier.tactileSpringPress(
 @Composable
 fun AbsoluteBasicsPrimerSheet(
     onDismiss: () -> Unit,
-    onStartFromBeginning: () -> Unit
+    onStartFromBeginning: () -> Unit,
+    activeCourseId: String = CourseRegistry.COURSE_WORLD_HISTORY
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var selectedGuideCourseId by remember(activeCourseId) { mutableStateOf(activeCourseId) }
+    val isIndianGuide = selectedGuideCourseId == CourseRegistry.COURSE_INDIAN_HISTORY
+
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -386,43 +399,100 @@ fun AbsoluteBasicsPrimerSheet(
                 }
             }
 
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FilterChip(
+                    selected = !isIndianGuide,
+                    onClick = { selectedGuideCourseId = CourseRegistry.COURSE_WORLD_HISTORY },
+                    label = { Text("World History") },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                    ),
+                    modifier = Modifier.testTag("primer_tab_world")
+                )
+                FilterChip(
+                    selected = isIndianGuide,
+                    onClick = { selectedGuideCourseId = CourseRegistry.COURSE_INDIAN_HISTORY },
+                    label = { Text("Indian History") },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                    ),
+                    modifier = Modifier.testTag("primer_tab_indian")
+                )
+            }
+
             Text(
-                text = "World History in 60 Seconds",
+                text = if (isIndianGuide) "Indian History in 60 Seconds" else "World History in 60 Seconds",
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = "Starting from zero? No memorization required. Think of human history as five gripping seasons of one connected story.",
+                text = if (isIndianGuide) {
+                    "Starting from zero? Think of 30,000 years on the Indian subcontinent as six interconnected seasons shaped by monsoon winds, great rivers, and mountain passes."
+                } else {
+                    "Starting from zero? No memorization required. Think of human history as five gripping seasons of one connected story."
+                },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             val currentYear = remember { Calendar.getInstance().get(Calendar.YEAR) }
-            PrimerConceptCard(
-                icon = Icons.Default.Schedule,
-                badge = "1 · HOW TO READ DATES (BCE & CE)",
-                title = "Count Down to Zero, Then Count Up",
-                body = "BCE (Before Common Era) counts backward toward year 1 — so 3200 BCE happened 2,700 years BEFORE 500 BCE. CE (Common Era) counts forward to today ($currentYear CE). Think of BCE like floors underground and CE like floors above ground."
-            )
+            if (isIndianGuide) {
+                PrimerConceptCard(
+                    icon = Icons.Default.Schedule,
+                    badge = "1 · HOW TO READ SUBCONTINENTAL DATES (BCE & CE)",
+                    title = "Count Down to Year 1, Then Forward",
+                    body = "BCE counts down toward year 1 — so Harappan brick cities (2600 BCE) were already 2,300 years old when Emperor Ashoka carved his Rock Edicts (260 BCE). CE counts forward through Gupta astronomers, Chola fleets, and 1947 independence to $currentYear CE."
+                )
 
-            PrimerConceptCard(
-                icon = Icons.Default.Public,
-                badge = "2 · THE 5 BIG SHIFTS",
-                title = "From Campfires to Satellites",
-                body = "Era I: Humans invent farming & cities. Era II: Empires build roads, laws, and math. Era III: Silk Roads & oceans link continents. Era IV: Printing presses & ships wire the planet together. Era V: Steam, world wars, rights, and microchips reshape everyday life."
-            )
+                PrimerConceptCard(
+                    icon = Icons.Default.Public,
+                    badge = "2 · THREE ECOLOGICAL ZONES & SIX ERAS",
+                    title = "Plains, Plateau & Monsoon Coasts",
+                    body = "Three corridors drive the story: the fertile Indo-Gangetic Plains, the mineral-rich Deccan Plateau, and the trade-linked Peninsular & Eastern Coasts. Across 6 Eras — Roots, Classical Synthesis, Regional & Ocean Networks, Sultanate-Mughal Cosmopolitanism, Freedom Struggle, and the Constitutional Republic — none ever evolved in isolation."
+                )
 
-            PrimerConceptCard(
-                icon = Icons.Default.School,
-                badge = "3 · HOW YOU GROW FROM BEGINNER TO PRO",
-                title = "Story First. Detective Work Second.",
-                body = "Every chapter starts as a short, bingeable narrative with a 90-second audio briefing. Toggle 'Pro Scholar Lens' anytime for deeper context, then test your instincts with Causal Dominoes, Primary Source Forensics, and Real-World Dilemmas."
-            )
+                PrimerConceptCard(
+                    icon = Icons.Default.School,
+                    badge = "3 · ZERO-TO-PRO MASTERY LADDER",
+                    title = "Story First. Primary-Source Forensics Second.",
+                    body = "Start with an engaging narrative and a 90-second audio script. Tap 'Pro Scholar Lens' anytime for deeper historiography, then test your judgment with Forensic Labs, Causal Dominoes, Rashomon Perspectives, and Historical Dilemmas."
+                )
+            } else {
+                PrimerConceptCard(
+                    icon = Icons.Default.Schedule,
+                    badge = "1 · HOW TO READ DATES (BCE & CE)",
+                    title = "Count Down to Zero, Then Count Up",
+                    body = "BCE (Before Common Era) counts backward toward year 1 — so 3200 BCE happened 2,700 years BEFORE 500 BCE. CE (Common Era) counts forward to today ($currentYear CE). Think of BCE like floors underground and CE like floors above ground."
+                )
+
+                PrimerConceptCard(
+                    icon = Icons.Default.Public,
+                    badge = "2 · THE 5 BIG SHIFTS",
+                    title = "From Campfires to Satellites",
+                    body = "Era I: Humans invent farming & cities. Era II: Empires build roads, laws, and math. Era III: Silk Roads & oceans link continents. Era IV: Printing presses & ships wire the planet together. Era V: Steam, world wars, rights, and microchips reshape everyday life."
+                )
+
+                PrimerConceptCard(
+                    icon = Icons.Default.School,
+                    badge = "3 · HOW YOU GROW FROM BEGINNER TO PRO",
+                    title = "Story First. Detective Work Second.",
+                    body = "Every chapter starts as a short, bingeable narrative with a 90-second audio briefing. Toggle 'Pro Scholar Lens' anytime for deeper context, then test your instincts with Causal Dominoes, Primary Source Forensics, and Real-World Dilemmas."
+                )
+            }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
             GradientActionButton(
-                text = "Start at Chapter 1: Out of Africa",
+                text = if (activeCourseId == CourseRegistry.COURSE_INDIAN_HISTORY) {
+                    "Start at Chapter 1: Stone, Ochre & First Villages"
+                } else {
+                    "Start at Chapter 1: Out of Africa"
+                },
                 gradientStart = MaterialTheme.colorScheme.primary,
                 gradientEnd = MaterialTheme.colorScheme.secondary,
                 leadingIcon = Icons.Default.Explore,

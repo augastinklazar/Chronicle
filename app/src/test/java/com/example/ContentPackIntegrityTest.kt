@@ -3,6 +3,8 @@ package com.example
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.ContentPackLoader
+import com.example.data.curriculum.CourseRegistry
+import com.example.data.curriculum.IndianHistoryCatalog
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.model.ChronoRegionTrack
 import com.example.ui.screens.assignMilestonesToNearestSlices
@@ -196,5 +198,222 @@ class ContentPackIntegrityTest {
         requiredSpotChecks.forEach { id ->
             assertTrue("Expected milestone '$id' to be assigned to a Chrono-Atlas slice", id in distinctIds)
         }
+    }
+
+    private fun loadIndianPack() = ContentPackLoader.parseFromJsonString(
+        ApplicationProvider.getApplicationContext<Context>()
+            .assets
+            .open("packs/indian_history_pack_v1.json")
+            .bufferedReader()
+            .use { it.readText() }
+    )
+
+    @Test
+    fun `course registry exposes live World and Indian History courses with zero ID collisions`() {
+        assertEquals(4, CourseRegistry.mainTopics.size)
+        assertEquals(2, CourseRegistry.liveCourses.size)
+        assertEquals(
+            setOf(CourseRegistry.COURSE_WORLD_HISTORY, CourseRegistry.COURSE_INDIAN_HISTORY),
+            CourseRegistry.liveCourses.map { it.id }.toSet()
+        )
+
+        val worldLessonIds = WorldHistoryCatalog.allLessons.map { it.id }.toSet()
+        val indianLessonIds = IndianHistoryCatalog.allLessons.map { it.id }.toSet()
+        assertTrue(
+            "World and Indian lesson IDs must not collide",
+            worldLessonIds.intersect(indianLessonIds).isEmpty()
+        )
+
+        val worldEraIds = WorldHistoryCatalog.eras.map { it.id }.toSet()
+        val indianEraIds = IndianHistoryCatalog.eras.map { it.id }.toSet()
+        assertTrue(
+            "World and Indian era IDs must not collide",
+            worldEraIds.intersect(indianEraIds).isEmpty()
+        )
+
+        val worldMilestoneIds = WorldHistoryCatalog.timelineMilestones.map { it.id }.toSet()
+        val indianMilestoneIds = IndianHistoryCatalog.timelineMilestones.map { it.id }.toSet()
+        assertTrue(
+            "World and Indian milestone IDs must not collide",
+            worldMilestoneIds.intersect(indianMilestoneIds).isEmpty()
+        )
+
+        // Verify Indian History era and lesson structure
+        assertEquals(6, IndianHistoryCatalog.eras.size)
+        assertEquals(30, IndianHistoryCatalog.allLessons.size)
+        IndianHistoryCatalog.eras.forEach { era ->
+            assertEquals("Era ${era.id} should have 5 lessons", 5, era.lessons.size)
+            assertEquals(
+                "Era ${era.id} lesson orderInEra must be sequential 1..5",
+                listOf(1, 2, 3, 4, 5),
+                era.lessons.map { it.orderInEra }
+            )
+            era.lessons.forEach { lesson ->
+                assertTrue("Lesson ${lesson.id} must have 3 story cards", lesson.storyCards.size == 3)
+                assertTrue("Lesson ${lesson.id} must have 3 checkpoints", lesson.challenges.size == 3)
+                lesson.storyCards.forEach { card ->
+                    assertTrue(
+                        "Indian History story card ${card.id} should provide a proScholarNote",
+                        !card.proScholarNote.isNullOrBlank()
+                    )
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `all 30 Indian History catalog lessons exist in pack with Pro Labs living legacy and 150 plus word audio scripts`() {
+        val pack = loadIndianPack()
+        val catalogIds = IndianHistoryCatalog.allLessons.map { it.id }.toSet()
+
+        assertEquals("Expected 30 Indian History lessons in catalog", 30, catalogIds.size)
+        assertEquals(
+            "Every Indian History lesson must have a matching enrichment in indian_history_pack_v1.json",
+            catalogIds,
+            pack.enrichmentsByLessonId.keys
+        )
+
+        IndianHistoryCatalog.allLessons.forEach { lesson ->
+            val enrichment = pack.enrichmentsByLessonId[lesson.id]
+            assertNotNull("Missing enrichment for ${lesson.id}", enrichment)
+            enrichment!!
+
+            assertTrue("Empty modernBridge.headline for ${lesson.id}", enrichment.modernBridge.headline.isNotBlank())
+            assertTrue("Empty modernBridge.modernConnection for ${lesson.id}", enrichment.modernBridge.modernConnection.isNotBlank())
+            assertTrue("Empty modernBridge.everydayExample for ${lesson.id}", enrichment.modernBridge.everydayExample.isNotBlank())
+
+            val hasProLab = enrichment.causalDomino != null ||
+                enrichment.forensicLab != null ||
+                enrichment.dilemma != null ||
+                enrichment.rashomon != null
+            assertTrue("Indian lesson ${lesson.id} is missing a Pro Reasoning Lab", hasProLab)
+
+            val wordCount = enrichment.audioBriefingScript
+                .trim()
+                .split(Regex("\\s+"))
+                .count { it.isNotBlank() }
+            assertTrue(
+                "Indian lesson ${lesson.id} audioBriefingScript has only $wordCount words (expected >= 150)",
+                wordCount >= 150
+            )
+        }
+    }
+
+    @Test
+    fun `every Indian History era contains all four Pro Lab archetypes`() {
+        val pack = loadIndianPack()
+        IndianHistoryCatalog.eras.forEach { era ->
+            val enrichments = era.lessons.mapNotNull { pack.enrichmentsByLessonId[it.id] }
+            assertTrue("Era ${era.id} missing Causal Domino lab", enrichments.any { it.causalDomino != null })
+            assertTrue("Era ${era.id} missing Forensic Lab", enrichments.any { it.forensicLab != null })
+            assertTrue("Era ${era.id} missing Constraint Dilemma", enrichments.any { it.dilemma != null })
+            assertTrue("Era ${era.id} missing Rashomon Briefing", enrichments.any { it.rashomon != null })
+        }
+    }
+
+    @Test
+    fun `every Indian History forensic lab phrase is an exact case-sensitive substring of fullExcerpt`() {
+        val pack = loadIndianPack()
+        val labs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
+        assertTrue("Expected at least 6 Forensic Labs across Indian eras", labs.size >= 6)
+
+        labs.forEach { lab ->
+            assertTrue("Forensic lab ${lab.id} must have >= 3 phrases", lab.phrases.size >= 3)
+            lab.phrases.forEach { phrase ->
+                assertTrue(
+                    "Indian forensic phrase '${phrase.id}' ('${phrase.phrase}') is NOT an exact substring of fullExcerpt in '${lab.id}'",
+                    lab.fullExcerpt.contains(phrase.phrase, ignoreCase = false)
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `Indian History chrono atlas has 15 chronological slices covering all three subcontinental tracks`() {
+        val pack = loadIndianPack()
+        val slices = pack.globalTimeSlices
+        assertEquals("Expected 15 Indian History globalTimeSlices", 15, slices.size)
+
+        slices.zipWithNext().forEach { (earlier, later) ->
+            assertTrue(
+                "Indian time slices not strictly chronological: ${earlier.yearNumeric} >= ${later.yearNumeric}",
+                earlier.yearNumeric < later.yearNumeric
+            )
+        }
+
+        slices.forEach { slice ->
+            ChronoRegionTrack.indianTracks.forEach { track ->
+                assertTrue(
+                    "Indian slice ${slice.id} missing track ${track.id}",
+                    !slice.trackEvents[track.id].isNullOrBlank()
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `every Indian History era thesis defense has 4 nuanced options per slot and valid Codex links`() {
+        val pack = loadIndianPack()
+        val validLessonIds = IndianHistoryCatalog.allLessons.map { it.id }.toSet()
+
+        IndianHistoryCatalog.eras.forEach { era ->
+            val thesis = pack.thesisByEraId[era.id]
+            assertNotNull("Missing Socratic Thesis Defense for ${era.id}", thesis)
+            thesis!!
+
+            assertTrue("Era ${era.id} claims has < 4 options", thesis.claims.size >= 4)
+            assertTrue("Era ${era.id} evidenceOptions has < 4 options", thesis.evidenceOptions.size >= 4)
+            assertTrue("Era ${era.id} rebuttalOptions has < 4 options", thesis.rebuttalOptions.size >= 4)
+
+            thesis.evidenceOptions.forEach { evidence ->
+                val linked = evidence.linkedLessonId
+                assertNotNull("Evidence ${evidence.id} should specify linkedLessonId for Codex badge", linked)
+                assertTrue(
+                    "Evidence ${evidence.id} linkedLessonId '$linked' does not exist in IndianHistoryCatalog",
+                    linked in validLessonIds
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `every Indian History milestone and lesson region maps to exactly one Indian ChronoRegionTrack`() {
+        val milestones = IndianHistoryCatalog.timelineMilestones
+        assertEquals("Expected 36 Indian History timeline milestones", 36, milestones.size)
+
+        val allTrackRegions = ChronoRegionTrack.indianTracks.flatMap { it.regions }.toSet()
+        milestones.forEach { milestone ->
+            assertTrue(
+                "Indian milestone '${milestone.id}' region '${milestone.region}' is not mapped to any Indian ChronoRegionTrack",
+                milestone.region in allTrackRegions
+            )
+            val matchingTracks = ChronoRegionTrack.indianTracks.count { milestone.region in it.regions }
+            assertEquals(
+                "Indian milestone '${milestone.id}' region '${milestone.region}' should belong to exactly 1 track",
+                1,
+                matchingTracks
+            )
+        }
+
+        IndianHistoryCatalog.allLessons.forEach { lesson ->
+            assertTrue(
+                "Indian lesson '${lesson.id}' region '${lesson.region}' is not mapped to any Indian ChronoRegionTrack",
+                lesson.region in allTrackRegions
+            )
+        }
+    }
+
+    @Test
+    fun `assignMilestonesToNearestSlices covers all 36 Indian milestones once with zero orphans or duplicates`() {
+        val pack = loadIndianPack()
+        val milestones = IndianHistoryCatalog.timelineMilestones
+        assertEquals("Expected 36 Indian timeline milestones", 36, milestones.size)
+
+        val assignedBySlice = assignMilestonesToNearestSlices(milestones, pack.globalTimeSlices)
+        val flattened = assignedBySlice.values.flatten()
+        val distinctIds = flattened.map { it.id }.toSet()
+
+        assertEquals("Every Indian milestone must be assigned to exactly 1 slice", 36, flattened.size)
+        assertEquals("All 36 assigned Indian milestones must have distinct IDs", 36, distinctIds.size)
     }
 }
