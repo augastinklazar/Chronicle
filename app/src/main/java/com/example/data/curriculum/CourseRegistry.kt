@@ -15,6 +15,7 @@ object CourseRegistry {
     const val COURSE_COMPARATIVE_POLITY = "comparative_political_systems"
     const val COURSE_CONSTITUTIONAL_THEORY = "constitutional_theory"
     const val COURSE_GOVERNANCE_GLOBAL = "governance_global_order"
+    const val COURSE_LOGIC_EPISTEMOLOGY = "logic_epistemology"
 
     val mainTopics: List<MainTopic> = listOf(
         MainTopic(
@@ -103,32 +104,54 @@ object CourseRegistry {
         ),
         MainTopic(
             id = "philosophy",
-            title = "Philosophy & Ideologies",
-            subtitle = "Political theories, ethical traditions & schools of thought across civilizations.",
+            title = "Philosophy",
+            subtitle = "Logic, knowledge, ethics, mind & the great philosophical traditions of the world.",
             iconKey = "philosophy",
-            isAvailable = false,
+            isAvailable = true,
             subtopics = listOf(
                 SubtopicCourse(
-                    id = "political_ideologies",
+                    id = COURSE_LOGIC_EPISTEMOLOGY,
                     mainTopicId = "philosophy",
-                    title = "Political Ideologies",
-                    subtitle = "Liberalism, Constitutionalism, Socialism & Realism",
-                    eraCount = 4,
-                    lessonCount = 20,
-                    packAssetPath = "",
-                    isAvailable = false,
-                    accentHex = 0xFF3B634A
+                    title = "Logic, Reason & Epistemology",
+                    subtitle = "Validity, Induction, Fallacies, Gettier, Skepticism & Justification",
+                    eraCount = LogicEpistemologyCatalog.eras.size,
+                    lessonCount = LogicEpistemologyCatalog.allLessons.size,
+                    packAssetPath = "packs/logic_epistemology_pack_v1.json",
+                    isAvailable = true,
+                    accentHex = 0xFF6D28D9
                 ),
                 SubtopicCourse(
-                    id = "eastern_western_ethics",
+                    id = "ethics_moral_philosophy",
                     mainTopicId = "philosophy",
-                    title = "Eastern & Western Ethics",
-                    subtitle = "Upanishads, Nyaya, Stoicism & Moral Reasoning",
+                    title = "Ethics & Moral Philosophy",
+                    subtitle = "Virtue Ethics, Deontology, Utilitarianism, Care Ethics & Moral Dilemmas",
                     eraCount = 4,
-                    lessonCount = 20,
+                    lessonCount = 16,
                     packAssetPath = "",
                     isAvailable = false,
-                    accentHex = 0xFF2B4C59
+                    accentHex = 0xFF9F1239
+                ),
+                SubtopicCourse(
+                    id = "metaphysics_mind",
+                    mainTopicId = "philosophy",
+                    title = "Metaphysics, Consciousness & Mind",
+                    subtitle = "Free Will, Personal Identity, Hard Problem of Consciousness & AI Minds",
+                    eraCount = 4,
+                    lessonCount = 16,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF1D4ED8
+                ),
+                SubtopicCourse(
+                    id = "global_philosophy",
+                    mainTopicId = "philosophy",
+                    title = "Global Philosophical Traditions",
+                    subtitle = "Upanishads, Nyāya, Buddhism, Daoism, Stoicism, Islamic & African Thought",
+                    eraCount = 4,
+                    lessonCount = 16,
+                    packAssetPath = "",
+                    isAvailable = false,
+                    accentHex = 0xFF0F766E
                 )
             )
         ),
@@ -202,7 +225,8 @@ object CourseRegistry {
         IndianPolityCatalog,
         ComparativePolityCatalog,
         ConstitutionalTheoryCatalog,
-        GovernanceGlobalCatalog
+        GovernanceGlobalCatalog,
+        LogicEpistemologyCatalog
     )
 
     val liveCourses: List<SubtopicCourse> = mainTopics

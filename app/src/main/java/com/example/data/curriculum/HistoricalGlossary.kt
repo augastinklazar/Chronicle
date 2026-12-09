@@ -1776,6 +1776,149 @@ object HistoricalGlossary {
             plainDefinition = "National or federated public AI supercomputing clusters and open datasets built so countries and researchers can train and audit frontier AI without exclusive dependence on foreign tech monopolies.",
             whyItMatters = "Connects AI safety, equitable Global South participation, and strategic digital autonomy.",
             eraAnchor = "Frontier AI Governance · 2020s"
+        ),
+        // ── Logic, Reason & Epistemology (Philosophy Modules I–II) ──
+        GlossaryEntry(
+            term = "Validity",
+            aliases = listOf("valid argument", "deductive validity"),
+            plainDefinition = "A structural property of a deductive argument where it is logically impossible for all premises to be true while the conclusion is false—regardless of whether the premises are actually true.",
+            whyItMatters = "Separating logical form from factual truth lets you audit reasoning architecture cleanly before debating evidence.",
+            eraAnchor = "Aristotle · Prior Analytics"
+        ),
+        GlossaryEntry(
+            term = "Soundness",
+            aliases = listOf("sound argument"),
+            plainDefinition = "The gold standard of deductive proof: an argument that is both deductively valid in structure and built exclusively on factually true premises.",
+            whyItMatters = "A valid argument with false premises can still be completely false; only soundness guarantees a true conclusion.",
+            eraAnchor = "Formal Logic · Foundations"
+        ),
+        GlossaryEntry(
+            term = "Modus Ponens",
+            plainDefinition = "The fundamental valid conditional rule: If P then Q; P is true; therefore Q must be true.",
+            whyItMatters = "Powers everyday forward deduction, legal rule application, and automated software inference engines.",
+            eraAnchor = "Stoic Propositional Logic"
+        ),
+        GlossaryEntry(
+            term = "Modus Tollens",
+            plainDefinition = "The valid falsification rule: If P then Q; Q is false; therefore P must be false.",
+            whyItMatters = "Forms the logical backbone of scientific falsification—when a theory's predicted consequence fails, the hypothesis is put on trial.",
+            eraAnchor = "Stoic Logic & Falsification"
+        ),
+        GlossaryEntry(
+            term = "Problem of Induction",
+            aliases = listOf("Hume's Problem of Induction"),
+            plainDefinition = "David Hume's 1748 challenge showing that generalizing from past observations to future events cannot be proved deductively, and proving it by past success is circular.",
+            whyItMatters = "Reveals why empirical science and machine learning are always probabilistic and defeasible rather than deductively certain.",
+            eraAnchor = "David Hume · 1748"
+        ),
+        GlossaryEntry(
+            term = "Abduction",
+            aliases = listOf("Inference to the Best Explanation", "abductive reasoning"),
+            plainDefinition = "Charles Sanders Peirce's mode of reasoning that selects the simplest, most coherent hypothesis explaining a set of surprising clues or symptoms.",
+            whyItMatters = "Drives medical diagnostics, criminal forensics, and scientific hypothesis generation whenever deduction cannot supply the answer.",
+            eraAnchor = "C. S. Peirce · 19th Century"
+        ),
+        GlossaryEntry(
+            term = "Motte-and-Bailey",
+            aliases = listOf("Motte and Bailey"),
+            plainDefinition = "A rhetorical bait-and-switch where a speaker advances a bold, controversial claim (the Bailey) and retreats to an obvious, uncontroversial truism (the Motte) whenever challenged.",
+            whyItMatters = "Recognizing this two-step keeps public debates honest by pinning speakers to the claim they actually want to defend.",
+            eraAnchor = "Nicholas Shackel · 2005"
+        ),
+        GlossaryEntry(
+            term = "Necessary vs. Sufficient Condition",
+            aliases = listOf("necessary condition", "sufficient condition"),
+            plainDefinition = "A necessary condition must be present for an outcome (oxygen for fire), whereas a sufficient condition guarantees the outcome all by itself (being a square guarantees being a rectangle).",
+            whyItMatters = "Confusing what is required with what is enough causes major errors in law, medicine, and policy design.",
+            eraAnchor = "Analytical Method"
+        ),
+        GlossaryEntry(
+            term = "Reductio ad Absurdum",
+            plainDefinition = "A classic proof technique that temporarily assumes a claim is true and derives a logical contradiction or undeniable absurdity, proving the original assumption must be false.",
+            whyItMatters = "Used from Euclid and Socrates to modern mathematics and Supreme Court oral arguments to stress-test principles cleanly.",
+            eraAnchor = "Socratic & Euclidean Method"
+        ),
+        GlossaryEntry(
+            term = "Steel-Manning",
+            aliases = listOf("steel-man", "Principle of Charity"),
+            plainDefinition = "Reconstructing the strongest, clearest, most charitable version of an opponent's argument before critiquing it—the opposite of attacking a weak strawman.",
+            whyItMatters = "Anchored in Donald Davidson's Principle of Charity, steel-manning turns argument from tribal point-scoring into genuine discovery.",
+            eraAnchor = "Davidson & Dennett"
+        ),
+        GlossaryEntry(
+            term = "Justified True Belief (JTB)",
+            aliases = listOf("Justified True Belief", "JTB"),
+            plainDefinition = "Plato's classic tripartite analysis defining knowledge as a belief that is simultaneously held, factually true, and backed by good reasons.",
+            whyItMatters = "Served as Western epistemology's baseline for 2,300 years until Gettier showed luck can satisfy all three conditions without knowledge.",
+            eraAnchor = "Plato · Meno & Theaetetus"
+        ),
+        GlossaryEntry(
+            term = "Gettier Problem",
+            aliases = listOf("Gettier case", "Gettier counterexample"),
+            plainDefinition = "Edmund Gettier's 1963 three-page critique proving Justified True Belief is insufficient for knowledge because a justified belief can end up true purely by accident.",
+            whyItMatters = "Launched modern anti-luck epistemology, Safety conditions, Reliabilism, and Virtue Epistemology.",
+            eraAnchor = "Edmund Gettier · 1963"
+        ),
+        GlossaryEntry(
+            term = "Epistemic Luck",
+            plainDefinition = "Accidentally arriving at a true belief—like checking a stopped clock at the exact minute it shows—when you could easily have been wrong.",
+            whyItMatters = "Distinguishes genuine cognitive achievement and reliable skill from lucky guesses or accidentally right AI hallucinations.",
+            eraAnchor = "Post-Gettier Epistemology"
+        ),
+        GlossaryEntry(
+            term = "Pyrrhonism",
+            aliases = listOf("epoché", "Pyrrhonian skepticism"),
+            plainDefinition = "Ancient Greek therapeutic skepticism holding that because equally persuasive arguments oppose every dogmatic claim, suspending judgment (epoché) brings intellectual calm.",
+            whyItMatters = "Teaches intellectual humility when evidence is genuinely deadlocked rather than rushing into overconfident dogma.",
+            eraAnchor = "Pyrrho & Sextus Empiricus"
+        ),
+        GlossaryEntry(
+            term = "Cogito Ergo Sum",
+            aliases = listOf("Cogito", "I think, therefore I am"),
+            plainDefinition = "René Descartes' indubitable bedrock conclusion in Meditations II: even if an Evil Demon deceives every sensory belief, the act of doubting proves the thinker exists.",
+            whyItMatters = "Became the defining emblem of modern rationalist foundationalism and radical philosophical doubt.",
+            eraAnchor = "René Descartes · 1641"
+        ),
+        GlossaryEntry(
+            term = "A Priori vs. A Posteriori",
+            aliases = listOf("a priori", "a posteriori"),
+            plainDefinition = "Knowledge justified independently of sensory experience (a priori, like '2 + 2 = 4') versus knowledge that requires empirical observation (a posteriori, like 'water boils at 100°C').",
+            whyItMatters = "Maps the central fault line between Rationalists, Empiricists, and Kant's critical synthesis.",
+            eraAnchor = "Modern Epistemology"
+        ),
+        GlossaryEntry(
+            term = "Synthetic A Priori",
+            plainDefinition = "Immanuel Kant's revolutionary category of truths—such as geometry and universal causality—that expand real knowledge yet hold necessarily because the mind structures experience through them.",
+            whyItMatters = "Bridged Rationalism and Empiricism in Kant's 1781 Critique of Pure Reason via his Copernican Revolution.",
+            eraAnchor = "Immanuel Kant · 1781"
+        ),
+        GlossaryEntry(
+            term = "Agrippa's Trilemma",
+            aliases = listOf("Münchhausen Trilemma"),
+            plainDefinition = "The classic regress puzzle showing that asking 'why?' for every justification seems to force an infinite chain, a circular loop, or an arbitrary dogmatic stop.",
+            whyItMatters = "Drives the entire modern debate between Foundationalism, Coherentism, and Susan Haack's Foundherentism.",
+            eraAnchor = "Agrippa · 1st Century CE"
+        ),
+        GlossaryEntry(
+            term = "Foundationalism",
+            aliases = listOf("Modest Foundationalism"),
+            plainDefinition = "The view that justified beliefs rest like a building on basic, non-inferential beliefs (such as direct sensory experience)—with modest versions allowing even foundations to be revised.",
+            whyItMatters = "Halts Agrippa's infinite regress while anchoring human thought directly to the external world.",
+            eraAnchor = "Descartes to Modest Epistemology"
+        ),
+        GlossaryEntry(
+            term = "Coherentism",
+            aliases = listOf("Foundherentism"),
+            plainDefinition = "The view that beliefs justify one another as an interlocking web rather than a pyramid; Susan Haack's Foundherentism merges this crossword web with direct experiential clues.",
+            whyItMatters = "Explains how scientific peer review and journalism cross-check fallible evidence without succumbing to detached echo chambers.",
+            eraAnchor = "Neurath & Susan Haack"
+        ),
+        GlossaryEntry(
+            term = "Reliabilism",
+            aliases = listOf("Process Reliabilism"),
+            plainDefinition = "Alvin Goldman's externalist theory holding that a belief is justified if it is produced by a cognitive process—like sharp vision or calibrated measurement—that reliably yields truth.",
+            whyItMatters = "Explains how children, animals, and everyday observers hold real knowledge without reciting formal philosophical proofs.",
+            eraAnchor = "Alvin Goldman · 1979"
         )
     )
 

@@ -458,8 +458,10 @@ private fun ExhibitionCharcoalMasthead(
                 val isComparativePolity = courseId == CourseRegistry.COURSE_COMPARATIVE_POLITY
                 val isConstitutionalTheory = courseId == CourseRegistry.COURSE_CONSTITUTIONAL_THEORY
                 val isGovernanceGlobal = courseId == CourseRegistry.COURSE_GOVERNANCE_GLOBAL
+                val isLogicEpistemology = courseId == CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY
                 CircularArchivalStamp(
                     topLabel = when {
+                        isLogicEpistemology -> "PHI"
                         isGovernanceGlobal -> "GOV"
                         isConstitutionalTheory -> "LAW"
                         isComparativePolity -> "CMP"
@@ -468,6 +470,7 @@ private fun ExhibitionCharcoalMasthead(
                         else -> "WLD"
                     },
                     bottomLabel = when {
+                        isLogicEpistemology -> "395B"
                         isGovernanceGlobal -> "1854"
                         isConstitutionalTheory -> "1215"
                         isComparativePolity -> "1648"

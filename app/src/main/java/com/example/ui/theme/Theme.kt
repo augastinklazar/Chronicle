@@ -161,6 +161,12 @@ object CatalogShaderPalettes {
         luminousColor = Color(0xFF93C5FD),
         template = GradientTemplateStyle.COBALT_STIPPLE
     )
+    val RoyalAmethystViolet = ShaderPaletteSpec(
+        voidColor = Color(0xFF120C24),
+        midColor = Color(0xFF6D28D9),
+        luminousColor = Color(0xFFDDD6FE),
+        template = GradientTemplateStyle.COBALT_STIPPLE
+    )
 
     val allCurated: List<ShaderPaletteSpec> = listOf(
         ObsidianSapphire,
@@ -172,7 +178,8 @@ object CatalogShaderPalettes {
         VelvetPlumRose,
         MidnightAmethyst,
         VelvetIndigoGold,
-        ConstitutionalSapphireCrimson
+        ConstitutionalSapphireCrimson,
+        RoyalAmethystViolet
     )
 }
 
@@ -196,6 +203,7 @@ data class CatalogSessionPalettePlan(
                 CourseRegistry.COURSE_COMPARATIVE_POLITY -> CatalogShaderPalettes.ArcticCyanIndigo
                 CourseRegistry.COURSE_CONSTITUTIONAL_THEORY -> CatalogShaderPalettes.VelvetPlumRose
                 CourseRegistry.COURSE_GOVERNANCE_GLOBAL -> CatalogShaderPalettes.ImperialJadeGold
+                CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY -> CatalogShaderPalettes.RoyalAmethystViolet
                 else -> CatalogShaderPalettes.AuroraEmerald
             },
             phaseOffset = 7.3f
@@ -286,12 +294,18 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
         slotSalt = 9
     )
 
-    // Upcoming disciplines: vibe-matched pools from the remaining curated palettes
+    // Logic, Reason & Epistemology (Philosophy): distinct Royal Amethyst-Violet (COBALT_STIPPLE), guaranteed distinct from all 6 History & Polity courses
+    val logicEpistemologyPalette = pickDistinct(
+        pool = listOf(CatalogShaderPalettes.RoyalAmethystViolet),
+        slotSalt = 10
+    )
+
+    // Discipline cards: vibe-matched pools from the remaining curated palettes
     val philosophyPalette = pickDistinct(
         pool = listOf(
             CatalogShaderPalettes.StippledCobaltLilac,
             CatalogShaderPalettes.MidnightAmethyst,
-            CatalogShaderPalettes.VelvetPlumRose
+            CatalogShaderPalettes.RoyalAmethystViolet
         ),
         slotSalt = 5
     )
@@ -321,7 +335,8 @@ fun selectCatalogSessionPalettes(sessionSeed: Int): CatalogSessionPalettePlan {
             CourseRegistry.COURSE_INDIAN_POLITY to CatalogSlotAppearance(polityPalette, phaseOffset = phaseBase + 21.6f),
             CourseRegistry.COURSE_COMPARATIVE_POLITY to CatalogSlotAppearance(comparativePolityPalette, phaseOffset = phaseBase + 28.9f),
             CourseRegistry.COURSE_CONSTITUTIONAL_THEORY to CatalogSlotAppearance(constitutionalTheoryPalette, phaseOffset = phaseBase + 36.2f),
-            CourseRegistry.COURSE_GOVERNANCE_GLOBAL to CatalogSlotAppearance(governanceGlobalPalette, phaseOffset = phaseBase + 43.5f)
+            CourseRegistry.COURSE_GOVERNANCE_GLOBAL to CatalogSlotAppearance(governanceGlobalPalette, phaseOffset = phaseBase + 43.5f),
+            CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY to CatalogSlotAppearance(logicEpistemologyPalette, phaseOffset = phaseBase + 50.8f)
         ),
         topicAppearances = mapOf(
             "polity" to CatalogSlotAppearance(polityPalette, phaseOffset = phaseBase + 21.6f),
@@ -893,6 +908,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Teal-Emerald Prism · Global Commons"
     )
 
+    // Module I (Logic & Epistemology): Foundations of Logic & Argumentation — Royal Indigo-Amethyst Obsidian (COBALT_STIPPLE)
+    "phil_le_mod1" -> EraAccentPalette(
+        primary = Color(0xFFDDD6FE),
+        secondary = Color(0xFFA78BFA),
+        gradientStart = Color(0xFF120C24),
+        gradientMid = Color(0xFF6D28D9),
+        gradientEnd = Color(0xFF3730A3),
+        voidColor = Color(0xFF120C24),
+        midColor = Color(0xFF6D28D9),
+        luminousColor = Color(0xFFDDD6FE),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Royal Amethyst · Formal Logic"
+    )
+
+    // Module II (Logic & Epistemology): Theories of Knowledge & Skepticism — Twilight Plum-Gold Obsidian (EMBER_RIBBON)
+    "phil_le_mod2" -> EraAccentPalette(
+        primary = Color(0xFFF3C969),
+        secondary = Color(0xFFD8B4FE),
+        gradientStart = Color(0xFF181024),
+        gradientMid = Color(0xFF5B21B6),
+        gradientEnd = Color(0xFF8C5A16),
+        voidColor = Color(0xFF181024),
+        midColor = Color(0xFF5B21B6),
+        luminousColor = Color(0xFFF3C969),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer,
+        folderStock = FolderStockRoseDark,
+        paletteLabel = "Twilight Plum-Gold · Epistemology"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,
@@ -1052,6 +1101,19 @@ fun coursePaletteFor(courseId: String, @Suppress("UNUSED_PARAMETER") isDark: Boo
             preferredTemplate = GradientTemplateStyle.AURORA_SILK,
             container = GoogleGreenDarkContainer,
             onContainer = OnGoogleGreenDarkContainer
+        )
+        CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY -> ContextualGradientPalette(
+            label = "Royal Amethyst · Logic & Epistemology",
+            primary = Color(0xFFDDD6FE),
+            onAccent = Color.White,
+            colors = listOf(Color(0xFF120C24), Color(0xFF6D28D9), Color(0xFF3730A3)),
+            ambientOrbs = listOf(Color(0xFF120C24), Color(0xFF6D28D9), Color(0xFFDDD6FE)),
+            voidColor = Color(0xFF120C24),
+            midColor = Color(0xFF6D28D9),
+            luminousColor = Color(0xFFDDD6FE),
+            preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+            container = GoogleLavenderDarkContainer,
+            onContainer = OnGoogleLavenderDarkContainer
         )
         else -> ContextualGradientPalette(
             label = "Aurora Silk · World History",

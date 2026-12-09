@@ -426,6 +426,40 @@ data class ChronoRegionTrack(
             GOV_FINANCE,
             GOV_CIVIC
         )
+
+        val PHIL_LE_LOGIC = ChronoRegionTrack(
+            id = "phil_le_logic",
+            shortLabel = "Logic & Reason",
+            regions = setOf(
+                "Formal & Deductive Logic",
+                "Induction & Informal Reasoning",
+                "Argumentation & Method"
+            )
+        )
+        val PHIL_LE_KNOWLEDGE = ChronoRegionTrack(
+            id = "phil_le_knowledge",
+            shortLabel = "Knowledge & Doubt",
+            regions = setOf(
+                "Epistemology & Justification",
+                "Skepticism & Rationalism",
+                "Empiricism & Synthesis"
+            )
+        )
+        val PHIL_LE_GLOBAL = ChronoRegionTrack(
+            id = "phil_le_global",
+            shortLabel = "Science, Pramāṇa & AI",
+            regions = setOf(
+                "Philosophy of Science",
+                "Indian & Global Epistemology",
+                "Social & AI Epistemology"
+            )
+        )
+
+        val logicEpistemologyTracks: List<ChronoRegionTrack> = listOf(
+            PHIL_LE_LOGIC,
+            PHIL_LE_KNOWLEDGE,
+            PHIL_LE_GLOBAL
+        )
     }
 }
 
