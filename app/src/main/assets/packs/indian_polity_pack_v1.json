@@ -32,6 +32,20 @@
       }
     },
     {
+      "id": "pol_slice_1952",
+      "yearNumeric": 1952,
+      "yearLabel": "1952 – 1954",
+      "sliceTitle": "The First Elected Parliament Convenes",
+      "populationCenters": "Sansad Bhavan, New Delhi · 489 Lok Sabha MPs & 216 Rajya Sabha MPs",
+      "dominantTechnologies": "Question Hour scrutiny, Speaker's Rules of Procedure & universal ballot rolls",
+      "activeTradeCorridors": "Commonwealth parliamentary delegations study India's universal-suffrage debut",
+      "trackEvents": {
+        "pol_constituent": "First elected Lok Sabha meets (13 May 1952) under Speaker G. V. Mavalankar, turning Art. 75 collective responsibility into daily scrutiny.",
+        "pol_judiciary": "Supreme Court applies Art. 13 judicial review across early press, trade, and land-reform disputes following Shankari Prasad (1951).",
+        "pol_federalism": "State legislative assemblies convene simultaneously across India's provinces, anchoring bicameral representation in the Rajya Sabha."
+      }
+    },
+    {
       "id": "pol_slice_1960",
       "yearNumeric": 1960,
       "yearLabel": "1955 – 1960",
@@ -43,6 +57,20 @@
         "pol_constituent": "Parliament passes the Citizenship Act (1955) under Article 11 and completes major linguistic reorganization.",
         "pol_judiciary": "In Re Berubari Union (1960) treats the Preamble as an interpretive key and bars ceding territory without Art. 368.",
         "pol_federalism": "States Reorganisation Act (1956) creates linguistic states via Article 3, strengthening federal cohesion."
+      }
+    },
+    {
+      "id": "pol_slice_1967",
+      "yearNumeric": 1967,
+      "yearLabel": "1967 – 1971",
+      "sliceTitle": "Coalition Defections & The Golaknath Impasse",
+      "populationCenters": "Multi-Party State Assemblies & 11-Judge Supreme Court Bench, New Delhi",
+      "dominantTechnologies": "Constitutional amendment showdowns, coalition floor tests & anti-defection bills",
+      "activeTradeCorridors": "Comparative constitutional scholars debate German 'eternity clauses' in Indian courtrooms",
+      "trackEvents": {
+        "pol_constituent": "1967 elections trigger 'Aaya Ram Gaya Ram' floor-crossing; Parliament passes the 24th & 25th Amendments (1971) reclaiming constituent power.",
+        "pol_judiciary": "I. C. Golaknath (1967) bars Parliament from abridging Fundamental Rights by a 6–5 vote, igniting a six-year collision over Article 368.",
+        "pol_federalism": "Non-Congress state coalitions emerge across nine states, turning Governor–Chief Minister relations into a major federal flashpoint."
       }
     },
     {
@@ -71,6 +99,34 @@
         "pol_constituent": "44th Amendment (1978) insulates Articles 20–21 during Emergencies and tightens Article 352 safeguards.",
         "pol_judiciary": "Maneka Gandhi (1978) builds the Golden Triangle; Minerva Mills (1980) balances Part III & IV; S. P. Gupta (1981) widens PIL.",
         "pol_federalism": "Multi-party competition deepens federal negotiation between New Delhi and state governments."
+      }
+    },
+    {
+      "id": "pol_slice_1985",
+      "yearNumeric": 1985,
+      "yearLabel": "1985 – 1993",
+      "sliceTitle": "Tenth Schedule, Ordinance Curbs & The Collegium",
+      "populationCenters": "Parliament House, State Assemblies & 9-Judge Constitutional Bench",
+      "dominantTechnologies": "Anti-defection tribunals, Standing Committees (1993) & judicial Collegium",
+      "activeTradeCorridors": "Indian Public Interest Litigation (PIL) inspires South African and Kenyan rights drafting",
+      "trackEvents": {
+        "pol_constituent": "52nd Amendment (1985) inserts Tenth Schedule; Parliament launches 24 Department-Related Standing Committees (1993).",
+        "pol_judiciary": "D. C. Wadhwa (1987) bans ordinance re-promulgation; Kihoto Hollohan (1992) reviews Speakers; Second Judges Case (1993) births the Collegium.",
+        "pol_federalism": "Regional parties reshape national coalitions, elevating Rajya Sabha checks and inter-state institutional bargaining."
+      }
+    },
+    {
+      "id": "pol_slice_2015",
+      "yearNumeric": 2015,
+      "yearLabel": "2014 – 2016",
+      "sliceTitle": "NJAC Verdict & Money Bill Scrutiny",
+      "populationCenters": "Supreme Court Constitution Benches & Digital Sansad Chambers",
+      "dominantTechnologies": "Article 110 Money Bill certification debates & judicial appointment reform",
+      "activeTradeCorridors": "Global jurists examine India's 4–1 NJAC ruling on Basic Structure and judicial primacy",
+      "trackEvents": {
+        "pol_constituent": "99th Amendment (2014) creates NJAC; debates intensify over certifying policy statutes as Article 110 Money Bills.",
+        "pol_judiciary": "Supreme Court strikes down NJAC 4–1 (Oct 2015) defending judicial primacy, while Justice Chelameswar dissents for Collegium transparency.",
+        "pol_federalism": "Twenty state legislatures ratify the 99th Amendment and negotiate federal GST architecture under Article 368(2)."
       }
     },
     {
@@ -284,6 +340,204 @@
           "label": "Since judges aren't elected, Article 32 writs should only be issued after Parliament votes to approve each petition.",
           "rigorPoints": 8,
           "feedback": "Would destroy independent judicial review—a majority cannot be the sole judge of whether it violated minority rights."
+        }
+      ]
+    },
+    {
+      "eraId": "pol_mod3",
+      "debatePrompt": "Has India's Anti-Defection Law (Tenth Schedule) protected parliamentary democracy from instability, or hollowed out the daily accountability Dr. Ambedkar designed?",
+      "schoolsContext": "Contrast defenders who recall the 1967–1971 'Aaya Ram Gaya Ram' era of bribed horse-trading against institutional critics (PRS Legislative Research, Dinesh Goswami Committee, Law Commission) who argue universal party whips silenced independent MP scrutiny.",
+      "claims": [
+        {
+          "id": "pol_t3_c1",
+          "slot": "CLAIM",
+          "label": "While the Tenth Schedule curbed brazen individual floor-crossing, extending whip-enforced disqualification to ordinary bills severely weakened MP conscience and legislative scrutiny—requiring targeted reform.",
+          "rigorPoints": 40,
+          "feedback": "Balanced, institutionalist thesis capturing both the legitimate 1985 crisis and the unintended accountability deficit."
+        },
+        {
+          "id": "pol_t3_c2",
+          "slot": "CLAIM",
+          "label": "The Tenth Schedule permanently eliminated all political defections in India and made Parliamentary Standing Committees unnecessary.",
+          "rigorPoints": 12,
+          "feedback": "Overstates results: wholesale two-thirds mergers and pre-vote resignations still topple governments, and committees remain vital."
+        },
+        {
+          "id": "pol_t3_c3",
+          "slot": "CLAIM",
+          "label": "India should abolish Question Hour, collective responsibility, and the Rajya Sabha so the Prime Minister can pass every bill by Ordinance.",
+          "rigorPoints": 8,
+          "feedback": "Directly contradicts Dr. Ambedkar's parliamentary accountability design and D. C. Wadhwa's ban on ordinance rule."
+        },
+        {
+          "id": "pol_t3_c4",
+          "slot": "CLAIM",
+          "label": "Restricting anti-defection disqualification strictly to Confidence Motions and Money Bills—paired with independent adjudication beyond partisan Speakers—best reconciles stability with daily accountability.",
+          "rigorPoints": 38,
+          "feedback": "Sharp reformist thesis aligning directly with the Dinesh Goswami Committee, Law Commission Report No. 170, and Keisham Meghachandra (2020)."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "pol_t3_e1",
+          "slot": "EVIDENCE",
+          "label": "Dr. Ambedkar's Nov 1948 CAD Vol. VII defense of Article 75(3) parliamentary responsibility—preferring daily executive assessment over fixed-term insulation.",
+          "rigorPoints": 28,
+          "feedback": "Anchors the baseline constitutional purpose of Parliament against which modern practice must be judged.",
+          "linkedLessonId": "pol_m3_parliamentary_choice"
+        },
+        {
+          "id": "pol_t3_e2",
+          "slot": "EVIDENCE",
+          "label": "Paragraph 2(1)(b) of the Tenth Schedule punishing whip defiance on routine bills alongside Kihoto Hollohan (1992) subjecting partisan Speakers to judicial review.",
+          "rigorPoints": 30,
+          "feedback": "Pinpoints the exact textual mechanism that traded independent legislative judgment for party-boss control.",
+          "linkedLessonId": "pol_m3_antidefection_paradox"
+        },
+        {
+          "id": "pol_t3_e3",
+          "slot": "EVIDENCE",
+          "label": "Department-Related Standing Committees (1993) working cross-party without rigid whips, contrasted with bypassing Rajya Sabha via Article 110 Money Bill certification.",
+          "rigorPoints": 28,
+          "feedback": "Demonstrates how deliberative scrutiny thrives where partisan whip coercion recedes.",
+          "linkedLessonId": "pol_m3_lawmaking_committees"
+        },
+        {
+          "id": "pol_t3_e4",
+          "slot": "EVIDENCE",
+          "label": "D. C. Wadhwa (1987) and Krishna Kumar Singh (2017) condemning serial Ordinance re-promulgation as a constitutional fraud bypassing Parliament.",
+          "rigorPoints": 24,
+          "feedback": "Shows why executive shortcuts thrive whenever legislative deliberation weakens.",
+          "linkedLessonId": "pol_m3_president_pm"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "pol_t3_r1",
+          "slot": "REBUTTAL",
+          "label": "Defenders who fear repealing universal whips would revive 1967 instability overlook that limiting disqualification solely to Confidence Motions and Money Bills already protects government survival while freeing debate on everyday statutes.",
+          "rigorPoints": 30,
+          "feedback": "Precision institutional rebuttal solving the stability-vs-deliberation trade-off cleanly."
+        },
+        {
+          "id": "pol_t3_r2",
+          "slot": "REBUTTAL",
+          "label": "Even with the Tenth Schedule in place, Paragraph 4's two-thirds merger rule proves the law blocks lone principled dissenters while still permitting coordinated wholesale topplings.",
+          "rigorPoints": 28,
+          "feedback": "Exposes the real-world asymmetry between retail and wholesale defections."
+        },
+        {
+          "id": "pol_t3_r3",
+          "slot": "REBUTTAL",
+          "label": "Because Article 110(3) makes the Speaker's Money Bill certificate final, no constitutional scholar should ever examine parliamentary procedure.",
+          "rigorPoints": 10,
+          "feedback": "Ignores Rojer Mathew (2019) and Kihoto Hollohan (1992), which affirmed that constitutional finality clauses do not shield illegality."
+        },
+        {
+          "id": "pol_t3_r4",
+          "slot": "REBUTTAL",
+          "label": "Because the President acts on Cabinet advice under Article 74, Parliament has no legal power to question ministers.",
+          "rigorPoints": 8,
+          "feedback": "Confuses Article 74 (President–Cabinet relationship) with Article 75(3) (Cabinet accountability to Lok Sabha)."
+        }
+      ]
+    },
+    {
+      "eraId": "pol_mod4",
+      "debatePrompt": "Does the Basic Structure Doctrine protect Indian democracy from authoritarian capture—or hand unelected judges unchecked supremacy over the people's representatives?",
+      "schoolsContext": "Weigh the historic triumph of Kesavananda Bharati (1973) and Minerva Mills (1980) during and after the Emergency against modern critiques of judicial overreach and the 4–1 NJAC (2015) verdict.",
+      "claims": [
+        {
+          "id": "pol_t4_c1",
+          "slot": "CLAIM",
+          "label": "The Basic Structure Doctrine proved an indispensable constitutional firewall against abusive amendments, yet courts preserve its legitimacy only through disciplined restraint and transparent appointments.",
+          "rigorPoints": 40,
+          "feedback": "Masterful jurist-grade thesis uniting historical defense of Basic Structure with honest scrutiny of judicial accountability."
+        },
+        {
+          "id": "pol_t4_c2",
+          "slot": "CLAIM",
+          "label": "Basic Structure is completely illegitimate because any temporary two-thirds majority in Parliament must have unrestricted power to abolish elections, courts, or Fundamental Rights.",
+          "rigorPoints": 12,
+          "feedback": "Fails the Emergency stress test: without Basic Structure, the 39th and 42nd Amendments could have permanently dismantled judicial review."
+        },
+        {
+          "id": "pol_t4_c3",
+          "slot": "CLAIM",
+          "label": "Because judges are insulated from electoral politics, the Collegium and PIL interventions never require transparency or separation-of-powers limits.",
+          "rigorPoints": 14,
+          "feedback": "Ignores Justice Chelameswar's NJAC dissent and real democratic concerns over opaque appointments and judicial micromanagement."
+        },
+        {
+          "id": "pol_t4_c4",
+          "slot": "CLAIM",
+          "label": "While Kesavananda Bharati and Minerva Mills rightly defended core democratic identity against Emergency capture, stretching Basic Structure to block bipartisan appointment reforms like NJAC highlights the unresolved tension between independence and accountability.",
+          "rigorPoints": 38,
+          "feedback": "Exceptionally nuanced comparative-law claim distinguishing core defensive Basic Structure from contested institutional expansion."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "pol_t4_e1",
+          "slot": "EVIDENCE",
+          "label": "The 22-year arc from Shankari Prasad and Golaknath to Kesavananda Bharati (1973), where Justice Khanna balanced Parliament's right to amend Part III against preserving constitutional identity.",
+          "rigorPoints": 30,
+          "feedback": "Demonstrates that Basic Structure was a calibrated compromise—not an absolute ban on reform.",
+          "linkedLessonId": "pol_m4_basic_structure_battle"
+        },
+        {
+          "id": "pol_t4_e2",
+          "slot": "EVIDENCE",
+          "label": "The 1975–77 Emergency, Justice H. R. Khanna's ADM Jabalpur dissent, the 44th Amendment, and Minerva Mills (1980) striking down Article 368(4)–(5).",
+          "rigorPoints": 30,
+          "feedback": "Provides decisive historical proof of what happens when an unchecked supermajority attempts to erase judicial review.",
+          "linkedLessonId": "pol_m4_emergency_recovery"
+        },
+        {
+          "id": "pol_t4_e3",
+          "slot": "EVIDENCE",
+          "label": "The 4–1 NJAC verdict (2015) defending judicial primacy alongside Justice Chelameswar's dissent warning that Collegium opacity erodes public trust.",
+          "rigorPoints": 28,
+          "feedback": "Captures the sharp contemporary frontier where Basic Structure meets judicial self-governance.",
+          "linkedLessonId": "pol_m4_collegium_pil"
+        },
+        {
+          "id": "pol_t4_e4",
+          "slot": "EVIDENCE",
+          "label": "Article 13's explicit textual mandate for judicial review and L. Chandra Kumar (1997) affirming Art. 32 and Art. 226 writ powers across India's integrated judiciary.",
+          "rigorPoints": 26,
+          "feedback": "Proves constitutional review was built into India's 1950 text, not invented out of thin air.",
+          "linkedLessonId": "pol_m4_judicial_review"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "pol_t4_r1",
+          "slot": "REBUTTAL",
+          "label": "Critics who call Basic Structure 'counter-majoritarian' miss that genuine democracy requires permanent guardrails so no winning majority can pull up the electoral ladder—while valid NJAC transparency critiques call for reforming the Collegium, not abolishing Basic Structure.",
+          "rigorPoints": 30,
+          "feedback": "Incisive rebuttal separating Basic Structure's democratic necessity from legitimate Collegium reform."
+        },
+        {
+          "id": "pol_t4_r2",
+          "slot": "REBUTTAL",
+          "label": "History refutes the claim that courts alone always save liberty: ADM Jabalpur (1976) proved that voters (1977), the 44th Amendment (1978), and constitutional courts (Minerva Mills) must reinforce one another.",
+          "rigorPoints": 28,
+          "feedback": "Sophisticated institutional rebuttal showing constitutional survival rests on multi-branch vigilance."
+        },
+        {
+          "id": "pol_t4_r3",
+          "slot": "REBUTTAL",
+          "label": "Because Kesavananda Bharati was decided by a 7–6 majority in 1973, it ceased to be binding law once those thirteen justices retired.",
+          "rigorPoints": 8,
+          "feedback": "Legally false: under Article 141, Supreme Court Constitution Bench rulings bind indefinitely unless overruled by a larger bench, and Minerva Mills unanimously reaffirmed Basic Structure."
+        },
+        {
+          "id": "pol_t4_r4",
+          "slot": "REBUTTAL",
+          "label": "Public Interest Litigation (PIL) allows any citizen to amend Article 368 directly by mailing a postcard to the Supreme Court.",
+          "rigorPoints": 10,
+          "feedback": "Confuses PIL (which enforces existing Fundamental Rights under Art. 32/226) with Parliament's constitutional amending power."
         }
       ]
     }
@@ -642,6 +896,360 @@
       },
       "codexConceptTitle": "Rights–Directives Harmony (Minerva Mills)",
       "codexConceptSummary": "Part III (enforceable liberties) and Part IV (Directive Principles of governance) must operate in balanced harmony—a Basic Structure principle alongside Parliament's limited amending power."
+    },
+    {
+      "lessonId": "pol_m3_parliamentary_choice",
+      "masteryTier": 2,
+      "themeTags": ["parliamentary-system", "article-75", "collective-responsibility", "question-hour"],
+      "yearStart": 1948,
+      "yearEnd": 1952,
+      "modernBridge": {
+        "headline": "Why Question Hour and Floor Tests Keep Every Government on Notice",
+        "modernConnection": "Every time Parliament convenes, live-broadcast Question Hour replies, Zero Hour interventions, and occasional No-Confidence Motions turn Article 75(3) collective responsibility into real-time democratic theater.",
+        "everydayExample": "When an opposition MP asks a Starred Question about rail safety or inflation, the relevant Cabinet minister must stand on the Lok Sabha floor and answer unscripted follow-ups on the official record."
+      },
+      "audioBriefingScript": "Think about the biggest structural gamble India's framers made in 1948. Fresh out of Partition, facing massive poverty and linguistic diversity, wouldn't a strong, fixed-term American-style President have offered calmer, more decisive stability? Several Constituent Assembly delegates argued exactly that. Yet when Dr. B. R. Ambedkar rose on November 4, 1948 to defend the Draft Constitution, he gave an unforgettable verdict: 'The Draft Constitution in recommending the parliamentary system of Executive has preferred more responsibility to more stability.' In a presidential system, voters assess the executive once every four years. In India's parliamentary model, assessment happens every single day the House sits! Article 75(3) locks that accountability in black and white: the Council of Ministers is collectively responsible to the directly elected Lok Sabha—they swim together or sink together on a No-Confidence Motion. And when the first Lok Sabha opened in May 1952 under Speaker G. V. Mavalankar, tools like Question Hour and later India's homegrown Zero Hour ensured that no Cabinet minister could govern from behind closed doors without answering elected representatives face to face.",
+      "forensicLab": {
+        "id": "pol_for_3",
+        "documentTitle": "Dr. B. R. Ambedkar on Parliamentary Responsibility vs. Presidential Stability",
+        "documentOrigin": "Constituent Assembly Debates, Vol. VII · 4 November 1948",
+        "fullExcerpt": "A democratic executive must satisfy two conditions: It must be a stable executive and it must be a responsible executive. Unfortunately it has not been possible so far to devise a system which can ensure both in equal degree. The American and the Swiss systems give more stability but less responsibility. The British system on the other hand gives you more responsibility but less stability. The Draft Constitution in recommending the parliamentary system of Executive has preferred more responsibility to more stability.",
+        "phrases": [
+          {
+            "id": "pol_for_3_p1",
+            "phrase": "The American and the Swiss systems give more stability but less responsibility",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Comparative constitutional assessment contrasting fixed-term executive models against daily legislative accountability."
+          },
+          {
+            "id": "pol_for_3_p2",
+            "phrase": "Unfortunately it has not been possible so far to devise a system which can ensure both in equal degree",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Candid framing acknowledging an inescapable institutional trade-off rather than pretending any constitutional model is flawless."
+          },
+          {
+            "id": "pol_for_3_p3",
+            "phrase": "The Draft Constitution in recommending the parliamentary system of Executive has preferred more responsibility to more stability",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly persuades Constituent Assembly delegates that continuous accountability to India's diverse electorate matters more than executive insulation."
+          }
+        ],
+        "historianTakeaway": "Ambedkar's speech proves India did not inherit Parliament blindly—the framers consciously prioritized daily executive answerability over fixed-term insulation."
+      },
+      "codexConceptTitle": "Parliamentary Collective Responsibility (Art. 75)",
+      "codexConceptSummary": "Codified in Article 75(3), collective responsibility binds the Prime Minister and Cabinet to the Lok Sabha through daily Question Hour scrutiny and decisive No-Confidence votes."
+    },
+    {
+      "lessonId": "pol_m3_president_pm",
+      "masteryTier": 3,
+      "themeTags": ["article-74", "president", "pocket-veto", "ordinance", "dc-wadhwa"],
+      "yearStart": 1950,
+      "yearEnd": 2017,
+      "modernBridge": {
+        "headline": "Why Ordinances and Presidential Assent Still Spark Headline Debates",
+        "modernConnection": "Whenever a Union or State Cabinet promulgates an urgent Ordinance during a parliamentary recess—or when a Governor sits indefinitely on a state bill—constitutional lawyers immediately cite Article 74, Article 111, and D. C. Wadhwa.",
+        "everydayExample": "Notice how every Union Ordinance automatically enters a ticking clock: unless Parliament approves it within six weeks of reassembling, the law lapses—protecting elected legislatures from permanent executive decree."
+      },
+      "audioBriefingScript": "Every major act of the Government of India—signing treaties, appointing judges, commanding the armed forces—runs in the name of the President. So it is natural to ask: does India's President actually hold power, or merely sign whatever the Prime Minister hands over? The real answer lives inside the delicate geometry of Articles 74, 111, and 123. Under Article 74, the President acts on the 'aid and advice' of the Prime Minister and Cabinet. After early constitutional debates, the 42nd Amendment made that advice explicitly binding—and the 44th Amendment added a brilliant brake: the President can send advice back ONCE for calm reconsideration. Better yet, during hung parliaments, the President exercises genuine situational discretion to invite the leader who can prove a floor majority, and under Article 111 holds a quiet 'pocket veto' over ordinary bills with no fixed deadline. Where executive power most tempts abuse is Article 123 Ordinances—temporary laws issued when Parliament is in recess. After Bihar kept 256 ordinances alive for up to fourteen years by re-issuing them endlessly, the Supreme Court in D. C. Wadhwa (1987) branded mechanical re-promulgation a 'fraud on the Constitution.'",
+      "dilemma": {
+        "id": "pol_dil_3",
+        "roleTitle": "President of India Reviewing a Re-Promulgated Ordinance",
+        "setting": "Rashtrapati Bhavan, New Delhi · Parliamentary Recess",
+        "scenario": "The Union Cabinet sends you an identical Ordinance under Article 123 for the THIRD consecutive time—having prorogued Parliament without putting the previous two versions to a legislative vote. How should you respond within Article 74 and D. C. Wadhwa?",
+        "constraints": [
+          "Under Article 74(1) as amended by the 42nd and 44th Amendments, reconsidered Cabinet advice is constitutionally binding.",
+          "Under D. C. Wadhwa (1987) and Krishna Kumar Singh (2017), serial re-promulgation to bypass Parliament is a 'fraud on the Constitution.'",
+          "You must defend constitutional propriety without triggering an unconstitutional executive deadlock by acting as a rival policy center."
+        ],
+        "options": [
+          {
+            "id": "pol_dil_3_a",
+            "label": "Exercise the 44th Amendment Power to Return the Advice Once with a Written Constitutional Note",
+            "tradeOffSummary": "Uses your exact textual check to warn the Cabinet publicly and document D. C. Wadhwa concerns while respecting Article 74 bounds.",
+            "consequence": "Forces the Cabinet to formally deliberate on the record—often deterring unconstitutional re-promulgation—while preserving judicial review if the Cabinet still insists.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "pol_dil_3_b",
+            "label": "Dismiss the Prime Minister Immediately Even Though the Cabinet Holds a Lok Sabha Majority",
+            "tradeOffSummary": "Asserts unilateral presidential supremacy at the cost of shattering Article 75 parliamentary democracy.",
+            "consequence": "Triggers an immediate constitutional crisis and impeachment proceedings for violating Article 74 and the Basic Structure of parliamentary governance.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "pol_dil_3_c",
+            "label": "Sign Every Serial Re-Promulgation Without Comment or Constitutional Query",
+            "tradeOffSummary": "Avoids short-term executive friction while enabling repeated evasion of legislative scrutiny.",
+            "consequence": "Normalizes rule by executive decree until citizens challenge the ordinance in court under Krishna Kumar Singh (2017).",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Constitutional Presidents—such as K. R. Narayanan and A. P. J. Abdul Kalam—used the 44th Amendment's one-time reconsideration brake with reasoned constitutional notes, successfully prompting Cabinets to withdraw controversial proposals without breaching Article 74."
+      },
+      "codexConceptTitle": "Article 74 Advice, Pocket Veto & Ordinance Limits",
+      "codexConceptSummary": "The President acts on binding Cabinet advice with a one-time 44th Amendment pause and Article 111 pocket veto, while D. C. Wadhwa (1987) bars executives from abusing Article 123 Ordinances to bypass Parliament."
+    },
+    {
+      "lessonId": "pol_m3_lawmaking_committees",
+      "masteryTier": 3,
+      "themeTags": ["money-bill", "article-110", "joint-sitting", "standing-committees"],
+      "yearStart": 1950,
+      "yearEnd": 2019,
+      "modernBridge": {
+        "headline": "How to Tell a Carefully Vetted Law From a Rushed Floor Vote",
+        "modernConnection": "Every parliamentary session sparks real-world headlines over how many bills went to Standing Committees and whether non-tax reforms were certified as Article 110 Money Bills to sidestep the Rajya Sabha.",
+        "everydayExample": "Whenever data-protection, criminal-law, or telecom bills undergo months of public feedback before a Joint or Standing Committee, citizens and engineers can submit written suggestions that directly reshape final clauses."
+      },
+      "audioBriefingScript": "If you only watch five minutes of evening news clips from Parliament, you might think Indian laws are born out of shouting matches and voice votes. Look behind the curtain, however, and you will discover a meticulous two-track legislative engine. Ordinary Bills must clear both the Lok Sabha and the Rajya Sabha; if the two Houses stay deadlocked for six months, the President can summon a rare Article 108 Joint Sitting—used just three times since 1950, and strictly forbidden for Constitutional Amendments. Money Bills follow a far tighter track under Article 110: covering ONLY taxation, borrowing, and Consolidated Fund spending, they start exclusively in the Lok Sabha, and the Rajya Sabha gets just fourteen days to offer non-binding suggestions. That is why certifying a broader policy statute as a Money Bill ignites fierce constitutional disputes—now pending before a seven-judge Supreme Court bench after Rojer Mathew (2019). Meanwhile, the true workshop of careful Indian lawmaking happens away from cameras inside 24 Department-Related Standing Committees, where MPs across rival parties grill experts and fix technical flaws before laws ever reach citizens.",
+      "rashomon": {
+        "id": "pol_rash_3",
+        "eventTitle": "The Money Bill Certification Debate (Article 110)",
+        "dateLabel": "2016 – 2019 · Rojer Mathew Reference",
+        "accounts": [
+          {
+            "id": "pol_r3_a1",
+            "speakerRole": "Parliamentary Autonomy Defender",
+            "vantagePoint": "Lok Sabha Primacy & Article 110(3) Text",
+            "accountText": "Article 110(3) explicitly states that the Lok Sabha Speaker's decision on whether a bill is a Money Bill 'shall be final,' and Article 122 shields parliamentary procedure from court interference. Elected governments with a Lok Sabha mandate must be able to enact welfare-spending and fiscal frameworks without upper-house obstruction."
+          },
+          {
+            "id": "pol_r3_a2",
+            "speakerRole": "Bicameral Constitutional Critic",
+            "vantagePoint": "Rajya Sabha Federal Check & Judicial Review",
+            "accountText": "Article 110(1) uses the strict word 'ONLY' for a reason: stretching Money Bill certificates to cover non-tax laws like biometric regulation or tribunal structures guts the Rajya Sabha's constitutional role as the Council of States. As Kihoto Hollohan proved, 'finality' clauses never immunize unconstitutional illegality from judicial review."
+          }
+        ],
+        "factualConsensus": "Both sides agree Article 110 grants the directly elected Lok Sabha decisive authority over pure taxation and Consolidated Fund spending, limiting the Rajya Sabha to a 14-day advisory window.",
+        "valueDivergencePrompt": "What core constitutional principle divides these two interpretations of Article 110(3)?",
+        "divergenceOptions": [
+          "Whether the Lok Sabha has more total seats than the Rajya Sabha",
+          "Whether the Speaker's Article 110(3) finality bars judicial scrutiny to protect legislative speed, or whether courts must enforce the strict word 'only' to preserve bicameral federalism",
+          "Whether Money Bills can be introduced first in the Rajya Sabha",
+          "Whether Standing Committees are permitted to summon government officials"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Because misusing the Money Bill route sidelines the Rajya Sabha—a key federal check—a 5-judge Supreme Court bench in Rojer Mathew (2019) referred the precise test for reviewing Article 110(3) certificates to a 7-judge Constitution Bench."
+      },
+      "codexConceptTitle": "Money Bills, Joint Sittings & Standing Committees",
+      "codexConceptSummary": "Ordinary Bills require bicameral consent (with rare Art. 108 Joint Sittings), Money Bills (Art. 110) vest fiscal finality in Lok Sabha after 14 days, and cross-party Standing Committees anchor technical scrutiny."
+    },
+    {
+      "lessonId": "pol_m3_antidefection_paradox",
+      "masteryTier": 4,
+      "themeTags": ["tenth-schedule", "anti-defection", "party-whip", "kihoto-hollohan"],
+      "yearStart": 1967,
+      "yearEnd": 2020,
+      "modernBridge": {
+        "headline": "Why Political Crises in State Assemblies Always Land in the Supreme Court",
+        "modernConnection": "Every time MLAs defect, camp in resorts, or challenge a Speaker's delayed disqualification ruling, the legal battle revolves directly around Paragraph 2 whips, Paragraph 4 mergers, and Kihoto Hollohan (1992).",
+        "everydayExample": "Notice why Indian MPs almost never break ranks with their party on a controversial bill—even when voters in their own district disagree: defying a three-line party whip costs them their parliamentary seat."
+      },
+      "audioBriefingScript": "Imagine you are elected to Parliament by two million voters. A new bill hits the floor that you sincerely believe will hurt farmers in your own district—yet your party leadership issues a binding three-line whip ordering every MP to vote YES. In Britain, Canada, or Australia, you can vote your conscience and keep your seat. In India, voting against your own party's whip can get you disqualified from Parliament under the Tenth Schedule! How did this paradox happen? Rewind to 1967, when Haryana MLA Gaya Lal famously switched parties three times in a single day, inspiring the phrase 'Aaya Ram, Gaya Ram' as over 1,900 floor-crossings destabilized state cabinets. To stop bribed horse-trading, Parliament passed the 52nd Amendment in 1985. It curbed lone defectors—yet by penalizing dissent on EVERY legislative vote, it handed party bosses total control over MP judgment, while Paragraph 4's two-thirds merger rule still let wholesale defections topple governments. Then in Kihoto Hollohan (1992), the Supreme Court stepped in to strike down Paragraph 7's court ban, ruling that partisan Speakers deciding defection cases act as reviewable tribunals.",
+      "causalDomino": {
+        "id": "pol_dom_3",
+        "catalystTitle": "How Fighting 1967 Floor-Crossing Created the Whip Paradox",
+        "catalystDate": "1967 – 1992",
+        "orderedChain": [
+          {
+            "id": "pol_dom_3_c1",
+            "title": "1967 'Aaya Ram Gaya Ram' Defection Wave",
+            "role": "PRECONDITION",
+            "explanation": "Over 1,900 opportunistic floor-crossings between 1967 and 1971 toppled elected state cabinets in exchange for ministerial berths."
+          },
+          {
+            "id": "pol_dom_3_c2",
+            "title": "52nd Amendment Enacts Tenth Schedule (1985)",
+            "role": "TRIGGER",
+            "explanation": "Disqualified both party-hoppers and any legislator defying a party whip on ANY House vote, placing trials under the House Speaker."
+          },
+          {
+            "id": "pol_dom_3_c3",
+            "title": "Party Whip Supremacy & Kihoto Hollohan Review (1992)",
+            "role": "RIPPLE",
+            "explanation": "Silenced independent MP scrutiny on everyday bills while partisan Speaker delays forced courts to assert judicial review and call for an independent tribunal."
+          }
+        ],
+        "socraticSynthesis": "Constitutional fixes often carry side effects: curbing unprincipled defections requires surgical rules targeting government-survival votes rather than silencing deliberative conscience on every bill."
+      },
+      "codexConceptTitle": "The Tenth Schedule & Kihoto Hollohan",
+      "codexConceptSummary": "Enacted in 1985 to curb floor-crossing, the Tenth Schedule empowers party whips over ordinary bills while preserving 2/3rd mergers; Kihoto Hollohan (1992) subjected Speaker rulings to judicial review."
+    },
+    {
+      "lessonId": "pol_m4_judicial_review",
+      "masteryTier": 2,
+      "themeTags": ["integrated-judiciary", "article-13", "article-226", "article-131", "judicial-review"],
+      "yearStart": 1950,
+      "yearEnd": 1997,
+      "modernBridge": {
+        "headline": "Why High Courts Are Citizens' Most Accessible Constitutional Shield",
+        "modernConnection": "Every day, India's 25 High Courts invoke Article 226 to halt unlawful demolitions, protect local statutory rights, and review administrative tribunals—long before cases ever reach New Delhi.",
+        "everydayExample": "If a state government and the Union clash over water treaties or fiscal powers, the dispute goes straight to the Supreme Court's exclusive Article 131 federal bench—never to a district court."
+      },
+      "audioBriefingScript": "Look at how America and India solved the same federal puzzle in completely opposite ways. The United States built two separate court systems—state courts enforcing state laws and federal courts enforcing federal laws. India's framers looked at that tangle and said no. Instead, as Dr. Ambedkar explained in November 1948, India built a 'Dual Polity' with a single integrated judiciary: District Courts, State High Courts, and the Supreme Court form one unified pyramid enforcing both Union and state laws consistently across the entire republic. Powering that pyramid is explicit judicial review written straight into Article 13—declaring any law violating Fundamental Rights void—rather than left to judicial inference as in Marbury v. Madison. Here is a surprise even law students miss: a State High Court's writ power under Article 226 is actually WIDER in subject matter than the Supreme Court's Article 32, because High Courts protect both Fundamental Rights AND ordinary statutory rights. Meanwhile, the apex court settles Union–State battles under Article 131, hears final appeals under Articles 132–136, and advises the President under Article 143.",
+      "dilemma": {
+        "id": "pol_dil_4",
+        "roleTitle": "Supreme Court Constitution Bench Judge (L. Chandra Kumar, 1997)",
+        "setting": "Supreme Court of India, New Delhi · March 1997",
+        "scenario": "To clear massive court backlogs, Parliament enacted the 42nd Amendment's Articles 323A–323B creating specialized administrative tribunals—and barred High Courts from exercising Article 226 writ jurisdiction over them, allowing appeals ONLY directly to the Supreme Court. How do you rule?",
+        "constraints": [
+          "Specialized tribunals genuinely speed up technical civil-service and tax disputes.",
+          "Yet stripping all 25 High Courts of Article 226 review forces ordinary citizens across India to travel to New Delhi at immense expense.",
+          "Under Kesavananda Bharati and Minerva Mills, judicial review by constitutional courts is part of the Basic Structure."
+        ],
+        "options": [
+          {
+            "id": "pol_dil_4_a",
+            "label": "Preserve Tribunals as First-Instance Forums, But Strike Down the Ouster of High Court Art. 226 Review",
+            "tradeOffSummary": "Keeps fast technical adjudication while restoring accessible High Court constitutional oversight as Basic Structure.",
+            "consequence": "Tribunals stay functional to reduce trial backlog, yet remain answerable to Division Benches of State High Courts—guaranteeing localized justice and judicial independence.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "pol_dil_4_b",
+            "label": "Uphold the Total Exclusion of High Courts to Maximize Administrative Speed",
+            "tradeOffSummary": "Prioritizes bureaucratic speed at the cost of gutting Article 226 constitutional review nationwide.",
+            "consequence": "Leaves millions of citizens unable to afford Supreme Court Special Leave Petitions with zero independent constitutional check over executive-staffed tribunals.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "pol_dil_4_c",
+            "label": "Abolish All Specialized Tribunals Permanently Across India",
+            "tradeOffSummary": "Protects court monopoly while overwhelming High Courts with tens of thousands of routine service disputes.",
+            "consequence": "Causes catastrophic docket paralysis in civil-service, tax, and consumer matters without improving substantive constitutional review.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "In L. Chandra Kumar v. Union of India (1997), a unanimous 7-judge bench took the middle path: tribunals may supplement—never supplant—High Courts, and Article 32/226 judicial review is an unamendable part of the Basic Structure."
+      },
+      "codexConceptTitle": "Integrated Judiciary & Article 13/226 Judicial Review",
+      "codexConceptSummary": "India's unified judicial pyramid enforces Union and state laws via explicit Article 13 review, wider High Court Article 226 writs, and Supreme Court original (Art. 131), appellate, and advisory (Art. 143) jurisdictions."
+    },
+    {
+      "lessonId": "pol_m4_basic_structure_battle",
+      "masteryTier": 4,
+      "themeTags": ["basic-structure", "kesavananda-bharati", "golaknath", "article-368"],
+      "yearStart": 1951,
+      "yearEnd": 1973,
+      "modernBridge": {
+        "headline": "The 7–6 Verdict That Still Guards Every Indian Election and Constitution Day",
+        "modernConnection": "Every constitutional amendment passed by Parliament today—whether touching GST, reservation caps, or judicial appointments—is measured against Kesavananda Bharati's Basic Structure firewall.",
+        "everydayExample": "Whenever commentators ask whether a sweeping reform crosses India's constitutional red lines on federalism, secularism, or free elections, they are applying the exact 1973 test forged in Kesavananda Bharati."
+      },
+      "audioBriefingScript": "Could a political party with a two-thirds supermajority legally amend the Constitution to cancel future elections and abolish the Supreme Court? For twenty-two dramatic years after 1950, India's greatest constitutional battle fought over that exact question. It began over land-reform laws in Shankari Prasad (1951), where the Supreme Court said Article 368 gave Parliament unlimited amending power. Sixteen years later, an eleven-judge bench in Golaknath (1967) stunned the nation by 6–5: Fundamental Rights were 'transcendental,' so Parliament could NEVER abridge a single one! Parliament roared back after the 1971 election with the 24th and 25th Amendments, claiming absolute constituent authority to rewrite anything. Everything converged in 1973 before a record thirteen-judge bench in Kesavananda Bharati v. State of Kerala. Argued for sixty-eight intense days—guided by German scholar Dietrich Conrad's warning about how Weimar Germany's amendment clause destroyed democracy—the Court forged a razor-thin 7–6 compromise anchored by Justice H. R. Khanna: Parliament can amend ANY Article, including Part III, so the republic can evolve—yet the word 'amend' never includes the power to destroy the Constitution's Basic Structure.",
+      "causalDomino": {
+        "id": "pol_dom_4",
+        "catalystTitle": "The 22-Year Showdown Forging the Basic Structure Doctrine",
+        "catalystDate": "1951 – 1980",
+        "orderedChain": [
+          {
+            "id": "pol_dom_4_c1",
+            "title": "Shankari Prasad (1951) → Golaknath Freeze (1967)",
+            "role": "PRECONDITION",
+            "explanation": "Swinging from unlimited parliamentary amending power to a 6–5 ban on touching any Fundamental Right created acute deadlock over land reform."
+          },
+          {
+            "id": "pol_dom_4_c2",
+            "title": "24th & 25th Amendments (1971) → Kesavananda Bharati (1973)",
+            "role": "TRIGGER",
+            "explanation": "Parliament's claim of unrestricted constituent power triggered a 13-judge hearing that ruled 7–6 Parliament may amend, never destroy, Basic Structure."
+          },
+          {
+            "id": "pol_dom_4_c3",
+            "title": "Minerva Mills (1980) & Global Constitutional Adoption",
+            "role": "RIPPLE",
+            "explanation": "Unanimously locked limited amending power into Basic Structure, inspiring constitutional courts from Bangladesh and Kenya to Taiwan."
+          }
+        ],
+        "socraticSynthesis": "By overruling Golaknath's total rigidity while banning identity-destroying amendments, Kesavananda Bharati gave Indian democracy both adaptability and an unbreakable democratic floor."
+      },
+      "codexConceptTitle": "Kesavananda Bharati & Basic Structure",
+      "codexConceptSummary": "Forged by a 7–6 majority in 1973 after a 22-year tug-of-war from Shankari Prasad and Golaknath, the Basic Structure Doctrine lets Parliament amend every Article without destroying constitutional identity."
+    },
+    {
+      "lessonId": "pol_m4_emergency_recovery",
+      "masteryTier": 4,
+      "themeTags": ["emergency", "adm-jabalpur", "justice-khanna", "42nd-amendment", "44th-amendment", "minerva-mills"],
+      "yearStart": 1975,
+      "yearEnd": 1980,
+      "modernBridge": {
+        "headline": "Why Articles 20 and 21 Can Never Be Switched Off Again",
+        "modernConnection": "Every time modern courts cite Justice H. R. Khanna's lone dissent or apply the 44th Amendment's emergency limits, they honor the hard-won institutional lessons of 1975–77.",
+        "everydayExample": "Because of the 44th Amendment (1978), no Prime Minister can ever proclaim a National Emergency via a midnight letter without formal written Union Cabinet approval and swift parliamentary supermajority review."
+      },
+      "audioBriefingScript": "Every constitution looks brave in sunny weather; its true strength is tested in a storm. India's fiercest storm struck on June 25, 1975, when an Internal Emergency jailed over one hundred thousand citizens without trial and censored newspapers nationwide. When nine State High Courts courageously stood up to grant Habeas Corpus writs, the Union government appealed to a five-judge Supreme Court bench in ADM Jabalpur v. Shivkant Shukla (1976). Four judges surrendered, holding that while Article 21 stood suspended, no detainee had standing to challenge even unlawful detention. Only one judge—Justice Hans Raj Khanna—refused to bend, warning that the Rule of Law cannot be extinguished by executive decree, even knowing his dissent would cost him the Chief Justiceship. Months later, the 42nd Amendment tried to shield all amendments from judicial review permanently. Yet democracy proved resilient: voters threw out the Emergency regime in March 1977, Parliament passed the landmark 44th Amendment making Articles 20 and 21 permanently non-suspendable and requiring written Cabinet advice, and in 1980 Minerva Mills unanimously struck down Article 368's unlimited-power clauses forever.",
+      "forensicLab": {
+        "id": "pol_for_4",
+        "documentTitle": "Justice H. R. Khanna's Lone Dissent in the Habeas Corpus Case",
+        "documentOrigin": "ADM Jabalpur v. Shivkant Shukla · Supreme Court of India (28 April 1976)",
+        "fullExcerpt": "The Constitution does not confer power upon any authority to deprive a person of his life or personal liberty without the authority of law. Even in the absence of Article 21 in the Constitution, the State has got no power to deprive a person of his life or liberty without the authority of law. That is the essential postulate and basic assumption of the rule of law and not of men in all civilised nations. A dissent in a court of last resort is an appeal to the brooding spirit of the law, to the intelligence of a future day.",
+        "phrases": [
+          {
+            "id": "pol_for_4_p1",
+            "phrase": "Even in the absence of Article 21 in the Constitution, the State has got no power to deprive a person of his life or liberty without the authority of law",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Rebuts the 4-judge majority's claim that Article 21 was the sole source of life and liberty, grounding bodily security in pre-existing Rule of Law."
+          },
+          {
+            "id": "pol_for_4_p2",
+            "phrase": "basic assumption of the rule of law and not of men in all civilised nations",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Elevated moral-constitutional framing asserting universal legal principles that transcend temporary executive decrees."
+          },
+          {
+            "id": "pol_for_4_p3",
+            "phrase": "an appeal to the brooding spirit of the law, to the intelligence of a future day",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly addresses future Indian citizens, lawmakers, and benches—vindicated first by the 44th Amendment (1978) and formally by Puttaswamy (2017)."
+          }
+        ],
+        "historianTakeaway": "Justice Khanna's dissent illustrates how principled minority opinions can outlive authoritarian moments and become the binding consensus of future generations."
+      },
+      "codexConceptTitle": "Emergency Recovery: 44th Amendment & Minerva Mills",
+      "codexConceptSummary": "Responding to ADM Jabalpur (1976) and the 42nd Amendment, the 44th Amendment (1978) made Art. 20–21 non-suspendable and required written Cabinet advice, while Minerva Mills (1980) sealed limited amending power."
+    },
+    {
+      "lessonId": "pol_m4_collegium_pil",
+      "masteryTier": 4,
+      "themeTags": ["collegium", "njac", "pil", "locus-standi", "judicial-activism"],
+      "yearStart": 1979,
+      "yearEnd": 2015,
+      "modernBridge": {
+        "headline": "Why Supreme Court Appointments and PILs Shape Daily Indian Governance",
+        "modernConnection": "From air-pollution mandates and electoral-bond disclosures to recurring standoffs between the Collegium and the Law Ministry over judicial vacancies, the tension between judicial independence and accountability plays out every week.",
+        "everydayExample": "When an environmental group or civil-rights citizen files a PIL without personally owning polluted land, they rely directly on the relaxed locus standi rule forged in Hussainara Khatoon (1979) and S. P. Gupta (1981)."
+      },
+      "audioBriefingScript": "After the dark shadow of ADM Jabalpur lifted in 1977, India's Supreme Court set out on two historic quests that turned it into one of the world's most powerful courts. First, Justices P. N. Bhagwati and V. R. Krishna Iyer broke open the old rule of locus standi—which allowed only directly injured victims to sue—inventing Public Interest Litigation, or PIL. In Hussainara Khatoon (1979), a simple newspaper story helped free forty thousand forgotten Bihar undertrials; soon, a postcard sent to the court could trigger an Article 32 writ. Second, scarred by the 1973 and 1977 political supersessions of independent judges, the Court rewrote how its own justices are chosen. Across the Second (1993) and Third (1998) Judges Cases, 'consultation' under Article 124 became binding judicial 'concurrence'—creating the five-judge Collegium. When Parliament and twenty state assemblies nearly unanimously passed the 99th Amendment in 2014 creating the National Judicial Appointments Commission (NJAC), a five-judge bench struck it down 4–1 in 2015 to guard judicial primacy—even as Justice Chelameswar's lone dissent warned that Collegium secrecy still demands reform.",
+      "rashomon": {
+        "id": "pol_rash_4",
+        "eventTitle": "Who Should Appoint Judges? Collegium vs. NJAC (2015)",
+        "dateLabel": "16 October 2015 · 99th Amendment Verdict",
+        "accounts": [
+          {
+            "id": "pol_r4_a1",
+            "speakerRole": "NJAC Majority Bench (4–1 Verdict)",
+            "vantagePoint": "Judicial Primacy & Independence School",
+            "accountText": "The Union government is the single largest litigant before India's courts. Giving the Law Minister and two non-judicial members a veto over appointments inside the NJAC risks political capture and repeats the dark 1970s supersessions—violating judicial independence under the Basic Structure."
+          },
+          {
+            "id": "pol_r4_a2",
+            "speakerRole": "NJAC Reformist & Dissenting Critique",
+            "vantagePoint": "Democratic Accountability & Transparency School",
+            "accountText": "No other major democracy lets senior judges appoint themselves behind closed doors with zero published criteria. The 99th Amendment reflected near-unanimous national consensus; insulating independence does not require total executive exclusion, and Collegium opacity erodes public trust."
+          }
+        ],
+        "factualConsensus": "Both sides agree India's judiciary must remain fiercely independent from partisan pressure AND earn public confidence through meritocratic, transparent appointments.",
+        "valueDivergencePrompt": "What institutional trade-off sits at the core of the Collegium vs. NJAC controversy?",
+        "divergenceOptions": [
+          "Whether the Supreme Court of India is located in New Delhi or Mumbai",
+          "Whether safeguarding judicial independence requires exclusive judicial primacy (Collegium) or whether shared, transparent multi-branch oversight (an appointments commission) better checks institutional opacity",
+          "Whether Public Interest Litigation can be filed under Article 32",
+          "Whether Supreme Court judges are directly elected by universal adult suffrage"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "While the 2015 verdict protected courts from executive veto power, even Collegium defenders now recognize that published criteria, Memorandum of Procedure reforms, and transparent minutes are vital to reconcile judicial independence with democratic accountability."
+      },
+      "codexConceptTitle": "PIL, The Collegium & NJAC Debate",
+      "codexConceptSummary": "PIL democratized Article 32/226 access by relaxing locus standi, while the Three Judges Cases and 2015 NJAC ruling cemented judge-led Collegium primacy—fueling ongoing debates over transparency and judicial restraint."
     }
   ]
 }

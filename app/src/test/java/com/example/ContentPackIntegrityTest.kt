@@ -432,7 +432,7 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `Indian Polity catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+    fun `Indian Polity catalog and pack have 4 modules 16 lessons zero ID collisions and complete Pro Labs`() {
         val pack = loadPolityPack()
         val polityLessonIds = IndianPolityCatalog.allLessons.map { it.id }.toSet()
         val polityEraIds = IndianPolityCatalog.eras.map { it.id }.toSet()
@@ -449,12 +449,24 @@ class ContentPackIntegrityTest {
         assertTrue("Polity era IDs must not collide with History", polityEraIds.intersect(existingEraIds).isEmpty())
         assertTrue("Polity milestone IDs must not collide with History", polityMilestoneIds.intersect(existingMilestoneIds).isEmpty())
 
-        assertEquals(2, IndianPolityCatalog.eras.size)
-        assertEquals(8, IndianPolityCatalog.allLessons.size)
+        assertEquals(4, IndianPolityCatalog.eras.size)
+        assertEquals(16, IndianPolityCatalog.allLessons.size)
+        assertEquals(48, IndianPolityCatalog.allLessons.sumOf { it.storyCards.size })
         assertEquals(polityLessonIds, pack.enrichmentsByLessonId.keys)
+
+        // CourseRegistry reflects updated dynamic era & lesson counts automatically
+        val politySubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_INDIAN_POLITY)
+        assertNotNull("Expected indian_polity in CourseRegistry", politySubtopic)
+        assertEquals(4, politySubtopic!!.eraCount)
+        assertEquals(16, politySubtopic.lessonCount)
 
         IndianPolityCatalog.eras.forEach { module ->
             assertEquals("Module ${module.id} should have 4 lessons", 4, module.lessons.size)
+            assertEquals(
+                "Module ${module.id} lesson orderInEra must be sequential 1..4",
+                listOf(1, 2, 3, 4),
+                module.lessons.map { it.orderInEra }
+            )
             val enrichments = module.lessons.mapNotNull { pack.enrichmentsByLessonId[it.id] }
             assertTrue("Module ${module.id} missing Causal Domino", enrichments.any { it.causalDomino != null })
             assertTrue("Module ${module.id} missing Forensic Lab", enrichments.any { it.forensicLab != null })
@@ -462,7 +474,8 @@ class ContentPackIntegrityTest {
             assertTrue("Module ${module.id} missing Rashomon Briefing", enrichments.any { it.rashomon != null })
 
             module.lessons.forEach { lesson ->
-                assertTrue("Polity lesson ${lesson.id} must have >= 3 story cards", lesson.storyCards.size >= 3)
+                assertEquals("Polity lesson ${lesson.id} must have 3 story cards", 3, lesson.storyCards.size)
+                assertEquals("Polity lesson ${lesson.id} must have 3 challenges", 3, lesson.challenges.size)
                 assertTrue("Polity lesson ${lesson.id} must have at least 1 mythBust", lesson.storyCards.any { it.mythBust != null })
                 assertTrue(
                     "Polity lesson ${lesson.id} must have >= 2 primarySourceQuotes",
@@ -474,11 +487,13 @@ class ContentPackIntegrityTest {
                 }
 
                 val enrichment = pack.enrichmentsByLessonId[lesson.id]!!
+                assertTrue("Empty modernBridge.headline for ${lesson.id}", enrichment.modernBridge.headline.isNotBlank())
+                assertTrue("Empty codexConceptTitle for ${lesson.id}", enrichment.codexConceptTitle.isNotBlank())
                 val wordCount = enrichment.audioBriefingScript.trim().split(Regex("\\s+")).count { it.isNotBlank() }
                 assertTrue("Polity lesson ${lesson.id} audio script has $wordCount words (expected >= 150)", wordCount >= 150)
             }
 
-            // Thesis defense per module
+            // Thesis defense per module (all 4 modules)
             val thesis = pack.thesisByEraId[module.id]
             assertNotNull("Missing thesis defense for ${module.id}", thesis)
             thesis!!
@@ -490,9 +505,9 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // Exact forensic substrings
+        // Exact forensic substrings across all 4 Forensic Labs
         val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
-        assertEquals(2, forensicLabs.size)
+        assertEquals(4, forensicLabs.size)
         forensicLabs.forEach { lab ->
             assertTrue(lab.phrases.size >= 3)
             lab.phrases.forEach { phrase ->
@@ -503,10 +518,10 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // 6 chronological time slices covering all 3 Polity tracks
-        assertEquals(6, pack.globalTimeSlices.size)
+        // 10 chronological time slices covering all 3 Polity tracks
+        assertEquals(10, pack.globalTimeSlices.size)
         pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
-            assertTrue("Polity slices not strictly chronological", a.yearNumeric < b.yearNumeric)
+            assertTrue("Polity slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
         }
         pack.globalTimeSlices.forEach { slice ->
             ChronoRegionTrack.polityTracks.forEach { track ->
@@ -514,7 +529,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // Every Polity milestone & lesson region maps to exactly one Polity track
+        // Every Polity milestone & lesson region maps to exactly one Polity track, with zero orphan slice assignments
+        assertEquals(20, IndianPolityCatalog.timelineMilestones.size)
         val allPolityRegions = ChronoRegionTrack.polityTracks.flatMap { it.regions }.toSet()
         IndianPolityCatalog.timelineMilestones.forEach { m ->
             assertTrue("Polity milestone ${m.id} region ${m.region} unmapped", m.region in allPolityRegions)
@@ -523,12 +539,24 @@ class ContentPackIntegrityTest {
         IndianPolityCatalog.allLessons.forEach { l ->
             assertTrue("Polity lesson ${l.id} region ${l.region} unmapped", l.region in allPolityRegions)
         }
+        val assignedPolityMilestones = assignMilestonesToNearestSlices(
+            IndianPolityCatalog.timelineMilestones,
+            pack.globalTimeSlices
+        ).values.flatten()
+        assertEquals(20, assignedPolityMilestones.size)
+        assertEquals(20, assignedPolityMilestones.map { it.id }.toSet().size)
 
-        // Polity glossary terms are discoverable inline
+        // Polity glossary terms from Modules I–IV are discoverable inline
         val sampleMatches = HistoricalGlossary.findMatches(
             "Constitutionalism, Entrenchment, Habeas Corpus, Mandamus, and Basic Structure protect Fundamental Rights.",
             maxMatches = 6
         )
-        assertTrue("Expected Polity glossary terms to match inline", sampleMatches.size >= 5)
+        assertTrue("Expected Module I–II Polity glossary terms to match inline", sampleMatches.size >= 5)
+
+        val module3And4Matches = HistoricalGlossary.findMatches(
+            "Collective Responsibility, Money Bill, Tenth Schedule, Collegium, NJAC, and Locus Standi govern modern Indian courts.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module III–IV Polity glossary terms to match inline", module3And4Matches.size >= 6)
     }
 }

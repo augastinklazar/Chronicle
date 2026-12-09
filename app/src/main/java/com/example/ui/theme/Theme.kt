@@ -599,6 +599,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Cobalt Noir · Rights & Writs"
     )
 
+    // Module III (Polity): Parliament, Executive & Accountability — Velvet Crimson-Gold (EMBER_RIBBON)
+    "pol_mod3" -> EraAccentPalette(
+        primary = Color(0xFFF6C26B),
+        secondary = Color(0xFFF48FB1),
+        gradientStart = Color(0xFF1C0E14),
+        gradientMid = Color(0xFF8C2136),
+        gradientEnd = Color(0xFF7C4D12),
+        voidColor = Color(0xFF180C12),
+        midColor = Color(0xFF8C2136),
+        luminousColor = Color(0xFFF6C26B),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleAmberDarkContainer,
+        onContainer = OnGoogleAmberDarkContainer,
+        folderStock = FolderStockRoseDark,
+        paletteLabel = "Velvet Crimson-Gold · Parliament"
+    )
+
+    // Module IV (Polity): Courts & The Basic Structure Doctrine — Midnight Amethyst-Sapphire (AURORA_SILK)
+    "pol_mod4" -> EraAccentPalette(
+        primary = Color(0xFFC4B5FD),
+        secondary = Color(0xFF7DD3FC),
+        gradientStart = Color(0xFF0E0B24),
+        gradientMid = Color(0xFF4C1D95),
+        gradientEnd = Color(0xFF1D4ED8),
+        voidColor = Color(0xFF0B091D),
+        midColor = Color(0xFF5B21B6),
+        luminousColor = Color(0xFF93C5FD),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Midnight Amethyst · Basic Structure"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,

@@ -11,12 +11,14 @@ object IndianPolityCatalog : CourseCatalog {
 
     override val courseId: String = "indian_polity"
     override val title: String = "Indian Polity & Constitution"
-    override val subtitle: String = "From the Constituent Assembly compact to Fundamental Rights, Writs, and the Basic Structure."
+    override val subtitle: String = "From the Constituent Assembly compact to Rights, Parliament, Courts & the Basic Structure."
     override val spanLabel: String = "1946 – PRESENT"
 
     override val eras: List<HistoricalEra> = listOf(
         IndianPolityModules1And2.module1,
-        IndianPolityModules1And2.module2
+        IndianPolityModules1And2.module2,
+        IndianPolityModules3And4.module3,
+        IndianPolityModules3And4.module4
     )
 
     override val allLessons: List<HistoryLesson> = eras.flatMap { it.lessons }
@@ -79,8 +81,20 @@ object IndianPolityCatalog : CourseCatalog {
             region = "Fundamental Rights & Courts",
             title = "Champakam Dorairajan & First Constitutional Amendment",
             summary = "Following early rights clashes, Parliament adds 'reasonable' restrictions to Art. 19(2), Art. 15(4) uplift, and the Ninth Schedule.",
-            parallelContext = "India prepares for its first universal-suffrage general election of 173 million citizens (1951–52).",
+            parallelContext = "Shankari Prasad (Oct 1951) initially upholds Parliament's unlimited amending power under Article 368.",
             linkedLessonId = "pol_m2_equality_freedom"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_first_lok_sabha",
+            yearNumeric = 1952,
+            yearLabel = "13 May 1952",
+            eraId = "pol_mod3",
+            eraTitle = "Parliament, Executive & Accountability",
+            region = "Constituent Assembly & Parliament",
+            title = "First Elected Lok Sabha & Question Hour Tradition",
+            summary = "Following the world's largest universal-suffrage election, Speaker G. V. Mavalankar institutionalizes daily parliamentary scrutiny and Cabinet accountability.",
+            parallelContext = "Establishes Article 75(3) collective responsibility as a lived practice rather than mere constitutional text.",
+            linkedLessonId = "pol_m3_parliamentary_choice"
         ),
         TimelineMilestone(
             id = "pol_tm_states_reorg",
@@ -103,20 +117,44 @@ object IndianPolityCatalog : CourseCatalog {
             region = "Federal Structure & States",
             title = "In Re Berubari Union Advisory Opinion",
             summary = "The Supreme Court holds that ceding territory abroad requires an Article 368 amendment—not simple-majority Article 3—and treats the Preamble as an interpretive key.",
-            parallelContext = "Decolonization accelerates across Africa as 17 new nations draft their founding constitutions.",
+            parallelContext = "First major test of Presidential Article 143 Advisory Jurisdiction on territorial boundaries.",
             linkedLessonId = "pol_m1_citizenship_union"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_golaknath",
+            yearNumeric = 1967,
+            yearLabel = "Feb 1967",
+            eraId = "pol_mod4",
+            eraTitle = "Courts & The Basic Structure Doctrine",
+            region = "Fundamental Rights & Courts",
+            title = "I. C. Golaknath & The Amendment Impasse",
+            summary = "An 11-judge Supreme Court bench rules 6–5 that Parliament cannot abridge any Fundamental Right even via Article 368—igniting a six-year showdown with Parliament.",
+            parallelContext = "Coincides with the 1967 'Aaya Ram Gaya Ram' wave of legislative defections across Indian state assemblies.",
+            linkedLessonId = "pol_m4_basic_structure_battle"
         ),
         TimelineMilestone(
             id = "pol_tm_kesavananda",
             yearNumeric = 1973,
             yearLabel = "24 Apr 1973",
-            eraId = "pol_mod1",
-            eraTitle = "The Constitutional Compact",
-            region = "Preamble & Philosophy",
+            eraId = "pol_mod4",
+            eraTitle = "Courts & The Basic Structure Doctrine",
+            region = "Fundamental Rights & Courts",
             title = "Kesavananda Bharati & The Basic Structure Doctrine",
-            summary = "A 13-judge bench rules the Preamble is an integral part of the Constitution and Parliament cannot alter the Constitution's Basic Structure.",
+            summary = "By a razor-thin 7–6 margin, a 13-judge bench holds Parliament may amend every Article—including Part III—yet can never destroy the Constitution's Basic Structure.",
             parallelContext = "Becomes one of the most influential constitutional doctrines worldwide across Asia, Africa, and Latin America.",
-            linkedLessonId = "pol_m1_preamble"
+            linkedLessonId = "pol_m4_basic_structure_battle"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_emergency_adm",
+            yearNumeric = 1975,
+            yearLabel = "1975 – 1976",
+            eraId = "pol_mod4",
+            eraTitle = "Courts & The Basic Structure Doctrine",
+            region = "Fundamental Rights & Courts",
+            title = "Internal Emergency & Justice Khanna's Lone Dissent",
+            summary = "Under the June 1975 Emergency, ADM Jabalpur (Apr 1976) suspends Habeas Corpus 4–1—immortalizing Justice H. R. Khanna's solitary defense of Rule of Law.",
+            parallelContext = "Nine State High Courts had courageously granted liberty writs before being overruled by the majority.",
+            linkedLessonId = "pol_m4_emergency_recovery"
         ),
         TimelineMilestone(
             id = "pol_tm_42nd_amendment",
@@ -125,9 +163,9 @@ object IndianPolityCatalog : CourseCatalog {
             eraId = "pol_mod2",
             eraTitle = "Rights, Writs & Constitutional Conscience",
             region = "Rights & Directive Principles",
-            title = "42nd Amendment: Preamble Words, Duties & Part IV Push",
-            summary = "Adds 'Socialist', 'Secular', 'Integrity' and Article 51A Fundamental Duties, while attempting to place all Directives above Articles 14 and 19.",
-            parallelContext = "Passed during the 1975–77 Emergency alongside the infamous ADM Jabalpur Habeas Corpus ruling.",
+            title = "42nd Amendment: Mini-Constitution & Part IV Push",
+            summary = "Adds 'Socialist', 'Secular', 'Integrity', Article 51A Duties, and binding Art. 74 advice, while attempting to place amendments beyond judicial review.",
+            parallelContext = "Enacted during the Emergency, prompting sweeping democratic rollback after the March 1977 election.",
             linkedLessonId = "pol_m2_dpsp_tension"
         ),
         TimelineMilestone(
@@ -139,8 +177,20 @@ object IndianPolityCatalog : CourseCatalog {
             region = "Supreme Court & Writs",
             title = "Maneka Gandhi & The Golden Triangle Revolution",
             summary = "Overturning Gopalan's literalism, the Court unites Articles 14, 19, and 21—demanding every liberty-limiting procedure be 'fair, just, and reasonable.'",
-            parallelContext = "Coincides with the 44th Amendment (1978) making future Emergencies harder to invoke and insulating Articles 20–21.",
+            parallelContext = "Opens a new era of dignity jurisprudence alongside the first PIL cases in 1979.",
             linkedLessonId = "pol_m2_life_liberty"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_44th_amendment",
+            yearNumeric = 1978,
+            yearLabel = "Jun 1978",
+            eraId = "pol_mod4",
+            eraTitle = "Courts & The Basic Structure Doctrine",
+            region = "Constitutional Architecture",
+            title = "44th Amendment Locks Emergency & Cabinet Safeguards",
+            summary = "Replaces 'internal disturbance' with 'armed rebellion,' requires written Cabinet advice, lets the President return advice once, and makes Articles 20–21 non-suspendable.",
+            parallelContext = "Directly remedies the institutional loopholes exposed during the 1975–77 Internal Emergency.",
+            linkedLessonId = "pol_m4_emergency_recovery"
         ),
         TimelineMilestone(
             id = "pol_tm_minerva_mills",
@@ -150,9 +200,57 @@ object IndianPolityCatalog : CourseCatalog {
             eraTitle = "Rights, Writs & Constitutional Conscience",
             region = "Rights & Directive Principles",
             title = "Minerva Mills Seals Rights–Directives Harmony",
-            summary = "Strikes down the 42nd Amendment's blanket override of Fundamental Rights, locking limited amending power and Part III–IV balance into Basic Structure.",
-            parallelContext = "Opens the era of Public Interest Litigation (PIL), widening courtroom access for marginalized citizens.",
+            summary = "Strikes down Article 368(4)–(5) and the 42nd Amendment's blanket Part IV override, locking limited amending power and Part III–IV balance into Basic Structure.",
+            parallelContext = "Coincides with Hussainara Khatoon (1979) and S. P. Gupta (1981) launching Public Interest Litigation.",
             linkedLessonId = "pol_m2_dpsp_tension"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_tenth_schedule",
+            yearNumeric = 1985,
+            yearLabel = "Feb 1985",
+            eraId = "pol_mod3",
+            eraTitle = "Parliament, Executive & Accountability",
+            region = "Constituent Assembly & Parliament",
+            title = "52nd Amendment Enacts Anti-Defection Tenth Schedule",
+            summary = "Curbs floor-crossing by disqualifying defectors and whip-defying MPs, trading legislative instability for tighter party-leadership control.",
+            parallelContext = "Later tightened by the 91st Amendment (2003) removing the one-third 'split' loophole.",
+            linkedLessonId = "pol_m3_antidefection_paradox"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_dc_wadhwa",
+            yearNumeric = 1987,
+            yearLabel = "Dec 1986 – 1987",
+            eraId = "pol_mod3",
+            eraTitle = "Parliament, Executive & Accountability",
+            region = "Constitutional Architecture",
+            title = "D. C. Wadhwa Brands Ordinance Re-Promulgation a Fraud",
+            summary = "Exposing 256 repeatedly re-issued Bihar ordinances, the Supreme Court bars executives from using recess decree power to bypass elected legislatures.",
+            parallelContext = "Reinforced thirty years later by a 7-judge bench in Krishna Kumar Singh (2017).",
+            linkedLessonId = "pol_m3_president_pm"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_kihoto_hollohan",
+            yearNumeric = 1992,
+            yearLabel = "Feb 1992",
+            eraId = "pol_mod3",
+            eraTitle = "Parliament, Executive & Accountability",
+            region = "Constituent Assembly & Parliament",
+            title = "Kihoto Hollohan Brings Speaker Rulings Under Judicial Review",
+            summary = "Upholds the Tenth Schedule yet strikes down Paragraph 7's court ban—classifying a Speaker deciding defection cases as a judicially reviewable tribunal.",
+            parallelContext = "Followed by the 1993 Second Judges Case (Collegium) and 1993 expansion of Parliamentary Standing Committees.",
+            linkedLessonId = "pol_m3_antidefection_paradox"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_njac_verdict",
+            yearNumeric = 2015,
+            yearLabel = "16 Oct 2015",
+            eraId = "pol_mod4",
+            eraTitle = "Courts & The Basic Structure Doctrine",
+            region = "Supreme Court & Writs",
+            title = "NJAC Verdict Upholds Collegium & Judicial Primacy",
+            summary = "A 5-judge bench strikes down the 99th Amendment's National Judicial Appointments Commission 4–1, sparking ongoing reform debates over Collegium transparency.",
+            parallelContext = "Delivered the same year Shreya Singhal strikes down Section 66A to protect online free speech.",
+            linkedLessonId = "pol_m4_collegium_pil"
         ),
         TimelineMilestone(
             id = "pol_tm_puttaswamy",

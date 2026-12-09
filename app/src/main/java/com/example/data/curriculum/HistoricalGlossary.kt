@@ -622,6 +622,165 @@ object HistoricalGlossary {
             plainDefinition = "Non-justiciable socio-economic and civic goals in Part IV (Articles 36–51) instructing governments to pursue welfare, fair wages, legal aid, and environmental stewardship.",
             whyItMatters = "Minerva Mills (1980) held that harmony between Part III Rights and Part IV Directives is one of the twin wheels of India's constitutional chariot.",
             eraAnchor = "Part IV · Articles 36–51"
+        ),
+        GlossaryEntry(
+            term = "Collective Responsibility",
+            aliases = listOf("Article 75", "Article 75(3)"),
+            plainDefinition = "The core parliamentary principle under Article 75(3) that the entire Council of Ministers stands or falls together before the directly elected Lok Sabha.",
+            whyItMatters = "Ministers may debate privately in Cabinet, yet must defend decisions publicly as one team—and resign together if they lose a Lok Sabha No-Confidence Motion.",
+            eraAnchor = "Article 75(3) · Parliament"
+        ),
+        GlossaryEntry(
+            term = "No-Confidence Motion",
+            aliases = listOf("No-Confidence Motions"),
+            plainDefinition = "A formal Lok Sabha floor test (requiring support from at least 50 MPs) asking whether the House still trusts the Prime Minister and Council of Ministers.",
+            whyItMatters = "It needs zero stated grounds; if passed by a simple majority in the Lok Sabha, the entire Union ministry must resign immediately.",
+            eraAnchor = "Lok Sabha Rule 198"
+        ),
+        GlossaryEntry(
+            term = "Question Hour",
+            aliases = listOf("Zero Hour"),
+            plainDefinition = "The opening sixty minutes of a parliamentary sitting when MPs cross-examine Cabinet ministers through Starred oral questions and unscripted follow-ups (followed by informal Zero Hour urgent notices).",
+            whyItMatters = "Question Hour makes Dr. Ambedkar's ideal of 'daily executive assessment' real on the public record.",
+            eraAnchor = "Sansad Bhavan · 1952"
+        ),
+        GlossaryEntry(
+            term = "Aid and Advice",
+            aliases = listOf("Article 74"),
+            plainDefinition = "Article 74's rule that the President exercises executive powers according to the Council of Ministers' binding advice—with a 44th Amendment right to return advice once for reconsideration.",
+            whyItMatters = "It ensures elected representatives accountable to Lok Sabha—rather than an indirectly elected head of state—drive national policy.",
+            eraAnchor = "Article 74 · 42nd & 44th Amendments"
+        ),
+        GlossaryEntry(
+            term = "Pocket Veto",
+            aliases = listOf("Article 111"),
+            plainDefinition = "The President's quiet power under Article 111 to keep an ordinary bill pending indefinitely without signing or returning it, because the Constitution specifies no decision deadline.",
+            whyItMatters = "Used famously by President Zail Singh on the 1986 Postal Bill, it gives India's President a 'deeper pocket' than the 10-day US presidential veto window.",
+            eraAnchor = "Article 111 · 1986"
+        ),
+        GlossaryEntry(
+            term = "Ordinance",
+            aliases = listOf("Ordinances", "Article 123", "D. C. Wadhwa"),
+            plainDefinition = "A temporary executive law carrying the full force of an Act of Parliament, promulgated by the President under Article 123 only when Parliament is in recess and urgent action is required.",
+            whyItMatters = "Every Ordinance lapses six weeks after Parliament reassembles unless approved; D. C. Wadhwa (1987) branded serial re-promulgation a 'fraud on the Constitution.'",
+            eraAnchor = "Article 123 · D. C. Wadhwa"
+        ),
+        GlossaryEntry(
+            term = "Money Bill",
+            aliases = listOf("Money Bills", "Article 110"),
+            plainDefinition = "A bill certified by the Lok Sabha Speaker under Article 110 as dealing ONLY with Union taxation, borrowing, or Consolidated Fund spending.",
+            whyItMatters = "Money Bills start solely in Lok Sabha and the Rajya Sabha gets just 14 days to suggest non-binding changes—making mislabeling non-tax laws a major bicameral controversy.",
+            eraAnchor = "Article 110 · Parliament"
+        ),
+        GlossaryEntry(
+            term = "Joint Sitting",
+            aliases = listOf("Joint Sittings", "Article 108"),
+            plainDefinition = "A rare combined session of both Lok Sabha and Rajya Sabha summoned by the President under Article 108 (and chaired by the Lok Sabha Speaker) to resolve a deadlock over an Ordinary Bill.",
+            whyItMatters = "Used only three times in Indian history (1961, 1978, 2002), Joint Sittings are strictly forbidden for Money Bills and Constitutional Amendments.",
+            eraAnchor = "Article 108 · Parliament"
+        ),
+        GlossaryEntry(
+            term = "Standing Committee",
+            aliases = listOf("Standing Committees", "DRSC", "DRSCs", "Public Accounts Committee"),
+            plainDefinition = "Permanent cross-party parliamentary panels—including 24 Department-Related Standing Committees (DRSCs)—that scrutinize bills, budgets, and ministries behind closed doors without rigid party whips.",
+            whyItMatters = "Acting as 'mini-Parliaments,' committees summon independent experts and fix technical legal flaws away from televised grandstanding.",
+            eraAnchor = "1993 Reform · Parliament"
+        ),
+        GlossaryEntry(
+            term = "Tenth Schedule",
+            aliases = listOf("Anti-Defection", "Anti-Defection Law", "52nd Amendment"),
+            plainDefinition = "Inserted by the 52nd Amendment (1985) to halt 'Aaya Ram Gaya Ram' floor-crossing by disqualifying legislators who switch parties or vote against a party whip.",
+            whyItMatters = "While curbing lone defections, it sparked a fierce democratic paradox by weakening MP independence on everyday policy bills while preserving 2/3rd mergers.",
+            eraAnchor = "52nd Amendment · 1985"
+        ),
+        GlossaryEntry(
+            term = "Party Whip",
+            aliases = listOf("party whips", "three-line whip"),
+            plainDefinition = "A formal written directive issued by a political party's chief whip instructing every party legislator exactly how to vote on the floor of the House.",
+            whyItMatters = "Under Paragraph 2(1)(b) of India's Tenth Schedule, defying a party whip on ANY bill risks instant loss of one's elected seat.",
+            eraAnchor = "Tenth Schedule · Para 2"
+        ),
+        GlossaryEntry(
+            term = "Kihoto Hollohan",
+            plainDefinition = "The landmark 1992 5-judge Supreme Court verdict upholding the Tenth Schedule while striking down Paragraph 7's court ban—ruling that a Speaker deciding defection petitions acts as a reviewable tribunal.",
+            whyItMatters = "It ensured partisan Speakers cannot shield illegal or biased disqualification decisions from High Court and Supreme Court scrutiny.",
+            eraAnchor = "1992 · Supreme Court"
+        ),
+        GlossaryEntry(
+            term = "Integrated Judiciary",
+            aliases = listOf("Article 131", "Article 143"),
+            plainDefinition = "India's single unified court hierarchy—District Courts, State High Courts, and Supreme Court—enforcing both central and state laws without separate federal and state tracks.",
+            whyItMatters = "It ensures consistent protection of Fundamental Rights nationwide while letting the Supreme Court act as exclusive federal umpire under Article 131.",
+            eraAnchor = "Articles 124 – 147"
+        ),
+        GlossaryEntry(
+            term = "Article 368",
+            aliases = listOf("constituent power"),
+            plainDefinition = "The constitutional clause setting out Parliament's tiered power and procedure to amend the Constitution—subject to Basic Structure limits since Kesavananda Bharati (1973).",
+            whyItMatters = "Minerva Mills (1980) confirmed that limited amending power under Article 368 is itself an unamendable pillar of Indian constitutionalism.",
+            eraAnchor = "Part XX · Article 368"
+        ),
+        GlossaryEntry(
+            term = "Kesavananda Bharati",
+            aliases = listOf("Golaknath"),
+            plainDefinition = "The historic April 24, 1973 13-judge Supreme Court judgment (7–6) resolving a 22-year showdown after Shankari Prasad and Golaknath by creating the Basic Structure Doctrine.",
+            whyItMatters = "It allowed Parliament to amend every Article—including Part III—while forbidding any amendment that destroys the Constitution's core democratic identity.",
+            eraAnchor = "24 Apr 1973 · 13-Judge Bench"
+        ),
+        GlossaryEntry(
+            term = "ADM Jabalpur",
+            aliases = listOf("Internal Emergency", "Article 352"),
+            plainDefinition = "The infamous 1976 Emergency-era Supreme Court judgment (4–1) holding that detainees had no Habeas Corpus standing while Article 21 was suspended—remembered for Justice H. R. Khanna's lone dissent.",
+            whyItMatters = "Directly triggered the 44th Amendment (1978) making Articles 20–21 non-suspendable, and was formally overruled by Puttaswamy in 2017.",
+            eraAnchor = "28 Apr 1976 · Habeas Corpus Case"
+        ),
+        GlossaryEntry(
+            term = "42nd Amendment",
+            aliases = listOf("Mini-Constitution"),
+            plainDefinition = "The sweeping 1976 Emergency-era amendment—nicknamed the 'Mini-Constitution'—that added 'Socialist', 'Secular', 'Integrity', Fundamental Duties, binding Art. 74 advice, and tried to ban court review of amendments.",
+            whyItMatters = "Its executive overreach prompted both the 44th Amendment's democratic rollback and Minerva Mills' (1980) invalidation of Article 368(4)–(5).",
+            eraAnchor = "Nov 1976 · Emergency Era"
+        ),
+        GlossaryEntry(
+            term = "44th Amendment",
+            aliases = listOf("armed rebellion"),
+            plainDefinition = "The 1978 post-Emergency constitutional recovery Act replacing 'internal disturbance' with 'armed rebellion,' requiring written Cabinet advice for Emergencies, and insulating Articles 20 and 21 permanently.",
+            whyItMatters = "It also gave the President a one-time right to return Cabinet advice under Article 74, fortifying India against future executive abuse.",
+            eraAnchor = "1978 · Constitutional Recovery"
+        ),
+        GlossaryEntry(
+            term = "Collegium",
+            aliases = listOf("Three Judges Cases"),
+            plainDefinition = "India's judge-led appointment panel (Chief Justice plus four senior-most Supreme Court justices) forged in the Second (1993) and Third (1998) Judges Cases to interpret Article 124 'consultation' as binding concurrence.",
+            whyItMatters = "Created to block political court-packing after the 1970s supersessions, it remains at the center of debates over judicial transparency.",
+            eraAnchor = "1993 & 1998 · Art. 124"
+        ),
+        GlossaryEntry(
+            term = "NJAC",
+            aliases = listOf("National Judicial Appointments Commission", "99th Amendment"),
+            plainDefinition = "The six-member National Judicial Appointments Commission created by the 99th Amendment (2014)—combining three senior judges, the Law Minister, and two eminent persons—to replace the Collegium.",
+            whyItMatters = "Struck down 4–1 by the Supreme Court in October 2015 for compromising judicial primacy under Basic Structure, sparking Justice Chelameswar's famous transparency dissent.",
+            eraAnchor = "16 Oct 2015 · 99th Amendment"
+        ),
+        GlossaryEntry(
+            term = "Public Interest Litigation",
+            aliases = listOf("PIL", "epistolary jurisdiction"),
+            plainDefinition = "Judicial innovation pioneered by Justices Bhagwati and Krishna Iyer (Hussainara Khatoon, S. P. Gupta) allowing any public-spirited citizen—even via a letter or postcard—to move constitutional courts on behalf of marginalized groups.",
+            whyItMatters = "PIL democratized Articles 32 and 226 for millions of vulnerable Indians, inspiring constitutional rights charters in South Africa and Kenya.",
+            eraAnchor = "1979 – 1981 · Supreme Court"
+        ),
+        GlossaryEntry(
+            term = "Locus Standi",
+            plainDefinition = "The traditional legal rule requiring a petitioner to show direct personal injury before a court will hear their lawsuit.",
+            whyItMatters = "Relaxing strict locus standi gave birth to Indian Public Interest Litigation (PIL), letting advocates defend undertrials, bonded laborers, and shared environments.",
+            eraAnchor = "Constitutional Procedure"
+        ),
+        GlossaryEntry(
+            term = "Judicial Activism",
+            aliases = listOf("judicial deference"),
+            plainDefinition = "Proactive judicial interpretation expanding constitutional remedies and issuing structural directions to protect rights when executives or legislatures fail to act.",
+            whyItMatters = "Celebrated for landmark dignity rulings from Maneka Gandhi to Vishaka, yet balanced against judicial deference so unelected benches do not usurp elected policy.",
+            eraAnchor = "Modern Indian Judiciary"
         )
     )
 
