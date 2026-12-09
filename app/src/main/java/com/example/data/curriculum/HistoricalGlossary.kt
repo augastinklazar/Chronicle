@@ -2357,6 +2357,153 @@ object HistoricalGlossary {
             plainDefinition = "The decision-theoretic framework (Lockhart; MacAskill, Bykvist & Ord) for choosing responsibly when genuinely uncertain which fundamental ethical theory is true—favoring robust options and avoiding catastrophic moral error.",
             whyItMatters = "Combines epistemic humility with practical courage, guarding against ethical fanaticism under real-world complexity.",
             eraAnchor = "MacAskill, Bykvist & Ord · 2020"
+        ),
+        GlossaryEntry(
+            term = "Ontology",
+            aliases = listOf("ontological commitment"),
+            plainDefinition = "The branch of metaphysics investigating what fundamentally exists and how entities fall into basic categories—disciplined by W. V. O. Quine's rule that 'to be is to be the value of a bound variable.'",
+            whyItMatters = "Decides whether numbers, properties, minds, and quantum fields belong in our core inventory of reality.",
+            eraAnchor = "Parmenides to Quine"
+        ),
+        GlossaryEntry(
+            term = "Hylomorphism",
+            aliases = listOf("matter and form"),
+            plainDefinition = "Aristotle's metaphysical doctrine (from hylē, matter, and morphē, form) holding that concrete physical substances are unified compounds of matter organized by an active immanent form.",
+            whyItMatters = "Bridges Plato's transcendent Forms and raw materialism while shaping classical biology, medieval thought, and modern philosophy of mind.",
+            eraAnchor = "Aristotle · Metaphysics"
+        ),
+        GlossaryEntry(
+            term = "Problem of Universals",
+            aliases = listOf("Nominalism", "Ockham's Razor"),
+            plainDefinition = "The enduring metaphysical debate over whether shared repeatable properties (like 'redness' or 'negative charge') exist as real abstract entities (Realism) or are merely shared names for concrete particulars (Nominalism).",
+            whyItMatters = "Underpins debates over mathematical Platonism, natural laws, and scientific simplicity (Ockham's Razor).",
+            eraAnchor = "Plato, Aristotle & Ockham"
+        ),
+        GlossaryEntry(
+            term = "Ship of Theseus",
+            aliases = listOf("Leibniz's Law"),
+            plainDefinition = "Plutarch's and Hobbes's classic persistence paradox: if every rotting plank of a ship is gradually replaced—and the discarded original planks are reassembled into a second ship—which one is the original?",
+            whyItMatters = "Exposes the tension between material composition and structural continuity in identity over time.",
+            eraAnchor = "Plutarch & Hobbes"
+        ),
+        GlossaryEntry(
+            term = "Psychological Continuity",
+            aliases = listOf("Animalism", "Relation R"),
+            plainDefinition = "John Locke's criterion holding that personal identity across time tracks overlapping chains of consciousness, memory, and character—opposed by Eric Olson's biological Animalism and refined by Derek Parfit's Relation R.",
+            whyItMatters = "Governs moral responsibility across decades, dementia care ethics, and mind-uploading debates.",
+            eraAnchor = "Locke (1690) & Parfit (1984)"
+        ),
+        GlossaryEntry(
+            term = "Anattā",
+            aliases = listOf("Anatta", "no-self", "anātman"),
+            plainDefinition = "The foundational Buddhist metaphysical doctrine (illustrated by the chariot analogy in the Milindapañha) denying any permanent, unchanging ego-substance behind our flowing stream of mental and physical events.",
+            whyItMatters = "Converges strikingly with David Hume's bundle theory and Derek Parfit's reductionist account of personal identity.",
+            eraAnchor = "Early Buddhism · c. 500 BCE"
+        ),
+        GlossaryEntry(
+            term = "A-Series vs. B-Series",
+            aliases = listOf("A-series", "B-series"),
+            plainDefinition = "J. M. E. McTaggart's 1908 distinction between dynamic tensed time (past, present, future) and tenseless permanent ordering ('earlier than,' 'simultaneous with,' 'later than').",
+            whyItMatters = "Supplies the exact vocabulary for modern debates between commonsense Presentism and relativistic physics.",
+            eraAnchor = "J. M. E. McTaggart · 1908"
+        ),
+        GlossaryEntry(
+            term = "Eternalism (Block Universe)",
+            aliases = listOf("Block Universe", "Eternalism", "Presentism"),
+            plainDefinition = "The four-dimensional spacetime view that past, present, and future events all exist equally—contrasted with Presentism (only the present exists) and strongly supported by Einstein's relativity of simultaneity.",
+            whyItMatters = "Aligns metaphysics of time with Minkowski spacetime while preserving causal agency along human worldlines.",
+            eraAnchor = "Minkowski (1908) & Putnam (1967)"
+        ),
+        GlossaryEntry(
+            term = "Modal Realism",
+            aliases = listOf("Possible Worlds", "Ersatz Realism"),
+            plainDefinition = "David Lewis's audacious 1986 thesis that every logically possible world exists concretely as a causally isolated universe—contrasted with Ersatz Realism, which models possible worlds as abstract mathematical blueprints.",
+            whyItMatters = "Provides the semantic engine behind modal logic, necessity, and counterfactual causation across philosophy and science.",
+            eraAnchor = "David Lewis · 1986"
+        ),
+        GlossaryEntry(
+            term = "Principle of Sufficient Reason",
+            aliases = listOf("PSR", "Brute Fact", "constant conjunction"),
+            plainDefinition = "G. W. Leibniz's foundational rationalist axiom that every contingent truth or existent must have an adequate explanation—driving the ultimate cosmological fork between a Necessary Ground and Bertrand Russell's Brute Fact.",
+            whyItMatters = "Frames humanity's deepest question: 'Why is there something rather than nothing?'",
+            eraAnchor = "G. W. Leibniz · 1714"
+        ),
+        GlossaryEntry(
+            term = "Substance Dualism",
+            aliases = listOf("res cogitans", "res extensa", "Property Dualism"),
+            plainDefinition = "René Descartes' view that reality consists of two wholly distinct kinds of substance—unextended thinking mind (res cogitans) and spatially extended physical matter (res extensa)—later softened into Property Dualism.",
+            whyItMatters = "Launched the modern Mind-Body Problem and provoked centuries of physicalist, functionalist, and monist responses.",
+            eraAnchor = "René Descartes · 1641"
+        ),
+        GlossaryEntry(
+            term = "Interaction Problem",
+            aliases = listOf("Causal Closure", "Epiphenomenalism"),
+            plainDefinition = "Princess Elisabeth of Bohemia's decisive 1643 objection to Descartes: if physical motion requires spatial contact and momentum transfer, how can an immaterial, unextended mind causally move physical matter?",
+            whyItMatters = "Reinforced by the conservation of energy, it remains the single strongest objection against Cartesian Substance Dualism.",
+            eraAnchor = "Princess Elisabeth · 1643"
+        ),
+        GlossaryEntry(
+            term = "Floating Man",
+            aliases = listOf("Avicenna's Floating Man"),
+            plainDefinition = "Ibn Sīnā's (Avicenna's) c. 1020 CE thought experiment of a newly created adult suspended in empty air with zero sensory input who still directly affirms his own conscious self-existence without affirming any bodily organ.",
+            whyItMatters = "Anticipated Descartes' Cogito by six centuries and pioneered introspective arguments for mind-body distinctness.",
+            eraAnchor = "Ibn Sīnā (Avicenna) · c. 1020 CE"
+        ),
+        GlossaryEntry(
+            term = "Multiple Realizability",
+            aliases = listOf("multiply realizable"),
+            plainDefinition = "Hilary Putnam's 1967 insight that the exact same mental state (like pain or belief) can be implemented across radically different physical substrates—human neurons, octopus nervous systems, or engineered circuits.",
+            whyItMatters = "Overturned strict brain-type identity theory and laid the foundation for computational cognitive science.",
+            eraAnchor = "Hilary Putnam · 1967"
+        ),
+        GlossaryEntry(
+            term = "Functionalism",
+            aliases = listOf("Mind-Brain Identity Theory", "Ghost in the Machine"),
+            plainDefinition = "The leading philosophy-of-mind paradigm defining mental states not by their physical ingredients, but by their causal-functional role linking sensory inputs, internal states, and behavioral outputs.",
+            whyItMatters = "Models mind as substrate-neutral architecture while provoking Ned Block's Absent Qualia and Searle's Chinese Room critiques.",
+            eraAnchor = "Putnam & Cognitive Science"
+        ),
+        GlossaryEntry(
+            term = "Chinese Room",
+            aliases = listOf("Strong AI", "Systems Reply"),
+            plainDefinition = "John Searle's 1980 thought experiment of an English speaker locked in a room following a rulebook to pass fluent Chinese notes without understanding Chinese—arguing syntax (symbol rules) never suffices for semantics (meaning).",
+            whyItMatters = "Remains the central philosophical stress test for whether Large Language Models truly understand language.",
+            eraAnchor = "John Searle · 1980"
+        ),
+        GlossaryEntry(
+            term = "Qualia",
+            aliases = listOf("Mary's Room", "what it is like"),
+            plainDefinition = "The intrinsic, first-person subjective qualities of conscious experience—the raw felt sting of pain, smell of coffee, or redness of a tomato—spotlighted by Thomas Nagel's bat and Frank Jackson's Mary's Room.",
+            whyItMatters = "Defines the exact subjective dimension that third-person physical diagrams struggle to capture.",
+            eraAnchor = "Nagel (1974) & Jackson (1982)"
+        ),
+        GlossaryEntry(
+            term = "Hard Problem of Consciousness",
+            aliases = listOf("Hard Problem", "Illusionism", "Cartesian Theater"),
+            plainDefinition = "David Chalmers' 1995 name for the mystery of WHY physical brain processing feels like anything from the inside at all—contrasted with functional 'Easy Problems' and challenged by Daniel Dennett's Illusionism.",
+            whyItMatters = "Organizes modern consciousness science, neuroethics, and debates over animal and machine sentience.",
+            eraAnchor = "David Chalmers · 1995"
+        ),
+        GlossaryEntry(
+            term = "Philosophical Zombie",
+            aliases = listOf("p-zombies", "p-zombie"),
+            plainDefinition = "A hypothetical creature physically and behaviorally identical to a human being molecule-for-molecule, yet completely dark inside with zero conscious subjective experience.",
+            whyItMatters = "Used by Chalmers to test whether physical facts alone logically entail conscious experience.",
+            eraAnchor = "David Chalmers · 1996"
+        ),
+        GlossaryEntry(
+            term = "Panpsychism",
+            aliases = listOf("Russellian Panpsychism", "Combination Problem", "Integrated Information Theory"),
+            plainDefinition = "The Russellian Monist proposal that elementary physical constituents carry ultra-rudimentary intrinsic experiential qualities—avoiding emergence from zero while confronting William James's Combination Problem.",
+            whyItMatters = "Re-emerged as a serious analytic alternative alongside Global Workspace Theory and Integrated Information Theory.",
+            eraAnchor = "Russell (1927) to Contemporary Mind"
+        ),
+        GlossaryEntry(
+            term = "Extended Mind Thesis",
+            aliases = listOf("Extended Mind", "Parity Principle"),
+            plainDefinition = "Andy Clark and David Chalmers's 1998 thesis (illustrated by Inga and Otto's notebook) holding that whenever external tools reliably play the exact same functional cognitive role as biological memory, they form part of the mind.",
+            whyItMatters = "Reshapes cognitive science, disability ethics, and digital privacy law around smartphones and AI copilots.",
+            eraAnchor = "Clark & Chalmers · 1998"
         )
     )
 

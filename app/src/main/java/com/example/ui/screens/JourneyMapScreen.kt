@@ -460,8 +460,10 @@ private fun ExhibitionCharcoalMasthead(
                 val isGovernanceGlobal = courseId == CourseRegistry.COURSE_GOVERNANCE_GLOBAL
                 val isLogicEpistemology = courseId == CourseRegistry.COURSE_LOGIC_EPISTEMOLOGY
                 val isEthicsMoral = courseId == CourseRegistry.COURSE_ETHICS_MORAL
+                val isMetaphysicsMind = courseId == CourseRegistry.COURSE_METAPHYSICS_MIND
                 CircularArchivalStamp(
                     topLabel = when {
+                        isMetaphysicsMind -> "MND"
                         isEthicsMoral -> "ETH"
                         isLogicEpistemology -> "PHI"
                         isGovernanceGlobal -> "GOV"
@@ -472,6 +474,7 @@ private fun ExhibitionCharcoalMasthead(
                         else -> "WLD"
                     },
                     bottomLabel = when {
+                        isMetaphysicsMind -> "480B"
                         isEthicsMoral -> "350B"
                         isLogicEpistemology -> "395B"
                         isGovernanceGlobal -> "1854"

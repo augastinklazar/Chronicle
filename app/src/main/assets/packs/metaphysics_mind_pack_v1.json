@@ -1,0 +1,683 @@
+{
+  "packId": "chronicle-metaphysics-mind-v1",
+  "packVersion": "1.0.0",
+  "license": "CC-BY-SA-4.0 / Open Metaphysics, Mind & Reality Curriculum",
+  "globalTimeSlices": [
+    {
+      "id": "phil_mm_slice_480bce",
+      "yearNumeric": -480,
+      "yearLabel": "c. 480 – 340 BCE",
+      "sliceTitle": "Parmenides, Heraclitus & Aristotle Launch Ontology and First Philosophy",
+      "populationCenters": "Elea, Ephesus, Athens, Stagira, Rajagriha",
+      "dominantTechnologies": "Hexameter Philosophical Verse, Lyceum Treatises, Oral Dialectics",
+      "activeTradeCorridors": "Eastern Mediterranean Philosophical Schools & Axial-Age Intellectual Networks",
+      "trackEvents": {
+        "phil_mm_ontology": "Parmenides argues true Being is single and unchanging against Heraclitus's river of flux; Plato posits transcendent Forms while Aristotle anchors hylomorphism (matter plus form) and the Four Causes in concrete substances.",
+        "phil_mm_mind": "Aristotle's De Anima treats the soul (psyche) not as a detached ghost trapped in clay, but as the organizing biological form of a living body—laying the earliest functionalist blueprint for mental life.",
+        "phil_mm_existence": "Greek tragedy and early Indian Sāṃkhya and Buddhist schools confront impermanence (anicca), fate, and whether human agency can flourish amid cosmic necessity."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1020",
+      "yearNumeric": 1020,
+      "yearLabel": "c. 1020 CE",
+      "sliceTitle": "Ibn Sīnā's (Avicenna's) Floating Man & Necessary Existent",
+      "populationCenters": "Isfahan, Bukhara, Baghdad, Cairo, Cordoba, Nalanda",
+      "dominantTechnologies": "Paper Codices, Astronomical Observatories, Madrasa Commentary Networks",
+      "activeTradeCorridors": "Silk Road Scholarship, Islamic Golden Age Academies & Mediterranean Translation Routes",
+      "trackEvents": {
+        "phil_mm_ontology": "In Kitāb al-Shifā', Ibn Sīnā distinguishes essence from existence and formulates the Proof of the Truthful—contrasting contingent things against a Necessary Existent (Wājib al-Wujūd) centuries before Leibniz.",
+        "phil_mm_mind": "Avicenna unveils the Floating Man thought experiment: a newly created adult suspended in empty air with zero sensory input would still directly know his own conscious self exists—pioneering dualist philosophy of mind.",
+        "phil_mm_existence": "Medieval Islamic, Jewish, and Scholastic thinkers wrestle with reconciling divine foreknowledge and cosmic causality with genuine human moral freedom and responsibility."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1643",
+      "yearNumeric": 1643,
+      "yearLabel": "1641 – 1643",
+      "sliceTitle": "Descartes' Meditations & Princess Elisabeth's Interaction Problem",
+      "populationCenters": "The Hague, Leiden, Paris, London, Amsterdam",
+      "dominantTechnologies": "Mechanical Clockwork, Refracting Telescopes, Scientific Correspondence Networks",
+      "activeTradeCorridors": "Dutch Republic Print Houses & Early Modern European Republic of Letters",
+      "trackEvents": {
+        "phil_mm_ontology": "Early modern corpuscular physics strips Aristotelian Final Causes from nature, reducing matter to mathematically measurable extension (res extensa) governed by universal laws of motion.",
+        "phil_mm_mind": "René Descartes separates reality into immaterial thinking mind (res cogitans) and mechanical matter—only for Princess Elisabeth of Bohemia's 1643 letters to expose the devastating Interaction Problem.",
+        "phil_mm_existence": "Baruch Spinoza responds with rigorous necessitarian Dual-Aspect Monism, challenging whether libertarian free will can survive inside a completely lawful, deterministic universe."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1690",
+      "yearNumeric": 1690,
+      "yearLabel": "1690 – 1748",
+      "sliceTitle": "Locke on Personal Identity, Leibniz's PSR & Hume on Causation",
+      "populationCenters": "London, Hanover, Edinburgh, Paris, Königsberg",
+      "dominantTechnologies": "Enlightenment Printing Presses, Royal Society Journals, Empirical Psychology",
+      "activeTradeCorridors": "North Atlantic Philosophical Networks & Continental Royal Academies",
+      "trackEvents": {
+        "phil_mm_ontology": "John Locke grounds personal identity in psychological memory rather than biological flesh; Leibniz invokes the Principle of Sufficient Reason to ask why anything exists; David Hume dissolves observed causal glue into constant conjunction.",
+        "phil_mm_mind": "Hume's 'bundle theory' of the self—finding no permanent inner observer behind shifting perceptions—anticipates cognitive science and echoes Buddhist Anattā across continents.",
+        "phil_mm_existence": "Hume pioneers modern compatibilism, arguing human freedom requires acting from our own uncoerced desires rather than escaping natural causal laws."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1974",
+      "yearNumeric": 1974,
+      "yearLabel": "1974 – 1986",
+      "sliceTitle": "Nagel's Bat, Mary's Room, Parfit's Fission & Lewis's Possible Worlds",
+      "populationCenters": "Oxford, Princeton, New York, Canberra, Berkeley, Cambridge MA",
+      "dominantTechnologies": "Mainframe Computing, Functional Neuroimaging Precursors, Modal Logic",
+      "activeTradeCorridors": "Anglophone & Global Analytic Philosophy Departments and Cognitive Science Centers",
+      "trackEvents": {
+        "phil_mm_ontology": "Derek Parfit's Reasons and Persons (1984) fractures strict personal identity via Teletransportation and Fission, while David Lewis's On the Plurality of Worlds (1986) defends Concrete Modal Realism alongside counterfactual causation.",
+        "phil_mm_mind": "Thomas Nagel's bat subjectivity (1974), John Searle's Chinese Room (1980), and Frank Jackson's Mary's Room (1982) challenge purely physicalist and computational models of mind over qualia and semantics.",
+        "phil_mm_existence": "Harry Frankfurt and Peter Strawson reshape free-will debates around hierarchical desires and reactive moral attitudes, bridging analytic metaphysics with lived human agency."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1995",
+      "yearNumeric": 1995,
+      "yearLabel": "1995 – Present",
+      "sliceTitle": "The Hard Problem of Consciousness, Extended Mind & Adversarial Neuroscience",
+      "populationCenters": "Tucson, New York, Oxford, Paris, Madison, Global AI Labs",
+      "dominantTechnologies": "High-Resolution fMRI/MEG, Smartphones, Neural Interfaces, Large Language Models",
+      "activeTradeCorridors": "International Consciousness Conferences, Neuroethics Consortia & AI Research Hubs",
+      "trackEvents": {
+        "phil_mm_ontology": "Philosophy of physics tests Presentism versus the relativistic Block Universe, while metaphysicians debate brute facts, quantum fields, and Russellian Panpsychism's Combination Problem.",
+        "phil_mm_mind": "David Chalmers names the Hard Problem (1995), Clark and Chalmers unveil the Extended Mind (1998), and adversarial brain-scan studies test Global Workspace Theory against Integrated Information Theory.",
+        "phil_mm_existence": "Embodied cognition, digital mind extension, and autonomous AI force humanity to re-examine authentic agency, authorship, and meaningful existence in a hyper-mediated century."
+      }
+    }
+  ],
+  "eraThesisDefenses": [
+    {
+      "eraId": "phil_mm_mod1",
+      "debatePrompt": "When investigating reality's deepest structure—universals, personal persistence, time, and causation—should metaphysics stay tightly tethered to our best mathematical physics, or must philosophy preserve irreducible everyday concepts like moving 'now,' unified personhood, and sufficient reason?",
+      "schoolsContext": "Weigh Plato's Forms, Aristotle's hylomorphism, and Quine's scientific ontological commitment against Locke/Parfit on personal identity, McTaggart and relativistic Eternalism, Humean regularities, Lewis's Modal Realism, and Leibniz's Principle of Sufficient Reason.",
+      "claims": [
+        {
+          "id": "phil_mm_t1_c1",
+          "slot": "CLAIM",
+          "label": "Disciplined metaphysics works in two-way partnership with science: physics and logic prune bloated illusions like absolute cosmic simultaneity or indivisible soul-substances, while conceptual analysis still anchors questions physics alone cannot settle—such as causation, personal survival value, and why laws exist at all.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard metaphysical synthesis: combines Quinean naturalistic rigor and relativistic spacetime with Parfitian clarity and Leibniz's irreducible foundational questions."
+        },
+        {
+          "id": "phil_mm_t1_c2",
+          "slot": "CLAIM",
+          "label": "Strict scientific naturalism (Quinean ontological commitment, Humean regularities, and the relativistic Block Universe) must hold primacy—retaining only entities indispensable to physical theory and treating commonsense 'moving time' or fixed egos as useful psychological projections.",
+          "rigorPoints": 35,
+          "feedback": "Powerful naturalistic thesis grounded in Ockham's Razor and Special Relativity, though it must still account for our vivid temporal experience and why mathematical laws exist."
+        },
+        {
+          "id": "phil_mm_t1_c3",
+          "slot": "CLAIM",
+          "label": "Ordinary everyday intuition—that only the present moment exists and that identical raw matter defines personal identity—should automatically overrule Special Relativity, Parfit's fission puzzles, and Hume's causal critique.",
+          "rigorPoints": 16,
+          "feedback": "Ignores relativity of simultaneity, cellular turnover, identical-twin DNA counterexamples, and the Ship of Theseus contradiction."
+        },
+        {
+          "id": "phil_mm_t1_c4",
+          "slot": "CLAIM",
+          "label": "Metaphysics is nothing more than mystical wordplay with zero connection to logic, physics, medicine, or causal science.",
+          "rigorPoints": 6,
+          "feedback": "Directly refuted by how counterfactual causation powers medical trials and AI graphs, how spacetime geometry shapes Eternalism, and how Quinean ontology structures formal logic."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_mm_t1_e1",
+          "slot": "EVIDENCE",
+          "label": "Aristotle's hylomorphism, Ockham's Nominalist Razor, and Quine's bound-variable criterion showing how formal logic disciplines claims about what fundamentally exists.",
+          "rigorPoints": 34,
+          "feedback": "Foundational ontological evidence demonstrating how philosophy moved from speculative intuition to disciplined ontological commitment.",
+          "linkedLessonId": "phil_mm_m1_being_universals"
+        },
+        {
+          "id": "phil_mm_t1_e2",
+          "slot": "EVIDENCE",
+          "label": "Locke's psychological continuity, Eric Olson's Animalism, Derek Parfit's Teletransportation/Fission cases, and Buddhist Anattā revealing why survival tracks causal continuity rather than a rigid hidden ego.",
+          "rigorPoints": 35,
+          "feedback": "High-rigor persistence evidence uniting Western analytic puzzles with two millennia of South Asian no-self philosophy.",
+          "linkedLessonId": "phil_mm_m1_persistence_identity"
+        },
+        {
+          "id": "phil_mm_t1_e3",
+          "slot": "EVIDENCE",
+          "label": "McTaggart's A/B-series split paired with the Rietdijk–Putnam argument from Special Relativity to Eternalism—and David Lewis's pragmatic defense of Possible Worlds.",
+          "rigorPoints": 34,
+          "feedback": "Precision physics-metaphysics evidence showing why relativity reshapes time while possible worlds power modal logic.",
+          "linkedLessonId": "phil_mm_m1_time_modality"
+        },
+        {
+          "id": "phil_mm_t1_e4",
+          "slot": "EVIDENCE",
+          "label": "Hume's constant-conjunction critique, David Lewis's counterfactual causation, and the Leibnizian PSR versus Russellian Brute Fact fork over why quantum laws exist at all.",
+          "rigorPoints": 35,
+          "feedback": "Core causal-cosmological evidence showing where empirical science stops and deep metaphysical explanation begins.",
+          "linkedLessonId": "phil_mm_m1_causation_cosmology"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_mm_t1_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet pure Eternalists still face the 'Flow Problem' of explaining why conscious beings experience a relentless arrow of time, while defenders of Leibniz's PSR must avoid collapsing all contingency into rigid necessitarianism.",
+          "rigorPoints": 25,
+          "feedback": "Masterful critical counterpoint addressing both relativistic block-universe critics and modal-collapse objections to the Principle of Sufficient Reason."
+        },
+        {
+          "id": "phil_mm_t1_r2",
+          "slot": "REBUTTAL",
+          "label": "Nominalists who use Ockham's Razor to banish abstract entities face the Quine–Putnam Indispensability Challenge: if modern physics cannot even be stated without real numbers and Hilbert spaces, pure nominalism undercuts science itself.",
+          "rigorPoints": 23,
+          "feedback": "Sharp analytic rebuttal exposing the enduring tension between parsimonious nominalism and mathematical physics."
+        },
+        {
+          "id": "phil_mm_t1_r3",
+          "slot": "REBUTTAL",
+          "label": "Critics of Parfitian reductionism note that legal accountability, moral promises, and personal grief still presuppose enduring persons rather than loose bundles of disconnected mental snapshots.",
+          "rigorPoints": 20,
+          "feedback": "Thoughtful practical challenge, though Parfit explicitly shows overlapping psychological connectedness sustains care and responsibility without a ghostly ego."
+        },
+        {
+          "id": "phil_mm_t1_r4",
+          "slot": "REBUTTAL",
+          "label": "Once physicists measure a single quantum vacuum fluctuation, every metaphysical question about existence and causation is permanently closed.",
+          "rigorPoints": 6,
+          "feedback": "Confuses physical transitions inside existing laws with Leibniz's deeper question of why laws and quantum fields exist rather than absolute nothingness."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_mm_mod2",
+      "debatePrompt": "Can a purely physicalist or functionalist neuroscience eventually explain subjective consciousness (qualia) completely—or does the Hard Problem force us toward Property Dualism, Russellian Panpsychism, or a radical rethink of mind's boundaries?",
+      "schoolsContext": "Weigh Avicenna's Floating Man, Descartes' Dualism, and Princess Elisabeth's Interaction Problem against Ryle, Mind-Brain Identity, Putnam's Functionalism, Searle's Chinese Room, Nagel's Bat, Jackson's Mary's Room, Chalmers' Hard Problem, Dennett's Illusionism, Panpsychism, and the Extended Mind.",
+      "claims": [
+        {
+          "id": "phil_mm_t2_c1",
+          "slot": "CLAIM",
+          "label": "Any credible theory of mind must respect physical causal closure (heeding Princess Elisabeth's critique of ghost-matter pushing) while refusing to sweep first-person qualia under the rug—keeping empirical neuroscience (GWT/IIT), refined physicalism, and Russellian Monism in rigorous experimental dialogue.",
+          "rigorPoints": 40,
+          "feedback": "Scholar-grade philosophy-of-mind synthesis: honors physics without denying lived experience, and links classic arguments directly to adversarial consciousness science."
+        },
+        {
+          "id": "phil_mm_t2_c2",
+          "slot": "CLAIM",
+          "label": "Computational Functionalism paired with Dennettian Illusionism and the Extended Mind offers the cleanest scientific path: once we explain every cognitive mechanism and why brains represent their own states as 'ineffable qualia,' no spooky Hard Problem remains.",
+          "rigorPoints": 35,
+          "feedback": "Formidable scientific physicalist stance that preserves causal closure cleanly, though it faces Strawson's fierce objection that an illusion of pain is already a conscious experience."
+        },
+        {
+          "id": "phil_mm_t2_c3",
+          "slot": "CLAIM",
+          "label": "Cartesian Substance Dualism solves consciousness effortlessly because an immaterial soul requires zero explanation of how it interacts with physical neurons or respects conservation of energy.",
+          "rigorPoints": 14,
+          "feedback": "Directly defeated by Princess Elisabeth of Bohemia's 1643 Interaction Problem and modern physical causal closure."
+        },
+        {
+          "id": "phil_mm_t2_c4",
+          "slot": "CLAIM",
+          "label": "Because modern language models output fluent sentences, they automatically possess genuine understanding and vivid human qualia without any further proof.",
+          "rigorPoints": 8,
+          "feedback": "Ignores John Searle's syntax-versus-semantics distinction (Chinese Room) and Chalmers' gap between outward functional behavior and inner subjective feel."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_mm_t2_e1",
+          "slot": "EVIDENCE",
+          "label": "Avicenna's Floating Man and Princess Elisabeth's 1643 letters to Descartes exposing why introspective separability clashes violently with physical causal interaction.",
+          "rigorPoints": 34,
+          "feedback": "Classic historical evidence pinpointing the exact tension between first-person intuition and physical causal closure.",
+          "linkedLessonId": "phil_mm_m2_mind_body_dualism"
+        },
+        {
+          "id": "phil_mm_t2_e2",
+          "slot": "EVIDENCE",
+          "label": "Hilary Putnam's Multiple Realizability establishing substrate-neutral Functionalism, counterbalanced by John Searle's Chinese Room separating formal syntax from grounded semantics.",
+          "rigorPoints": 35,
+          "feedback": "Core cognitive-science evidence explaining both why minds resemble architectures and why pure symbol-pushing struggles to capture meaning.",
+          "linkedLessonId": "phil_mm_m2_physicalism_functionalism"
+        },
+        {
+          "id": "phil_mm_t2_e3",
+          "slot": "EVIDENCE",
+          "label": "Thomas Nagel's bat subjectivity, Frank Jackson's Mary's Room, and David Chalmers' Hard Problem versus Daniel Dennett's Illusionist critique of the Cartesian Theater.",
+          "rigorPoints": 35,
+          "feedback": "Central consciousness evidence mapping the exact explanatory gap between third-person neural mechanics and first-person qualia.",
+          "linkedLessonId": "phil_mm_m2_hard_problem_qualia"
+        },
+        {
+          "id": "phil_mm_t2_e4",
+          "slot": "EVIDENCE",
+          "label": "Russellian Panpsychism's Combination Problem, adversarial neuroimaging comparing GWT against IIT, and Clark & Chalmers's Extended Mind (Inga and Otto).",
+          "rigorPoints": 34,
+          "feedback": "Cutting-edge interdisciplinary evidence bridging analytic metaphysics, empirical brain science, and extended digital cognition.",
+          "linkedLessonId": "phil_mm_m2_panpsychism_embodied"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_mm_t2_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet every camp faces a serious unresolved debt: Physicalists must bridge the explanatory gap without denying real suffering, Property Dualists must escape epiphenomenalist causal impotence, and Panpsychists must solve William James's Combination Problem.",
+          "rigorPoints": 25,
+          "feedback": "Masterful even-handed rebuttal showing why consciousness remains science and philosophy's most honest open frontier."
+        },
+        {
+          "id": "phil_mm_t2_r2",
+          "slot": "REBUTTAL",
+          "label": "Defenders of the Ability Hypothesis and Phenomenal Concepts reply that Mary's Room only exposes a difference in conceptual representation—not any metaphysical hole in physicalism.",
+          "rigorPoints": 23,
+          "feedback": "Sharp physicalist counterargument—so persuasive that Frank Jackson himself eventually abandoned anti-physicalism."
+        },
+        {
+          "id": "phil_mm_t2_r3",
+          "slot": "REBUTTAL",
+          "label": "Critics of the Extended Mind (Adams and Aizawa) warn against the Coupling–Constitution Fallacy: relying tightly on a notebook or smartphone does not literally turn silicon glass into conscious mental tissue.",
+          "rigorPoints": 20,
+          "feedback": "Important boundary critique separating causal scaffolding from genuine cognitive constitution."
+        },
+        {
+          "id": "phil_mm_t2_r4",
+          "slot": "REBUTTAL",
+          "label": "Philosophy of mind contributes nothing to neuroscience or AI because brain scanners can already read subjective qualia directly off a screen.",
+          "rigorPoints": 6,
+          "feedback": "Factually false: fMRI measures blood-oxygen correlations, requiring conceptual frameworks like GWT, IIT, and Chalmers' distinctions to interpret what neural signals mean for conscious experience."
+        }
+      ]
+    }
+  ],
+  "lessonEnrichments": [
+    {
+      "lessonId": "phil_mm_m1_being_universals",
+      "masteryTier": 1,
+      "themeTags": ["Ontology", "Parmenides", "Hylomorphism", "Universals", "Quine"],
+      "yearStart": -480,
+      "yearEnd": 1948,
+      "modernBridge": {
+        "headline": "Database Ontologies, Mathematical Realism & What Modern Physics Says Exists",
+        "modernConnection": "When software architects build knowledge-graph 'ontologies' for healthcare or search, they borrow Aristotle's exact craft—deciding which categories are real entities versus mere labels. Meanwhile, theoretical physicists debate the very same Platonic versus Nominalist question over whether quantum wavefunctions and mathematical constants exist independently of human minds.",
+        "everydayExample": "Two cafés serve the same digital recipe for espresso: is 'the recipe' an abstract universal existing independently, or just a shared pattern written across particular screens and cups?"
+      },
+      "audioBriefingScript": "Every science asks how things behave; ontology asks the deeper question underneath every equation: what kinds of things truly exist at all? Around 500 BCE, two Greek thinkers drew the battle lines that still echo inside physics departments today. Heraclitus of Ephesus looked at flickering flames and rushing rivers and declared reality is pure ceaseless process—you never step into the same river twice. Parmenides of Elea answered with breathtaking pure logic: nothingness cannot even be conceived, so genuine change from non-being to being is impossible; ultimate reality must be timeless, unified, and unchanging. Plato tried to honor both sides by placing eternal perfect patterns—the Forms—in a transcendent realm above our shifting physical world. His student Aristotle pulled form straight back down into matter with hylomorphism: a bronze sphere or an oak tree is an inseparable compound of physical material organized by living structure. Centuries later, William of Ockham wielded his famous Razor to trim excess abstract universals, arguing only concrete particulars exist. Finally, in 1948, Harvard logician W. V. O. Quine modernized ontology with one razor-sharp rule: formalize our best science in logic, and whatever entities its variables must range over are what we are committed to believing exist.",
+      "causalDomino": {
+        "id": "phil_mm_dom_1",
+        "catalystTitle": "From Parmenides' Poem to Quine's Scientific Ontology",
+        "catalystDate": "c. 480 BCE – 1948",
+        "orderedChain": [
+          {
+            "id": "phil_mm_d1_1",
+            "title": "Parmenides & Heraclitus Split Reality into Unchanging Being vs. Flux",
+            "role": "PRECONDITION",
+            "explanation": "Presocratic debates expose the core riddle of ontology: how can stable knowledge exist if physical objects constantly transform?"
+          },
+          {
+            "id": "phil_mm_d1_2",
+            "title": "Plato's Forms & Aristotle's Hylomorphism Frame the Problem of Universals",
+            "role": "PRECONDITION",
+            "explanation": "Plato locates shared patterns in an eternal transcendent realm, while Aristotle embeds form directly inside concrete material substances."
+          },
+          {
+            "id": "phil_mm_d1_3",
+            "title": "Ockham's Nominalist Razor Cuts Unnecessary Abstract Entities",
+            "role": "TRIGGER",
+            "explanation": "Fourteenth-century nominalists challenge inflated realism, insisting only individual particulars exist unless strict explanation demands otherwise."
+          },
+          {
+            "id": "phil_mm_d1_4",
+            "title": "Quine Ties Ontological Commitment to Formalized Scientific Theory",
+            "role": "RIPPLE",
+            "explanation": "In 'On What There Is' (1948), Quine anchors modern ontology in logic and physics: 'to be is to be the value of a bound variable.'"
+          }
+        ],
+        "socraticSynthesis": "Ontology never vanished when modern science rose—it evolved from Presocratic riddles into the rigorous logic deciding whether quarks, wavefunctions, and numbers belong in reality's inventory."
+      },
+      "codexConceptTitle": "Ontology, Hylomorphism & The Problem of Universals",
+      "codexConceptSummary": "From Parmenides and Aristotle's matter-form compounds to Ockham's Nominalism and Quine's bound-variable criterion, ontology disciplines what our best reasoning commits us to saying exists."
+    },
+    {
+      "lessonId": "phil_mm_m1_persistence_identity",
+      "masteryTier": 2,
+      "themeTags": ["Ship of Theseus", "Personal Identity", "Locke", "Parfit", "Anattā"],
+      "yearStart": -150,
+      "yearEnd": 1997,
+      "modernBridge": {
+        "headline": "Memory Loss, Digital Twins & Future Mind-Uploading Ethics",
+        "modernConnection": "Every time a family navigates advanced Alzheimer's care, a court decides whether an elderly defendant is morally identical to their twenty-year-old self, or technologists debate brain-emulation 'mind uploading,' Locke, Olson, Parfit, and Buddhist Anattā move straight off the library shelf into urgent life-and-death choices.",
+        "everydayExample": "If a future cloud service backed up your entire neural connectome and booted two identical copies simultaneously after an accident, which one—if either—would own your bank account and wedding ring?"
+      },
+      "audioBriefingScript": "Look at a photograph of yourself at age five. Almost every atom in your body has turned over, your height doubled, and your beliefs transformed completely—yet we effortlessly say that child is you. Why? Ancient Greece framed this persistence riddle through the Ship of Theseus: replace every rotting plank one by one until no original wood remains, then watch a scavenger reassemble all the discarded planks into a rival ship beside the dock. Which ship is the real one? In 1690, John Locke revolutionized personal identity by separating 'person' from biological flesh: if a prince's consciousness and memories moved into a cobbler's body, the person followed the mind, not the tissue. Biological Animalists like Eric Olson push back sharply: your human animal is sitting in your chair right now, and claiming you are a separate psychological entity leaves two thinkers inside one skin. In 1984, Derek Parfit blew the debate wide open with Teletransportation and split-brain Fission: if your mind splits cleanly into two healthy people, you cannot be strictly identical to both—yet doubling your survival feels nothing like death! Echoing two-thousand-year-old Buddhist Anattā, Parfit concluded that overlapping psychological continuity—not a rigid indestructible ego—is what truly matters.",
+      "rashomon": {
+        "id": "phil_mm_rash_1",
+        "eventTitle": "The Mars Teletransporter & Fission Hearing",
+        "dateLabel": "Metaphysics Tribunal · Contemporary Case",
+        "accounts": [
+          {
+            "id": "phil_mm_r1_a1",
+            "speakerRole": "Neo-Lockean Psychologist",
+            "vantagePoint": "Psychological Continuity Criterion",
+            "accountText": "The traveler who stepped out on Mars holds every childhood memory, quirk, promise, and emotional bond of the traveler who entered on Earth. As long as an unbroken causal chain carries consciousness and character forward without branching, the exact same person arrived safely on Mars."
+          },
+          {
+            "id": "phil_mm_r1_a2",
+            "speakerRole": "Biological Animalist (Olson School)",
+            "vantagePoint": "Organism Continuity Criterion",
+            "accountText": "Stop calling a vaporizer a taxi! The teletransporter literally destroyed a living biological human animal on Earth and 3D-printed a brand-new twin out of Martian carbon. You are a living organism—destroying your body killed you, leaving behind a deluded replica carrying forged copies of your life."
+          },
+          {
+            "id": "phil_mm_r1_a3",
+            "speakerRole": "Parfitian Reductionist & Buddhist Scholar",
+            "vantagePoint": "Relation R & Anattā (No-Self)",
+            "accountText": "Both sides are hunting for a mythical all-or-nothing ego-tag that never existed in the first place! Once you know every physical and psychological fact—that the Earth body stopped and the Mars brain continues every intention and memory seamlessly—asking 'Yes, but is it STRICTLY me?' is an empty question. What matters in survival is rich psychological continuity."
+          }
+        ],
+        "factualConsensus": "All three theorists agree completely on the empirical engineering facts: the Earth scanner disintegrated the original biological body and transmitted exact atomic-state blueprints that assembled a psychologically indistinguishable brain on Mars.",
+        "valueDivergencePrompt": "What core metaphysical disagreement separates these three verdicts on whether the Mars traveler survived?",
+        "divergenceOptions": [
+          "Whether personal survival requires biological organism continuity, single-branch psychological continuity, or merely overlapping causal connectedness ('Relation R') without a deep further fact of strict ego-identity.",
+          "Whether radio signals between Earth and Mars travel at the speed of light or instantaneously.",
+          "Whether the Martian reconstruction accidentally forgot the traveler's childhood memories during transmission.",
+          "Whether human beings possess identical DNA to their biological parents."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Teletransportation exposes how all the physical facts can be completely settled while our competing theories of self—Animalism, Lockeanism, and Parfitian/Buddhist Reductionism—still yield dramatically different verdicts on survival and death."
+      },
+      "codexConceptTitle": "Ship of Theseus, Personal Identity & Anattā",
+      "codexConceptSummary": "Comparing Lockean psychological continuity, Eric Olson's Animalism, Derek Parfit's fission reductionism, and Buddhist Anattā reveals why enduring causal connectedness matters more than an unchanging ego-core."
+    },
+    {
+      "lessonId": "phil_mm_m1_time_modality",
+      "masteryTier": 2,
+      "themeTags": ["Time", "A-Series vs B-Series", "Block Universe", "Relativity", "Modal Realism"],
+      "yearStart": 1908,
+      "yearEnd": 1986,
+      "modernBridge": {
+        "headline": "GPS Relativity Corrections, Counterfactual Simulations & Multiverse Confusion",
+        "modernConnection": "Every GPS satellite overhead must correct for relativistic spacetime geometry where no single cosmic 'now' exists across all moving observers. Meanwhile, philosophers and physicists carefully separate Lewis's logical Possible Worlds from quantum Many-Worlds so counterfactual reasoning in law, science, and AI stays crystal clear.",
+        "everydayExample": "When a climate model simulates 'a possible world where coal phased out in 2005,' scientists use Ersatz possible worlds as rigorous mathematical counterfactuals without claiming a literal concrete Earth floats in another dimension."
+      },
+      "audioBriefingScript": "Nothing feels more obvious than the flow of time: yesterday is gone forever, tomorrow hasn't happened yet, and right now shines like a moving spotlight. In 1908, two quiet papers shattered that intuition forever. In Cambridge, J. M. E. McTaggart split temporal order into two series: the dynamic A-series of past, present, and future, and the static B-series of permanent earlier-than and later-than relations—arguing the moving spotlight entangles itself in contradiction. That very same year, mathematician Hermann Minkowski showed Einstein's Special Relativity merges space and time into a single four-dimensional geometry where moving observers disagree on which distant events happen 'right now.' Suddenly, Presentism—the view that only this instant exists—collided with physics, empowering Eternalism, or the Block Universe, where dinosaurs, today, and the twenty-third century exist tenselessly across spacetime. Alongside time sits modality: talk of what could have been. In 1986, David Lewis startled philosophy with Concrete Modal Realism—proposing every logically possible world actually exists as a causally isolated universe—while most rivals build Ersatz abstract worlds to power counterfactual logic without multiplying concrete cosmoses.",
+      "dilemma": {
+        "id": "phil_mm_dil_1",
+        "roleTitle": "Chair of Philosophy of Physics & Logic · International Symposium",
+        "setting": "Keynote Framework Vote · Spacetime Ontology & Counterfactual Modeling",
+        "scenario": "Your interdisciplinary panel of physicists and metaphysicians must recommend a coherent foundational framework for teaching time and counterfactual possibility across university physics and philosophy departments. Should you endorse four-dimensional Eternalism paired with Ersatz abstract possible worlds, cling to commonsense Presentism against Special Relativity, or adopt David Lewis's Concrete Modal Realism alongside Eternalism?",
+        "constraints": [
+          "The framework must remain fully consistent with Einstein's Special Relativity and Minkowski spacetime geometry.",
+          "It must still provide rigorous truth-conditions for counterfactual 'what-if' statements used across science, law, and causal modeling.",
+          "It should respect Ockham's Razor without denying the genuine psychological experience of temporal flow."
+        ],
+        "options": [
+          {
+            "id": "phil_mm_dil1_a",
+            "label": "Adopt B-series Eternalism (Block Universe) with thermodynamic asymmetry plus Ersatz abstract possible worlds",
+            "tradeOffSummary": "Reconciles seamlessly with Special Relativity and Ockham's Razor, while requiring a psychological-thermodynamic account of why time feels like it flows.",
+            "consequence": "Becomes the leading consensus across contemporary philosophy of physics and modal logic—explaining relativistic simultaneity cleanly without positing trillions of concrete parallel universes.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_mm_dil1_b",
+            "label": "Defend strict classical Presentism by asserting a hidden preferred cosmic 'Now' invisible to relativistic experiments",
+            "tradeOffSummary": "Preserves everyday intuition about a uniquely real present, at the steep cost of positing an empirically undetectable privileged reference frame.",
+            "consequence": "Triggers persistent friction with Special Relativity (the Rietdijk–Putnam argument) and struggles to explain how truths about past historical events have truthmakers.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_mm_dil1_c",
+            "label": "Adopt David Lewis's Concrete Modal Realism declaring every logically conceivable world literally physically real",
+            "tradeOffSummary": "Delivers elegant reductive semantics for modality and counterfactuals, at the price of an infinitely inflated ontology provoking the 'incredulous stare.'",
+            "consequence": "Admired for technical brilliance in analytic metaphysics, yet rejected by most scientists and philosophers who prefer parsimonious abstract Ersatz models.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Most modern philosophers of physics pair relativistic B-series Eternalism (accounting for our felt arrow of time through entropy and memory asymmetry) with Ersatz abstract possible worlds for modal logic and counterfactual reasoning."
+      },
+      "codexConceptTitle": "A-Series vs. B-Series, Eternalism & Possible Worlds",
+      "codexConceptSummary": "McTaggart's temporal split and Special Relativity propel the Block Universe debate, while Possible Worlds—whether Lewisian concrete or Ersatz abstract—anchor modal and counterfactual reasoning."
+    },
+    {
+      "lessonId": "phil_mm_m1_causation_cosmology",
+      "masteryTier": 2,
+      "themeTags": ["Causation", "Four Causes", "Hume", "PSR", "Cosmology"],
+      "yearStart": -340,
+      "yearEnd": 1973,
+      "modernBridge": {
+        "headline": "Causal AI, Randomized Clinical Trials & The Limits of Cosmology",
+        "modernConnection": "Every randomized clinical trial and Judea Pearl causal-inference graph in machine learning is a direct technical answer to David Hume's 1748 warning that mere constant conjunction never proves cause. Meanwhile, debates between physicists and philosophers over quantum vacuums show Leibniz's question—'Why is there something rather than nothing?'—still marks the boundary of science.",
+        "everydayExample": "Ice-cream sales and sunburns rise together every summer (constant conjunction), yet banning ice cream won't stop sunburns—only counterfactual intervention isolates the true shared cause, solar UV radiation."
+      },
+      "audioBriefingScript": "When you drop a ceramic mug and it shatters across the tile floor, causation feels like the most tangible force in the universe. Aristotle originally organized explanation into Four Causes: the clay it was made of (Material), its cylindrical shape (Formal), your slipping fingers and gravity (Efficient), and its purpose of holding hot tea (Final). Modern physics dropped Final Causes from inanimate matter, focusing on mathematical laws and efficient pushes. Then, in 1748, Scottish skeptic David Hume dropped a philosophical bombshell: watch one billiard ball strike another as closely as you please—you see contact, then motion, repeated reliably, yet you NEVER observe any invisible glue of 'necessary connection' binding them! What we call causation, Hume argued, is constant conjunction woven into mental habit. Two centuries later, David Lewis upgraded Hume with Counterfactual Causation—A caused B when B would not have happened without A—giving modern epidemiology and causal AI their foundation. Zooming out to the entire cosmos, G. W. Leibniz pushed causation to its ultimate cliff with the Principle of Sufficient Reason: why does ANY contingent cosmos exist rather than sheer nothingness? Leaving humanity's sharpest cosmological fork: a Necessary Ground, or Bertrand Russell's stark Brute Fact.",
+      "forensicLab": {
+        "id": "phil_mm_for_1",
+        "documentTitle": "An Enquiry Concerning Human Understanding (Section VII, Part II)",
+        "documentOrigin": "David Hume · Edinburgh / London, 1748",
+        "fullExcerpt": "When we look about us towards external objects, and consider the operation of causes, we are never able, in a single instance, to discover any power or necessary connexion; any quality, which binds the effect to the cause, and renders the one an infallible consequence of the other. We only find, that the one does actually, in fact, follow the other. The impulse of one billiard-ball is attended with motion in the second. This is the whole that appears to the outward senses. All events seem entirely loose and separate. One event follows another; but we never can observe any tie between them. They seem conjoined, but never connected. Upon the whole, there appears not, throughout all nature, any one instance of connexion which is conceivable by us.",
+        "phrases": [
+          {
+            "id": "phil_mm_f1_p1",
+            "phrase": "we are never able, in a single instance, to discover any power or necessary connexion",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Hume's empirical observation: strict sensory inspection of a single cause-effect event never reveals an invisible metaphysical force-bond."
+          },
+          {
+            "id": "phil_mm_f1_p2",
+            "phrase": "The impulse of one billiard-ball is attended with motion in the second",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Hume chooses an unmistakable everyday parlor-game example so every reader—not just Latin scholastics—can test his claim directly with their own eyes."
+          },
+          {
+            "id": "phil_mm_f1_p3",
+            "phrase": "They seem conjoined, but never connected",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Hume's signature empiricist thesis: collapsing rationalist 'necessary connection' into mere observed constant conjunction (regularity)."
+          },
+          {
+            "id": "phil_mm_f1_p4",
+            "phrase": "renders the one an infallible consequence of the other",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Hume targets the intellectual 'cost' of rationalist certainty—exposing how overclaiming infallible causal powers buys false metaphysical security without empirical payment."
+          }
+        ],
+        "historianTakeaway": "Hume's billiard-ball dissection awakened Immanuel Kant from his 'dogmatic slumber' and directly motivated modern counterfactual and interventionist models of scientific causation."
+      },
+      "codexConceptTitle": "Humean Regularity, Counterfactual Causation & Leibniz's PSR",
+      "codexConceptSummary": "Aristotle's Four Causes, Hume's critique of necessary connection, Lewis's counterfactual test, and Leibniz's Principle of Sufficient Reason map how science explains events—and why existence itself remains a mystery."
+    },
+    {
+      "lessonId": "phil_mm_m2_mind_body_dualism",
+      "masteryTier": 2,
+      "themeTags": ["Mind-Body Problem", "Substance Dualism", "Avicenna", "Princess Elisabeth", "Epiphenomenalism"],
+      "yearStart": 1020,
+      "yearEnd": 1874,
+      "modernBridge": {
+        "headline": "Why Anesthesia, Brain Injuries & Conservation of Energy Reshape Mind Science",
+        "modernConnection": "Every time targeted anesthesia turns off consciousness in seconds or a localized stroke alters speech without touching musical memory, clinicians confront the exact mind-body intimacy Princess Elisabeth emphasized in 1643. Understanding why classical Substance Dualism clashes with physical causal closure explains why modern neuroscience seeks unified brain-mind explanations.",
+        "everydayExample": "Notice how a single cup of espresso or a mild concussion immediately shifts your mood, focus, and awareness—vividly dramatizing Princess Elisabeth's question of how an immaterial mind could stay so tightly coupled to physical chemistry."
+      },
+      "audioBriefingScript": "Close your eyes and think of a lemon. Your thought feels utterly weightless, private, and invisible—nothing like three pounds of salty gray tissue firing electrical ions inside your skull. That jarring contrast birthed the Mind-Body Problem. Six centuries before Descartes, the Persian philosopher-physician Ibn Sīnā—known in Europe as Avicenna—imagined a Floating Man created instantly in mid-air with zero touch, sight, or hearing. Even completely stripped of bodily awareness, Avicenna argued, the man would still know unmistakably 'I exist,' pointing toward a self distinct from flesh. In 1641, René Descartes formalized Substance Dualism: reality splits cleanly into physical matter occupying space (res extensa) and non-physical thinking mind (res cogitans). Yet two years later, Princess Elisabeth of Bohemia wrote Descartes a devastating letter: if physical motion requires surface contact and push, how can an unextended, weightless soul ever push physical brain spirits to raise your arm? Unable to defeat Elisabeth's Interaction Problem—now reinforced by physical conservation of energy—later dualists retreated to Property Dualism and T. H. Huxley's Epiphenomenalism, treating consciousness as a causally powerless steam whistle above the brain's locomotive.",
+      "forensicLab": {
+        "id": "phil_mm_for_2",
+        "documentTitle": "Letter to René Descartes (The Interaction Problem)",
+        "documentOrigin": "Princess Elisabeth of Bohemia · The Hague, May 16, 1643 (trans. Lisa Shapiro)",
+        "fullExcerpt": "I beseech you to tell me how the soul of a human being (it being only a thinking substance) can determine the bodily spirits, in order to bring about voluntary actions. For it seems that all determination of movement happens through the impulsion of the thing moved, by the manner in which it is pushed by that which moves it, or else by the particular qualities and shape of the surface of the latter. Physical contact is required for the first two conditions, extension for the third. You entirely exclude the one from the notion you have of the soul, and the other appears to me incompatible with an immaterial thing.",
+        "phrases": [
+          {
+            "id": "phil_mm_f2_p1",
+            "phrase": "how the soul of a human being (it being only a thinking substance) can determine the bodily spirits",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Elisabeth frames her challenge strictly inside Descartes' own technical vocabulary ('thinking substance,' 'bodily spirits') so he cannot dodge the contradiction."
+          },
+          {
+            "id": "phil_mm_f2_p2",
+            "phrase": "all determination of movement happens through the impulsion of the thing moved",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Elisabeth invokes Descartes' own mechanistic physics—where changing physical motion requires physical impulse, momentum transfer, and spatial contact."
+          },
+          {
+            "id": "phil_mm_f2_p3",
+            "phrase": "Physical contact is required for the first two conditions, extension for the third",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Elisabeth audits the exact 'mechanical budget' of early modern physics: motion cannot be bought for free without spatial extension and physical contact."
+          },
+          {
+            "id": "phil_mm_f2_p4",
+            "phrase": "incompatible with an immaterial thing",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Elisabeth's incisive philosophical verdict: Cartesian dualism's own definitions make mind-to-body causation internally incoherent, pushing early modern thought toward monism and physicalism."
+          }
+        ],
+        "historianTakeaway": "Princess Elisabeth's concise 1643 letter remains one of philosophy's sharpest critiques—revealing the exact causal-interaction fracture that forced modern philosophy of mind beyond Cartesian Substance Dualism."
+      },
+      "codexConceptTitle": "Substance Dualism, Avicenna's Floating Man & The Interaction Problem",
+      "codexConceptSummary": "Avicenna and Descartes separated conscious mind from extended matter, yet Princess Elisabeth's Interaction Problem and physical causal closure exposed dualism's deepest hurdle."
+    },
+    {
+      "lessonId": "phil_mm_m2_physicalism_functionalism",
+      "masteryTier": 2,
+      "themeTags": ["Physicalism", "Identity Theory", "Multiple Realizability", "Functionalism", "Chinese Room"],
+      "yearStart": 1949,
+      "yearEnd": 1980,
+      "modernBridge": {
+        "headline": "Large Language Models, Neural Architectures & The Syntax-vs-Semantics War",
+        "modernConnection": "Every contemporary debate over whether frontier AI systems genuinely 'understand' language or merely predict plausible statistical tokens is a direct replay of Putnam's substrate-neutral Functionalism colliding with John Searle's 1980 Chinese Room and the Systems and Robot replies.",
+        "everydayExample": "When an LLM translates classical Sanskrit or writes legal briefs without having eyes, a body, or lived experience of pain, ask Searle's question: is fluent symbol processing enough for real semantic understanding?"
+      },
+      "audioBriefingScript": "By the mid-twentieth century, philosophy of mind launched a full-scale physicalist revolution against Descartes' ghostly soul. First, in 1949, Gilbert Ryle mocked Cartesian dualism as the 'Ghost in the Machine'—a category mistake akin to inspecting every college, library, and stadium at Oxford and still asking where 'the University' hides. Next, U. T. Place and J. J. C. Smart proposed Mind-Brain Identity Theory: mental states are literally physical brain states, just as lightning is electrical discharge and water is H₂O. That tidy equation lasted barely a decade before Hilary Putnam overturned it in 1967 with Multiple Realizability: an octopus—or a silicon alien—has radically different biology from a mammal yet still feels pain. Therefore, Putnam argued, mental states are defined not by raw chemical hardware, but by their causal-functional role: Functionalism treats the mind like software running on diverse substrates. Functionalism powered cognitive science and artificial intelligence—until 1980, when John Searle locked himself inside the Chinese Room with an English lookup manual, passing fluent Chinese notes without understanding a single character and forcing AI research to confront the chasm between formal syntax and genuine meaning.",
+      "causalDomino": {
+        "id": "phil_mm_dom_2",
+        "catalystTitle": "From Ryle's Anti-Dualism to Functionalism & The Chinese Room",
+        "catalystDate": "1949 – 1980",
+        "orderedChain": [
+          {
+            "id": "phil_mm_d2_1",
+            "title": "Gilbert Ryle Dismantles Cartesian Dualism as a Category Mistake",
+            "role": "PRECONDITION",
+            "explanation": "The Concept of Mind (1949) exposes 'the Ghost in the Machine,' clearing the ground for scientific physicalist theories of mental life."
+          },
+          {
+            "id": "phil_mm_d2_2",
+            "title": "Place & Smart Propose Mind-Brain Type Identity Theory",
+            "role": "PRECONDITION",
+            "explanation": "Equating mental states directly with specific neural types (like pain = C-fiber firing) offers a clean materialist reduction."
+          },
+          {
+            "id": "phil_mm_d2_3",
+            "title": "Putnam's Multiple Realizability Launches Functionalism",
+            "role": "TRIGGER",
+            "explanation": "Showing that octopuses, mammals, and potentially machines can share identical mental roles across diverse substrates establishes the mind-as-software paradigm."
+          },
+          {
+            "id": "phil_mm_d2_4",
+            "title": "Searle's Chinese Room Challenges Pure Computational Strong AI",
+            "role": "RIPPLE",
+            "explanation": "In 1980, Searle separates syntax from semantics—igniting the enduring Systems, Robot, and LLM understanding debates."
+          }
+        ],
+        "socraticSynthesis": "Functionalism rescued physicalism from biological chauvinism through Multiple Realizability—yet opened the exact computational frontier where Searle's Chinese Room challenges whether syntax alone ever yields understanding."
+      },
+      "codexConceptTitle": "Multiple Realizability, Functionalism & The Chinese Room",
+      "codexConceptSummary": "Putnam's Functionalism defines mental states by causal role across diverse physical hardware, while Searle's Chinese Room tests whether pure symbol manipulation ever creates real semantic understanding."
+    },
+    {
+      "lessonId": "phil_mm_m2_hard_problem_qualia",
+      "masteryTier": 3,
+      "themeTags": ["Qualia", "Hard Problem", "Nagel", "Mary's Room", "Illusionism"],
+      "yearStart": 1974,
+      "yearEnd": 1996,
+      "modernBridge": {
+        "headline": "Animal Sentience Policy, Anesthesia Monitoring & Detecting Consciousness in AI",
+        "modernConnection": "When lawmakers debate whether octopuses and lobsters feel subjective pain, or anesthesiologists build EEG monitors to verify zero hidden awareness during surgery, Nagel's 'what-it-is-like' criterion and Chalmers' Hard Problem become urgent empirical and ethical benchmarks—while Illusionists warn us not to get tricked by fluent chatbot mimicry.",
+        "everydayExample": "You can tell a friend the exact 650-nanometer wavelength of crimson light and the cone-cell firing rate on your retina—yet none of those numbers ever hands them the raw subjective experience of seeing red."
+      },
+      "audioBriefingScript": "Suppose neuroscientists finally map every single synapse, hormone, and electrical spike inside a human brain with atomic precision. Would anything still be left unexplained? In 1974, Thomas Nagel said yes by asking 'What is it like to be a bat?' Knowing every acoustic frequency of echolocation still never tells you what navigating a dark cave FEELS like from the bat's first-person vantage point. In 1982, Frank Jackson sharpened the wedge with Mary's Room: raised in a black-and-white lab, Mary learns every physical truth about human color vision, yet when she finally sees a bright red tomato, she learns something startlingly new—the raw subjective quality, or qualia, of red. In 1995, David Chalmers named this chasm the Hard Problem of Consciousness: explaining functional memory or vision is an 'Easy Problem' of mechanism, whereas explaining WHY neural firing feels like anything at all—rather than occurring in the dark inside a Philosophical Zombie—defies purely mechanical reduction. Daniel Dennett fired back with Illusionism: there is no magic Cartesian Theater painting non-physical qualia; your brain's simplified introspective interface merely tricks you into thinking complex neural discriminations are irreducible magic.",
+      "rashomon": {
+        "id": "phil_mm_rash_2",
+        "eventTitle": "The Mary's Room & Hard Problem Colloquium",
+        "dateLabel": "Consciousness Studies · Contemporary Debate",
+        "accounts": [
+          {
+            "id": "phil_mm_r2_a1",
+            "speakerRole": "Chalmersian Property Dualist",
+            "vantagePoint": "Irreducible Phenomenal Qualia",
+            "accountText": "Mary already knew every optical equation and neural firing pattern inside her monochrome lab—yet seeing red for the first time unmistakably revealed a genuine new fact about the world: what red feels like. Because a physically identical Philosophical Zombie is logically conceivable without inner experience, physics alone cannot entail consciousness."
+          },
+          {
+            "id": "phil_mm_r2_a2",
+            "speakerRole": "Physicalist (Ability & Phenomenal Concepts)",
+            "vantagePoint": "Non-Reductive / Concept-Dualist Physicalism",
+            "accountText": "Mary did not discover a spooky non-physical ghost-property floating outside physics! She already knew the complete physical reality of color; stepping outside merely gave her new practical abilities—how to recognize and imagine red—plus a direct first-person phenomenal concept referring to the exact same physical brain state she studied in black-and-white."
+          },
+          {
+            "id": "phil_mm_r2_a3",
+            "speakerRole": "Dennettian Illusionist",
+            "vantagePoint": "Eliminating the Cartesian Theater",
+            "accountText": "The entire thought experiment secretly assumes you really CAN imagine knowing ALL physical facts about the brain and still being surprised! In truth, 'ineffable, intrinsic qualia' are an introspective user-interface simplification—solve the functional and meta-problem mechanisms explaining why Mary's brain reports astonishment, and no magical Hard Problem remains."
+          }
+        ],
+        "factualConsensus": "All three speakers agree that Mary's neurobiology is fully physical, that she possessed complete third-person textbook neuroscience inside the black-and-white room, and that she reacts with genuine verbal surprise upon seeing the red tomato.",
+        "valueDivergencePrompt": "What core philosophical disagreement divides these three interpretations of Mary stepping out of her black-and-white room?",
+        "divergenceOptions": [
+          "Whether Mary's first experience of red reveals a genuinely non-physical metaphysical fact, merely a new practical ability or concept of the same physical brain state, or a misconception produced by introspective user-interface illusions.",
+          "Whether ripe tomatoes actually reflect light near the long-wavelength red end of the visible spectrum.",
+          "Whether human retinas contain photoreceptor cones sensitive to different frequencies of light.",
+          "Whether Mary had access to black-and-white textbooks and television monitors while living inside the laboratory."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Mary's Room endures because it isolates the exact fault line of consciousness studies: does first-person experience point to a hole in physical ontology, a distinct mode of knowing physical reality, or a clever introspective illusion?"
+      },
+      "codexConceptTitle": "Qualia, Mary's Room, The Hard Problem & Illusionism",
+      "codexConceptSummary": "Nagel's Bat, Jackson's Mary's Room, and Chalmers' Hard Problem challenge physicalism over subjective qualia, while Ability-Hypothesis physicalists and Dennettian Illusionists seek to dissolve the explanatory gap."
+    },
+    {
+      "lessonId": "phil_mm_m2_panpsychism_embodied",
+      "masteryTier": 3,
+      "themeTags": ["Panpsychism", "Global Workspace", "Integrated Information", "Extended Mind", "Cognition"],
+      "yearStart": 1927,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "Smartphones as Cognitive Organs, Neuro-Rights & Adversarial Brain-Scan Trials",
+        "modernConnection": "If Andy Clark and David Chalmers's Extended Mind Thesis is right, seizing a person's smartphone or tampering with their memory-assisting apps looks less like inspecting property and more like intruding on their mind—directly reshaping digital privacy law. Simultaneously, global neuroimaging labs are pitting Global Workspace Theory against Integrated Information Theory in historic open-science tests.",
+        "everydayExample": "Notice the sudden jolt of disorientation when your phone battery dies mid-trip: contact lists, maps, calendars, and working memory have become tightly coupled extensions of how you navigate daily life."
+      },
+      "audioBriefingScript": "When both Cartesian Dualism and crude Physicalism hit deep walls over consciousness, twenty-first-century thinkers opened three thrilling new frontiers. First, Russellian Panpsychism—inspired by Bertrand Russell's 1927 observation that physics describes only matter's mathematical behavior, never its intrinsic inner nature—proposes rudimentary experiential qualities are woven into reality's base layer, avoiding magical emergence from zero while confronting William James's tough Combination Problem of how micro-experiences unify into one human mind. Second, empirical neuroscientists turned rival consciousness theories into laboratory tests: Global Workspace Theory predicts consciousness sparks when information broadcasts across prefrontal-parietal networks, whereas Integrated Information Theory measures unified cause-effect complexity as Phi in posterior sensory cortex—now tested head-to-head in international adversarial brain-scan collaborations. Third, Andy Clark and David Chalmers challenged the assumption that minds stop neatly at the skull. Comparing biological memory in Inga with Otto's constantly trusted Alzheimer's notebook, their Extended Mind Thesis invokes the Parity Principle: whenever external notebooks, tools, or digital devices play the exact same reliable functional role as brain memory, they literally form part of your cognitive mind.",
+      "dilemma": {
+        "id": "phil_mm_dil_2",
+        "roleTitle": "Chair of Neuro-Ethics & Cognitive Science · Global Research Commission",
+        "setting": "Policy & Research Charter · Consciousness Biomarkers & Cognitive Privacy",
+        "scenario": "Your commission must advise hospitals, AI regulators, and courts on two converging frontiers: (1) how to evaluate consciousness in minimally responsive coma patients and advanced AI systems while GWT, IIT, and Panpsychism remain contested, and (2) whether courts should treat trusted personal memory devices (like Otto's medical notebook or an Alzheimer's assistive phone) under strong 'Extended Mind' cognitive-privacy protections rather than ordinary consumer property.",
+        "constraints": [
+          "No single theory of consciousness (GWT, IIT, or Russellian Panpsychism) has achieved universal empirical consensus yet.",
+          "Both false negatives (missing real awareness in a coma patient) and false positives (projecting feelings onto hollow AI text engines) carry grave ethical stakes.",
+          "External assistive memory tools play life-critical functional roles for patients while still differing biologically from neural tissue."
+        ],
+        "options": [
+          {
+            "id": "phil_mm_dil2_a",
+            "label": "Use multi-indicator empirical convergence (GWT + IIT markers) for clinical caution while granting strong cognitive-integrity protections to assistive extended-mind tools",
+            "tradeOffSummary": "Avoids dogmatic commitment to one unproven theory while protecting vulnerable patients and tightly coupled cognitive prosthetics from reckless intrusion.",
+            "consequence": "Mirrors emerging neuro-rights jurisprudence and the multi-theory adversarial neuroscience model—balancing epistemic humility with practical protection of human dignity and cognitive autonomy.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_mm_dil2_b",
+            "label": "Declare Integrated Information Theory's Phi formula the sole legal definition of consciousness—granting rights to simple logic circuits while denying any legal status to external memory tools",
+            "tradeOffSummary": "Creates a single mathematical threshold, yet triggers Scott Aaronson's passive-grid counterexample and leaves assistive cognitive devices legally unprotected.",
+            "consequence": "Prematurely locks law onto one contested metric before adversarial brain-scan collaborations have resolved IIT's empirical and theoretical criticisms.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_mm_dil2_c",
+            "label": "Adopt strict skull-bound biological chauvinism—dismissing both non-human consciousness biomarkers and all extended cognitive tools as mere lifeless hardware",
+            "tradeOffSummary": "Draws a simple anatomical border at the skull, at the cost of ignoring clinical covert-awareness discoveries and real cognitive disability accommodations.",
+            "consequence": "Fails patients who rely on externalized memory prosthetics and overlooks empirical advances detecting hidden awareness in brain-injured individuals.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Contemporary neuroethics and open-science consortiums embrace multi-theory adversarial testing (comparing GWT, IIT, and higher-order models) alongside emerging 'cognitive liberty' frameworks informed by the Extended Mind Thesis."
+      },
+      "codexConceptTitle": "Panpsychism, GWT vs. IIT & The Extended Mind Thesis",
+      "codexConceptSummary": "Russellian Panpsychism probes matter's intrinsic nature, GWT and IIT compete inside adversarial brain scans, and Clark & Chalmers's Parity Principle extends cognition beyond skin and skull."
+    }
+  ]
+}

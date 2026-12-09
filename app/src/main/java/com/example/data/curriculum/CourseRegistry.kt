@@ -17,6 +17,7 @@ object CourseRegistry {
     const val COURSE_GOVERNANCE_GLOBAL = "governance_global_order"
     const val COURSE_LOGIC_EPISTEMOLOGY = "logic_epistemology"
     const val COURSE_ETHICS_MORAL = "ethics_moral_philosophy"
+    const val COURSE_METAPHYSICS_MIND = "metaphysics_mind"
 
     val mainTopics: List<MainTopic> = listOf(
         MainTopic(
@@ -133,15 +134,15 @@ object CourseRegistry {
                     accentHex = 0xFF9A5B13
                 ),
                 SubtopicCourse(
-                    id = "metaphysics_mind",
+                    id = COURSE_METAPHYSICS_MIND,
                     mainTopicId = "philosophy",
-                    title = "Metaphysics, Consciousness & Mind",
-                    subtitle = "Free Will, Personal Identity, Hard Problem of Consciousness & AI Minds",
-                    eraCount = 4,
-                    lessonCount = 16,
-                    packAssetPath = "",
-                    isAvailable = false,
-                    accentHex = 0xFF1D4ED8
+                    title = "Metaphysics, Mind & Reality",
+                    subtitle = "Ontology, Personal Identity, Time, Causation, Dualism, Qualia & Extended Mind",
+                    eraCount = MetaphysicsMindCatalog.eras.size,
+                    lessonCount = MetaphysicsMindCatalog.allLessons.size,
+                    packAssetPath = "packs/metaphysics_mind_pack_v1.json",
+                    isAvailable = true,
+                    accentHex = 0xFF0E7490
                 ),
                 SubtopicCourse(
                     id = "global_philosophy",
@@ -228,7 +229,8 @@ object CourseRegistry {
         ConstitutionalTheoryCatalog,
         GovernanceGlobalCatalog,
         LogicEpistemologyCatalog,
-        EthicsMoralCatalog
+        EthicsMoralCatalog,
+        MetaphysicsMindCatalog
     )
 
     val liveCourses: List<SubtopicCourse> = mainTopics

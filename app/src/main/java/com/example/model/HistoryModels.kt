@@ -494,6 +494,40 @@ data class ChronoRegionTrack(
             PHIL_ETH_META,
             PHIL_ETH_GLOBAL
         )
+
+        val PHIL_MM_ONTOLOGY = ChronoRegionTrack(
+            id = "phil_mm_ontology",
+            shortLabel = "Being & Reality",
+            regions = setOf(
+                "Ontology & Universals",
+                "Identity & Time",
+                "Causation & Cosmology"
+            )
+        )
+        val PHIL_MM_MIND = ChronoRegionTrack(
+            id = "phil_mm_mind",
+            shortLabel = "Mind & Consciousness",
+            regions = setOf(
+                "Dualism & Physicalism",
+                "Qualia & Hard Problem",
+                "Embodied & Extended Mind"
+            )
+        )
+        val PHIL_MM_EXISTENCE = ChronoRegionTrack(
+            id = "phil_mm_existence",
+            shortLabel = "Freedom & Meaning",
+            regions = setOf(
+                "Free Will & Determinism",
+                "Phenomenology & Dasein",
+                "Existentialism & Absurd"
+            )
+        )
+
+        val metaphysicsMindTracks: List<ChronoRegionTrack> = listOf(
+            PHIL_MM_ONTOLOGY,
+            PHIL_MM_MIND,
+            PHIL_MM_EXISTENCE
+        )
     }
 }
 
