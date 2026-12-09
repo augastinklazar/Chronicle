@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.GradientTemplateStyle
 import com.example.ui.theme.ObsidianVoid
@@ -79,18 +80,24 @@ private object ProceduralGrainCache {
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Custom AGSL RuntimeShader Programs (Android 13+ / API 33+)
+// Parameterized Custom AGSL RuntimeShader Programs (Android 13+ / API 33+)
 // Coordinates: fragCoord.y = 0 at top, fragCoord.y = iResolution.y at bottom.
-// Uniforms: iResolution (float2), iTime (float), iIntensity (float).
+// Uniforms: iResolution (float2), iTime (float), iIntensity (float),
+//           iColorVoid (float3), iColorMid (float3), iColorGlow (float3),
+//           iPhaseOffset (float).
 // ──────────────────────────────────────────────────────────────────────────────
 
 /**
- * Shader 1: AURORA_SILK_AGSL (Diagonal Liquid Plasma & Incandescent Core)
+ * Shader 1: AURORA_SILK_AGSL (Parameterized Diagonal Liquid Plasma & Incandescent Core)
  */
 private const val AURORA_SILK_AGSL = """
 uniform float2 iResolution;
 uniform float iTime;
 uniform float iIntensity;
+uniform float3 iColorVoid;
+uniform float3 iColorMid;
+uniform float3 iColorGlow;
+uniform float iPhaseOffset;
 
 float hash21(float2 p) {
     p = fract(p * float2(123.34, 456.21));
@@ -100,15 +107,15 @@ float hash21(float2 p) {
 
 half4 main(float2 fragCoord) {
     float2 uv = fragCoord / max(iResolution, float2(1.0));
-    float t = iTime * 0.35;
+    float t = (iTime + iPhaseOffset) * 0.35;
 
-    // Deep obsidian-abyssal base (#081516 -> #0D1824)
-    float3 voidA = float3(0.031, 0.082, 0.086);
-    float3 voidB = float3(0.051, 0.094, 0.141);
-    float3 emerald = float3(0.106, 0.588, 0.380);    // #1B9661
-    float3 mintGlow = float3(0.114, 0.906, 0.651);   // #1DE7A6
-    float3 cyanCore = float3(0.525, 1.000, 0.965);   // #86FFF6
-    float3 whitePeak = float3(0.950, 1.000, 0.992);  // Specular core
+    // Parameterized deep void -> jewel mid-tone -> luminous plume -> specular core
+    float3 voidA     = iColorVoid;
+    float3 voidB     = mix(iColorVoid, iColorMid * 0.30 + float3(0.02, 0.03, 0.055), 0.38);
+    float3 midBand   = iColorMid;
+    float3 brightMid = mix(iColorMid, iColorGlow, 0.54);
+    float3 glowCore  = iColorGlow;
+    float3 whitePeak = mix(iColorGlow, float3(0.97, 0.99, 1.0), 0.72);
 
     // Diagonal fluid warp
     float2 p = uv;
@@ -116,7 +123,7 @@ half4 main(float2 fragCoord) {
     float wave = 0.16 * sin(p.x * 3.1 + t) + 0.12 * cos(p.y * 2.6 - t * 0.8);
     float ribbon = exp(-pow((diag + wave) * 2.6, 2.0));
 
-    // Orbiting luminous emerald plume
+    // Orbiting luminous plume
     float2 plumePos = float2(0.55 + 0.28 * cos(t * 0.9), 0.52 + 0.24 * sin(t * 0.7));
     float plume = exp(-pow(length((uv - plumePos) * float2(1.1, 0.85)) * 1.9, 2.0));
 
@@ -125,10 +132,10 @@ half4 main(float2 fragCoord) {
     float core = exp(-pow(length((uv - corePos) * float2(1.4, 1.0)) * 2.9, 2.0));
 
     float3 col = mix(voidA, voidB, uv.y);
-    col = mix(col, emerald, clamp(ribbon * 0.85 + plume * 0.45, 0.0, 1.0) * iIntensity);
-    col = mix(col, mintGlow, clamp(ribbon * plume * 1.15 + core * 0.55, 0.0, 1.0) * iIntensity);
-    col = mix(col, cyanCore, clamp(pow(core, 1.35) * 0.95, 0.0, 1.0) * iIntensity);
-    col = mix(col, whitePeak, clamp(pow(core, 2.8) * 0.85, 0.0, 1.0) * iIntensity);
+    col = mix(col, midBand, clamp(ribbon * 0.85 + plume * 0.45, 0.0, 1.0) * iIntensity);
+    col = mix(col, brightMid, clamp(ribbon * plume * 1.15 + core * 0.55, 0.0, 1.0) * iIntensity);
+    col = mix(col, glowCore, clamp(pow(core, 1.35) * 0.92, 0.0, 1.0) * iIntensity);
+    col = mix(col, whitePeak, clamp(pow(core, 2.8) * 0.80, 0.0, 1.0) * iIntensity);
 
     // Ultra-subtle anti-banding dither only (keeps silk smoothness)
     float dither = (hash21(fragCoord) - 0.5) * 0.014;
@@ -138,12 +145,16 @@ half4 main(float2 fragCoord) {
 """
 
 /**
- * Shader 2: COBALT_STIPPLE_AGSL (Sculptural Matte Cobalt Noir & Risograph Boundary-Stippling)
+ * Shader 2: COBALT_STIPPLE_AGSL (Parameterized Matte Sculptural Masses & Risograph Boundary-Stippling)
  */
 private const val COBALT_STIPPLE_AGSL = """
 uniform float2 iResolution;
 uniform float iTime;
 uniform float iIntensity;
+uniform float3 iColorVoid;
+uniform float3 iColorMid;
+uniform float3 iColorGlow;
+uniform float iPhaseOffset;
 
 float hash21(float2 p) {
     p = fract(p * float2(127.1, 311.7));
@@ -153,15 +164,15 @@ float hash21(float2 p) {
 
 half4 main(float2 fragCoord) {
     float2 uv = fragCoord / max(iResolution, float2(1.0));
-    float t = iTime * 0.25;
+    float t = (iTime + iPhaseOffset) * 0.25;
 
-    // Charcoal-indigo obsidian masses -> electric cobalt -> periwinkle -> frosted lavender mist
-    float3 obsidian   = float3(0.035, 0.043, 0.059); // #090B0F
-    float3 charcoal   = float3(0.102, 0.102, 0.133); // #1A1A22
-    float3 indigoMid  = float3(0.216, 0.224, 0.357); // #37395B
-    float3 cobalt     = float3(0.345, 0.396, 0.949); // #5865F2
-    float3 periwinkle = float3(0.627, 0.612, 0.867); // #A09CDD
-    float3 lavender   = float3(0.824, 0.718, 0.890); // #D2B7E3
+    // Parameterized obsidian masses -> jewel ridge -> soft mist glow
+    float3 obsidian   = iColorVoid * 0.45;
+    float3 charcoal   = iColorVoid;
+    float3 deepMid    = mix(iColorVoid, iColorMid, 0.44);
+    float3 primaryBand = iColorMid;
+    float3 ridgeTone  = mix(iColorMid, iColorGlow, 0.52);
+    float3 mistGlow   = iColorGlow;
 
     // Two sculptural dark-mass lobes shearing slowly over the canvas
     float2 lobeA = uv - float2(0.18 + 0.09 * cos(t * 0.8), 0.22 + 0.07 * sin(t * 0.6));
@@ -178,22 +189,22 @@ half4 main(float2 fragCoord) {
     float stippleFine   = hash21(fragCoord);
     float boundaryNoise = (stippleCoarse - 0.5) * 0.18;
 
-    float cobaltBand = exp(-pow((ridgeField + boundaryNoise * 0.75) * 2.55, 2.0));
-    float periwinkleRidge = exp(-pow((ridgeField - 0.08 * sin(t) + boundaryNoise * 0.55) * 4.3, 2.0));
-    float lavenderMist = exp(-pow((ridgeField - 0.14 * cos(t * 0.8) + boundaryNoise * 0.45) * 6.4, 2.0));
+    float mainBand  = exp(-pow((ridgeField + boundaryNoise * 0.75) * 2.55, 2.0));
+    float ridgeGlow = exp(-pow((ridgeField - 0.08 * sin(t) + boundaryNoise * 0.55) * 4.3, 2.0));
+    float softMist  = exp(-pow((ridgeField - 0.14 * cos(t * 0.8) + boundaryNoise * 0.45) * 6.4, 2.0));
 
     // Preserve sculptural dark corners with stippled falloff
     float massEdge = smoothstep(0.16, 0.54, min(dA, dB) + boundaryNoise * 0.55);
 
     float3 col = mix(obsidian, charcoal, 0.68 + 0.32 * uv.y);
-    col = mix(col, indigoMid, clamp(cobaltBand * 0.95, 0.0, 1.0) * iIntensity);
-    col = mix(col, cobalt, clamp(cobaltBand * 0.72 + periwinkleRidge * 0.48, 0.0, 1.0) * iIntensity);
-    col = mix(col, periwinkle, clamp(periwinkleRidge * 0.78, 0.0, 1.0) * iIntensity);
-    col = mix(col, lavender, clamp(lavenderMist * 0.62, 0.0, 1.0) * iIntensity);
+    col = mix(col, deepMid, clamp(mainBand * 0.95, 0.0, 1.0) * iIntensity);
+    col = mix(col, primaryBand, clamp(mainBand * 0.72 + ridgeGlow * 0.48, 0.0, 1.0) * iIntensity);
+    col = mix(col, ridgeTone, clamp(ridgeGlow * 0.78, 0.0, 1.0) * iIntensity);
+    col = mix(col, mistGlow, clamp(softMist * 0.60, 0.0, 1.0) * iIntensity);
     col = mix(obsidian * 1.12, col, 0.50 + 0.50 * massEdge);
 
     // Tactile risograph stipple grain concentrated softly across mid-tones & boundaries
-    float edgeFocus = 0.55 + 0.45 * clamp(cobaltBand + periwinkleRidge, 0.0, 1.0);
+    float edgeFocus = 0.55 + 0.45 * clamp(mainBand + ridgeGlow, 0.0, 1.0);
     float grain = ((stippleCoarse * 0.65 + stippleFine * 0.35) - 0.5) * (0.125 * edgeFocus * (0.45 + 0.55 * iIntensity));
     col = clamp(col + grain, 0.0, 1.0);
     return half4(col, 1.0);
@@ -201,12 +212,16 @@ half4 main(float2 fragCoord) {
 """
 
 /**
- * Shader 3: EMBER_RIBBON_AGSL (Cool Petrol-Teal Upper Sky -> Ochre -> Lower Incandescent Thermal Horizon)
+ * Shader 3: EMBER_RIBBON_AGSL (Parameterized Cool Upper Atmosphere -> Warm Mid Bridge -> Thermal Lower Horizon)
  */
 private const val EMBER_RIBBON_AGSL = """
 uniform float2 iResolution;
 uniform float iTime;
 uniform float iIntensity;
+uniform float3 iColorVoid;
+uniform float3 iColorMid;
+uniform float3 iColorGlow;
+uniform float iPhaseOffset;
 
 float hash21(float2 p) {
     p = fract(p * float2(234.34, 435.345));
@@ -216,21 +231,22 @@ float hash21(float2 p) {
 
 half4 main(float2 fragCoord) {
     float2 uv = fragCoord / max(iResolution, float2(1.0));
-    float t = iTime * 0.32;
+    float t = (iTime + iPhaseOffset) * 0.32;
     // Android AGSL coordinates: uv.y = 0.0 (top) -> uv.y = 1.0 (bottom)
     float yDown = uv.y;
 
-    float3 obsidian   = float3(0.035, 0.043, 0.059); // #090B0F
-    float3 petrolDark = float3(0.078, 0.106, 0.125); // #141B20
-    float3 petrolTeal = float3(0.071, 0.220, 0.231); // #12383B
-    float3 ochreSand  = float3(0.537, 0.443, 0.318); // #897151
-    float3 tangerine  = float3(0.980, 0.533, 0.247); // #FA883F
-    float3 vermilion  = float3(0.910, 0.231, 0.118); // #E83B1E
-    float3 emberPeak  = float3(1.000, 0.800, 0.520); // Incandescent core
+    float3 obsidian   = iColorVoid * 0.45;
+    float3 upperDark  = iColorVoid;
+    // Cool upper atmospheric lift derived cleanly from iColorVoid
+    float3 upperSky   = clamp(float3(iColorVoid.r * 0.88, iColorVoid.g * 1.48 + 0.04, iColorVoid.b * 1.62 + 0.05), 0.0, 1.0);
+    float3 midBridge  = mix(iColorVoid, iColorMid, 0.74);
+    float3 warmGlow   = iColorGlow;
+    float3 deepEmber  = mix(iColorMid, iColorGlow * float3(0.95, 0.48, 0.38), 0.56);
+    float3 emberPeak  = mix(iColorGlow, float3(1.0, 0.90, 0.78), 0.52);
 
-    // Upper 45% cool petrol-teal sky -> warm ochre mid-band -> lower 40% thermal ember horizon
+    // Upper 45% cool sky -> warm mid-band -> lower 40% thermal glow horizon
     float upperMask = 1.0 - smoothstep(0.18, 0.62, yDown);
-    float ochreBand = exp(-pow((yDown - 0.56 + 0.07 * sin(uv.x * 3.2 + t * 0.8)) * 4.4, 2.0));
+    float midBand = exp(-pow((yDown - 0.56 + 0.07 * sin(uv.x * 3.2 + t * 0.8)) * 4.4, 2.0));
     float thermalHorizon = smoothstep(0.46, 0.98, yDown + 0.07 * cos(uv.x * 2.8 - t * 0.65));
 
     // Two sinuous domain-warped ribbons rising out of the lower thermal glow
@@ -244,24 +260,24 @@ half4 main(float2 fragCoord) {
     float ribbon2 = exp(-pow(d2 * 5.8, 2.0)) * smoothstep(0.28, 0.95, yDown);
     float core1 = exp(-pow(d1 * 10.5, 2.0)) * smoothstep(0.45, 0.98, yDown) * (0.60 + 0.40 * sin(yDown * 4.0 + t));
 
-    // Cool petrol-teal upper atmosphere
-    float3 col = mix(obsidian, petrolDark, 0.75 + 0.25 * (1.0 - uv.x));
-    float tealPlume = upperMask * (0.45 + 0.55 * exp(-pow((uv.x - 0.28 + 0.08 * sin(t * 0.5)) * 1.6, 2.0)));
-    col = mix(col, petrolTeal, clamp(tealPlume * 0.85, 0.0, 0.82) * iIntensity);
+    // Cool upper atmosphere
+    float3 col = mix(obsidian, upperDark, 0.75 + 0.25 * (1.0 - uv.x));
+    float skyPlume = upperMask * (0.45 + 0.55 * exp(-pow((uv.x - 0.28 + 0.08 * sin(t * 0.5)) * 1.6, 2.0)));
+    col = mix(col, upperSky, clamp(skyPlume * 0.85, 0.0, 0.82) * iIntensity);
 
-    // Warm ochre bridge across the middle band (45%..65%)
-    col = mix(col, ochreSand, clamp((ochreBand * 0.68 + ribbon1 * 0.35), 0.0, 0.80) * iIntensity);
+    // Warm bridge across the middle band (45%..65%)
+    col = mix(col, midBridge, clamp((midBand * 0.68 + ribbon1 * 0.35), 0.0, 0.80) * iIntensity);
 
-    // Incandescent tangerine-vermilion lower 40% horizon & rising ribbons
-    col = mix(col, tangerine, clamp((thermalHorizon * 0.68 + ribbon1 * 0.65), 0.0, 0.92) * iIntensity);
-    col = mix(col, vermilion, clamp((pow(thermalHorizon, 1.55) * 0.76 + ribbon2 * 0.62), 0.0, 0.92) * iIntensity);
-    col += emberPeak * clamp(core1 * 0.48 + pow(thermalHorizon, 2.8) * 0.22, 0.0, 0.58) * iIntensity;
+    // Incandescent lower 40% horizon & rising ribbons
+    col = mix(col, warmGlow, clamp((thermalHorizon * 0.68 + ribbon1 * 0.65), 0.0, 0.92) * iIntensity);
+    col = mix(col, deepEmber, clamp((pow(thermalHorizon, 1.55) * 0.76 + ribbon2 * 0.62), 0.0, 0.92) * iIntensity);
+    col += emberPeak * clamp(core1 * 0.46 + pow(thermalHorizon, 2.8) * 0.20, 0.0, 0.56) * iIntensity;
 
     // Grounded top-left obsidian vignette for crisp typography
     float topVignette = smoothstep(0.0, 0.75, length(uv - float2(0.08, 0.08)));
     col = mix(obsidian, col, 0.62 + 0.38 * topVignette);
 
-    // Subtle 35mm analog cinema grain (0.075)
+    // Subtle 35mm analog cinema grain
     float grain = (hash21(fragCoord) - 0.5) * (0.042 + 0.035 * iIntensity);
     col = clamp(col + grain, 0.0, 1.0);
     return half4(col, 1.0);
@@ -269,12 +285,16 @@ half4 main(float2 fragCoord) {
 """
 
 /**
- * Shader 4: GOOGLE_PRISM_AGSL (Obsidian Chamber & 4 Orbiting Low-Saturation Google Dark Plumes)
+ * Shader 4: GOOGLE_PRISM_AGSL (Parameterized Obsidian Chamber & Orbiting Low-Saturation Plumes)
  */
 private const val GOOGLE_PRISM_AGSL = """
 uniform float2 iResolution;
 uniform float iTime;
 uniform float iIntensity;
+uniform float3 iColorVoid;
+uniform float3 iColorMid;
+uniform float3 iColorGlow;
+uniform float iPhaseOffset;
 
 float hash21(float2 p) {
     p = fract(p * float2(123.34, 456.21));
@@ -292,13 +312,13 @@ float rotatedPlume(float2 uv, float2 center, float2 invRadius, float angle) {
 
 half4 main(float2 fragCoord) {
     float2 uv = fragCoord / max(iResolution, float2(1.0));
-    float t = iTime * 0.22;
+    float t = (iTime + iPhaseOffset) * 0.22;
 
-    float3 obsidian = float3(0.035, 0.043, 0.059); // #090B0F
-    float3 gBlue    = float3(0.259, 0.522, 0.957); // #4285F4
-    float3 gEmerald = float3(0.118, 0.557, 0.243); // #1E8E3E
-    float3 gAmber   = float3(0.976, 0.671, 0.000); // #F9AB00
-    float3 gCoral   = float3(0.851, 0.188, 0.145); // #D93025
+    float3 obsidian = iColorVoid;
+    float3 plumeA   = mix(float3(0.259, 0.522, 0.957), iColorMid, 0.55);
+    float3 plumeB   = mix(float3(0.118, 0.557, 0.243), iColorGlow, 0.48);
+    float3 plumeC   = mix(float3(0.976, 0.671, 0.000), iColorGlow, 0.35);
+    float3 plumeD   = mix(float3(0.851, 0.188, 0.145), iColorMid, 0.45);
 
     float pBlue = rotatedPlume(
         uv,
@@ -325,14 +345,14 @@ half4 main(float2 fragCoord) {
         -0.38 + 0.20 * cos(t * 0.65)
     );
 
-    float3 glow = gBlue * (pBlue * 0.60)
-        + gEmerald * (pEmerald * 0.50)
-        + gAmber * (pAmber * 0.34)
-        + gCoral * (pCoral * 0.34);
+    float3 glow = plumeA * (pBlue * 0.58)
+        + plumeB * (pEmerald * 0.44)
+        + plumeC * (pAmber * 0.26)
+        + plumeD * (pCoral * 0.24);
 
     // Filmic tonal rolloff keeps obsidian depth luxurious with zero neon blowout
     float3 toned = glow / (1.0 + glow * 0.58);
-    float3 col = obsidian + toned * (0.88 * iIntensity);
+    float3 col = obsidian + toned * (0.86 * iIntensity);
 
     // Matte micro-grain (0.038)
     float grain = (hash21(fragCoord) - 0.5) * 0.038;
@@ -354,19 +374,19 @@ private fun defaultColorsFor(style: GradientTemplateStyle): TemplateDefaultColor
         luminousColor = Color(0xFF86FFF6)
     )
     GradientTemplateStyle.COBALT_STIPPLE -> TemplateDefaultColors(
-        voidColor = Color(0xFF1A1A22),
+        voidColor = Color(0xFF161622),
         midColor = Color(0xFF5865F2),
         luminousColor = Color(0xFFD2B7E3)
     )
     GradientTemplateStyle.EMBER_RIBBON -> TemplateDefaultColors(
         voidColor = Color(0xFF141B20),
-        midColor = Color(0xFF897151),
+        midColor = Color(0xFFB45309),
         luminousColor = Color(0xFFFA883F)
     )
     GradientTemplateStyle.GOOGLE_PRISM -> TemplateDefaultColors(
-        voidColor = ObsidianVoid,
-        midColor = Color(0xFF4285F4),
-        luminousColor = Color(0xFF6DD58C)
+        voidColor = Color(0xFF090B12),
+        midColor = Color(0xFF1E40AF),
+        luminousColor = Color(0xFF8AB4F8)
     )
 }
 
@@ -399,11 +419,19 @@ private object AgslShaderSupport {
         width: Float,
         height: Float,
         time: Float,
-        intensity: Float
+        intensity: Float,
+        voidColor: Color,
+        midColor: Color,
+        luminousColor: Color,
+        phaseOffset: Float
     ): Boolean = try {
         shader.setFloatUniform("iResolution", width, height)
         shader.setFloatUniform("iTime", time)
         shader.setFloatUniform("iIntensity", intensity)
+        shader.setFloatUniform("iColorVoid", voidColor.red, voidColor.green, voidColor.blue)
+        shader.setFloatUniform("iColorMid", midColor.red, midColor.green, midColor.blue)
+        shader.setFloatUniform("iColorGlow", luminousColor.red, luminousColor.green, luminousColor.blue)
+        shader.setFloatUniform("iPhaseOffset", phaseOffset)
         true
     } catch (_: Throwable) {
         false
@@ -411,12 +439,13 @@ private object AgslShaderSupport {
 }
 
 /**
- * Dual-path animated editorial dark gradient template modifier:
+ * Dual-path parameterized animated editorial dark gradient template modifier:
  * - **API 33+ (Android 13+)**: Custom AGSL [RuntimeShader] cached via `remember(style)` and wrapped
- *   in a single [ShaderBrush] inside [drawWithCache]; only `iResolution`, `iTime`, and `iIntensity`
- *   uniforms update in `onDrawBehind` (zero per-frame allocations & zero recompositions).
- * - **API 24–32 (and Robolectric fallback)**: Zero-allocation Compose Canvas elliptical plumes with
- *   pre-cached brushes and tiled 128x128 procedural monochrome grain [ImageBitmap].
+ *   in a single [ShaderBrush] inside [drawWithCache]; only uniforms (`iResolution`, `iTime`,
+ *   `iIntensity`, `iColorVoid`, `iColorMid`, `iColorGlow`, `iPhaseOffset`) update in `onDrawBehind`
+ *   for zero per-frame allocations & zero recompositions.
+ * - **API 24–32 (and Robolectric fallback)**: Zero-allocation Compose Canvas elliptical plumes
+ *   tinted with the exact card palette and phase offset, layered with a cached 128x128 grain texture.
  */
 fun Modifier.premiumGradientTemplate(
     style: GradientTemplateStyle,
@@ -424,7 +453,8 @@ fun Modifier.premiumGradientTemplate(
     scrimOverlay: Boolean = false,
     voidTint: Color? = null,
     midTint: Color? = null,
-    luminousTint: Color? = null
+    luminousTint: Color? = null,
+    phaseOffset: Float = 0f
 ): Modifier = composed {
     val clampedIntensity = intensity.coerceIn(0.15f, 1.15f)
     val defaults = remember(style) { defaultColorsFor(style) }
@@ -449,7 +479,7 @@ fun Modifier.premiumGradientTemplate(
         }
     }
 
-    // Smooth contextual color states for the API 24–32 Canvas fallback (never triggers AGSL realloc)
+    // Smooth contextual color transitions read strictly inside draw lambdas
     val animVoidState: State<Color> = animateColorAsState(
         targetValue = voidTint ?: defaults.voidColor,
         animationSpec = tween(720),
@@ -477,23 +507,32 @@ fun Modifier.premiumGradientTemplate(
                 val h = size.height
                 if (w <= 0f || h <= 0f) return@onDrawBehind
 
+                val resolvedVoid = animVoidState.value
+                val resolvedMid = animMidState.value
+                val resolvedGlow = animLuminousState.value
+                val currentTime = timeState.value
+
                 val uniformsReady = AgslShaderSupport.updateUniforms(
                     shader = runtimeShader,
                     width = w,
                     height = h,
-                    time = timeState.value,
-                    intensity = clampedIntensity
+                    time = currentTime,
+                    intensity = clampedIntensity,
+                    voidColor = resolvedVoid,
+                    midColor = resolvedMid,
+                    luminousColor = resolvedGlow,
+                    phaseOffset = phaseOffset
                 )
                 if (uniformsReady) {
                     drawRect(brush = shaderBrush)
                 } else {
                     drawCanvasFallbackDynamic(
                         style = style,
-                        time = timeState.value,
+                        time = currentTime + phaseOffset,
                         intensity = clampedIntensity,
-                        voidColor = animVoidState.value,
-                        midColor = animMidState.value,
-                        luminousColor = animLuminousState.value
+                        voidColor = resolvedVoid,
+                        midColor = resolvedMid,
+                        luminousColor = resolvedGlow
                     )
                 }
 
@@ -504,10 +543,6 @@ fun Modifier.premiumGradientTemplate(
         }
     } else {
         // API 24–32 zero-allocation Canvas + cached procedural noise bitmap fallback
-        val fallbackVoid = animVoidState.value
-        val fallbackMid = animMidState.value
-        val fallbackLuminous = animLuminousState.value
-
         this.drawWithCache {
             val scrimBrush = if (scrimOverlay) createReadabilityScrimBrush() else null
             val cachedFallbacks = buildCachedFallbackBrushes(
@@ -515,9 +550,9 @@ fun Modifier.premiumGradientTemplate(
                 width = size.width,
                 height = size.height,
                 intensity = clampedIntensity,
-                voidColor = fallbackVoid,
-                midColor = fallbackMid,
-                luminousColor = fallbackLuminous
+                voidColor = animVoidState.value,
+                midColor = animMidState.value,
+                luminousColor = animLuminousState.value
             )
 
             onDrawBehind {
@@ -527,7 +562,7 @@ fun Modifier.premiumGradientTemplate(
 
                 drawCachedCanvasFallback(
                     style = style,
-                    time = timeState.value,
+                    time = timeState.value + phaseOffset,
                     brushes = cachedFallbacks
                 )
 
@@ -540,7 +575,7 @@ fun Modifier.premiumGradientTemplate(
 }
 
 /**
- * High-contrast, top-lit specular hero container powered by any [GradientTemplateStyle].
+ * High-contrast, top-lit specular hero container powered by any parameterized [GradientTemplateStyle].
  */
 @Composable
 fun PremiumTemplateHeroCard(
@@ -552,6 +587,7 @@ fun PremiumTemplateHeroCard(
     voidTint: Color? = null,
     midTint: Color? = null,
     luminousTint: Color? = null,
+    phaseOffset: Float = 0f,
     accentGlowColor: Color = MaterialTheme.colorScheme.primary,
     showContours: Boolean = true,
     content: @Composable BoxScope.() -> Unit
@@ -565,7 +601,8 @@ fun PremiumTemplateHeroCard(
                 scrimOverlay = scrimOverlay,
                 voidTint = voidTint,
                 midTint = midTint,
-                luminousTint = luminousTint
+                luminousTint = luminousTint,
+                phaseOffset = phaseOffset
             )
             .border(
                 width = 1.15.dp,
@@ -583,7 +620,7 @@ fun PremiumTemplateHeroCard(
             TopographicContourCanvas(
                 lineColor = Color.White,
                 ridgeCount = 5,
-                alphaBase = 0.12f,
+                alphaBase = 0.10f,
                 modifier = Modifier.fillMaxSize()
             )
         }
@@ -593,9 +630,9 @@ fun PremiumTemplateHeroCard(
 
 private fun createReadabilityScrimBrush(): Brush = Brush.verticalGradient(
     colorStops = arrayOf(
-        0.0f to ObsidianVoid.copy(alpha = 0.15f),
-        0.52f to ObsidianVoid.copy(alpha = 0.28f),
-        1.0f to ObsidianVoid.copy(alpha = 0.52f)
+        0.0f to ObsidianVoid.copy(alpha = 0.14f),
+        0.52f to ObsidianVoid.copy(alpha = 0.26f),
+        1.0f to ObsidianVoid.copy(alpha = 0.50f)
     )
 )
 
@@ -634,54 +671,69 @@ private fun buildCachedFallbackBrushes(
     midColor: Color,
     luminousColor: Color
 ): CachedFallbackBrushes = when (style) {
-    GradientTemplateStyle.AURORA_SILK -> CachedFallbackBrushes(
-        baseWash = Brush.linearGradient(
-            colors = listOf(ObsidianVoid, voidColor.copy(alpha = 0.88f * intensity), Color(0xFF0D1824)),
-            start = Offset(0f, 0f),
-            end = Offset(width, height)
-        ),
-        plume1 = unitRadialBrush(midColor, 0.65f * intensity),
-        plume2 = unitRadialBrush(Color(0xFF1DE7A6), 0.44f * intensity),
-        plume3 = unitRadialBrush(luminousColor, 0.52f * intensity),
-        plume4 = unitRadialBrush(Color(0xFFF2FFFD), 0.34f * intensity),
-        grainAlpha = 0.03f
-    )
-    GradientTemplateStyle.COBALT_STIPPLE -> CachedFallbackBrushes(
-        baseWash = Brush.linearGradient(
-            colors = listOf(voidColor, ObsidianVoid, voidColor.copy(alpha = 0.92f)),
-            start = Offset.Zero,
-            end = Offset(width, height)
-        ),
-        plume1 = unitRadialBrush(midColor, 0.64f * intensity),
-        plume2 = unitRadialBrush(Color(0xFFA09CDD), 0.42f * intensity),
-        plume3 = unitRadialBrush(luminousColor, 0.38f * intensity),
-        plume4 = unitRadialBrush(ObsidianVoid, 0.72f),
-        grainAlpha = 0.14f
-    )
-    GradientTemplateStyle.EMBER_RIBBON -> CachedFallbackBrushes(
-        baseWash = Brush.verticalGradient(
-            colorStops = arrayOf(
-                0.0f to Color(0xFF141B20),
-                0.38f to Color(0xFF12383B).copy(alpha = 0.84f * intensity),
-                0.62f to Color(0xFF897151).copy(alpha = 0.52f * intensity),
-                0.86f to Color(0xFFFA883F).copy(alpha = 0.62f * intensity),
-                1.0f to Color(0xFFE83B1E).copy(alpha = 0.72f * intensity)
+    GradientTemplateStyle.AURORA_SILK -> {
+        val brightMid = lerp(midColor, luminousColor, 0.52f)
+        val peak = lerp(luminousColor, Color.White, 0.65f)
+        CachedFallbackBrushes(
+            baseWash = Brush.linearGradient(
+                colors = listOf(ObsidianVoid, voidColor.copy(alpha = 0.92f), lerp(voidColor, midColor, 0.22f)),
+                start = Offset(0f, 0f),
+                end = Offset(width, height)
             ),
-            startY = 0f,
-            endY = height.coerceAtLeast(1f)
-        ),
-        plume1 = unitRadialBrush(midColor, 0.46f * intensity),
-        plume2 = unitRadialBrush(luminousColor, 0.60f * intensity),
-        plume3 = unitRadialBrush(Color(0xFFE83B1E), 0.50f * intensity),
-        plume4 = unitRadialBrush(Color(0xFF12383B), 0.52f * intensity),
-        grainAlpha = 0.09f
-    )
+            plume1 = unitRadialBrush(midColor, 0.65f * intensity),
+            plume2 = unitRadialBrush(brightMid, 0.44f * intensity),
+            plume3 = unitRadialBrush(luminousColor, 0.52f * intensity),
+            plume4 = unitRadialBrush(peak, 0.34f * intensity),
+            grainAlpha = 0.03f
+        )
+    }
+    GradientTemplateStyle.COBALT_STIPPLE -> {
+        val ridgeTone = lerp(midColor, luminousColor, 0.50f)
+        CachedFallbackBrushes(
+            baseWash = Brush.linearGradient(
+                colors = listOf(voidColor, ObsidianVoid, voidColor.copy(alpha = 0.94f)),
+                start = Offset.Zero,
+                end = Offset(width, height)
+            ),
+            plume1 = unitRadialBrush(midColor, 0.64f * intensity),
+            plume2 = unitRadialBrush(ridgeTone, 0.42f * intensity),
+            plume3 = unitRadialBrush(luminousColor, 0.38f * intensity),
+            plume4 = unitRadialBrush(ObsidianVoid, 0.72f),
+            grainAlpha = 0.14f
+        )
+    }
+    GradientTemplateStyle.EMBER_RIBBON -> {
+        val coolSky = Color(
+            red = (voidColor.red * 0.88f).coerceIn(0f, 1f),
+            green = (voidColor.green * 1.48f + 0.04f).coerceIn(0f, 1f),
+            blue = (voidColor.blue * 1.62f + 0.05f).coerceIn(0f, 1f)
+        )
+        val deepEmber = lerp(midColor, luminousColor, 0.45f)
+        CachedFallbackBrushes(
+            baseWash = Brush.verticalGradient(
+                colorStops = arrayOf(
+                    0.0f to voidColor,
+                    0.38f to coolSky.copy(alpha = 0.84f * intensity),
+                    0.62f to midColor.copy(alpha = 0.52f * intensity),
+                    0.86f to luminousColor.copy(alpha = 0.62f * intensity),
+                    1.0f to deepEmber.copy(alpha = 0.72f * intensity)
+                ),
+                startY = 0f,
+                endY = height.coerceAtLeast(1f)
+            ),
+            plume1 = unitRadialBrush(midColor, 0.46f * intensity),
+            plume2 = unitRadialBrush(luminousColor, 0.60f * intensity),
+            plume3 = unitRadialBrush(deepEmber, 0.50f * intensity),
+            plume4 = unitRadialBrush(coolSky, 0.52f * intensity),
+            grainAlpha = 0.09f
+        )
+    }
     GradientTemplateStyle.GOOGLE_PRISM -> CachedFallbackBrushes(
-        baseWash = Brush.verticalGradient(colors = listOf(ObsidianVoid, ObsidianVoid)),
-        plume1 = unitRadialBrush(Color(0xFF4285F4), 0.44f * intensity),
-        plume2 = unitRadialBrush(Color(0xFF1E8E3E), 0.36f * intensity),
-        plume3 = unitRadialBrush(Color(0xFFF9AB00), 0.26f * intensity),
-        plume4 = unitRadialBrush(Color(0xFFD93025), 0.26f * intensity),
+        baseWash = Brush.verticalGradient(colors = listOf(voidColor, ObsidianVoid)),
+        plume1 = unitRadialBrush(lerp(Color(0xFF4285F4), midColor, 0.55f), 0.44f * intensity),
+        plume2 = unitRadialBrush(lerp(Color(0xFF1E8E3E), luminousColor, 0.48f), 0.36f * intensity),
+        plume3 = unitRadialBrush(lerp(Color(0xFFF9AB00), luminousColor, 0.35f), 0.24f * intensity),
+        plume4 = unitRadialBrush(lerp(Color(0xFFD93025), midColor, 0.45f), 0.22f * intensity),
         grainAlpha = 0.05f
     )
 }

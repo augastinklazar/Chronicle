@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -40,6 +40,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,17 +52,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.CourseRegistry
 import com.example.model.MainTopic
-import com.example.ui.components.GoogleFourColorDots
 import com.example.ui.components.GradientProgressBar
 import com.example.ui.components.KineticCounterText
 import com.example.ui.components.KineticHeadline
@@ -69,16 +72,22 @@ import com.example.ui.components.PremiumTemplateHeroCard
 import com.example.ui.components.everChangingHomeAuroraBackdrop
 import com.example.ui.components.staggeredMotionReveal
 import com.example.ui.theme.AtmosphereChoice
-import com.example.ui.theme.GradientTemplateStyle
+import com.example.ui.theme.CatalogSlotAppearance
+import com.example.ui.theme.FrauncesDisplayFamily
+import com.example.ui.theme.GoogleSansBodyFamily
+import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.LocalAtmosphereChoice
 import com.example.ui.theme.ObsidianContainer
 import com.example.ui.theme.ObsidianVoid
+import com.example.ui.theme.PlusJakartaSansFamily
+import com.example.ui.theme.selectCatalogSessionPalettes
 import com.example.viewmodel.ChronicleUiState
 import com.example.viewmodel.CloudSyncStatus
+import java.util.Calendar
 
 private enum class CatalogFilter(val label: String) {
     ALL("All"),
-    LIVE("Live"),
+    LIVE("Available"),
     UPCOMING("Upcoming")
 }
 
@@ -94,7 +103,12 @@ fun CatalogScreen(
     val haptic = LocalHapticFeedback.current
     val activeAtmosphere = LocalAtmosphereChoice.current
     var activeFilter by rememberSaveable { mutableStateOf(CatalogFilter.ALL) }
+    var showAtmosphereStudio by rememberSaveable { mutableStateOf(true) }
     var previewedUpcomingTopic by remember { mutableStateOf<MainTopic?>(null) }
+
+    // Session-stable curated non-repeating palette plan so every visible card has a distinct mood & motion phase
+    val sessionSeed = rememberSaveable { (System.nanoTime() and 0x7FFFFFFFL).toInt() }
+    val sessionPalettes = remember(sessionSeed) { selectCatalogSessionPalettes(sessionSeed) }
 
     val historyTopic = remember { CourseRegistry.mainTopics.firstOrNull { it.isAvailable } }
     val liveCourses = remember(historyTopic) { historyTopic?.subtopics.orEmpty().filter { it.isAvailable } }
@@ -122,38 +136,50 @@ fun CatalogScreen(
                 .fillMaxSize()
                 .widthIn(max = 760.dp)
                 .testTag("catalog_library_list"),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 30.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 36.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Tier 1A: Compact, Breathing Editorial Masthead
+            // Tier 1A: Minimal, Warm Learner Header
             item(key = "catalog_masthead") {
-                CatalogGoogleHeroHeader(
+                CatalogLearnerHeader(
                     uiState = uiState,
                     cloudStatus = cloudStatus,
                     atmosphere = activeAtmosphere,
+                    headerAppearance = sessionPalettes.header,
+                    isAtmosphereStudioOpen = showAtmosphereStudio,
+                    onToggleAtmosphereStudio = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        showAtmosphereStudio = !showAtmosphereStudio
+                    },
                     modifier = Modifier.staggeredMotionReveal(index = 0, key = "catalog_hero")
                 )
             }
 
-            // Tier 1B: Integrated Ultra-Sleek Atmosphere Studio Strip
+            // Tier 1B: Whisper-Quiet Compact Atmosphere Switcher (toggled by header orb button)
             item(key = "atmosphere_picker") {
-                AtmospherePickerStrip(
-                    selected = activeAtmosphere,
-                    onSelect = { choice ->
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onSelectAtmosphere(choice)
-                    },
-                    modifier = Modifier.staggeredMotionReveal(index = 1, key = "atmosphere_picker")
-                )
+                AnimatedVisibility(
+                    visible = showAtmosphereStudio,
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically()
+                ) {
+                    AtmospherePickerStrip(
+                        selected = activeAtmosphere,
+                        onSelect = { choice ->
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onSelectAtmosphere(choice)
+                        },
+                        modifier = Modifier.staggeredMotionReveal(index = 1, key = "atmosphere_picker")
+                    )
+                }
             }
 
-            // Tier 2: One-Tap "Continue Your Expedition" Quick-Resume Dock
+            // Tier 2: One-Tap "Pick up where you left off" Quick-Resume Dock
             item(key = "quick_resume_dock") {
                 ContinueExpeditionDock(
-                    courseId = uiState.activeCourseId,
                     courseTitle = activeCourseTitle,
                     nextLessonTitle = nextRecommendedLessonTitle,
                     isFirstChapter = uiState.totalCompletedLessons == 0,
+                    slotAppearance = sessionPalettes.forCourse(uiState.activeCourseId),
                     onResume = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onSelectCourse(uiState.activeCourseId)
@@ -162,12 +188,10 @@ fun CatalogScreen(
                 )
             }
 
-            // Tier 3A: Editorial Section Header + Interactive Filter Pills (All | Live | Upcoming)
+            // Tier 3A: Clean Section Heading + Filter Pills (All | Available | Upcoming)
             item(key = "catalog_section_label") {
                 CatalogSectionFilterHeader(
                     activeFilter = activeFilter,
-                    liveCount = liveCourses.size,
-                    upcomingCount = upcomingTopics.size,
                     onSelectFilter = { filter ->
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         activeFilter = filter
@@ -176,7 +200,7 @@ fun CatalogScreen(
                 )
             }
 
-            // Tier 3B: Live Flagship Courses — Full-Bleed Exhibition Poster Cards
+            // Tier 3B: Live Courses — Visually Distinct Parameterized Shader Poster Cards
             item(key = "live_flagship_courses") {
                 AnimatedVisibility(
                     visible = activeFilter != CatalogFilter.UPCOMING && liveCourses.isNotEmpty(),
@@ -190,7 +214,7 @@ fun CatalogScreen(
                     if (isExpandedLayout && liveCourses.size >= 2) {
                         Row(
                             modifier = containerModifier,
-                            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             liveCourses.forEachIndexed { idx, course ->
                                 val progressPair = uiState.courseProgressByCourseId[course.id]
@@ -200,6 +224,7 @@ fun CatalogScreen(
                                     completedLessons = progressPair.first,
                                     totalLessons = progressPair.second.coerceAtLeast(1),
                                     isCurrentlyActive = course.id == uiState.activeCourseId,
+                                    slotAppearance = sessionPalettes.forCourse(course.id),
                                     onClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         onSelectCourse(course.id)
@@ -213,7 +238,7 @@ fun CatalogScreen(
                     } else {
                         Column(
                             modifier = containerModifier,
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             liveCourses.forEachIndexed { idx, course ->
                                 val progressPair = uiState.courseProgressByCourseId[course.id]
@@ -223,6 +248,7 @@ fun CatalogScreen(
                                     completedLessons = progressPair.first,
                                     totalLessons = progressPair.second.coerceAtLeast(1),
                                     isCurrentlyActive = course.id == uiState.activeCourseId,
+                                    slotAppearance = sessionPalettes.forCourse(course.id),
                                     onClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         onSelectCourse(course.id)
@@ -235,7 +261,7 @@ fun CatalogScreen(
                 }
             }
 
-            // Tier 4: Upcoming Disciplines — Sleek Horizontal Exhibition Shelf
+            // Tier 4: "Coming next" Horizontal Shelf with Unique Palettes per Subject
             item(key = "upcoming_disciplines_shelf") {
                 AnimatedVisibility(
                     visible = activeFilter != CatalogFilter.LIVE && upcomingTopics.isNotEmpty(),
@@ -244,7 +270,7 @@ fun CatalogScreen(
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Row(
                             modifier = Modifier
@@ -254,14 +280,18 @@ fun CatalogScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Coming to the Archive",
+                                text = "Coming next",
                                 style = MaterialTheme.typography.titleMedium,
+                                fontFamily = PlusJakartaSansFamily,
                                 color = MaterialTheme.colorScheme.onBackground,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
-                                text = "${upcomingTopics.size} disciplines",
-                                style = MaterialTheme.typography.labelSmall,
+                                text = "${upcomingTopics.size} subjects",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontFamily = JetBrainsMonoFamily,
+                                    fontFeatureSettings = "tnum"
+                                ),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -270,8 +300,8 @@ fun CatalogScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("catalog_upcoming_shelf"),
-                            contentPadding = PaddingValues(horizontal = 4.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            contentPadding = PaddingValues(horizontal = 2.dp),
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
                             itemsIndexed(
                                 items = upcomingTopics,
@@ -281,6 +311,7 @@ fun CatalogScreen(
                                 UpcomingDisciplineShelfCard(
                                     folioNumeral = folioNumeral,
                                     topic = topic,
+                                    slotAppearance = sessionPalettes.forTopic(topic.id),
                                     onClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         onComingSoonClicked(topic.title)
@@ -296,26 +327,6 @@ fun CatalogScreen(
                     }
                 }
             }
-
-            // Colophon
-            item(key = "catalog_colophon") {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp, bottom = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    GoogleFourColorDots(dotSize = 5.dp)
-                    Text(
-                        text = "Chronicle · Offline-first knowledge with FSRS-4.5 retention",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
         }
     }
 
@@ -323,6 +334,7 @@ fun CatalogScreen(
     if (activePreviewTopic != null) {
         UpcomingSyllabusPreviewSheet(
             topic = activePreviewTopic,
+            slotAppearance = sessionPalettes.forTopic(activePreviewTopic.id),
             onDismiss = { previewedUpcomingTopic = null }
         )
     }
@@ -330,10 +342,13 @@ fun CatalogScreen(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CatalogGoogleHeroHeader(
+private fun CatalogLearnerHeader(
     uiState: ChronicleUiState,
     cloudStatus: CloudSyncStatus,
     atmosphere: AtmosphereChoice,
+    headerAppearance: CatalogSlotAppearance,
+    isAtmosphereStudioOpen: Boolean,
+    onToggleAtmosphereStudio: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val totalSealedAcrossCourses = remember(uiState.courseProgressByCourseId) {
@@ -345,13 +360,29 @@ private fun CatalogGoogleHeroHeader(
     val overallProgress = (totalSealedAcrossCourses.toFloat() / totalAvailableAcrossCourses.toFloat())
         .coerceIn(0f, 1f)
 
+    val greeting = remember {
+        when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
+            in 5..11 -> "Good morning"
+            in 12..16 -> "Good afternoon"
+            else -> "Good evening"
+        }
+    }
+
+    val spec = headerAppearance.palette
+    val useCustomPalette = atmosphere.fixedTemplate == null
+    val resolvedTemplate = atmosphere.resolve(spec.template)
+
     PremiumTemplateHeroCard(
-        style = atmosphere.resolve(GradientTemplateStyle.AURORA_SILK),
+        style = resolvedTemplate,
         shape = RoundedCornerShape(28.dp),
-        intensity = 1.0f,
+        intensity = 0.84f,
         scrimOverlay = true,
-        accentGlowColor = Color(0xFF86FFF6),
-        showContours = true,
+        voidTint = if (useCustomPalette) spec.voidColor else null,
+        midTint = if (useCustomPalette) spec.midColor else null,
+        luminousTint = if (useCustomPalette) spec.luminousColor else null,
+        phaseOffset = headerAppearance.phaseOffset,
+        accentGlowColor = spec.luminousColor,
+        showContours = false,
         modifier = modifier
             .fillMaxWidth()
             .testTag("catalog_masthead")
@@ -359,62 +390,45 @@ private fun CatalogGoogleHeroHeader(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+                .padding(horizontal = 20.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Top bar: CHRONICLE pill left; compact glass telemetry pills right (wrapping cleanly)
+            // Top bar: Warm time-aware greeting left; minimal telemetry pills + atmosphere orb toggle right
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Surface(
-                    shape = CircleShape,
-                    color = ObsidianVoid.copy(alpha = 0.42f),
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.24f))
+                Row(
+                    modifier = Modifier.align(Alignment.CenterVertically),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        GoogleFourColorDots(dotSize = 4.5.dp)
-                        Text(
-                            text = "CHRONICLE",
-                            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
+                    Text(
+                        text = greeting,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontFamily = PlusJakartaSansFamily,
+                        color = Color.White.copy(alpha = 0.78f),
+                        fontWeight = FontWeight.Medium
+                    )
                     val syncIcon = if (cloudStatus == CloudSyncStatus.SYNCED) {
                         Icons.Default.CloudDone
                     } else {
                         Icons.Default.OfflinePin
                     }
-                    Surface(
-                        shape = CircleShape,
-                        color = ObsidianVoid.copy(alpha = 0.40f),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.20f))
-                    ) {
-                        Box(
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 5.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = syncIcon,
-                                contentDescription = if (cloudStatus == CloudSyncStatus.SYNCED) "Cloud synced" else "Offline ready",
-                                tint = Color(0xFF6DD58C),
-                                modifier = Modifier.size(13.dp)
-                            )
-                        }
-                    }
+                    Icon(
+                        imageVector = syncIcon,
+                        contentDescription = if (cloudStatus == CloudSyncStatus.SYNCED) "Synced" else "Saved on device",
+                        tint = Color(0xFF6DD58C).copy(alpha = 0.85f),
+                        modifier = Modifier.size(13.dp)
+                    )
+                }
 
+                FlowRow(
+                    modifier = Modifier.align(Alignment.CenterVertically),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
                     TelemetryGlassPill(
                         icon = Icons.Default.LocalFireDepartment,
                         iconTint = Color(0xFFFDD663),
@@ -425,8 +439,8 @@ private fun CatalogGoogleHeroHeader(
 
                     TelemetryGlassPill(
                         icon = Icons.Default.Stars,
-                        iconTint = Color(0xFF86FFF6),
-                        contentDescription = "Scholar XP",
+                        iconTint = spec.luminousColor,
+                        contentDescription = "XP",
                         value = uiState.stats.totalXp,
                         suffix = " XP"
                     )
@@ -434,8 +448,8 @@ private fun CatalogGoogleHeroHeader(
                     if (uiState.dueCodexCount > 0) {
                         Surface(
                             shape = CircleShape,
-                            color = ObsidianVoid.copy(alpha = 0.68f),
-                            border = BorderStroke(1.dp, Color(0xFF8AB4F8).copy(alpha = 0.55f))
+                            color = ObsidianVoid.copy(alpha = 0.62f),
+                            border = BorderStroke(1.dp, spec.luminousColor.copy(alpha = 0.48f))
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
@@ -444,15 +458,63 @@ private fun CatalogGoogleHeroHeader(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Psychology,
-                                    contentDescription = "FSRS reviews due",
-                                    tint = Color(0xFF8AB4F8),
+                                    contentDescription = "Reviews due",
+                                    tint = spec.luminousColor,
                                     modifier = Modifier.size(13.dp)
                                 )
                                 Text(
-                                    text = "${uiState.dueCodexCount} due",
-                                    style = MaterialTheme.typography.labelSmall,
+                                    text = "${uiState.dueCodexCount}",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontFamily = JetBrainsMonoFamily,
+                                        fontFeatureSettings = "tnum"
+                                    ),
                                     color = Color.White,
                                     fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+
+                    // Compact Theme/Atmosphere orb toggle button with 48dp M3 minimum touch target
+                    Box(
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .semantics {
+                                contentDescription = if (isAtmosphereStudioOpen) {
+                                    "Hide atmosphere themes"
+                                } else {
+                                    "Show atmosphere themes"
+                                }
+                            }
+                            .clip(CircleShape)
+                            .clickable(role = Role.Button, onClick = onToggleAtmosphereStudio)
+                            .testTag("atmosphere_toggle_button"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = if (isAtmosphereStudioOpen) {
+                                Color.White.copy(alpha = 0.18f)
+                            } else {
+                                ObsidianVoid.copy(alpha = 0.44f)
+                            },
+                            border = BorderStroke(
+                                width = 1.dp,
+                                color = if (isAtmosphereStudioOpen) {
+                                    Color.White.copy(alpha = 0.42f)
+                                } else {
+                                    Color.White.copy(alpha = 0.22f)
+                                }
+                            ),
+                            modifier = Modifier.size(28.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(13.dp)
+                                        .clip(CircleShape)
+                                        .background(Brush.sweepGradient(atmosphere.swatchColors))
+                                        .border(0.75.dp, Color.White.copy(alpha = 0.65f), CircleShape)
                                 )
                             }
                         }
@@ -460,59 +522,52 @@ private fun CatalogGoogleHeroHeader(
                 }
             }
 
-            // Headline + crisp 1-line subtitle
-            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            // Warm, human learner headline in Fraunces serif
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 KineticHeadline(
-                    text = "Chronicle",
-                    style = MaterialTheme.typography.displayMedium,
+                    text = if (totalSealedAcrossCourses > 0) {
+                        "Ready to continue?"
+                    } else {
+                        "What would you like to explore?"
+                    },
+                    style = MaterialTheme.typography.headlineLarge.copy(
+                        fontFamily = FrauncesDisplayFamily,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 27.sp,
+                        lineHeight = 33.sp
+                    ),
                     color = Color.White,
-                    staggerDelayMs = 42L
+                    staggerDelayMs = 34L
                 )
-                Text(
-                    text = "Interactive history, chrono-atlases & spaced-repetition codex.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.88f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
 
-            // Slim anchored mastery progress bar
-            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                if (totalSealedAcrossCourses > 0) {
                     Text(
-                        text = "${uiState.activeTier.title} · ${uiState.activeTier.identity}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.White.copy(alpha = 0.86f),
+                        text = "$totalSealedAcrossCourses of $totalAvailableAcrossCourses chapters completed",
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = GoogleSansBodyFamily,
+                            fontFeatureSettings = "tnum"
+                        ),
+                        color = Color.White.copy(alpha = 0.78f),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        text = "$totalSealedAcrossCourses / $totalAvailableAcrossCourses sealed",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
-                GradientProgressBar(
-                    progress = overallProgress,
-                    gradientColors = listOf(Color(0xFF8AB4F8), Color(0xFF1DE7A6), Color(0xFFFDD663)),
-                    trackColor = Color.White.copy(alpha = 0.16f),
-                    height = 4.dp
-                )
             }
+
+            // Ultra-slim understated learner progress bar (3.dp)
+            GradientProgressBar(
+                progress = overallProgress,
+                gradientColors = listOf(spec.luminousColor, Color(0xFF6DD58C), Color(0xFFFDD663)),
+                trackColor = Color.White.copy(alpha = 0.15f),
+                height = 3.dp
+            )
         }
     }
 }
 
 @Composable
 private fun TelemetryGlassPill(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     iconTint: Color,
     contentDescription: String,
     value: Int,
@@ -521,7 +576,7 @@ private fun TelemetryGlassPill(
     Surface(
         shape = CircleShape,
         color = ObsidianVoid.copy(alpha = 0.42f),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f))
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.20f))
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
@@ -537,7 +592,11 @@ private fun TelemetryGlassPill(
             KineticCounterText(
                 targetValue = value,
                 suffix = suffix,
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontFamily = JetBrainsMonoFamily,
+                    fontWeight = FontWeight.SemiBold,
+                    fontFeatureSettings = "tnum"
+                ),
                 color = Color.White
             )
         }
@@ -567,7 +626,7 @@ private fun AtmospherePickerStrip(
                 AtmosphereChoice.GOOGLE_PRISM -> "Prism"
             }
 
-            // 48dp minimum accessible touch target wrapping a sleek 38dp frosted glass capsule
+            // 48dp minimum accessible touch target wrapping a sleek 36dp frosted glass capsule
             Box(
                 modifier = Modifier
                     .heightIn(min = 48.dp)
@@ -583,24 +642,24 @@ private fun AtmospherePickerStrip(
                         ObsidianContainer.copy(alpha = 0.84f)
                     },
                     border = BorderStroke(
-                        width = if (isSelected) 1.2.dp else 1.dp,
+                        width = if (isSelected) 1.15.dp else 1.dp,
                         brush = if (isSelected) {
                             Brush.linearGradient(
                                 listOf(
-                                    Color.White.copy(alpha = 0.30f),
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
+                                    Color.White.copy(alpha = 0.28f),
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.68f)
                                 )
                             )
                         } else {
                             Brush.linearGradient(
                                 listOf(
-                                    Color.White.copy(alpha = 0.16f),
-                                    Color.White.copy(alpha = 0.05f)
+                                    Color.White.copy(alpha = 0.14f),
+                                    Color.White.copy(alpha = 0.04f)
                                 )
                             )
                         }
                     ),
-                    modifier = Modifier.height(38.dp)
+                    modifier = Modifier.height(36.dp)
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 12.dp),
@@ -609,19 +668,20 @@ private fun AtmospherePickerStrip(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(10.dp)
+                                .size(9.dp)
                                 .clip(CircleShape)
                                 .background(Brush.linearGradient(choice.swatchColors))
                         )
                         Text(
                             text = compactLabel,
                             style = MaterialTheme.typography.labelMedium,
+                            fontFamily = PlusJakartaSansFamily,
                             color = if (isSelected) {
                                 MaterialTheme.colorScheme.onPrimaryContainer
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             },
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                             maxLines = 1
                         )
                     }
@@ -635,8 +695,6 @@ private fun AtmospherePickerStrip(
 @Composable
 private fun CatalogSectionFilterHeader(
     activeFilter: CatalogFilter,
-    liveCount: Int,
-    upcomingCount: Int,
     onSelectFilter: (CatalogFilter) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -648,8 +706,9 @@ private fun CatalogSectionFilterHeader(
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Text(
-            text = "Featured Expeditions",
+            text = "Courses",
             style = MaterialTheme.typography.titleMedium,
+            fontFamily = PlusJakartaSansFamily,
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier
@@ -664,11 +723,6 @@ private fun CatalogSectionFilterHeader(
         ) {
             CatalogFilter.entries.forEach { filter ->
                 val isSelected = filter == activeFilter
-                val pillText = when (filter) {
-                    CatalogFilter.ALL -> "All"
-                    CatalogFilter.LIVE -> "Live ($liveCount)"
-                    CatalogFilter.UPCOMING -> "Upcoming ($upcomingCount)"
-                }
 
                 Box(
                     modifier = Modifier
@@ -694,15 +748,16 @@ private fun CatalogSectionFilterHeader(
                         )
                     ) {
                         Text(
-                            text = pillText,
-                            style = MaterialTheme.typography.labelSmall,
+                            text = filter.label,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontFamily = PlusJakartaSansFamily,
                             color = if (isSelected) {
                                 MaterialTheme.colorScheme.onSecondaryContainer
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             },
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                         )
                     }
                 }
