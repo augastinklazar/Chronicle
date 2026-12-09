@@ -102,6 +102,20 @@
       }
     },
     {
+      "id": "pol_slice_1983",
+      "yearNumeric": 1983,
+      "yearLabel": "1983 – 1984",
+      "sliceTitle": "Sarkaria Commission & Federal Rebalancing",
+      "populationCenters": "New Delhi & Non-Congress State Capitals Across India",
+      "dominantTechnologies": "Centre–State constitutional inquiry, fiscal grant audits & federal memoranda",
+      "activeTradeCorridors": "Chief Ministers convene national conclaves demanding fair Article 356 and tax sharing",
+      "trackEvents": {
+        "pol_constituent": "Eighth Finance Commission expands state tax shares while Parliament debates Governors' constitutional neutrality.",
+        "pol_judiciary": "Supreme Court strengthens public-interest standing while scrutiny builds against partisan President's Rule dismissals.",
+        "pol_federalism": "Justice R. S. Sarkaria Commission appointed (1983) to overhaul Centre–State relations, Governor norms, and Article 263."
+      }
+    },
+    {
       "id": "pol_slice_1985",
       "yearNumeric": 1985,
       "yearLabel": "1985 – 1993",
@@ -113,6 +127,34 @@
         "pol_constituent": "52nd Amendment (1985) inserts Tenth Schedule; Parliament launches 24 Department-Related Standing Committees (1993).",
         "pol_judiciary": "D. C. Wadhwa (1987) bans ordinance re-promulgation; Kihoto Hollohan (1992) reviews Speakers; Second Judges Case (1993) births the Collegium.",
         "pol_federalism": "Regional parties reshape national coalitions, elevating Rajya Sabha checks and inter-state institutional bargaining."
+      }
+    },
+    {
+      "id": "pol_slice_1992",
+      "yearNumeric": 1992,
+      "yearLabel": "1992 – 1994",
+      "sliceTitle": "Panchayati Raj, Seshan & S. R. Bommai",
+      "populationCenters": "250,000 Village Gram Sabhas, State Assemblies & 9-Judge Supreme Court Bench",
+      "dominantTechnologies": "Voter photo IDs, Model Code enforcement & three-tier local elections",
+      "activeTradeCorridors": "Economic liberalization pairs with historic political decentralization to states and villages",
+      "trackEvents": {
+        "pol_constituent": "73rd & 74th Amendments (1992) add Parts IX & IXA; CEC T. N. Seshan transforms Article 324 Model Code enforcement.",
+        "pol_judiciary": "9-judge bench in S. R. Bommai (1994) makes floor tests mandatory and locks Federalism & Secularism into Basic Structure.",
+        "pol_federalism": "Three million grassroots seats open—including over 1 million women—while Article 356 abuse drops sharply post-Bommai."
+      }
+    },
+    {
+      "id": "pol_slice_2005",
+      "yearNumeric": 2005,
+      "yearLabel": "2005 – 2010",
+      "sliceTitle": "Right to Information & Citizen Auditing",
+      "populationCenters": "District Information Commissions, Gram Sabhas & Parliament House",
+      "dominantTechnologies": "30-day statutory RTI disclosures, social audits & Punchhi Commission review",
+      "activeTradeCorridors": "Global open-government movements study India's MKSS grassroots transparency model",
+      "trackEvents": {
+        "pol_constituent": "Parliament enacts the Right to Information Act (2005), turning Article 19(1)(a) into an everyday citizen audit tool.",
+        "pol_judiciary": "B. P. Singhal (2010) rules Governors cannot be removed arbitrarily merely because a new party takes power in New Delhi.",
+        "pol_federalism": "Punchhi Commission (2010) recommends fixed five-year Governor tenures and deeper local '3Fs' devolution."
       }
     },
     {
@@ -130,17 +172,45 @@
       }
     },
     {
+      "id": "pol_slice_2016",
+      "yearNumeric": 2016,
+      "yearLabel": "2016",
+      "sliceTitle": "101st Amendment & Pooled GST Sovereignty",
+      "populationCenters": "GST Council Chambers, New Delhi & 28 State Finance Ministries",
+      "dominantTechnologies": "Article 279A weighted supermajority voting & unified digital tax rails",
+      "activeTradeCorridors": "Elimination of state border octroi unifies India into one continental internal market",
+      "trackEvents": {
+        "pol_constituent": "Parliament and over half the states ratify the 101st Amendment (Sep 2016), inserting Articles 246A and 279A.",
+        "pol_judiciary": "Supreme Court restores dismissed state governments in Uttarakhand and Arunachal Pradesh, enforcing S. R. Bommai.",
+        "pol_federalism": "Union (1/3rd) and States (2/3rds) pool indirect-tax authority inside the GST Council with a 3/4ths voting threshold."
+      }
+    },
+    {
       "id": "pol_slice_2017",
       "yearNumeric": 2017,
-      "yearLabel": "2015 – Present",
-      "sliceTitle": "Digital Speech, Privacy & Proportionality",
+      "yearLabel": "2017 – 2018",
+      "sliceTitle": "Digital Speech, Privacy & Constitutional Morality",
       "populationCenters": "9-Judge Constitutional Bench · Digital Republic of 1.4B Citizens",
       "dominantTechnologies": "Four-part Proportionality review, digital public infrastructure & data rights",
-      "activeTradeCorridors": "Indian jurisprudence joins global benchmarks on privacy, free speech & autonomy",
+      "activeTradeCorridors": "Indian jurisprudence joins global benchmarks on privacy, autonomy & basin equity",
       "trackEvents": {
-        "pol_constituent": "100th Constitutional Amendment (2015) settles India–Bangladesh enclave borders via Article 368.",
-        "pol_judiciary": "Shreya Singhal (2015) strikes down Sec. 66A; Puttaswamy (2017) makes Privacy a Fundamental Right under Art. 21.",
-        "pol_federalism": "Single citizenship and cooperative federalism anchor nationwide digital public rails and interstate mobility."
+        "pol_constituent": "Constitutional benches affirm 'constitutional morality' over majoritarian prejudice in Navtej Singh Johar & NCT of Delhi (2018).",
+        "pol_judiciary": "Puttaswamy (2017) makes Privacy a Fundamental Right under Art. 21 and formally overrules ADM Jabalpur.",
+        "pol_federalism": "2018 Cauvery verdict affirms inter-state rivers as a shared national asset governed by equitable apportionment."
+      }
+    },
+    {
+      "id": "pol_slice_2024",
+      "yearNumeric": 2024,
+      "yearLabel": "2022 – 2024",
+      "sliceTitle": "Electoral Bonds, Mohit Minerals & Living Democracy",
+      "populationCenters": "Supreme Court Constitution Benches & 968M Electors Nationwide",
+      "dominantTechnologies": "VVPAT ballot audits, campaign-finance disclosure & Article 200 timelines",
+      "activeTradeCorridors": "World's largest universal-suffrage election tests watchdog independence & fiscal federalism",
+      "trackEvents": {
+        "pol_constituent": "Anoop Baranwal (2023) spotlights ECI appointment safeguards; 106th Amendment advances women's legislative representation.",
+        "pol_judiciary": "ADR v. Union of India (Feb 2024) unanimously strikes down anonymous Electoral Bonds under Article 19(1)(a).",
+        "pol_federalism": "Mohit Minerals (2022) defines GST Council advice as persuasive pooled sovereignty; Court checks Article 200 Governor bill delays."
       }
     }
   ],
@@ -538,6 +608,204 @@
           "label": "Public Interest Litigation (PIL) allows any citizen to amend Article 368 directly by mailing a postcard to the Supreme Court.",
           "rigorPoints": 10,
           "feedback": "Confuses PIL (which enforces existing Fundamental Rights under Art. 32/226) with Parliament's constitutional amending power."
+        }
+      ]
+    },
+    {
+      "eraId": "pol_mod5",
+      "debatePrompt": "Is India's union-tilted federal and fiscal architecture excessively centralized—or an indispensable stabilizer for national equity across 28 unequal states?",
+      "schoolsContext": "Compare critics pointing to central residuary powers, non-shareable cesses, and Article 200 Governor delays against cooperative-federalism scholars pointing to S. R. Bommai, Finance Commission equalization, asymmetric Articles 371A–J, and the GST Council.",
+      "claims": [
+        {
+          "id": "pol_t5_c1",
+          "slot": "CLAIM",
+          "label": "India's union-tilted framework was vital for national integration and fiscal equalization, yet sustaining cooperative federalism today requires curbing central cesses, activating Article 263, and honoring Governor neutrality.",
+          "rigorPoints": 40,
+          "feedback": "Balanced, high-rigor synthesis capturing both the redistributive purpose of central strength and contemporary federal frictions."
+        },
+        {
+          "id": "pol_t5_c2",
+          "slot": "CLAIM",
+          "label": "India is actually a purely unitary state where state governments have zero independent legislative or constitutional authority.",
+          "rigorPoints": 12,
+          "feedback": "Contradicts S. R. Bommai (1994), Mohit Minerals (2022), and the Seventh Schedule's State List."
+        },
+        {
+          "id": "pol_t5_c3",
+          "slot": "CLAIM",
+          "label": "Abolishing the Finance Commission and GST Council so each state erects internal border tariffs would immediately strengthen national prosperity.",
+          "rigorPoints": 8,
+          "feedback": "Ignores the economic gains of a unified internal market and the severe fiscal inequality across Indian states."
+        },
+        {
+          "id": "pol_t5_c4",
+          "slot": "CLAIM",
+          "label": "Asymmetric guarantees (Art. 371A–J), Bommai's floor-test shield, and Mohit Minerals' persuasive GST sovereignty prove Indian federalism works best as a negotiated balance rather than rigid centralization.",
+          "rigorPoints": 38,
+          "feedback": "Sharp comparative-federalism claim demonstrating how judicial and fiscal institutions protect diversity inside unity."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "pol_t5_e1",
+          "slot": "EVIDENCE",
+          "label": "Seventh Schedule allocation paired with Article 248 central residuary powers and asymmetric safeguards in Articles 371A–J and the Fifth/Sixth Schedules.",
+          "rigorPoints": 28,
+          "feedback": "Shows how the Constitution deliberately combined national cohesion with customized regional autonomy.",
+          "linkedLessonId": "pol_m5_asymmetric_federalism"
+        },
+        {
+          "id": "pol_t5_e2",
+          "slot": "EVIDENCE",
+          "label": "S. R. Bommai (1994) mandating Assembly floor tests and curbing Article 356 dismissals alongside modern Supreme Court warnings against Article 200 Governor delays.",
+          "rigorPoints": 30,
+          "feedback": "Demonstrates how judicial guardrails fenced in partisan executive interference in state capitals.",
+          "linkedLessonId": "pol_m5_governor_art356"
+        },
+        {
+          "id": "pol_t5_e3",
+          "slot": "EVIDENCE",
+          "label": "Article 280 Finance Commission devolution (41%) and Article 279A's GST Council pooled sovereignty—tempered by concerns over rising non-shareable Union cesses.",
+          "rigorPoints": 30,
+          "feedback": "Pinpoints the exact fiscal levers dividing equity, efficiency, and state autonomy.",
+          "linkedLessonId": "pol_m5_fiscal_federalism"
+        },
+        {
+          "id": "pol_t5_e4",
+          "slot": "EVIDENCE",
+          "label": "Article 262 river-water tribunals (Cauvery equitable apportionment), the Article 263 Inter-State Council, and replacing discretionary Planning Commission grants with NITI Aayog.",
+          "rigorPoints": 26,
+          "feedback": "Highlights institutional channels designed to resolve interstate clashes peacefully.",
+          "linkedLessonId": "pol_m5_interstate_coop"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "pol_t5_r1",
+          "slot": "REBUTTAL",
+          "label": "Critics who treat every central fiscal tool as federal overreach overlook that Article 280 horizontal equalization is what prevents poorer states from falling behind—yet New Delhi earns that trust only by keeping cesses transparent and respecting Mohit Minerals.",
+          "rigorPoints": 30,
+          "feedback": "Incisive rebuttal uniting redistributive solidarity with genuine fiscal respect for states."
+        },
+        {
+          "id": "pol_t5_r2",
+          "slot": "REBUTTAL",
+          "label": "Even though K. C. Wheare called India 'quasi-federal' in 1951, seven decades of linguistic states, regional parties, Bommai floor tests, and GST Council voting prove states are indispensable co-sovereigns, not subordinates.",
+          "rigorPoints": 28,
+          "feedback": "Uses seven decades of lived constitutional evolution to refute static 1950s labels."
+        },
+        {
+          "id": "pol_t5_r3",
+          "slot": "REBUTTAL",
+          "label": "Because Article 262 lets Parliament establish river tribunals, upstream states hold an unrestricted legal right to block all water flow to downstream neighbors.",
+          "rigorPoints": 10,
+          "feedback": "Directly refuted by the 2018 Cauvery judgment affirming inter-state rivers as shared national assets."
+        },
+        {
+          "id": "pol_t5_r4",
+          "slot": "REBUTTAL",
+          "label": "Governors are legally bound to obey Union Cabinet orders to dismiss any opposition Chief Minister without holding a floor test.",
+          "rigorPoints": 8,
+          "feedback": "Violates both S. R. Bommai (1994) and B. P. Singhal (2010)."
+        }
+      ]
+    },
+    {
+      "eraId": "pol_mod6",
+      "debatePrompt": "What sustains Indian democracy more decisively between elections: apex constitutional watchdogs (ECI, CAG, UPSC) or empowered grassroots citizens (Gram Sabhas, RTI, and Constitutional Morality)?",
+      "schoolsContext": "Synthesize Tarunabh Khaitan's theory of 'guarantor institutions' (ECI, CAG, UPSC) with bottom-up participatory models (73rd/74th Amendments, MKSS's RTI movement, and Dr. Ambedkar's call for citizen constitutional morality).",
+      "claims": [
+        {
+          "id": "pol_t6_c1",
+          "slot": "CLAIM",
+          "label": "Apex watchdogs and grassroots citizen power are mutually dependent: independent ECI, CAG, and UPSC bodies protect macro-level integrity, while Gram Sabhas, RTI, and constitutional morality supply the bottom-up vigilance that keeps watchdogs honest.",
+          "rigorPoints": 40,
+          "feedback": "Capstone-grade synthesis demonstrating how top-down guarantor institutions and bottom-up civic agency reinforce each other."
+        },
+        {
+          "id": "pol_t6_c2",
+          "slot": "CLAIM",
+          "label": "Once a constitution creates the Election Commission and CAG on paper, citizen participation and local Gram Sabhas become unnecessary.",
+          "rigorPoints": 10,
+          "feedback": "Ignores Ambedkar's warning that even the finest institutions decay without vigilant citizens and constitutional morality."
+        },
+        {
+          "id": "pol_t6_c3",
+          "slot": "CLAIM",
+          "label": "Because local Panchayats handle village roads, India should dissolve the UPSC, CAG, and Election Commission completely.",
+          "rigorPoints": 8,
+          "feedback": "Confuses local service delivery with national ballot supervision, merit recruitment, and sovereign treasury audits."
+        },
+        {
+          "id": "pol_t6_c4",
+          "slot": "CLAIM",
+          "label": "While constitutional watchdogs anchor national accountability through clean polls and public audits, fulfilling India's democratic promise demands both insulating referee appointments (Anoop Baranwal) and completing the 3Fs transfer to local bodies.",
+          "rigorPoints": 38,
+          "feedback": "Actionable institutional thesis linking apex appointment safeguards with unfinished grassroots devolution."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "pol_t6_e1",
+          "slot": "EVIDENCE",
+          "label": "Article 324's plenary election stewardship, VVPAT verification, Anoop Baranwal (2023) on appointment safeguards, and ADR (2024) striking down anonymous Electoral Bonds under Art. 19(1)(a).",
+          "rigorPoints": 30,
+          "feedback": "Shows how independent electoral referees and judicial transparency jointly safeguard clean democratic mandates.",
+          "linkedLessonId": "pol_m6_election_commission"
+        },
+        {
+          "id": "pol_t6_e2",
+          "slot": "EVIDENCE",
+          "label": "The CAG (Art. 148) arming Parliament's Opposition-chaired PAC, UPSC meritocracy (Art. 315), and Rajasthan's MKSS grassroots hearings birthing the 2005 RTI Act.",
+          "rigorPoints": 28,
+          "feedback": "Unites constitutional 'Fourth Branch' watchdogs with millions of citizen-filed RTI audits.",
+          "linkedLessonId": "pol_m6_cag_upsc_rti"
+        },
+        {
+          "id": "pol_t6_e3",
+          "slot": "EVIDENCE",
+          "label": "73rd & 74th Amendments empowering 3 million local representatives, 1.4+ million women leaders, and Gram Sabhas—still awaiting full devolution of Funds, Functions, and Functionaries (3Fs).",
+          "rigorPoints": 28,
+          "feedback": "Captures both the scale of India's third tier and the exact structural reform needed to complete it.",
+          "linkedLessonId": "pol_m6_panchayati_raj"
+        },
+        {
+          "id": "pol_t6_e4",
+          "slot": "EVIDENCE",
+          "label": "Dr. Ambedkar's 1948 'constitutional morality' warning echoed in Navtej Singh Johar (2018) and Rohit De's account of ordinary citizens mobilizing Article 32/226 writs since 1950.",
+          "rigorPoints": 30,
+          "feedback": "Demonstrates that constitutional survival ultimately lives in civic culture and everyday legal engagement.",
+          "linkedLessonId": "pol_m6_living_constitution"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "pol_t6_r1",
+          "slot": "REBUTTAL",
+          "label": "Those who rely solely on apex watchdogs overlook that appointment rules can be weakened from above (as seen in RTI 2019 and ECI debates)—which is why active citizens, press freedom, and empowered Gram Sabhas remain the ultimate safety net.",
+          "rigorPoints": 30,
+          "feedback": "Sharp institutional realism showing why top-down checks require bottom-up civic reinforcement."
+        },
+        {
+          "id": "pol_t6_r2",
+          "slot": "REBUTTAL",
+          "label": "Conversely, grassroots enthusiasm alone cannot verify a billion-voter roll or audit trillion-rupee Union budgets—proving India needs BOTH robust Fourth-Branch guarantors AND fully funded 3Fs local self-government.",
+          "rigorPoints": 28,
+          "feedback": "Refutes false either/or framing by clarifying scale-specific institutional roles."
+        },
+        {
+          "id": "pol_t6_r3",
+          "slot": "REBUTTAL",
+          "label": "Because the Model Code of Conduct is not a standalone Act of Parliament, the Election Commission has no authority to check ruling-party campaign abuses.",
+          "rigorPoints": 10,
+          "feedback": "Ignores Mohinder Singh Gill (1978) and T. N. Seshan's proven Article 324 plenary enforcement."
+        },
+        {
+          "id": "pol_t6_r4",
+          "slot": "REBUTTAL",
+          "label": "Since the CAG cannot personally arrest officials, its audit reports have zero impact on parliamentary accountability.",
+          "rigorPoints": 8,
+          "feedback": "Misses the institutional partnership between the CAG, Parliament's Public Accounts Committee, courts, and voters."
         }
       ]
     }
@@ -1250,6 +1518,360 @@
       },
       "codexConceptTitle": "PIL, The Collegium & NJAC Debate",
       "codexConceptSummary": "PIL democratized Article 32/226 access by relaxing locus standi, while the Three Judges Cases and 2015 NJAC ruling cemented judge-led Collegium primacy—fueling ongoing debates over transparency and judicial restraint."
+    },
+    {
+      "lessonId": "pol_m5_asymmetric_federalism",
+      "masteryTier": 3,
+      "themeTags": ["seventh-schedule", "quasi-federal", "residuary-powers", "asymmetric-federalism"],
+      "yearStart": 1950,
+      "yearEnd": 2012,
+      "modernBridge": {
+        "headline": "Why Education, Policing & Tribal Land Rules Vary Across Indian States",
+        "modernConnection": "Every time New Delhi and states debate national curriculum standards, policing jurisdiction, or AI regulation, they are negotiating directly inside the Seventh Schedule's three lists and Article 248.",
+        "everydayExample": "Notice why state police answer to your Chief Minister (State List), railways and currency answer to New Delhi (Union List), and schools or forests involve both governments (Concurrent List)."
+      },
+      "audioBriefingScript": "How do you govern a continent-sized republic speaking hundreds of languages without either breaking apart into rival states or crushing local cultures under one uniform rulebook? India's framers engineered a bold federal balance inside Article 246 and the Seventh Schedule. Three explicit lists divide authority: the Union List gives New Delhi defense, foreign policy, railways, and currency; the State List gives 28 states policing, public health, and agriculture; and the Concurrent List lets both legislate on education, forests, and criminal law, with central law prevailing during conflict. Because central emergency powers and Article 248 residuary powers—covering future topics like cybersecurity and space—sit in Parliament rather than with states as under America's Tenth Amendment, scholar K. C. Wheare famously called India 'quasi-federal.' Yet Granville Austin saw something far richer: pragmatic 'cooperative federalism.' Even bolder, India pioneered asymmetric federalism—tailoring bespoke protections in Articles 371A through 371J and the Fifth and Sixth Schedules so Naga customary law, tribal land, and northeastern autonomous councils thrive safely inside one Union.",
+      "rashomon": {
+        "id": "pol_rash_5",
+        "eventTitle": "Strong Centre vs. State Autonomy in the Seventh Schedule",
+        "dateLabel": "1950 – Present · Federal Design Debate",
+        "accounts": [
+          {
+            "id": "pol_r5_a1",
+            "speakerRole": "Centripetal Union Architect",
+            "vantagePoint": "National Cohesion & Uniform Standards School",
+            "accountText": "Placing residuary powers under Article 248 and key subjects like education in the Concurrent List ensures national integration, uniform digital and economic standards, and redistributive solidarity across 28 unequal states—preventing fragmented markets or secessionist drift."
+          },
+          {
+            "id": "pol_r5_a2",
+            "speakerRole": "Federal Autonomy & Regional Diversity Advocate",
+            "vantagePoint": "State Sovereignty & Subsidiarity School",
+            "accountText": "Repeated shifts from the State List to the Concurrent List—starting with the 42nd Amendment—plus central overreach on state priorities erode local accountability. Decisions on schools, policing, and regional development work best when elected state assemblies hold genuine fiscal and legislative autonomy."
+          }
+        ],
+        "factualConsensus": "Both sides agree India's 1950 Constitution intentionally built a union-tilted federal structure while recognizing states as constitutionally sovereign inside their own Seventh Schedule domain.",
+        "valueDivergencePrompt": "What core federal tension divides these two institutional viewpoints?",
+        "divergenceOptions": [
+          "Whether the Seventh Schedule contains three lists or five lists",
+          "Whether national cohesion and uniform regulation justify expanding central Concurrent and residuary reach, or whether deeper state legislative and asymmetric autonomy better serves India's diversity",
+          "Whether states can print their own separate national currencies under the State List",
+          "Whether Articles 371A–J apply to foreign countries outside India"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "India's federal resilience comes from treating Seventh Schedule boundaries as a living equilibrium—combining national capacity on macroeconomic and technological issues with fierce protection for state and asymmetric regional autonomy."
+      },
+      "codexConceptTitle": "Quasi-Federalism & Asymmetric Autonomy",
+      "codexConceptSummary": "Article 246's Seventh Schedule lists, Article 248 central residuary powers, and Articles 371A–J plus Fifth/Sixth Schedules pair national cohesion with tailored regional and tribal autonomy."
+    },
+    {
+      "lessonId": "pol_m5_governor_art356",
+      "masteryTier": 4,
+      "themeTags": ["article-356", "governor", "sr-bommai", "floor-test", "article-200"],
+      "yearStart": 1949,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Floor Tests and Governor Bill Delays Dominate State Politics",
+        "modernConnection": "Every time a coalition fractures in a state capital—or a Governor holds back bills passed by an elected assembly—lawyers rush to court citing S. R. Bommai (1994) and Article 200's 'as soon as possible' mandate.",
+        "everydayExample": "Whenever you see TV coverage of MLAs filing into a Vidhan Sabha for a televised 'floor test,' you are watching S. R. Bommai's 1994 constitutional guardrail preventing backroom dismissal in action."
+      },
+      "audioBriefingScript": "In August 1949, when skeptical Constituent Assembly members warned that Article 356's President's Rule could let New Delhi crush rival state governments, Dr. Ambedkar reassured them that he hoped the clause would remain a 'dead letter.' History turned that hope upside down. Between 1950 and 1993, ruling parties in New Delhi used partisan Governor reports to dismiss elected state cabinets more than ninety times—even dismissing nine opposition states in a single sweep in 1977 and again in 1980! Everything finally changed on March 11, 1994, when a nine-judge Supreme Court bench decided S. R. Bommai v. Union of India. The Court drew four unbreakable lines: a Chief Minister's majority must be tested solely on the Assembly floor—never in a Governor's drawing room; Article 356 proclamations are open to judicial review; Assemblies cannot be dissolved until both Houses of Parliament approve; and Federalism and Secularism belong to the Basic Structure. Today, as the Sarkaria and Punchhi Commissions predicted, Governor–Chief Minister friction has migrated to Article 200 bill delays—where courts now enforce 'as soon as possible' to keep unelected vetoes in check.",
+      "forensicLab": {
+        "id": "pol_for_5",
+        "documentTitle": "9-Judge Bench on Floor Tests & Judicial Review of Article 356",
+        "documentOrigin": "S. R. Bommai v. Union of India · Supreme Court of India (11 March 1994)",
+        "fullExcerpt": "The power conferred by Article 356 upon the President is a conditioned power. It is not an absolute power. The existence of material which may comprise of or include the report of the Governor is a pre-condition. Wherever a doubt arises whether the Council of Ministers has lost the confidence of the House, the only way of testing it is on the floor of the House. The Legislative Assembly should not be dissolved until the Proclamation is approved by both Houses of Parliament.",
+        "phrases": [
+          {
+            "id": "pol_for_5_p1",
+            "phrase": "The power conferred by Article 356 upon the President is a conditioned power. It is not an absolute power.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Establishes the decisive doctrinal shift bringing Presidential satisfaction under Article 356 inside strict judicial review."
+          },
+          {
+            "id": "pol_for_5_p2",
+            "phrase": "the only way of testing it is on the floor of the House",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directs Governors and executives across all 28 states that subjective Raj Bhavan headcounts can never substitute for transparent Assembly floor tests."
+          },
+          {
+            "id": "pol_for_5_p3",
+            "phrase": "The Legislative Assembly should not be dissolved until the Proclamation is approved by both Houses of Parliament.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Protective institutional safeguard preserving reversibility so courts or Parliament can still revive an unlawfully dismissed state legislature."
+          }
+        ],
+        "historianTakeaway": "S. R. Bommai rescued Indian federalism from decades of partisan Article 356 abuse—making Assembly floor tests and parliamentary scrutiny non-negotiable."
+      },
+      "codexConceptTitle": "S. R. Bommai, Floor Tests & Governor Bounds",
+      "codexConceptSummary": "S. R. Bommai (1994) transformed Article 356 by mandating Assembly floor tests, enabling judicial review, and barring premature dissolution, while courts today check Article 200 bill-assent delays."
+    },
+    {
+      "lessonId": "pol_m5_fiscal_federalism",
+      "masteryTier": 4,
+      "themeTags": ["finance-commission", "article-280", "gst-council", "pooled-sovereignty", "mohit-minerals"],
+      "yearStart": 1951,
+      "yearEnd": 2022,
+      "modernBridge": {
+        "headline": "Why Every GST Council Meeting & Finance Commission Award Makes Front-Page News",
+        "modernConnection": "Whether states receive 41% of divisible central taxes, how cesses shrink that pool, and how GST rates are voted inside Article 279A directly determine state budgets for hospitals, teachers, and metro rail.",
+        "everydayExample": "Every time you see CGST and SGST printed side by side on a restaurant bill, you are holding physical proof of the 101st Amendment's pooled-sovereignty fiscal compact."
+      },
+      "audioBriefingScript": "Follow the money, and you will understand any federation immediately. In India, the Union collects broad, booming revenues like income and corporate tax, while 28 State Governments shoulder the heaviest daily spending—schools, hospitals, policing, and rural roads. To stop New Delhi from turning state funding into political leverage, Article 280 mandates an independent Finance Commission every five years, beginning with K. C. Neogy in 1951. The Commission recommends both vertical devolution—what slice of the divisible tax pool goes to states, currently forty-one percent—and horizontal devolution, a delicate mathematical formula balancing support for poorer states against rewards for population control and tax effort. Then in 2016, the landmark 101st Amendment launched India's boldest fiscal experiment: the GST Council under Article 279A. Both Union and States pooled their indirect-tax authority into one shared body where the Centre holds one-third of votes, states hold two-thirds, and every decision demands a three-fourths supermajority. And in Mohit Minerals (2022), the Supreme Court affirmed that GST Council advice carries deep persuasive weight without extinguishing state legislative sovereignty.",
+      "dilemma": {
+        "id": "pol_dil_5",
+        "roleTitle": "Chairperson of the Finance Commission (Article 280)",
+        "setting": "Vigyan Bhavan, New Delhi · Quinquennial Award Deliberation",
+        "scenario": "You must finalize the horizontal devolution formula splitting 41% of the divisible central tax pool among 28 sharply unequal states. High-income southern and western states argue they contribute far more tax and stabilized population early; populous lower-income states urgently need schools, clinics, and roads to catch up. How do you weight the formula?",
+        "constraints": [
+          "Weighting 'income distance' (equity) too heavily angers high-contributing states who feel penalized for demographic success.",
+          "Weighting 'tax collection origin' alone would leave poorer states unable to fund basic public health and education, widening national inequality.",
+          "Your formula must preserve voluntary fiscal solidarity across all 28 states inside one federal republic."
+        ],
+        "options": [
+          {
+            "id": "pol_dil_5_a",
+            "label": "Combine Core Equity ('Income Distance') With Meaningful Weights for Demographic Performance, Forest Ecology & Tax Effort",
+            "tradeOffSummary": "Balances redistributive national solidarity with explicit fiscal rewards for population control, green cover, and efficient tax collection.",
+            "consequence": "Prevents severe human-development gaps in poorer states while credibly rewarding high-performing southern and western states—preserving national consensus around Article 280.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "pol_dil_5_b",
+            "label": "Return 100% of Taxes Strictly by Origin of Collection With Zero Equalization",
+            "tradeOffSummary": "Maximizes rewards for industrial hubs at the cost of starving poorer states of funds for schools and hospitals.",
+            "consequence": "Deepens regional poverty traps and undermines the constitutional purpose of Article 280 fiscal equalization.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "pol_dil_5_c",
+            "label": "Cancel Formula Devolution and Let the Union Cabinet Distribute All Grants Purely at Political Discretion",
+            "tradeOffSummary": "Maximizes central executive leverage while destroying objective constitutional fiscal federalism.",
+            "consequence": "Turns state budgets into partisan bargaining chips, reversing seven decades of independent Article 280 insulation.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Recent Finance Commissions (14th and 15th) adopted balanced multi-factor formulas—keeping 'income distance' as the core equity anchor while explicitly adding 'demographic performance' (12.5%), 'forest and ecology' (10%), and 'tax effort' so efficiency and solidarity coexist."
+      },
+      "codexConceptTitle": "Finance Commission (Art. 280) & GST Pooled Sovereignty",
+      "codexConceptSummary": "Independent Article 280 Finance Commissions balance equity and performance across states, while the 101st Amendment's GST Council pools indirect-tax decisions via persuasive federalism (Mohit Minerals, 2022)."
+    },
+    {
+      "lessonId": "pol_m5_interstate_coop",
+      "masteryTier": 3,
+      "themeTags": ["article-262", "article-263", "inter-state-council", "zonal-councils", "niti-aayog"],
+      "yearStart": 1956,
+      "yearEnd": 2018,
+      "modernBridge": {
+        "headline": "How India Mediates Shared Rivers and Regional Friction Without Breakdown",
+        "modernConnection": "From summer Cauvery water releases between Karnataka and Tamil Nadu to Zonal Council coordination on border policing and power grids, cooperative machinery keeps continental federalism functioning daily.",
+        "everydayExample": "When Chief Ministers from neighboring states sit together in a Zonal Council or NITI Aayog Governing Council meeting, they resolve cross-border highway, power, and river hurdles that no single state can solve alone."
+      },
+      "audioBriefingScript": "A constitution can draw clean lines on a map, yet rivers, highways, power grids, and monsoons refuse to obey state borders. When Karnataka and Tamil Nadu clash over Cauvery water during a dry summer, why didn't the framers send every river fight straight into ordinary Supreme Court lawsuits? Look at Article 262: it empowers Parliament to create specialized hydrology-based tribunals—and even bar original Supreme Court suits—so water basins are divided by scientific equitable apportionment rather than upstream monopoly. As the Supreme Court affirmed in its 2018 Cauvery judgment, an inter-state river is a shared national asset. Beyond water, India built dedicated rooms for dialogue: the constitutional Inter-State Council under Article 263—finally activated in 1990 after the Sarkaria Commission pressed for it—and five statutory Zonal Councils created by the 1956 States Reorganisation Act. Finally, in 2015, replacing the fund-controlling Planning Commission with NITI Aayog stripped away discretionary central plan grants and shifted national coordination toward a Chief Ministers' policy council alongside constitutional Finance Commissions.",
+      "causalDomino": {
+        "id": "pol_dom_5",
+        "catalystTitle": "From Centralization & Art. 356 Strain to Cooperative Federal Institutions",
+        "catalystDate": "1959 – 2015",
+        "orderedChain": [
+          {
+            "id": "pol_dom_5_c1",
+            "title": "Frequent Art. 356 Dismissals & Discretionary Plan Grants",
+            "role": "PRECONDITION",
+            "explanation": "Decades of partisan President's Rule and top-down Planning Commission transfers triggered intense state-level protests against centralization."
+          },
+          {
+            "id": "pol_dom_5_c2",
+            "title": "Sarkaria Commission Blueprint (1983–88) & Art. 263 Council (1990)",
+            "role": "TRIGGER",
+            "explanation": "Recommended activating the constitutional Inter-State Council, non-partisan Governors, and curbing arbitrary Article 356 invocations."
+          },
+          {
+            "id": "pol_dom_5_c3",
+            "title": "S. R. Bommai Floor Tests (1994) & NITI Aayog / GST Era (2015–16)",
+            "role": "RIPPLE",
+            "explanation": "Locked judicial review over President's Rule, returned statutory funding to Article 280, and institutionalised multi-state cooperative councils."
+          }
+        ],
+        "socraticSynthesis": "Indian federalism repeatedly self-corrected when central overreach sparked institutional blueprints, judicial guardrails, and new cooperative forums."
+      },
+      "codexConceptTitle": "Article 262 Tribunals, Inter-State Council & NITI Aayog",
+      "codexConceptSummary": "Article 262 tribunals settle shared river basins by equitable apportionment, Article 263 (constitutional) and Zonal Councils (statutory) mediate interstate issues, and NITI Aayog advises without discretionary grant power."
+    },
+    {
+      "lessonId": "pol_m6_election_commission",
+      "masteryTier": 4,
+      "themeTags": ["article-324", "election-commission", "model-code", "vvpat", "electoral-bonds"],
+      "yearStart": 1950,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Nearly One Billion Voters Trust Peaceful Power Transfers",
+        "modernConnection": "Every Indian general and state election hinges on three live constitutional pillars: ECI enforcement of the Model Code of Conduct, VVPAT paper-trail verification, and transparent campaign funding after the 2024 Electoral Bonds verdict.",
+        "everydayExample": "Next time you vote on an EVM and watch the paper slip light up behind the glass VVPAT window for seven seconds, you are witnessing a physical audit trail built to sustain democratic trust."
+      },
+      "audioBriefingScript": "Think about the sheer logistical and democratic miracle of an Indian general election: nearly one billion registered voters casting ballots across snowy Himalayan passes, desert dunes, and remote island booths—with peaceful handovers of power for over seven decades. At the heart of that achievement sits Article 324, which took elections away from ruling ministers and vested 'superintendence, direction and control' in an independent Election Commission of India. In the 1990s, fearless Chief Election Commissioner T. N. Seshan turned the voluntary Model Code of Conduct into a sharp referee's whistle—freezing ruling-party announcements once poll dates drop and rolling out voter photo IDs, later paired with standalone EVMs and paper VVPAT trails. Yet two profound constitutional questions defined the 2020s: who chooses the umpire, and who funds the teams? In Anoop Baranwal (2023), the Supreme Court stressed independent appointment safeguards so the referee never appears captured. And on February 15, 2024, a unanimous five-judge bench in Association for Democratic Reforms struck down anonymous Electoral Bonds—affirming voters' Article 19(1)(a) right to know who finances political parties.",
+      "forensicLab": {
+        "id": "pol_for_6",
+        "documentTitle": "Unanimous 5-Judge Verdict Striking Down Anonymous Electoral Bonds",
+        "documentOrigin": "Association for Democratic Reforms v. Union of India · Supreme Court of India (15 February 2024)",
+        "fullExcerpt": "Information about funding to a political party is essential for a voter to exercise their freedom to vote in an effective manner. Economic inequality leads to differing levels of political engagement because of the deep association between money and politics. The Electoral Bond Scheme to the extent of infringement of the right to information of the voter by anonymizing contributions is violative of Article 19(1)(a) and is unconstitutional.",
+        "phrases": [
+          {
+            "id": "pol_for_6_p1",
+            "phrase": "Information about funding to a political party is essential for a voter to exercise their freedom to vote in an effective manner.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Anchors campaign-finance transparency directly inside informed electoral choice rather than treating party donations as private commercial secrets."
+          },
+          {
+            "id": "pol_for_6_p2",
+            "phrase": "deep association between money and politics",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Highlights the concrete risk of quid-pro-quo policy capture when unlimited corporate funding flows secretly to ruling parties."
+          },
+          {
+            "id": "pol_for_6_p3",
+            "phrase": "violative of Article 19(1)(a) and is unconstitutional",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Delivers the binding constitutional holding directing Parliament, the Election Commission, and banks to end anonymous bond issuance and disclose records."
+          }
+        ],
+        "historianTakeaway": "The 2024 Electoral Bonds ruling linked Article 19(1)(a) transparency directly to free and fair elections—reinforcing that democratic accountability requires following the money."
+      },
+      "codexConceptTitle": "Election Commission (Art. 324) & Electoral Transparency",
+      "codexConceptSummary": "Article 324 empowers an independent Election Commission enforcing the Model Code and VVPAT audits, while Anoop Baranwal (2023) and ADR (2024) underscored referee independence and voters' right to know party funding."
+    },
+    {
+      "lessonId": "pol_m6_cag_upsc_rti",
+      "masteryTier": 3,
+      "themeTags": ["cag", "public-accounts-committee", "upsc", "rti", "fourth-branch"],
+      "yearStart": 1950,
+      "yearEnd": 2019,
+      "modernBridge": {
+        "headline": "The Silent Watchdogs Keeping Public Money and Bureaucracy Accountable",
+        "modernConnection": "Every time a CAG audit exposes public procurement leaks, a UPSC exam recruits neutral district officers, or a citizen files a ₹10 RTI request to inspect road contracts, India's Fourth Branch is at work.",
+        "everydayExample": "Any Indian citizen can submit an online RTI application in five minutes asking how much money was spent repairing their neighborhood road—and officials face statutory penalties if they stall past 30 days."
+      },
+      "audioBriefingScript": "Elections happen once every five years, yet governments spend trillions of rupees and hire millions of officials every single day in between. How does India's Constitution police power between elections? Scholars call it the 'Fourth Branch' of guarantor institutions. First stands the Comptroller and Auditor General under Article 148—whom Dr. Ambedkar called 'probably the most important officer in the Constitution.' Insulated like a Supreme Court judge and barred from post-retirement government jobs, the CAG audits BOTH Union and State spending and feeds explosive facts to Parliament's Opposition-chaired Public Accounts Committee. Second stands the Union Public Service Commission under Article 315, preventing a partisan 'spoils system' through open meritocratic exams, while Article 311 shields civil servants from arbitrary dismissal and Article 312 gives the Rajya Sabha a two-thirds gate over new All-India Services. Finally, grassroots villagers in Rajasthan sparked the 2005 Right to Information Act—giving every ordinary citizen a thirty-day legal key to open official files for ten rupees.",
+      "dilemma": {
+        "id": "pol_dil_6",
+        "roleTitle": "Chief Election Commissioner During a High-Stakes General Election",
+        "setting": "Nirvachan Sadan, New Delhi · Mid-Campaign Enforcement Crisis",
+        "scenario": "Two weeks before polling begins—with the Model Code of Conduct actively in force—both a ruling ministry announcing an unbudgeted populist handout and a star campaigner using divisive communal rhetoric threaten a fair election. Powerful leaders pressure your office to 'stay quiet until voting ends.' What do you do?",
+        "constraints": [
+          "The Model Code of Conduct has no standalone criminal Act, so enforcement relies on Article 324 plenary authority and public credibility.",
+          "Selective enforcement against only opposition figures destroys the institutional impartiality emphasized in Anoop Baranwal (2023).",
+          "Yet outright cancelling national voting without extreme breakdown would disenfranchise millions of voters."
+        ],
+        "options": [
+          {
+            "id": "pol_dil_6_a",
+            "label": "Apply Article 324 Even-Handedly: Freeze the Unbudgeted Handout, Issue Immediate Campaign Bans for Hate Speech Across ALL Parties, and Publish Reasoned Orders",
+            "tradeOffSummary": "Accepts short-term political heat to establish manifest, symmetric impartiality and deter further campaign violations.",
+            "consequence": "Reinforces T. N. Seshan's enforcement precedent, reassures voters and rival parties of a level playing field, and protects the peaceful legitimacy of election results.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "pol_dil_6_b",
+            "label": "Ignore Ruling-Party Policy Violations While Penalizing Only Minor Opposition Candidates",
+            "tradeOffSummary": "Avoids friction with sitting ministers at the cost of collapsing public trust in the Election Commission.",
+            "consequence": "Triggers court challenges and erodes citizens' confidence in the fairness of the democratic referee.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "pol_dil_6_c",
+            "label": "Indefinitely Postpone the Entire General Election Until Parliament Passes a New Statute",
+            "tradeOffSummary": "Overreacts beyond proportionality, suspending citizens' core democratic right to vote on schedule.",
+            "consequence": "Creates a severe constitutional crisis by blocking peaceful, periodic electoral renewal under Article 83.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "From T. N. Seshan's 1990s enforcement era onward, India's Election Commission built global stature precisely by invoking Article 324 promptly, symmetrically, and transparently against violations regardless of party affiliation."
+      },
+      "codexConceptTitle": "Fourth-Branch Watchdogs: CAG, UPSC & RTI",
+      "codexConceptSummary": "The CAG (Art. 148) partners with the PAC to audit public funds, the UPSC (Art. 315) safeguards meritocratic civil services, and the RTI Act (2005) turns ordinary citizens into 30-day transparency auditors."
+    },
+    {
+      "lessonId": "pol_m6_panchayati_raj",
+      "masteryTier": 3,
+      "themeTags": ["73rd-amendment", "74th-amendment", "gram-sabha", "panchayati-raj", "3fs"],
+      "yearStart": 1957,
+      "yearEnd": 1996,
+      "modernBridge": {
+        "headline": "Why Empowering Mayors and Gram Sabhas Is India's Next Big Governance Frontier",
+        "modernConnection": "Every debate over urban floods, clean village drinking water, or rural MGNREGA social audits comes back to how completely a state has devolved the '3Fs'—Funds, Functions, and Functionaries—under Parts IX and IXA.",
+        "everydayExample": "Whenever village voters gather in a Gram Sabha to inspect local construction bills or elect a woman Sarpanch under Article 243D, they are exercising the world's largest experiment in direct grassroots democracy."
+      },
+      "audioBriefingScript": "For forty-two years after Independence, Indian democracy rested on two tiers: Parliament in New Delhi and Legislative Assemblies in state capitals. Village councils sat merely as an optional wish inside Article 40, and state governments routinely starved local bodies or postponed local elections for a decade at a time. That changed forever in December 1992 with the landmark 73rd and 74th Constitutional Amendments—adding Parts IX and IXA and transforming India into a three-tier federal republic! Overnight, regular five-year elections, State Election Commissions, State Finance Commissions, and mandatory seats for Scheduled Castes, Scheduled Tribes, and at least one-third women created over three million elected local leaders—including more than 1.4 million women. At the village base stands the Gram Sabha (Article 243A), where every adult voter practices direct democracy face to face. Yet one critical hurdle remains: Articles 243G and 243W say states 'MAY' devolve powers. Where states withhold the '3Fs'—Funds, Functions, and Functionaries—local democracy struggles; where states like Kerala devolve them, public services soar.",
+      "causalDomino": {
+        "id": "pol_dom_6",
+        "catalystTitle": "How 1992 Built India's Third Tier—And Exposed the '3Fs' Gap",
+        "catalystDate": "1957 – Present",
+        "orderedChain": [
+          {
+            "id": "pol_dom_6_c1",
+            "title": "Art. 40 Directive & Balwant Rai Mehta Blueprint (1957)",
+            "role": "PRECONDITION",
+            "explanation": "Early Panchayats lacked constitutional protection, allowing states to starve budgets and skip local elections indefinitely."
+          },
+          {
+            "id": "pol_dom_6_c2",
+            "title": "73rd & 74th Amendments Entrench Gram Sabhas & Women's Seats (1992)",
+            "role": "TRIGGER",
+            "explanation": "Mandated five-year elections, direct Gram Sabha assemblies, and SC/ST/women's reservations creating 3 million+ grassroots leaders."
+          },
+          {
+            "id": "pol_dom_6_c3",
+            "title": "The '3Fs' Devolution Challenge (Funds, Functions, Functionaries)",
+            "role": "RIPPLE",
+            "explanation": "Because Art. 243G/243W left resource transfers discretionary, true urban and rural empowerment now depends on states devolving budgets and dedicated staff."
+          }
+        ],
+        "socraticSynthesis": "Constitutional elections built universal democratic legitimacy at the grassroots; completing India's third tier now requires fiscal and administrative autonomy through the 3Fs."
+      },
+      "codexConceptTitle": "73rd & 74th Amendments, Gram Sabha & The 3Fs",
+      "codexConceptSummary": "Parts IX and IXA entrenched regular local elections, direct Gram Sabhas (Art. 243A), and women's reservation (Art. 243D), while real delivery hinges on devolving Funds, Functions, and Functionaries."
+    },
+    {
+      "lessonId": "pol_m6_living_constitution",
+      "masteryTier": 4,
+      "themeTags": ["living-constitution", "constitutional-morality", "citizenship", "capstone"],
+      "yearStart": 1948,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Constitutional Literacy Turns Spectators Into Guardians of the Republic",
+        "modernConnection": "Every generation tests India's Constitution anew—from digital privacy and AI ethics to federal equity and electoral transparency—requiring citizens who understand how rights, courts, Parliament, and watchdogs interlock.",
+        "everydayExample": "Knowing the difference between a Money Bill and an Ordinary Bill, an Article 226 writ and an RTI request, or public prejudice and constitutional morality equips you to read every civic headline like a jurist."
+      },
+      "audioBriefingScript": "Most constitutions drafted across the post-colonial world after 1945 lasted less than twenty years before coups, civil wars, or rewrites swept them off the map. Why has India's 1950 Constitution not only survived for over seventy-five years, but grown deeper into everyday Indian life? Across all six modules, you have uncovered the four interlocking engines behind that endurance. First, calibrated Article 368 amendability let the republic evolve peacefully through over a hundred amendments—while Kesavananda Bharati's Basic Structure Doctrine ensured reform never destroyed democratic identity. Second, an integrated judiciary expanded twenty-two words of Article 21 into human dignity, privacy, and proportionality. Third, federal institutions and Fourth-Branch watchdogs—Finance Commissions, GST Councils, the Election Commission, CAG, and UPSC—balanced diversity and policed power between elections. Yet remember Dr. B. R. Ambedkar's timeless November 1948 caution: no charter saves itself automatically. Modern courts echo his call for 'constitutional morality'—choosing equal dignity and fair rules over shifting social prejudice—proving that informed, active citizens are always the Republic's ultimate guardian.",
+      "rashomon": {
+        "id": "pol_rash_6",
+        "eventTitle": "Centralized State Capacity vs. Grassroots & Citizen Governance",
+        "dateLabel": "1950 – Future · India's Democratic Architecture",
+        "accounts": [
+          {
+            "id": "pol_r6_a1",
+            "speakerRole": "Macro-Institutionalist Theorist",
+            "vantagePoint": "Strong National Institutions & Guarantor Watchdogs",
+            "accountText": "A nation of 1.4 billion citizens cannot achieve rapid infrastructure, digital public rails, or clean national elections through village meetings alone. Strong apex watchdogs (ECI, CAG, UPSC), independent Supreme Court benches, and cohesive Union fiscal capacity provide the bedrock stability democracy needs to scale."
+          },
+          {
+            "id": "pol_r6_a2",
+            "speakerRole": "Participatory Grassroots Democrat",
+            "vantagePoint": "Gram Sabha, RTI & Constitutional Morality From Below",
+            "accountText": "Apex institutions inevitably grow distant or vulnerable to capture unless energized from below. When villagers audit local budgets in Gram Sabhas, citizens file RTI requests, and ordinary people invoke Article 226 writs and constitutional morality, democracy stops belonging solely to New Delhi and becomes self-sustaining."
+          }
+        ],
+        "factualConsensus": "Both perspectives agree that India's constitutional resilience over 75+ years required far more than periodic national voting—it depended on continuous accountability mechanisms.",
+        "valueDivergencePrompt": "How do these two philosophies differ on where democratic resilience is primarily forged?",
+        "divergenceOptions": [
+          "Whether the Indian Constitution was adopted in 1949 or 1992",
+          "Whether democratic durability rests chiefly on robust national apex institutions and watchdogs, or on empowered decentralized citizens practicing direct local governance and constitutional morality",
+          "Whether Article 32 allows citizens to approach the Supreme Court",
+          "Whether India uses universal adult suffrage in general elections"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "India's living Constitution thrives precisely at the intersection of both: strong apex courts and watchdogs guard macro rules, while empowered Gram Sabhas, RTI users, and constitutionally literate citizens keep every apex institution faithful to 'We, the People.'"
+      },
+      "codexConceptTitle": "Living Constitution & Constitutional Morality",
+      "codexConceptSummary": "India's charter endures as a living tree because Article 368 adaptability, Basic Structure review, independent watchdogs, three-tier federalism, and citizen constitutional morality reinforce one another."
     }
   ]
 }

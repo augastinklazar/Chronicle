@@ -11,14 +11,16 @@ object IndianPolityCatalog : CourseCatalog {
 
     override val courseId: String = "indian_polity"
     override val title: String = "Indian Polity & Constitution"
-    override val subtitle: String = "From the Constituent Assembly compact to Rights, Parliament, Courts & the Basic Structure."
+    override val subtitle: String = "From the Constituent Assembly compact to Rights, Parliament, Courts, Federalism & Watchdogs."
     override val spanLabel: String = "1946 – PRESENT"
 
     override val eras: List<HistoricalEra> = listOf(
         IndianPolityModules1And2.module1,
         IndianPolityModules1And2.module2,
         IndianPolityModules3And4.module3,
-        IndianPolityModules3And4.module4
+        IndianPolityModules3And4.module4,
+        IndianPolityModules5And6.module5,
+        IndianPolityModules5And6.module6
     )
 
     override val allLessons: List<HistoryLesson> = eras.flatMap { it.lessons }
@@ -83,6 +85,18 @@ object IndianPolityCatalog : CourseCatalog {
             summary = "Following early rights clashes, Parliament adds 'reasonable' restrictions to Art. 19(2), Art. 15(4) uplift, and the Ninth Schedule.",
             parallelContext = "Shankari Prasad (Oct 1951) initially upholds Parliament's unlimited amending power under Article 368.",
             linkedLessonId = "pol_m2_equality_freedom"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_first_finance_comm",
+            yearNumeric = 1951,
+            yearLabel = "Nov 1951",
+            eraId = "pol_mod5",
+            eraTitle = "Federalism, States & Fiscal Power",
+            region = "Union, States & Citizenship",
+            title = "First Finance Commission Inaugurates Article 280 Devolution",
+            summary = "Chaired by K. C. Neogy, India's first independent Finance Commission establishes formula-based vertical and horizontal tax sharing between Union and States.",
+            parallelContext = "Insulates statutory state fiscal rights from purely partisan central bargaining.",
+            linkedLessonId = "pol_m5_fiscal_federalism"
         ),
         TimelineMilestone(
             id = "pol_tm_first_lok_sabha",
@@ -205,6 +219,18 @@ object IndianPolityCatalog : CourseCatalog {
             linkedLessonId = "pol_m2_dpsp_tension"
         ),
         TimelineMilestone(
+            id = "pol_tm_sarkaria",
+            yearNumeric = 1983,
+            yearLabel = "1983 – 1988",
+            eraId = "pol_mod5",
+            eraTitle = "Federalism, States & Fiscal Power",
+            region = "Federal Structure & States",
+            title = "Sarkaria Commission Blueprint on Centre–State Relations",
+            summary = "Appointed in 1983 to diagnose federal strain, Justice Sarkaria's report urges non-partisan Governors, rare Article 356 use, and activating the Article 263 Inter-State Council.",
+            parallelContext = "Directly leads to establishing the permanent Inter-State Council in 1990 and shapes S. R. Bommai (1994).",
+            linkedLessonId = "pol_m5_governor_art356"
+        ),
+        TimelineMilestone(
             id = "pol_tm_tenth_schedule",
             yearNumeric = 1985,
             yearLabel = "Feb 1985",
@@ -241,6 +267,42 @@ object IndianPolityCatalog : CourseCatalog {
             linkedLessonId = "pol_m3_antidefection_paradox"
         ),
         TimelineMilestone(
+            id = "pol_tm_73rd_74th",
+            yearNumeric = 1992,
+            yearLabel = "Dec 1992",
+            eraId = "pol_mod6",
+            eraTitle = "Watchdogs & Grassroots Democracy",
+            region = "Union, States & Citizenship",
+            title = "73rd & 74th Amendments Entrench Three-Tier Federalism",
+            summary = "Adds Parts IX & IXA giving Panchayats, Municipalities, Gram Sabhas, and women's reservation mandatory constitutional status across India.",
+            parallelContext = "Creates over 3 million elected local seats—the largest grassroots democratic expansion in world history.",
+            linkedLessonId = "pol_m6_panchayati_raj"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_sr_bommai",
+            yearNumeric = 1994,
+            yearLabel = "11 Mar 1994",
+            eraId = "pol_mod5",
+            eraTitle = "Federalism, States & Fiscal Power",
+            region = "Federal Structure & States",
+            title = "S. R. Bommai Locks Floor Tests & Federalism into Basic Structure",
+            summary = "A 9-judge bench makes Assembly floor tests mandatory, opens Article 356 President's Rule to judicial review, and affirms Federalism and Secularism as Basic Structure.",
+            parallelContext = "Dramatically curtails partisan dismissals of opposition state governments nationwide.",
+            linkedLessonId = "pol_m5_governor_art356"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_rti_act",
+            yearNumeric = 2005,
+            yearLabel = "Oct 2005",
+            eraId = "pol_mod6",
+            eraTitle = "Watchdogs & Grassroots Democracy",
+            region = "Constitutional Architecture",
+            title = "Right to Information (RTI) Act Empowers Citizen Auditors",
+            summary = "Born from grassroots Rajasthan public hearings (MKSS), the RTI Act gives every citizen a 30-day statutory right to inspect public records under Article 19(1)(a).",
+            parallelContext = "Becomes one of the world's most actively used transparency statutes with millions of annual filings.",
+            linkedLessonId = "pol_m6_cag_upsc_rti"
+        ),
+        TimelineMilestone(
             id = "pol_tm_njac_verdict",
             yearNumeric = 2015,
             yearLabel = "16 Oct 2015",
@@ -249,8 +311,20 @@ object IndianPolityCatalog : CourseCatalog {
             region = "Supreme Court & Writs",
             title = "NJAC Verdict Upholds Collegium & Judicial Primacy",
             summary = "A 5-judge bench strikes down the 99th Amendment's National Judicial Appointments Commission 4–1, sparking ongoing reform debates over Collegium transparency.",
-            parallelContext = "Delivered the same year Shreya Singhal strikes down Section 66A to protect online free speech.",
+            parallelContext = "Delivered the same year NITI Aayog replaces the Planning Commission and Shreya Singhal protects online free speech.",
             linkedLessonId = "pol_m4_collegium_pil"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_gst_council",
+            yearNumeric = 2016,
+            yearLabel = "Sep 2016",
+            eraId = "pol_mod5",
+            eraTitle = "Federalism, States & Fiscal Power",
+            region = "Union, States & Citizenship",
+            title = "101st Amendment Establishes Pooled-Sovereignty GST Council",
+            summary = "Unites the Union (1/3rd vote) and States (2/3rds vote) inside Article 279A to build one unified indirect-tax market—later clarified as persuasive federalism in Mohit Minerals (2022).",
+            parallelContext = "Requires ratification by over half of all state legislatures under Article 368(2)'s federal lock.",
+            linkedLessonId = "pol_m5_fiscal_federalism"
         ),
         TimelineMilestone(
             id = "pol_tm_puttaswamy",
@@ -263,6 +337,18 @@ object IndianPolityCatalog : CourseCatalog {
             summary = "A unanimous 9-judge bench anchors Privacy inside Article 21 dignity, formally buries ADM Jabalpur, and adopts the four-step Proportionality Test.",
             parallelContext = "Follows Shreya Singhal (2015) protecting digital free speech and precedes global data-protection frameworks like GDPR.",
             linkedLessonId = "pol_m2_life_liberty"
+        ),
+        TimelineMilestone(
+            id = "pol_tm_electoral_bonds",
+            yearNumeric = 2024,
+            yearLabel = "15 Feb 2024",
+            eraId = "pol_mod6",
+            eraTitle = "Watchdogs & Grassroots Democracy",
+            region = "Constitutional Architecture",
+            title = "ADR Electoral Bonds Verdict Guards Voters' Right to Know",
+            summary = "A unanimous 5-judge bench strikes down anonymous Electoral Bonds under Article 19(1)(a) and Puttaswamy proportionality, reinforcing electoral transparency.",
+            parallelContext = "Follows Anoop Baranwal (2023) spotlighting independent safeguards for Election Commission appointments.",
+            linkedLessonId = "pol_m6_election_commission"
         )
     ).sortedBy { it.yearNumeric }
 

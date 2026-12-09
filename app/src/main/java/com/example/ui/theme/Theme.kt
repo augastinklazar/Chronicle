@@ -633,6 +633,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Midnight Amethyst · Basic Structure"
     )
 
+    // Module V (Polity): Federalism, States & Fiscal Power — Imperial Jade-Gold (AURORA_SILK)
+    "pol_mod5" -> EraAccentPalette(
+        primary = Color(0xFFF3C969),
+        secondary = Color(0xFF5EEAD4),
+        gradientStart = Color(0xFF0A1714),
+        gradientMid = Color(0xFF0F766E),
+        gradientEnd = Color(0xFF8C6214),
+        voidColor = Color(0xFF0A1714),
+        midColor = Color(0xFF0F766E),
+        luminousColor = Color(0xFFF3C969),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleGreenDarkContainer,
+        onContainer = OnGoogleGreenDarkContainer,
+        folderStock = FolderStockSageDark,
+        paletteLabel = "Imperial Jade-Gold · Federalism"
+    )
+
+    // Module VI (Polity): Watchdogs & Grassroots Democracy — Obsidian Sapphire-Teal (GOOGLE_PRISM)
+    "pol_mod6" -> EraAccentPalette(
+        primary = Color(0xFF7DD3FC),
+        secondary = GoogleGreenDark,
+        gradientStart = Color(0xFF090D18),
+        gradientMid = Color(0xFF1D4ED8),
+        gradientEnd = Color(0xFF0F766E),
+        voidColor = Color(0xFF090B12),
+        midColor = Color(0xFF1D4ED8),
+        luminousColor = Color(0xFF5EEAD4),
+        preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Obsidian Prism · Watchdogs & Civic"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,

@@ -681,7 +681,7 @@ object HistoricalGlossary {
         ),
         GlossaryEntry(
             term = "Standing Committee",
-            aliases = listOf("Standing Committees", "DRSC", "DRSCs", "Public Accounts Committee"),
+            aliases = listOf("Standing Committees", "DRSC", "DRSCs"),
             plainDefinition = "Permanent cross-party parliamentary panels—including 24 Department-Related Standing Committees (DRSCs)—that scrutinize bills, budgets, and ministries behind closed doors without rigid party whips.",
             whyItMatters = "Acting as 'mini-Parliaments,' committees summon independent experts and fix technical legal flaws away from televised grandstanding.",
             eraAnchor = "1993 Reform · Parliament"
@@ -781,6 +781,160 @@ object HistoricalGlossary {
             plainDefinition = "Proactive judicial interpretation expanding constitutional remedies and issuing structural directions to protect rights when executives or legislatures fail to act.",
             whyItMatters = "Celebrated for landmark dignity rulings from Maneka Gandhi to Vishaka, yet balanced against judicial deference so unelected benches do not usurp elected policy.",
             eraAnchor = "Modern Indian Judiciary"
+        ),
+        GlossaryEntry(
+            term = "Seventh Schedule",
+            aliases = listOf("Article 246", "Union List", "State List", "Concurrent List"),
+            plainDefinition = "The constitutional ledger under Article 246 dividing lawmaking subjects into three lists: the Union List (defense, currency, banking), State List (police, public health, agriculture), and Concurrent List (education, forests, criminal law).",
+            whyItMatters = "It forms the backbone of Indian federalism; whenever Union and State laws clash on a Concurrent subject, Union law prevails under Article 254 unless the State law gets presidential assent.",
+            eraAnchor = "Article 246 · Seventh Schedule"
+        ),
+        GlossaryEntry(
+            term = "Residuary Powers",
+            aliases = listOf("Article 248"),
+            plainDefinition = "Lawmaking authority over any novel subject not listed in the Union, State, or Concurrent Lists—such as cybercrime, space law, or digital taxation—vested exclusively in Parliament under Article 248.",
+            whyItMatters = "Modeled on Canada rather than the US (where states keep unlisted powers), Article 248 gave India's Union decisive adaptability over emerging technologies.",
+            eraAnchor = "Article 248 · Federalism"
+        ),
+        GlossaryEntry(
+            term = "Asymmetric Federalism",
+            aliases = listOf("Article 371", "Sixth Schedule"),
+            plainDefinition = "A constitutional design granting tailored institutional protections, customary-law autonomy, or special councils to specific states and tribal regions rather than enforcing identical one-size-fits-all rules.",
+            whyItMatters = "Provisions like Article 371(A)–(J) and Sixth Schedule Autonomous District Councils helped hold India's immense linguistic and ethnic diversity together democratically.",
+            eraAnchor = "Article 371 · Sixth Schedule"
+        ),
+        GlossaryEntry(
+            term = "Article 356",
+            aliases = listOf("President's Rule", "President’s Rule"),
+            plainDefinition = "The emergency clause allowing the Union government to suspend an elected State Cabinet and place a State under direct central administration if its constitutional machinery has broken down.",
+            whyItMatters = "Invoked over a hundred times between 1950 and 1994—often for partisan ends—until S. R. Bommai subjected every proclamation to judicial review and mandatory floor tests.",
+            eraAnchor = "Article 356 · Union-State Relations"
+        ),
+        GlossaryEntry(
+            term = "Floor Test",
+            aliases = listOf("floor tests"),
+            plainDefinition = "An open, recorded confidence vote held inside the State Legislative Assembly (or Lok Sabha) to verify objectively whether a Chief Minister or Prime Minister commands a legislative majority.",
+            whyItMatters = "In S. R. Bommai (1994), the Supreme Court mandated that a government's majority must be tested strictly on the Assembly floor—never in a Governor's private drawing room.",
+            eraAnchor = "S. R. Bommai · 1994"
+        ),
+        GlossaryEntry(
+            term = "S. R. Bommai",
+            aliases = listOf("Bommai", "Bommai judgment"),
+            plainDefinition = "The landmark 1994 nine-judge Supreme Court verdict declaring federalism and secularism part of the Basic Structure and curbing arbitrary use of Article 356.",
+            whyItMatters = "It empowered courts to restore a wrongfully dissolved State Assembly, transforming President's Rule from a routine political weapon into a rare constitutional last resort.",
+            eraAnchor = "1994 · 9-Judge Bench"
+        ),
+        GlossaryEntry(
+            term = "Sarkaria Commission",
+            aliases = listOf("Punchhi Commission"),
+            plainDefinition = "The landmark Union-State Relations Commission chaired by Justice R. S. Sarkaria (1983–1988)—later complemented by the Punchhi Commission (2007)—that mapped reforms to keep Governors non-partisan and federalism cooperative.",
+            whyItMatters = "Its blueprint directly shaped the Supreme Court's S. R. Bommai safeguards and led to the permanent Inter-State Council in 1990.",
+            eraAnchor = "1983 – 1988 · Federal Reform"
+        ),
+        GlossaryEntry(
+            term = "Finance Commission",
+            aliases = listOf("Article 280", "Fifteenth Finance Commission"),
+            plainDefinition = "An independent quasi-judicial constitutional body appointed every five years under Article 280 to recommend how central tax revenues are shared vertically with States and horizontally among States.",
+            whyItMatters = "Because the Union collects most buoyant taxes while States fund schools, hospitals, and police, Article 280 prevents fiscal federalism from becoming partisan patronage.",
+            eraAnchor = "Article 280 · Fiscal Federalism"
+        ),
+        GlossaryEntry(
+            term = "Horizontal Devolution",
+            aliases = listOf("vertical devolution"),
+            plainDefinition = "The Finance Commission formula dividing the States' collective share of central taxes among individual States using weighted criteria like income distance, population, forest cover, and demographic performance.",
+            whyItMatters = "It balances equity for poorer regions against incentives for wealthier or population-stabilizing States—the heart of India's fiscal cohesion.",
+            eraAnchor = "Article 280 · Tax Sharing"
+        ),
+        GlossaryEntry(
+            term = "GST Council",
+            aliases = listOf("Article 279A", "101st Amendment"),
+            plainDefinition = "The constitutional federal council created by the 101st Amendment (2016) under Article 279A—chaired by the Union Finance Minister with every State Finance Minister—governing India's unified Goods and Services Tax.",
+            whyItMatters = "With the Union holding 1/3rd voting weight, States holding 2/3rds, and decisions requiring a 3/4th majority, neither tier can unilaterally alter national indirect taxes.",
+            eraAnchor = "101st Amendment · 2016"
+        ),
+        GlossaryEntry(
+            term = "Pooled Sovereignty",
+            aliases = listOf("cooperative federalism"),
+            plainDefinition = "The constitutional arrangement where both the Union and States voluntarily surrender unilateral tax or policy power into a shared decision-making forum like the GST Council.",
+            whyItMatters = "In Mohit Minerals (2022), the Supreme Court clarified that GST Council recommendations remain persuasive—preserving Parliament and State Assemblies' simultaneous legislative autonomy.",
+            eraAnchor = "Article 246A & 279A"
+        ),
+        GlossaryEntry(
+            term = "Inter-State Council",
+            aliases = listOf("Article 263", "Article 262", "NITI Aayog"),
+            plainDefinition = "The permanent constitutional coordination forum under Article 263—established in 1990 on Sarkaria Commission advice—uniting the Prime Minister and all Chief Ministers to resolve inter-state policy disputes.",
+            whyItMatters = "Alongside Article 262 river-water tribunals and NITI Aayog's Governing Council, it supplies institutional dialogue channels so regional friction does not fracture national unity.",
+            eraAnchor = "Article 263 · 1990"
+        ),
+        GlossaryEntry(
+            term = "Article 324",
+            aliases = listOf("Election Commission", "ECI"),
+            plainDefinition = "The constitutional clause vesting the superintendence, direction, and control of Parliament, State Assembly, Presidential, and Vice-Presidential elections in an independent Election Commission of India (ECI).",
+            whyItMatters = "Insulated by Supreme Court-level removal protection for the Chief Election Commissioner, Article 324 enables peaceful democratic power transfers across nearly one billion voters.",
+            eraAnchor = "Article 324 · Part XV"
+        ),
+        GlossaryEntry(
+            term = "Model Code of Conduct",
+            aliases = listOf("MCC"),
+            plainDefinition = "A consensus-based code of electoral ethics enforced by the Election Commission from the moment election dates are announced, barring ruling governments from announcing new schemes or misusing official machinery.",
+            whyItMatters = "Though non-statutory, its vigorous enforcement since the 1990s leveled the playing field between incumbents and challengers across India.",
+            eraAnchor = "Electoral Integrity · ECI"
+        ),
+        GlossaryEntry(
+            term = "VVPAT",
+            aliases = listOf("Voter-Verified Paper Audit Trail", "EVM", "EVMs"),
+            plainDefinition = "Voter-Verified Paper Audit Trail—a printer attached to an Electronic Voting Machine (EVM) that displays a physical paper slip for seven seconds before dropping it into a sealed audit box.",
+            whyItMatters = "Combined with non-networked EVMs and random VVPAT cross-tallies, it anchors voter verifiability and public trust in high-scale elections.",
+            eraAnchor = "Electoral Technology · ECI"
+        ),
+        GlossaryEntry(
+            term = "Electoral Bonds",
+            aliases = listOf("ADR v. Union of India"),
+            plainDefinition = "Anonymous bearer instruments introduced in 2018 allowing individuals and corporations to donate unlimited funds to political parties without public disclosure—unanimously struck down in February 2024.",
+            whyItMatters = "A 5-judge Supreme Court bench held that anonymous corporate funding violated voters' Article 19(1)(a) right to know who finances the parties seeking their vote.",
+            eraAnchor = "Feb 2024 · Supreme Court"
+        ),
+        GlossaryEntry(
+            term = "CAG",
+            aliases = listOf("Comptroller and Auditor General", "Article 148"),
+            plainDefinition = "India's supreme public auditor under Article 148, enjoying Supreme Court-judge removal security and barred from post-retirement government jobs so it can audit Union and State accounts without fear.",
+            whyItMatters = "Dr. Ambedkar called the CAG 'probably the most important officer in the Constitution' because financial accountability guards every rupee of taxpayers' money.",
+            eraAnchor = "Article 148 · Watchdogs"
+        ),
+        GlossaryEntry(
+            term = "Public Accounts Committee",
+            aliases = listOf("PAC"),
+            plainDefinition = "A 22-member cross-party parliamentary committee (15 Lok Sabha, 7 Rajya Sabha)—conventionally chaired by an Opposition MP since 1967—that examines CAG audit reports and summons ministry secretaries.",
+            whyItMatters = "Because the CAG cannot prosecute or pass budgets itself, the PAC acts as its parliamentary sword, turning dry audit findings into democratic executive accountability.",
+            eraAnchor = "Parliamentary Audit · PAC"
+        ),
+        GlossaryEntry(
+            term = "UPSC",
+            aliases = listOf("Union Public Service Commission", "Article 315", "All-India Services"),
+            plainDefinition = "The independent constitutional recruiting body under Article 315 selecting officers for the All-India Services (IAS, IPS, IFoS) and Central Services strictly through merit-based open examinations.",
+            whyItMatters = "By insulating civil-service recruitment from political patronage, UPSC enables a permanent, non-partisan bureaucracy able to serve successive rival governments.",
+            eraAnchor = "Articles 315 – 323"
+        ),
+        GlossaryEntry(
+            term = "Right to Information",
+            aliases = listOf("RTI", "RTI Act"),
+            plainDefinition = "The landmark 2005 statutory empowerment—rooted in Article 19(1)(a)—giving every Indian citizen the enforceable right to inspect public files and demand official replies within 30 days.",
+            whyItMatters = "Born from Rajasthan's grassroots MKSS public audits, RTI converted ordinary citizens into everyday watchdogs over ration shops, budgets, and ministries.",
+            eraAnchor = "RTI Act · 2005"
+        ),
+        GlossaryEntry(
+            term = "Gram Sabha",
+            aliases = listOf("Article 243A"),
+            plainDefinition = "The permanent constitutional village assembly under Article 243A comprising every registered voter in a village Panchayat, empowered to approve local budgets, select welfare beneficiaries, and conduct social audits.",
+            whyItMatters = "Unlike Parliament or State Assemblies, the Gram Sabha practices direct democracy—putting village residents face-to-face with their elected Sarpanch.",
+            eraAnchor = "Article 243A · 73rd Amendment"
+        ),
+        GlossaryEntry(
+            term = "73rd Amendment",
+            aliases = listOf("74th Amendment", "Panchayati Raj", "Eleventh Schedule", "Twelfth Schedule", "3Fs"),
+            plainDefinition = "The landmark 1992 constitutional amendments (paired with the 74th for cities) elevating rural Panchayats and urban Municipalities to a mandatory third tier of democracy with regular elections and 1/3rd reservation for women.",
+            whyItMatters = "They empowered over three million elected grassroots leaders—nearly half women—though real local autonomy still depends on States devolving the '3Fs': Funds, Functions, and Functionaries.",
+            eraAnchor = "Part IX & IXA · 1992"
         )
     )
 
