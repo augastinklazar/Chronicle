@@ -1506,7 +1506,7 @@ class ContentPackIntegrityTest {
     }
 
     @Test
-    fun `Metaphysics and Mind catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+    fun `Metaphysics and Mind catalog and pack have 4 modules 16 lessons zero ID collisions and complete Pro Labs`() {
         val pack = ContentPackLoader.parseFromJsonString(
             ApplicationProvider.getApplicationContext<Context>()
                 .assets
@@ -1550,53 +1550,60 @@ class ContentPackIntegrityTest {
         assertTrue("Metaphysics & Mind era IDs must not collide with other courses", mmEraIds.intersect(otherEraIds).isEmpty())
         assertTrue("Metaphysics & Mind milestone IDs must not collide with other courses", mmMilestoneIds.intersect(otherMilestoneIds).isEmpty())
 
-        // CourseRegistry exposes Metaphysics, Mind & Reality live under Philosophy
+        // CourseRegistry exposes Metaphysics, Mind & Reality live under Philosophy at full 4-module / 16-lesson scale
         val mmSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_METAPHYSICS_MIND)
         assertNotNull("Expected metaphysics_mind in CourseRegistry", mmSubtopic)
         assertTrue(mmSubtopic!!.isAvailable)
-        assertEquals(2, mmSubtopic.eraCount)
-        assertEquals(8, mmSubtopic.lessonCount)
+        assertEquals(4, mmSubtopic.eraCount)
+        assertEquals(16, mmSubtopic.lessonCount)
 
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
         assertEquals(9, allLoaded.size)
-        assertEquals(8, allLoaded[CourseRegistry.COURSE_METAPHYSICS_MIND]?.enrichmentsByLessonId?.size)
+        assertEquals(16, allLoaded[CourseRegistry.COURSE_METAPHYSICS_MIND]?.enrichmentsByLessonId?.size)
 
-        // Step 1: 2 Modules · 8 Lessons · 24 StoryCards · 24 proScholarNotes · 8 mythBusts · >= 16 primarySourceQuotes
-        assertEquals(2, MetaphysicsMindCatalog.eras.size)
-        assertEquals(listOf("phil_mm_mod1", "phil_mm_mod2"), MetaphysicsMindCatalog.eras.map { it.id })
-        assertEquals(listOf(1, 2), MetaphysicsMindCatalog.eras.map { it.orderIndex })
-        assertEquals(8, MetaphysicsMindCatalog.allLessons.size)
-        assertEquals(24, MetaphysicsMindCatalog.allLessons.sumOf { it.storyCards.size })
+        // Full course: 4 Modules · 16 Lessons · 48 StoryCards · 48 proScholarNotes · 16 mythBusts · >= 32 primarySourceQuotes
+        assertEquals(4, MetaphysicsMindCatalog.eras.size)
         assertEquals(
-            "All 24 Metaphysics & Mind StoryCards must have proScholarNote",
-            24,
+            listOf("phil_mm_mod1", "phil_mm_mod2", "phil_mm_mod3", "phil_mm_mod4"),
+            MetaphysicsMindCatalog.eras.map { it.id }
+        )
+        assertEquals(listOf(1, 2, 3, 4), MetaphysicsMindCatalog.eras.map { it.orderIndex })
+        assertEquals(16, MetaphysicsMindCatalog.allLessons.size)
+        assertEquals(48, MetaphysicsMindCatalog.allLessons.sumOf { it.storyCards.size })
+        assertEquals(
+            "All 48 Metaphysics & Mind StoryCards must have proScholarNote",
+            48,
             MetaphysicsMindCatalog.allLessons.flatMap { it.storyCards }.count { !it.proScholarNote.isNullOrBlank() }
         )
         assertEquals(
-            "All 24 Metaphysics & Mind StoryCards must have globalContextNote",
-            24,
+            "All 48 Metaphysics & Mind StoryCards must have globalContextNote",
+            48,
             MetaphysicsMindCatalog.allLessons.flatMap { it.storyCards }.count { !it.globalContextNote.isNullOrBlank() }
         )
         assertEquals(
-            "All 8 Metaphysics & Mind lessons must have exactly 1 mythBust",
-            8,
+            "All 16 Metaphysics & Mind lessons must have exactly 1 mythBust",
+            16,
             MetaphysicsMindCatalog.allLessons.flatMap { it.storyCards }.count { it.mythBust != null }
         )
         assertTrue(
-            "Metaphysics & Mind Step 1 must have >= 16 primarySourceQuotes",
+            "Metaphysics & Mind must have >= 32 primarySourceQuotes",
             MetaphysicsMindCatalog.allLessons.flatMap { it.storyCards }.count {
                 !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank()
-            } >= 16
+            } >= 32
         )
         assertEquals(mmLessonIds, pack.enrichmentsByLessonId.keys)
 
-        // Distinct obsidian-dark Theme.kt shader palettes for Modules I & II
+        // Distinct obsidian-dark Theme.kt shader palettes for all 4 Modules
         val p1 = eraAccentFor("phil_mm_mod1")
         val p2 = eraAccentFor("phil_mm_mod2")
+        val p3 = eraAccentFor("phil_mm_mod3")
+        val p4 = eraAccentFor("phil_mm_mod4")
         val defaultFallback = eraAccentFor("unknown_fallback_era")
-        assertTrue("Expected distinct palette for phil_mm_mod1", p1.paletteLabel != defaultFallback.paletteLabel)
-        assertTrue("Expected distinct palette for phil_mm_mod2", p2.paletteLabel != defaultFallback.paletteLabel)
-        assertTrue("Expected distinct palettes across phil_mm_mod1 and phil_mm_mod2", p1.paletteLabel != p2.paletteLabel)
+        val paletteLabels = listOf(p1, p2, p3, p4).map { it.paletteLabel }
+        paletteLabels.forEach { label ->
+            assertTrue("Expected non-fallback palette label, got $label", label != defaultFallback.paletteLabel)
+        }
+        assertEquals("Expected 4 distinct palette labels across phil_mm_mod1..4", 4, paletteLabels.toSet().size)
 
         for (module in MetaphysicsMindCatalog.eras) {
             assertEquals("Expected 4 lessons in ${module.id}", 4, module.lessons.size)
@@ -1637,16 +1644,16 @@ class ContentPackIntegrityTest {
                 assertTrue("Invalid linkedLessonId ${ev.linkedLessonId}", ev.linkedLessonId in mmLessonIds)
             }
         }
-        assertEquals(2, pack.thesisByEraId.size)
+        assertEquals(4, pack.thesisByEraId.size)
 
-        // Balanced 2/2/2/2 Pro Labs & exact case-sensitive forensic substrings
-        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.causalDomino != null })
-        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.forensicLab != null })
-        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.rashomon != null })
-        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.dilemma != null })
+        // Balanced 4/4/4/4 Pro Labs & exact case-sensitive forensic substrings
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.causalDomino != null })
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.forensicLab != null })
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.rashomon != null })
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.dilemma != null })
 
         val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
-        assertEquals(2, forensicLabs.size)
+        assertEquals(4, forensicLabs.size)
         forensicLabs.forEach { lab ->
             assertTrue(lab.phrases.size >= 3)
             lab.phrases.forEach { phrase ->
@@ -1657,8 +1664,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // 6 strictly chronological time slices covering all 3 Metaphysics & Mind tracks
-        assertEquals(6, pack.globalTimeSlices.size)
+        // 12 strictly chronological time slices covering all 3 Metaphysics & Mind tracks
+        assertEquals(12, pack.globalTimeSlices.size)
         pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
             assertTrue("Metaphysics slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
         }
@@ -1668,8 +1675,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // All 10 milestones & 8 lesson regions map to exactly one Metaphysics & Mind track with zero orphans
-        assertEquals(10, MetaphysicsMindCatalog.timelineMilestones.size)
+        // All 19 milestones & 16 lesson regions map to exactly one Metaphysics & Mind track with zero orphans
+        assertEquals(19, MetaphysicsMindCatalog.timelineMilestones.size)
         val allMmRegions = ChronoRegionTrack.metaphysicsMindTracks.flatMap { it.regions }.toSet()
         MetaphysicsMindCatalog.timelineMilestones.forEach { m ->
             assertTrue("Metaphysics milestone ${m.id} region ${m.region} unmapped", m.region in allMmRegions)
@@ -1682,10 +1689,10 @@ class ContentPackIntegrityTest {
             MetaphysicsMindCatalog.timelineMilestones,
             pack.globalTimeSlices
         ).values.flatten()
-        assertEquals(10, assignedMmMilestones.size)
-        assertEquals(10, assignedMmMilestones.map { it.id }.toSet().size)
+        assertEquals(19, assignedMmMilestones.size)
+        assertEquals(19, assignedMmMilestones.map { it.id }.toSet().size)
 
-        // Metaphysics & Mind glossary terms from Modules I & II are discoverable inline
+        // Metaphysics & Mind glossary terms from Modules I-IV are discoverable inline
         val mmMod1Matches = HistoricalGlossary.findMatches(
             "Ontology, Hylomorphism, Ship of Theseus, Anattā, Modal Realism, and Principle of Sufficient Reason anchor metaphysics.",
             maxMatches = 6
@@ -1697,5 +1704,17 @@ class ContentPackIntegrityTest {
             maxMatches = 6
         )
         assertTrue("Expected Module II Philosophy of Mind glossary terms to match inline", mmMod2Matches.size >= 6)
+
+        val mmMod3Matches = HistoricalGlossary.findMatches(
+            "Causal Determinism, Consequence Argument, Compatibilism, Frankfurt Cases, Readiness Potential, and Reactive Attitudes anchor free will.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module III Free Will & Agency glossary terms to match inline", mmMod3Matches.size >= 6)
+
+        val mmMod4Matches = HistoricalGlossary.findMatches(
+            "Intentionality, Dasein, Thrownness, Amor Fati, Bad Faith, and The Absurd illuminate phenomenology and existentialism.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module IV Phenomenology & Existentialism glossary terms to match inline", mmMod4Matches.size >= 6)
     }
 }

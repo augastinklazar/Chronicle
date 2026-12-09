@@ -137,7 +137,7 @@ object CourseRegistry {
                     id = COURSE_METAPHYSICS_MIND,
                     mainTopicId = "philosophy",
                     title = "Metaphysics, Mind & Reality",
-                    subtitle = "Ontology, Personal Identity, Time, Causation, Dualism, Qualia & Extended Mind",
+                    subtitle = "Ontology, Identity, Time, Consciousness, Free Will, Phenomenology & Meaning",
                     eraCount = MetaphysicsMindCatalog.eras.size,
                     lessonCount = MetaphysicsMindCatalog.allLessons.size,
                     packAssetPath = "packs/metaphysics_mind_pack_v1.json",

@@ -2504,6 +2504,153 @@ object HistoricalGlossary {
             plainDefinition = "Andy Clark and David Chalmers's 1998 thesis (illustrated by Inga and Otto's notebook) holding that whenever external tools reliably play the exact same functional cognitive role as biological memory, they form part of the mind.",
             whyItMatters = "Reshapes cognitive science, disability ethics, and digital privacy law around smartphones and AI copilots.",
             eraAnchor = "Clark & Chalmers · 1998"
+        ),
+        GlossaryEntry(
+            term = "Causal Determinism",
+            aliases = listOf("Laplace's Demon", "fatalism"),
+            plainDefinition = "The thesis that every event—including human choices—is necessitated by prior physical states combined with the laws of nature, distinct from fatalism's claim that outcomes happen regardless of our choices.",
+            whyItMatters = "Sets the foundational premise of the modern free-will debate from Spinoza and Laplace to contemporary physics.",
+            eraAnchor = "Spinoza (1677) & Laplace (1814)"
+        ),
+        GlossaryEntry(
+            term = "Consequence Argument",
+            aliases = listOf("Rule Beta"),
+            plainDefinition = "Peter van Inwagen's formal modal argument that if determinism is true, our acts are consequences of the distant past and the laws of nature; since neither is up to us, our actions cannot be up to us either.",
+            whyItMatters = "Supplies the sharpest modern proof of incompatibilism between determinism and the ability to do otherwise.",
+            eraAnchor = "Peter van Inwagen · 1983"
+        ),
+        GlossaryEntry(
+            term = "Hard Incompatibilism",
+            aliases = listOf("Basic Argument", "causa sui", "Quarantine Model"),
+            plainDefinition = "The position championed by Galen Strawson and Derk Pereboom holding that basic desert moral responsibility is impossible under both determinism and quantum randomness, motivating forward-looking rehabilitation over retributive blame.",
+            whyItMatters = "Challenges retributive criminal justice with a humane public-health quarantine model of accountability.",
+            eraAnchor = "Strawson (1994) & Pereboom (2001)"
+        ),
+        GlossaryEntry(
+            term = "Compatibilism",
+            aliases = listOf("classical compatibilism", "reasons-responsiveness"),
+            plainDefinition = "The view—stretching from Stoic Chrysippus, Hobbes, and Hume to Harry Frankfurt and Fischer & Ravizza—that free will and moral responsibility are fully compatible with causal determinism when actions flow from uncoerced, reasons-responsive agency.",
+            whyItMatters = "Remains the majority view among contemporary analytic philosophers and underpins legal standards of mens rea.",
+            eraAnchor = "Stoics & Hume to Contemporary Philosophy"
+        ),
+        GlossaryEntry(
+            term = "Second-Order Volition",
+            aliases = listOf("second-order volitions", "first-order desires", "hierarchical mesh"),
+            plainDefinition = "Harry Frankfurt's concept of wanting a particular first-order desire to be the effective will that moves one to act—distinguishing reflective persons from unreflective 'wantons.'",
+            whyItMatters = "Explains why a willing and an unwilling addict can perform the same act yet differ radically in internal freedom.",
+            eraAnchor = "Harry Frankfurt · 1971"
+        ),
+        GlossaryEntry(
+            term = "Frankfurt Cases",
+            aliases = listOf("Frankfurt-style counterexamples", "Principle of Alternative Possibilities"),
+            plainDefinition = "Thought experiments featuring a dormant neuroscientific counterfactual intervener (Black) who would force Jones to act only if Jones wavered—showing Jones remains morally responsible when choosing on his own despite having no alternative.",
+            whyItMatters = "Refuted the long-standing assumption that moral responsibility requires the ability to do otherwise.",
+            eraAnchor = "Harry Frankfurt · 1969"
+        ),
+        GlossaryEntry(
+            term = "Libertarianism (Free Will)",
+            aliases = listOf("Self-Forming Actions", "Luck Objection", "agent-causal"),
+            plainDefinition = "The incompatibilist doctrine that humans possess genuine indeterministic free will—defended through Robert Kane's quantum-amplified Self-Forming Actions or agent-causal powers—while answering the Luck Objection.",
+            whyItMatters = "Articulates the strongest philosophical defense of ultimate origination in human decision-making.",
+            eraAnchor = "Reid (1788) to Robert Kane (1996)"
+        ),
+        GlossaryEntry(
+            term = "Readiness Potential",
+            aliases = listOf("Libet experiment", "free won't"),
+            plainDefinition = "The slow negative EEG voltage buildup recorded roughly 550 milliseconds before spontaneous wrist flexes in Benjamin Libet's 1983 experiments—later reinterpreted by Aaron Schurger as stochastic neural noise crossing a threshold.",
+            whyItMatters = "Cautions against simplistic claims that neuroscience has disproved conscious human deliberation.",
+            eraAnchor = "Libet (1983) & Schurger (2012)"
+        ),
+        GlossaryEntry(
+            term = "Reactive Attitudes",
+            aliases = listOf("participant reactive attitudes", "objective attitude"),
+            plainDefinition = "P. F. Strawson's term for interpersonal emotions like gratitude, resentment, indignation, and forgiveness that constitute human moral community—contrasted with the clinical, detached 'objective attitude.'",
+            whyItMatters = "Reframed responsibility from an abstract metaphysical property into an indispensable structure of social life.",
+            eraAnchor = "P. F. Strawson · 1962"
+        ),
+        GlossaryEntry(
+            term = "Intentionality",
+            aliases = listOf("epoché", "phenomenological bracketing"),
+            plainDefinition = "Edmund Husserl's principle (revived from Franz Brentano) that consciousness is never an empty box but is always directed 'about' an object—studied systematically by suspending naive assumptions via the phenomenological epoché.",
+            whyItMatters = "Laid the methodological bedrock for twentieth-century phenomenology, cognitive science, and philosophy of mind.",
+            eraAnchor = "Franz Brentano & Edmund Husserl · 1900"
+        ),
+        GlossaryEntry(
+            term = "Dasein",
+            aliases = listOf("Being-in-the-World", "Being-toward-death"),
+            plainDefinition = "Martin Heidegger's term ('being-there') for the human mode of existence—an entity whose own Being is constantly at issue for itself, already immersed in practical Being-in-the-World and oriented by finite Being-toward-death.",
+            whyItMatters = "Dissolved Descartes's isolated subject-object split by grounding philosophy in lived temporal engagement.",
+            eraAnchor = "Martin Heidegger · 1927"
+        ),
+        GlossaryEntry(
+            term = "Ready-to-Hand",
+            aliases = listOf("Zuhanden", "present-at-hand", "Vorhanden"),
+            plainDefinition = "Heidegger's distinction between encountering tools transparently in skillful use (ready-to-hand / Zuhanden, like a swinging hammer) versus staring at broken objects as detached physical masses (present-at-hand / Vorhanden).",
+            whyItMatters = "Transformed human-computer interaction, design theory, and embodied robotics.",
+            eraAnchor = "Martin Heidegger · Being and Time (1927)"
+        ),
+        GlossaryEntry(
+            term = "Thrownness",
+            aliases = listOf("Geworfenheit", "das Man"),
+            plainDefinition = "Heidegger's name (Geworfenheit) for finding ourselves already delivered into a body, language, history, and social norms ('the They' / das Man) we never chose—yet still responsible for projecting future possibilities.",
+            whyItMatters = "Captures the universal human tension between inherited social conditioning and authentic self-authorship.",
+            eraAnchor = "Martin Heidegger · 1927"
+        ),
+        GlossaryEntry(
+            term = "Leap of Faith",
+            aliases = listOf("dizziness of freedom", "spheres of existence"),
+            plainDefinition = "Søren Kierkegaard's inward existential commitment—moving beyond aesthetic pleasure and universal ethical duty into passionate, subjectively appropriated truth despite the absence of objective deductive certainty.",
+            whyItMatters = "Launched modern existentialism by insisting that personal commitment cannot be outsourced to abstract systems.",
+            eraAnchor = "Søren Kierkegaard · 1843–1846"
+        ),
+        GlossaryEntry(
+            term = "Amor Fati",
+            aliases = listOf("love of fate"),
+            plainDefinition = "Friedrich Nietzsche's formula for existential greatness: not merely enduring necessity or wishing the past were different, but wholeheartedly affirming every joy and hardship that forged one's life.",
+            whyItMatters = "Offers a life-affirming counter-ideal to both passive nihilism and escapist otherworldly consolation.",
+            eraAnchor = "Friedrich Nietzsche · 1882–1888"
+        ),
+        GlossaryEntry(
+            term = "Eternal Recurrence",
+            aliases = listOf("Death of God", "Last Man"),
+            plainDefinition = "Nietzsche's existential stress-test from The Gay Science (§341): asking whether you would collapse in despair or rejoice if a demon declared you must relive your exact life—every pain and triumph—innumerable times.",
+            whyItMatters = "Replaces external metaphysical absolutes after the 'Death of God' with an uncompromising test of lived value.",
+            eraAnchor = "Friedrich Nietzsche · 1882"
+        ),
+        GlossaryEntry(
+            term = "Existence Precedes Essence",
+            aliases = listOf("condemned to be free"),
+            plainDefinition = "Jean-Paul Sartre's defining existentialist formula: unlike a paper-knife designed from a blueprint, human beings exist first with no fixed innate essence and define who they become solely through their choices.",
+            whyItMatters = "Strips away deterministic excuses while placing full authorship of identity squarely on lived action.",
+            eraAnchor = "Jean-Paul Sartre · 1945"
+        ),
+        GlossaryEntry(
+            term = "Bad Faith (Mauvaise Foi)",
+            aliases = listOf("Bad Faith", "mauvaise foi"),
+            plainDefinition = "Sartre's diagnosis of self-deception in which a conscious agent denies their own freedom by pretending to be merely a fixed social role or passive object—exemplified by the overly mechanical café waiter.",
+            whyItMatters = "Provides a razor-sharp lens for diagnosing bureaucratic conformity and evasion of personal agency.",
+            eraAnchor = "Jean-Paul Sartre · Being and Nothingness (1943)"
+        ),
+        GlossaryEntry(
+            term = "Situated Freedom",
+            aliases = listOf("Ethics of Ambiguity"),
+            plainDefinition = "Simone de Beauvoir's crucial corrective to Sartre: while humans possess ontological freedom, real-world political, economic, and gender oppression concretely restricts practical agency, making liberation an interdependent ethical project.",
+            whyItMatters = "Bridges existential philosophy with feminist theory, civil rights, and structural justice.",
+            eraAnchor = "Simone de Beauvoir · 1947–1949"
+        ),
+        GlossaryEntry(
+            term = "The Absurd",
+            aliases = listOf("Myth of Sisyphus", "lucid revolt"),
+            plainDefinition = "Albert Camus's term not for the universe alone, but for the collision between humanity's relentless hunger for ultimate meaning and the silent, indifferent cosmos—answered neither by despair nor evasion, but by lucid revolt.",
+            whyItMatters = "Redefines human dignity as defiant solidarity and vivid presence even without cosmic guarantees.",
+            eraAnchor = "Albert Camus · 1942"
+        ),
+        GlossaryEntry(
+            term = "The View from Nowhere",
+            aliases = listOf("Fitting Fulfillment", "stereoscopic vision"),
+            plainDefinition = "Thomas Nagel's phrase for the irreconcilable yet fruitful tension between our detached, objective scientific view of the universe and our irreducibly first-person subjective perspective—paired with Susan Wolf's Fitting Fulfillment view of meaning.",
+            whyItMatters = "Synthesizes ontology, consciousness, agency, and existential purpose into a mature stereoscopic philosophy of life.",
+            eraAnchor = "Nagel (1986) & Wolf (2010)"
         )
     )
 

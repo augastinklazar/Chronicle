@@ -1108,6 +1108,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Abyssal Teal-Violet · Mind & Consciousness"
     )
 
+    // Module III (Metaphysics, Mind & Reality): Free Will, Determinism & Agency — Deep Slate-Cobalt Obsidian with Silver-Cyan Glow (COBALT_STIPPLE)
+    "phil_mm_mod3" -> EraAccentPalette(
+        primary = Color(0xFF93C5FD),
+        secondary = Color(0xFF67E8F9),
+        gradientStart = Color(0xFF08101C),
+        gradientMid = Color(0xFF1E40AF),
+        gradientEnd = Color(0xFF0E7490),
+        voidColor = Color(0xFF08101C),
+        midColor = Color(0xFF1D4ED8),
+        luminousColor = Color(0xFFBAE6FD),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Slate-Cobalt Silver-Cyan · Free Will & Agency"
+    )
+
+    // Module IV (Metaphysics, Mind & Reality): Phenomenology, Existentialism & Meaning — Deep Charcoal-Plum Obsidian with Warm Ember-Violet Glow (EMBER_RIBBON)
+    "phil_mm_mod4" -> EraAccentPalette(
+        primary = Color(0xFFFDBA74),
+        secondary = Color(0xFFC4B5FD),
+        gradientStart = Color(0xFF160E18),
+        gradientMid = Color(0xFF6B21A8),
+        gradientEnd = Color(0xFF9A3412),
+        voidColor = Color(0xFF160E18),
+        midColor = Color(0xFF7E22CE),
+        luminousColor = Color(0xFFFDBA74),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer,
+        folderStock = FolderStockApricotDark,
+        paletteLabel = "Charcoal-Plum Ember-Violet · Existential Meaning"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,

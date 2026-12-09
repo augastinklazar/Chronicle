@@ -86,6 +86,90 @@
         "phil_mm_mind": "David Chalmers names the Hard Problem (1995), Clark and Chalmers unveil the Extended Mind (1998), and adversarial brain-scan studies test Global Workspace Theory against Integrated Information Theory.",
         "phil_mm_existence": "Embodied cognition, digital mind extension, and autonomous AI force humanity to re-examine authentic agency, authorship, and meaningful existence in a hyper-mediated century."
       }
+    },
+    {
+      "id": "phil_mm_slice_1677",
+      "yearNumeric": 1677,
+      "yearLabel": "1677",
+      "sliceTitle": "Baruch Spinoza's Ethics & The Deterministic Turn",
+      "populationCenters": "Amsterdam, The Hague, London, Paris, Hanover",
+      "dominantTechnologies": "Precision Optical Lenses, Underground Philosophical Printing, Analytic Geometry",
+      "activeTradeCorridors": "Dutch Republic Radical Enlightenment & European Mathematical Academies",
+      "trackEvents": {
+        "phil_mm_ontology": "Spinoza's posthumous Ethics fuses Descartes' dual substances into one infinite substance—Deus sive Natura (God or Nature)—where mind and body are parallel attributes of the exact same reality.",
+        "phil_mm_mind": "Dual-Aspect Monism eliminates Princess Elisabeth's Interaction Problem at a stroke, framing every conscious thought as the inner aspect of a parallel physical bodily modification.",
+        "phil_mm_existence": "In Free Will & Determinism, Spinoza punctures naive unconstrained freedom as ignorance of hidden causes—launching the great modern contest with Hobbesian and Humean compatibilism."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1844",
+      "yearNumeric": 1844,
+      "yearLabel": "1844 – 1882",
+      "sliceTitle": "Kierkegaard's Anxiety & Nietzsche's Crisis of Meaning",
+      "populationCenters": "Copenhagen, Basel, Sils Maria, Berlin, St. Petersburg, London",
+      "dominantTechnologies": "Industrial Railways, Mass Newspapers, Historical-Critical Scholarship",
+      "activeTradeCorridors": "Nineteenth-Century European Literary Journals & Continental University Networks",
+      "trackEvents": {
+        "phil_mm_ontology": "Darwinian evolution and industrial thermodynamics unsettle static teleological metaphysics, accelerating naturalistic inquiries into origins, chance, and becoming.",
+        "phil_mm_mind": "Kierkegaard and Nietzsche pioneer depth psychology—exposing self-deception, ressentiment, and unconscious drives decades before clinical psychoanalysis.",
+        "phil_mm_existence": "Across Existentialism & Absurd, Kierkegaard names anxiety 'the dizziness of freedom' (1844), while Nietzsche's Madman (1882) warns against nihilism and proposes Eternal Recurrence and Amor Fati."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1927",
+      "yearNumeric": 1927,
+      "yearLabel": "1927",
+      "sliceTitle": "Heidegger's Being and Time & Phenomenological Worldhood",
+      "populationCenters": "Freiburg, Marburg, Göttingen, Vienna, Cambridge, Paris",
+      "dominantTechnologies": "Quantum Mechanics Formalism, Radio Broadcasting, Early Symbolic Logic",
+      "activeTradeCorridors": "Weimar German Universities, Vienna Circle Seminars & Transatlantic Philosophy Congresses",
+      "trackEvents": {
+        "phil_mm_ontology": "Heidegger revives the forgotten Question of Being alongside Bertrand Russell's 1927 observation that physics maps matter's mathematical structure while leaving its intrinsic nature open.",
+        "phil_mm_mind": "Building on Husserl's intentionality, phenomenology rejects the detached Cartesian mind-in-a-box in favor of embodied, world-immersed practical engagement.",
+        "phil_mm_existence": "In Phenomenology & Dasein, Being and Time analyzes ready-to-hand tools, thrownness (Geworfenheit), conformist autopilot (das Man), and authentic Being-toward-death."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1943",
+      "yearNumeric": 1943,
+      "yearLabel": "1942 – 1947",
+      "sliceTitle": "Camus's Sisyphus, Sartre's Bad Faith & Beauvoir's Situated Freedom",
+      "populationCenters": "Paris, Algiers, London, New York, Berlin, Calcutta",
+      "dominantTechnologies": "Clandestine Resistance Presses, Existentialist Theater, Postwar Literary Reviews",
+      "activeTradeCorridors": "Left Bank Intellectual Cafés, Anti-Colonial Networks & Global Literary Translation",
+      "trackEvents": {
+        "phil_mm_ontology": "Sartre's Being and Nothingness divides ontology into inert Being-in-itself (en-soi) and conscious, self-transcending Being-for-itself (pour-soi) where existence precedes essence.",
+        "phil_mm_mind": "Existential phenomenology links consciousness directly to freedom, anguish, and Bad Faith (mauvaise foi)—showing how self-deception hides agency behind social scripts.",
+        "phil_mm_existence": "In Existentialism & Absurd, Camus urges lucid revolt in The Myth of Sisyphus (1942), Sartre rejects excuses, and Beauvoir's Ethics of Ambiguity (1947) grounds situated mutual liberation."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1962",
+      "yearNumeric": 1962,
+      "yearLabel": "1962 – 1971",
+      "sliceTitle": "Strawson's Reactive Attitudes & Frankfurt's Compatibilism",
+      "populationCenters": "Oxford, Princeton, New York, Pittsburgh, Cambridge MA",
+      "dominantTechnologies": "Early Digital Computing, Analytic Philosophy Journals, Cognitive Psychology Labs",
+      "activeTradeCorridors": "Oxford–Princeton–Harvard Analytic Philosophy Exchange",
+      "trackEvents": {
+        "phil_mm_ontology": "Wilfrid Sellars (1962) defines philosophy's task as fusing the Manifest Image of lived persons with the Scientific Image of particles and fields into stereoscopic vision.",
+        "phil_mm_mind": "Hilary Putnam launches Multiple Realizability and Functionalism (1967) right as Harry Frankfurt maps the hierarchical structure of reflective personhood.",
+        "phil_mm_existence": "In Free Will & Determinism, P. F. Strawson's 'Freedom and Resentment' (1962) and Frankfurt's neuro-chip cases (1969) and second-order volitions (1971) reinvent modern compatibilist responsibility."
+      }
+    },
+    {
+      "id": "phil_mm_slice_1983",
+      "yearNumeric": 1983,
+      "yearLabel": "1983 – 2012",
+      "sliceTitle": "Libet's Readiness Potential, Consequence Argument & Schurger's Critique",
+      "populationCenters": "San Francisco, Notre Dame, Oxford, Paris, New York, Jerusalem",
+      "dominantTechnologies": "High-Density EEG, fMRI Brain Imaging, Stochastic Neural Modeling",
+      "activeTradeCorridors": "Global Neuro-Philosophy Consortia & Interdisciplinary Law-and-Neuroscience Centers",
+      "trackEvents": {
+        "phil_mm_ontology": "Peter van Inwagen's Consequence Argument (1983) and Thomas Nagel's The View from Nowhere (1986) sharpen the clash between cosmic physical laws and first-person agency.",
+        "phil_mm_mind": "Benjamin Libet's 1983 EEG readiness-potential study sparks decades of empirical consciousness research—until Aaron Schurger (2012) and Uri Maoz (2019) separate stochastic noise from deliberate choice.",
+        "phil_mm_existence": "In Free Will & Determinism, Derk Pereboom's Quarantine Model (2001) and Susan Wolf's Meaning in Life (2010) translate free-will and existential rigor into humane justice and fitting fulfillment."
+      }
     }
   ],
   "eraThesisDefenses": [
@@ -284,6 +368,204 @@
           "label": "Philosophy of mind contributes nothing to neuroscience or AI because brain scanners can already read subjective qualia directly off a screen.",
           "rigorPoints": 6,
           "feedback": "Factually false: fMRI measures blood-oxygen correlations, requiring conceptual frameworks like GWT, IIT, and Chalmers' distinctions to interpret what neural signals mean for conscious experience."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_mm_mod3",
+      "debatePrompt": "In a physical universe governed by causal laws and neural processes, does meaningful human agency and moral accountability survive via Compatibilism—or must societies abandon retributive desert in favor of Hard Incompatibilism and public-health justice?",
+      "schoolsContext": "Weigh Spinoza, Laplace's Demon, van Inwagen's Consequence Argument, Galen Strawson's Basic Argument, and Pereboom's Quarantine Model against Hobbes/Hume, Harry Frankfurt's second-order volitions and neuro-chip cases, Robert Kane's libertarianism, P. F. Strawson's reactive attitudes, and Libet/Schurger neuroscience.",
+      "claims": [
+        {
+          "id": "phil_mm_t3_c1",
+          "slot": "CLAIM",
+          "label": "Whether one leans Compatibilist or Hard Incompatibilist, mature agency rejects BOTH fatalistic helplessness AND cruel cosmic vengeance: human beings genuinely deliberate, respond to reasons, and build Strawsonian mutual respect, while deep humility about causal luck shifts criminal justice from retribution toward humane rehabilitation.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard synthesis: integrates Frankfurt's reasons-responsive agency, P. F. Strawson's interpersonal dignity, Schurger's neuroscientific accuracy, and Pereboom's humane legal reform."
+        },
+        {
+          "id": "phil_mm_t3_c2",
+          "slot": "CLAIM",
+          "label": "Sophisticated Compatibilism—anchored in Frankfurt's hierarchical mesh, actual-sequence responsibility, and P. F. Strawson's participant reactive attitudes—preserves everything morally precious about free will without contradicting physics or requiring impossible self-creation.",
+          "rigorPoints": 35,
+          "feedback": "Dominant contemporary philosophical stance uniting physical science with genuine accountability, though it must continually answer Pereboom's Four-Case Manipulation challenge."
+        },
+        {
+          "id": "phil_mm_t3_c3",
+          "slot": "CLAIM",
+          "label": "Benjamin Libet's 1983 EEG experiment scientifically proved human deliberation is a useless illusion, so societies should immediately abolish all personal responsibility, contracts, and criminal courts.",
+          "rigorPoints": 12,
+          "feedback": "Doubly flawed: ignores Schurger's (2012) and Maoz's (2019) refutation of Libet overclaims AND ignores how even Hard Incompatibilists like Pereboom preserve public safety and forward-looking accountability."
+        },
+        {
+          "id": "phil_mm_t3_c4",
+          "slot": "CLAIM",
+          "label": "Quantum randomness at the subatomic level effortlessly solves free will because an uncaused random dice-roll inside a neuron is the exact same thing as rational moral control.",
+          "rigorPoints": 10,
+          "feedback": "Walks straight into the Luck Objection: bare indeterministic chance yields accident, not controlled agency—which even libertarians like Robert Kane acknowledge."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_mm_t3_e1",
+          "slot": "EVIDENCE",
+          "label": "Spinoza's causal critique, van Inwagen's Consequence Argument, and Galen Strawson's Basic Argument exposing why nobody is an uncaused self-creator (causa sui).",
+          "rigorPoints": 35,
+          "feedback": "Core incompatibilist evidence proving why naive ultimate-desert notions collapse under logical scrutiny.",
+          "linkedLessonId": "phil_mm_m3_determinism_incompatibilism"
+        },
+        {
+          "id": "phil_mm_t3_e2",
+          "slot": "EVIDENCE",
+          "label": "Harry Frankfurt's 1969 neuro-chip counterexamples against Alternative Possibilities and his 1971 second-order volition hierarchy explaining uncoerced reflective agency.",
+          "rigorPoints": 35,
+          "feedback": "Foundational compatibilist evidence shifting responsibility from speculative alternate timelines to actual internal self-governance.",
+          "linkedLessonId": "phil_mm_m3_compatibilism_frankfurt"
+        },
+        {
+          "id": "phil_mm_t3_e3",
+          "slot": "EVIDENCE",
+          "label": "Robert Kane's Self-Forming Actions alongside Aaron Schurger's (2012) and Uri Maoz's (2019) re-reading of Libet's Readiness Potential as stochastic drift on meaningless flicks.",
+          "rigorPoints": 34,
+          "feedback": "Precision neuro-philosophical evidence separating serious libertarian and empirical analysis from viral pop-science determinism myths.",
+          "linkedLessonId": "phil_mm_m3_libertarianism_neuroscience"
+        },
+        {
+          "id": "phil_mm_t3_e4",
+          "slot": "EVIDENCE",
+          "label": "P. F. Strawson's 'Freedom and Resentment' defending participant human relationships paired with Derk Pereboom's Public Health–Quarantine Model of humane non-retributive justice.",
+          "rigorPoints": 35,
+          "feedback": "High-impact ethical-legal evidence translating abstract free-will debates into dignified relationships and restorative justice.",
+          "linkedLessonId": "phil_mm_m3_responsibility_blame"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_mm_t3_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet Pereboom's Four-Case Manipulation Argument still challenges compatibilists to show a principled difference between neuro-engineers designing your values and blind genetic-environmental luck—while Quarantine justice must guard strictly against preemptive detention without conviction.",
+          "rigorPoints": 25,
+          "feedback": "Masterful critical counterpoint identifying the sharpest live objections facing both compatibilism and hard-incompatibilist legal reform."
+        },
+        {
+          "id": "phil_mm_t3_r2",
+          "slot": "REBUTTAL",
+          "label": "Critics of Frankfurt's Black-and-Jones case raise the Widerker Dilemma: any reliable prior neural sign letting Black predict Jones's choice either sneaks determinism in silently or leaves Jones a tiny libertarian 'flicker of freedom.'",
+          "rigorPoints": 23,
+          "feedback": "Precision analytic rebuttal capturing the strongest libertarian pushback against Frankfurt-style counterexamples."
+        },
+        {
+          "id": "phil_mm_t3_r3",
+          "slot": "REBUTTAL",
+          "label": "Defenders of Strawson note that adopting a detached clinical 'objective attitude' universally toward all wrongdoers risks infantilizing adults and eroding genuine forgiveness and pride.",
+          "rigorPoints": 20,
+          "feedback": "Important humanistic caveat explaining why forward-looking accountability must preserve adult dignity."
+        },
+        {
+          "id": "phil_mm_t3_r4",
+          "slot": "REBUTTAL",
+          "label": "Free-will debates are pointless because causal determinism automatically equals fatalism—meaning nothing you try can ever change tomorrow.",
+          "rigorPoints": 6,
+          "feedback": "Commits the classic fatalism fallacy: inside causal determinism, your deliberations and hard work are indispensable physical links producing tomorrow's outcomes."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_mm_mod4",
+      "debatePrompt": "In a vast, silent universe without a pre-written cosmic script, does existential philosophy end in bleak subjectivism—or can phenomenology, situated freedom, and fitting fulfillment ground a deeply meaningful, solidarity-driven human life?",
+      "schoolsContext": "Weigh Husserl's intentionality and Heidegger's Dasein/authenticity against Kierkegaard's Leap of Faith, Nietzsche's Eternal Recurrence and Amor Fati, Sartre's Bad Faith, Beauvoir's Ethics of Ambiguity, Camus's Myth of Sisyphus, Nagel's View from Nowhere, and Susan Wolf's Meaning in Life.",
+      "claims": [
+        {
+          "id": "phil_mm_t4_c1",
+          "slot": "CLAIM",
+          "label": "Far from ending in bleak despair, phenomenology and existentialism supply a resilient humanistic compass: accepting our thrownness and cosmic finitude without Bad Faith, fighting alongside others for situated mutual freedom, and uniting passionate subjective engagement with projects of genuine objective worth.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard capstone synthesis: unites Heideggerian engaged worldhood, Beauvoir's mutual liberation, Camus's lucid courage, Nagel's dual perspective, and Susan Wolf's fitting fulfillment."
+        },
+        {
+          "id": "phil_mm_t4_c2",
+          "slot": "CLAIM",
+          "label": "Simone de Beauvoir's situated ethics and Susan Wolf's hybrid theory rescue existentialism from lonely individualism: meaning cannot be invented arbitrarily in a vacuum, but flourishes when free people passionately serve shared truth, beauty, and justice.",
+          "rigorPoints": 35,
+          "feedback": "Compelling ethical-existentialist thesis answering the 'anything-goes subjectivism' critique while keeping human freedom central."
+        },
+        {
+          "id": "phil_mm_t4_c3",
+          "slot": "CLAIM",
+          "label": "Because the universe does not last forever and offers no cosmic blueprint, nihilism is the only logical conclusion and caring passionately about art, science, or justice is self-deception.",
+          "rigorPoints": 14,
+          "feedback": "Confuses cosmic permanence with genuine value—refuted directly by Nietzsche's life-affirmation, Camus's lucid revolt, and Wolf/Nagel's argument that finite beauty and love matter intensely right now."
+        },
+        {
+          "id": "phil_mm_t4_c4",
+          "slot": "CLAIM",
+          "label": "Early Sartrean absolute freedom proves that impoverished or oppressed people have the exact same effortless choices as billionaires, making social justice struggles unnecessary.",
+          "rigorPoints": 8,
+          "feedback": "Directly refuted by Simone de Beauvoir's Situated Freedom and Frantz Fanon's existential critique—authentic freedom requires dismantling material oppression."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_mm_t4_e1",
+          "slot": "EVIDENCE",
+          "label": "Husserl's intentionality and Heidegger's Being and Time showing how human Dasein dwells inside practical ready-to-hand meaning and must wake from conformist das Man into authentic ownership.",
+          "rigorPoints": 34,
+          "feedback": "Foundational phenomenological evidence dismantling Descartes' detached spectator-mind.",
+          "linkedLessonId": "phil_mm_m4_phenomenology_heidegger"
+        },
+        {
+          "id": "phil_mm_t4_e2",
+          "slot": "EVIDENCE",
+          "label": "Kierkegaard's 'dizziness of freedom' paired with Nietzsche's diagnosis of nihilism, Eternal Recurrence, and Amor Fati showing how existentialism confronts lost certainties with creative affirmation.",
+          "rigorPoints": 34,
+          "feedback": "Classic nineteenth-century existential evidence proving Nietzsche sought to OVERCOME nihilism rather than preach it.",
+          "linkedLessonId": "phil_mm_m4_kierkegaard_nietzsche"
+        },
+        {
+          "id": "phil_mm_t4_e3",
+          "slot": "EVIDENCE",
+          "label": "Sartre's café-waiter Bad Faith, Beauvoir's 'to will oneself free is also to will others free,' and Camus's Myth of Sisyphus turning cosmic silence into lucid revolt and solidarity.",
+          "rigorPoints": 35,
+          "feedback": "Core postwar existential evidence proving authentic freedom demands honesty, courage, and mutual liberation.",
+          "linkedLessonId": "phil_mm_m4_sartre_beauvoir_camus"
+        },
+        {
+          "id": "phil_mm_t4_e4",
+          "slot": "EVIDENCE",
+          "label": "Thomas Nagel's The View from Nowhere, Wilfrid Sellars's stereoscopic vision, and Susan Wolf's Meaning in Life uniting subjective passion with objective worth.",
+          "rigorPoints": 35,
+          "feedback": "Capstone integrative evidence bridging scientific objectivity, subjective consciousness, and everyday meaningful living.",
+          "linkedLessonId": "phil_mm_m4_reality_meaning_capstone"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_mm_t4_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet existential authenticity alone is never a substitute for universal moral guardrails—as Heidegger's own 1933 Nazi collaboration starkly warns—and Susan Wolf's 'objective worth' still owes an honest philosophical account of what makes some projects genuinely worthier than others.",
+          "rigorPoints": 25,
+          "feedback": "Masterful critical counterpoint keeping existential intensity firmly accountable to universal ethics and critical reason."
+        },
+        {
+          "id": "phil_mm_t4_r2",
+          "slot": "REBUTTAL",
+          "label": "Religious existentialists like Kierkegaard counter that secular value-creation risks collapsing back into fragile human preferences unless anchored in a transcendent commitment beyond ego.",
+          "rigorPoints": 22,
+          "feedback": "Respectful, historically grounded dialogue between Kierkegaardian faith and Nietzschean/Camusian secular humanism."
+        },
+        {
+          "id": "phil_mm_t4_r3",
+          "slot": "REBUTTAL",
+          "label": "Thomas Nagel notes that even lucid revolt does not completely erase cosmic irony—the humorous, humbling gap between how intensely our projects matter to us and how tiny we appear from outer space.",
+          "rigorPoints": 20,
+          "feedback": "Astute Nagelian nuance—suggesting cosmic humility and irony belong alongside Sisyphus's defiant determination."
+        },
+        {
+          "id": "phil_mm_t4_r4",
+          "slot": "REBUTTAL",
+          "label": "Existentialism is purely moody French café poetry with zero connection to cognitive science, ethics, or how ordinary people build meaningful lives.",
+          "rigorPoints": 6,
+          "feedback": "Refuted by Heidegger's influence on embodied AI, Beauvoir's impact on global human-rights ethics, and Wolf's empirical dialogue with psychology."
         }
       ]
     }
@@ -678,6 +960,396 @@
       },
       "codexConceptTitle": "Panpsychism, GWT vs. IIT & The Extended Mind Thesis",
       "codexConceptSummary": "Russellian Panpsychism probes matter's intrinsic nature, GWT and IIT compete inside adversarial brain scans, and Clark & Chalmers's Parity Principle extends cognition beyond skin and skull."
+    },
+    {
+      "lessonId": "phil_mm_m3_determinism_incompatibilism",
+      "masteryTier": 2,
+      "themeTags": ["Determinism", "Laplace's Demon", "Spinoza", "Consequence Argument", "Hard Incompatibilism"],
+      "yearStart": 1677,
+      "yearEnd": 1994,
+      "modernBridge": {
+        "headline": "Genetics, Predictive Algorithms & Separating Causal Determinism from Fatalism",
+        "modernConnection": "Every time behavioral genetics maps heritable temperaments or predictive models forecast human choices from past data, Spinoza's 1677 insight echoes back: we know our desires vividly while missing the deep causal streams shaping them. Understanding the difference between Determinism (your effort is a real cause) and Fatalism (effort doesn't matter) prevents cynical apathy while sharpening humility.",
+        "everydayExample": "Knowing a storm's trajectory follows deterministic atmospheric equations doesn't make boarding up your windows pointless—your preparation is a real physical link in the causal chain saving your home."
+      },
+      "audioBriefingScript": "Look at your hand resting beside you. You feel utterly convinced you could raise it right now or keep it still—nothing appears to force either choice. Yet in 1677, Amsterdam lens-grinder Baruch Spinoza offered a chilling diagnosis in his Ethics: human beings think themselves free simply because we are acutely aware of our desires while remaining blind to the deep biological, historical, and environmental causes that produced those desires in the first place. In 1814, Pierre-Simon Laplace turned that insight into classical physics' most famous thought experiment: Laplace's Demon, an intellect knowing every particle and natural law, seeing the entire future with mathematical certainty. Two centuries later, Peter van Inwagen compressed incompatibilism into the razor-sharp Consequence Argument: you had zero choice over the distant past before you were born and zero choice over the laws of physics; if determinism holds, your actions today are strict logical consequences of both, leaving you no genuine control over doing otherwise. Finally, Galen Strawson's Basic Argument closed the quantum escape hatch too: whether your starting character comes from deterministic physics or random chance, nobody can be a self-created causa sui—challenging ultimate moral desert at its metaphysical root.",
+      "forensicLab": {
+        "id": "phil_mm_for_3",
+        "documentTitle": "Ethics (Part I Appendix & Part II, Proposition 35 Scholium)",
+        "documentOrigin": "Baruch Spinoza · Amsterdam, 1677 (trans. R. H. M. Elwes / Edwin Curley)",
+        "fullExcerpt": "Men are mistaken in thinking themselves free; their opinion is made up of consciousness of their own actions, and ignorance of the causes by which they are determined. This, then, is their idea of freedom—that they do not know any cause of their actions. They say, of course, that human actions depend on the will, but these are only words for which they have no idea. For all are ignorant of what the will is, and how it moves the body; those who boast of something else, who feign seats and dwelling places of the soul, usually provoke either ridicule or disgust. Thus an infant believes that he freely wants milk, an angry child that he wants vengeance, and a timid one flight.",
+        "phrases": [
+          {
+            "id": "phil_mm_f3_p1",
+            "phrase": "consciousness of their own actions, and ignorance of the causes by which they are determined",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Spinoza's signature rationalist-deterministic diagnosis: the subjective sensation of unconstrained 'free will' is an epistemic blind spot, not a window into uncaused magic."
+          },
+          {
+            "id": "phil_mm_f3_p2",
+            "phrase": "who feign seats and dwelling places of the soul",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Spinoza aims a razor-sharp veiled jab directly at Descartes' pineal-gland Substance Dualism, signaling to seventeenth-century readers why mind-body interaction fails."
+          },
+          {
+            "id": "phil_mm_f3_p3",
+            "phrase": "an infant believes that he freely wants milk, an angry child that he wants vengeance",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Spinoza marshals everyday developmental observations—hunger, anger, and fear—showing felt urges clearly stem from underlying bodily and psychological causes."
+          },
+          {
+            "id": "phil_mm_f3_p4",
+            "phrase": "these are only words for which they have no idea",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Spinoza audits the explanatory bankruptcy of empty verbal labels: invoking 'the Will' buys cheap rhetorical reassurance while paying zero real causal explanation."
+          }
+        ],
+        "historianTakeaway": "Spinoza's 1677 scholium laid the psychological and metaphysical foundation for modern determinism—anticipating both Laplace's physical laws and contemporary cognitive neuroscience's critique of naive willpower."
+      },
+      "codexConceptTitle": "Causal Determinism, Consequence Argument & Basic Argument",
+      "codexConceptSummary": "Spinoza, Laplace's Demon, van Inwagen's Consequence Argument, and Galen Strawson's Basic Argument assemble incompatibilism's sharpest case against ultimate unconstrained self-creation."
+    },
+    {
+      "lessonId": "phil_mm_m3_compatibilism_frankfurt",
+      "masteryTier": 2,
+      "themeTags": ["Compatibilism", "Hume", "Second-Order Volition", "Frankfurt Cases", "Agency"],
+      "yearStart": 1651,
+      "yearEnd": 1998,
+      "modernBridge": {
+        "headline": "Addiction Medicine, Algorithmic Persuasion & Protecting Second-Order Autonomy",
+        "modernConnection": "When clinicians separate compulsive addiction from reflective consent—or regulators crack down on dark-pattern algorithms hijacking users' impulses against their deeper goals—they apply Harry Frankfurt's exact distinction between raw first-order urges and endorsed second-order volitions.",
+        "everydayExample": "You want to scroll social media at midnight (first-order desire), yet you genuinely want to value sleep and focus instead (second-order volition): building habits that align your daily actions with your deeper volitions is Frankfurtian freedom in action."
+      },
+      "audioBriefingScript": "Ask a room full of professional philosophers today whether free will can survive inside a deterministic physical universe, and roughly sixty percent will answer yes! They are Compatibilists. Thomas Hobbes and David Hume launched this tradition in the seventeenth and eighteenth centuries with a wonderfully crisp insight: the true opposite of freedom is not natural causation—it is external coercion, chains, and threats. In fact, Hume argued, moral character DEPENDS on causation: if your generous acts weren't reliably caused by your compassionate heart, nobody could trust or praise you. Yet classical compatibilism hit a snag with internal compulsions like severe addiction. In 1971, Princeton philosopher Harry Frankfurt revolutionized the field by mapping a two-story mind: first-order desires (craving a drug or dessert) versus second-order volitions (desiring which motive you truly want to govern your life). Freedom happens when your effective will meshes harmoniously with your deepest endorsed values. Even more famously, Frankfurt's 1969 Black-and-Jones neuro-chip case broke the ancient Principle of Alternative Possibilities: if Jones enthusiastically acts on his own while Black's coercive backup chip never fires, Jones is genuinely responsible even though he literally could not have done otherwise.",
+      "rashomon": {
+        "id": "phil_mm_rash_3",
+        "eventTitle": "The Neuro-Chip Election & Responsibility Inquiry",
+        "dateLabel": "Philosophy of Action · Contemporary Seminar",
+        "accounts": [
+          {
+            "id": "phil_mm_r3_a1",
+            "speakerRole": "Frankfurtian Compatibilist",
+            "vantagePoint": "Actual-Sequence & Hierarchical Mesh",
+            "accountText": "Look strictly at what ACTUALLY happened in the voting booth! Black's dormant chip never fired a single volt. Jones weighed the candidates, endorsed his own second-order political values, and cast his ballot enthusiastically. Holding him responsible tracks the real causal story inside his own reflective mind—not a sci-fi backup trap that never activated."
+          },
+          {
+            "id": "phil_mm_r3_a2",
+            "speakerRole": "Libertarian Critic (Widerker School)",
+            "vantagePoint": "Flicker of Freedom & Alternative Possibilities",
+            "accountText": "Wait—how could Black's chip possibly know whether to fire BEFORE Jones decides? If an earlier involuntary neural spark reliably predicts Jones's choice with 100% certainty, then you quietly assumed determinism from the start (begging the question!). If the spark isn't 100% deterministic, then Jones still had a tiny undetermined 'flicker of freedom'—rescuing Alternative Possibilities!"
+          },
+          {
+            "id": "phil_mm_r3_a3",
+            "speakerRole": "Hard Incompatibilist (Pereboom School)",
+            "vantagePoint": "Four-Case Manipulation Objection",
+            "accountText": "Even if Black's chip stayed silent today, imagine neuroscientists secretly engineered every one of Jones's second-order values from birth so he would endorse this exact vote harmoniously. His desires would 'mesh' cleanly and respond to reasons—yet nobody would call him ultimately morally deserving! Everyday genetic and childhood luck isn't metaphysically different from hidden neural engineering."
+          }
+        ],
+        "factualConsensus": "All three theorists agree completely on the scenario facts: Black's monitoring chip remained passive throughout, Jones acted enthusiastically in line with his own endorsed values, and had Jones begun to waver, the chip would have intervened.",
+        "valueDivergencePrompt": "What core philosophical disagreement divides these three verdicts on Jones's freedom and responsibility?",
+        "divergenceOptions": [
+          "Whether moral responsibility depends solely on the actual uncoerced reflective pathway of the agent's will, strictly requires an undetermined alternative possibility, or is undermined whenever an agent's deeper values trace back to external causal origins.",
+          "Whether Black's neuro-chip ran on lithium batteries or wireless induction inside the thought experiment.",
+          "Whether Jones accidentally pressed the wrong button on the voting machine out of poor eyesight.",
+          "Whether voting in democratic elections should be mandatory by statutory law."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Frankfurt Cases remain philosophy's sharpest scalpel—separating 'leeway' freedom (being able to do otherwise) from 'source' freedom (being the reflective author of your action) and exposing the exact fault line among compatibilists, libertarians, and hard incompatibilists."
+      },
+      "codexConceptTitle": "Compatibilism, Second-Order Volitions & Frankfurt Cases",
+      "codexConceptSummary": "Hobbes, Hume, and Harry Frankfurt argue freedom thrives inside a lawful universe whenever our active choices align with our reflective, reasons-responsive values—even without alternate timelines."
+    },
+    {
+      "lessonId": "phil_mm_m3_libertarianism_neuroscience",
+      "masteryTier": 3,
+      "themeTags": ["Libertarianism", "Quantum Luck", "Libet Experiment", "Readiness Potential", "Neuro-Philosophy"],
+      "yearStart": 1964,
+      "yearEnd": 2019,
+      "modernBridge": {
+        "headline": "Reading Brain-Scan Headlines Critically in the Age of Neurotechnology",
+        "modernConnection": "Every few years a viral headline announces 'Neuroscientists Prove Free Will Is Dead!' based on decoding split-second button presses. Knowing the full Libet-to-Schurger-to-Maoz story equips citizens, doctors, and judges to spot methodological overclaims and distinguish noisy motor flicks from genuine value-based deliberation.",
+        "everydayExample": "Flicking your wrist at a random second while staring at a rotating dot uses completely different neural circuits from spending a week carefully weighing ethical trade-offs before switching careers."
+      },
+      "audioBriefingScript": "Could subatomic quantum physics rescue libertarian free will—or did brain scanners already bury it in 1983? Both pop-science legends turn out to be far more subtle than headlines claim. Metaphysical Libertarians insist genuine freedom requires an open, non-deterministic future, yet immediately run into the Luck Objection: if a random quantum fluctuation inside your synapse flipped your decision like dice, that wouldn't grant you rational control—it would make your choices accidental! To answer, philosopher Robert Kane proposed Self-Forming Actions: agonizing moral crossroads where competing motives both belong deeply to your character, so whichever effort prevails, you genuinely own it. Meanwhile, in 1983, physiologist Benjamin Libet recorded EEG Readiness Potentials ramping up half a second before volunteers felt the conscious urge to flex a wrist—triggering global headlines claiming unconscious brains decide everything first. Yet Libet himself defended a conscious 'free won't' veto, and nearly thirty years later Aaron Schurger (2012) solved the puzzle: backward-averaging EEG waves on arbitrary meaningless flicks captures random background neural noise crossing a threshold! In 2019, Uri Maoz proved that when volunteers make meaningful charity donations, the classic Readiness Potential vanishes completely.",
+      "causalDomino": {
+        "id": "phil_mm_dom_3",
+        "catalystTitle": "From Libet's 1983 Clock to Modern Neuro-Philosophy of Choice",
+        "catalystDate": "1983 – 2019",
+        "orderedChain": [
+          {
+            "id": "phil_mm_d3_1",
+            "title": "Libet Records EEG Readiness Potentials Before Arbitrary Wrist Flicks",
+            "role": "PRECONDITION",
+            "explanation": "In 1983, Benjamin Libet detects electrical motor buildup ~350ms before reported conscious urges on unmotivated wrist movements—while still preserving a conscious veto."
+          },
+          {
+            "id": "phil_mm_d3_2",
+            "title": "Pop Headlines Overclaim That Unconscious Brains Disprove Free Will",
+            "role": "PRECONDITION",
+            "explanation": "Philosophers like Alfred Mele critique extrapolating meaningless split-second motor twitches to deliberate, reasoned human decisions."
+          },
+          {
+            "id": "phil_mm_d3_3",
+            "title": "Aaron Schurger Exposes Stochastic Background Neural Noise",
+            "role": "TRIGGER",
+            "explanation": "In 2012, Schurger's accumulator model proves backward-averaged Readiness Potentials largely reflect spontaneous neural fluctuations crossing a movement threshold."
+          },
+          {
+            "id": "phil_mm_d3_4",
+            "title": "Maoz et al. Show the Classic Readiness Potential Vanishes on Value Choices",
+            "role": "RIPPLE",
+            "explanation": "In 2019, testing real $1,000 charity decisions confirms that meaningful deliberative choices operate differently from arbitrary Libet wrist flicks."
+          }
+        ],
+        "socraticSynthesis": "Good neuroscience never settles philosophy by slogan—when empirical design and conceptual rigor work together, simplified 'free will is dead' myths give way to nuanced science of human deliberation."
+      },
+      "codexConceptTitle": "Libertarian Agency, The Luck Objection & Libet's Clock",
+      "codexConceptSummary": "Libertarian thinkers confront the quantum Luck Objection through Self-Forming Actions, while Schurger and Maoz reinterpreted Libet's Readiness Potential from a 'free will refutation' into stochastic drift on arbitrary movements."
+    },
+    {
+      "lessonId": "phil_mm_m3_responsibility_blame",
+      "masteryTier": 3,
+      "themeTags": ["Reactive Attitudes", "P. F. Strawson", "Quarantine Model", "Criminal Justice", "Forgiveness"],
+      "yearStart": 1962,
+      "yearEnd": 2021,
+      "modernBridge": {
+        "headline": "Restorative Courts, Nordic Rehabilitation & Juvenile Brain Science in Law",
+        "modernConnection": "Modern criminal justice reform sits directly at the crossroads of P. F. Strawson and Derk Pereboom: how do courts protect citizens firmly from violent harm and hold people accountable as dignified adults while abandoning cruel, counterproductive retributive vengeance that ignores childhood trauma and neurobiology?",
+        "everydayExample": "When a colleague snaps harshly during an exhausted week, shifting from vindictive anger toward curious firmness—setting a clear boundary while acknowledging stress—practices humane forward-looking accountability."
+      },
+      "audioBriefingScript": "Does the ancient free-will debate actually change anything outside university seminar rooms? Walk into a courtroom, a prison, or a family argument, and you will see its massive human stakes immediately. In 1962, Oxford philosopher P. F. Strawson transformed the entire conversation in 'Freedom and Resentment.' Stop asking first whether particles are deterministic, Strawson urged, and notice how human beings actually live together: gratitude when a friend helps you, indignation when someone betrays you, sincere forgiveness when they make amends. These 'participant reactive attitudes' are the heartbeat of adult mutual respect; we drop them for a detached, clinical 'objective attitude' only toward young children or people in severe mental crisis. Meanwhile, Cornell philosopher Derk Pereboom asked what criminal justice would look like if Hard Incompatibilists are right that nobody holds cosmic retributive desert. His Public Health–Quarantine Model offers a compelling answer: just as society safely isolates carriers of a dangerous virus without torturing or hating them, humane courts protect the public firmly while focusing resources on rehabilitation, restoration, and curing the social roots of crime—honoring both public safety and human dignity.",
+      "dilemma": {
+        "id": "phil_mm_dil_3",
+        "roleTitle": "Chair of National Sentencing & Justice Reform Commission",
+        "setting": "Parliamentary Criminal Justice Overhaul · Accountability vs. Rehabilitation",
+        "scenario": "Your commission is rewriting sentencing guidelines after decades of harsh retributive incarceration produced soaring recidivism rates and shattered families. One faction demands pure retributive 'just deserts' harshness; another demands treating all adult offenders strictly under a detached clinical 'medical illness' model; a third proposes a hybrid Quarantine-and-Accountability framework combining firm public-safety incapacitation, strict due-process conviction requirements, intensive rehabilitation, and restorative dialogue.",
+        "constraints": [
+          "Violent repeat offenders pose real danger to innocent citizens and must be incapacitated safely when necessary.",
+          "Eliminating due-process conviction requirements for 'preventive detention' would violate fundamental constitutional rights.",
+          "Victims and communities need genuine acknowledgment of harm and repair, not dismissive erasure of moral agency."
+        ],
+        "options": [
+          {
+            "id": "phil_mm_dil3_a",
+            "label": "Adopt humane public-safety incapacitation strictly post-conviction paired with intensive rehabilitation and restorative accountability",
+            "tradeOffSummary": "Gives up vengeful punitive cruelty while protecting public safety, preserving due-process rights, and treating offenders as accountable adults capable of repair.",
+            "consequence": "Dramatically lowers recidivism (mirroring Nordic restorative models), protects innocent citizens, honors Strawsonian dignity, and avoids unconvicted preventive-detention abuses.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_mm_dil3_b",
+            "label": "Enforce harsh retributive mandatory minimums grounded purely in cosmic moral desert regardless of rehabilitation outcomes",
+            "tradeOffSummary": "Satisfies immediate retributive outrage, at the heavy cost of high re-offending, dehumanizing conditions, and ignoring biological and trauma factors.",
+            "consequence": "Perpetuates cycles of trauma and crime without improving public safety, contradicting both neuroscientific humility and Pereboom's humane reform insights.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_mm_dil3_c",
+            "label": "Abolish criminal trials and allow indefinite pre-crime clinical quarantine based purely on predictive risk scores",
+            "tradeOffSummary": "Applies a literal medical-quarantine analogy without rights guardrails, destroying presumption of innocence and Strawsonian adult dignity.",
+            "consequence": "Triggers grave authoritarian abuses—illustrating exactly why Pereboom embeds strict Kantian rights limits inside his Quarantine Model.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Leading contemporary legal reforms blend Pereboom's non-retributive public-health rehabilitation with strict constitutional due process and Strawsonian forward-looking restorative accountability."
+      },
+      "codexConceptTitle": "Reactive Attitudes & The Public Health–Quarantine Model",
+      "codexConceptSummary": "P. F. Strawson grounds adult moral life in participant reactive attitudes, while Derk Pereboom's Quarantine Model shows how justice can protect society and foster repair without vengeful retributive desert."
+    },
+    {
+      "lessonId": "phil_mm_m4_phenomenology_heidegger",
+      "masteryTier": 2,
+      "themeTags": ["Phenomenology", "Husserl", "Heidegger", "Dasein", "Ready-to-Hand"],
+      "yearStart": 1900,
+      "yearEnd": 1972,
+      "modernBridge": {
+        "headline": "UX Design, Robotics & Why Seamless Tools Disappear Into Action",
+        "modernConnection": "Every great product designer aiming for intuitive 'invisible' interfaces—and every robotics lab learning why embodied sensors outperform detached symbolic rulebooks—walks directly inside Heidegger's hammer analysis: healthy tools stay smoothly 'ready-to-hand' until a glitch forces you to stare at broken code.",
+        "everydayExample": "While typing a heartfelt message smoothly, your keyboard vanishes into pure thought (ready-to-hand); the instant the spacebar jams, you suddenly stare at plastic keys as a frustrating detached object (present-at-hand)."
+      },
+      "audioBriefingScript": "For three hundred years after Descartes, Western philosophy pictured human beings as lonely spectator-minds peering out from inside skulls at bare geometric matter. At the dawn of the twentieth century, Phenomenology blew that picture apart. Edmund Husserl sounded the rally cry: 'Back to the things themselves!' Consciousness, Husserl insisted, is never an empty box waiting to be filled; by its core structure of Intentionality, awareness is always awareness OF something—pointing outward toward melodies, faces, fears, and horizons. Husserl's brilliant student Martin Heidegger pushed even deeper in his 1927 masterpiece Being and Time. We are not detached scientists first; we are Dasein—beings already immersed in a shared, care-filled world of projects and tools. Swing a hammer skillfully, and it stays transparently 'ready-to-hand'; only when the handle snaps do you stare at it as an isolated physical object, 'present-at-hand.' Thrown into a century and body we never picked, we easily drift onto conformist autopilot inside das Man—'the They.' Yet facing our own finite mortality squarely shatters herd sleepwalking and summons authentic ownership of our lives—even as Heidegger's own tragic Nazi politics reminds us that brilliant ontology never replaces moral conscience.",
+      "causalDomino": {
+        "id": "phil_mm_dom_4",
+        "catalystTitle": "From Husserl's Intentionality to Heidegger's Dasein & Embodied AI",
+        "catalystDate": "1900 – 1972",
+        "orderedChain": [
+          {
+            "id": "phil_mm_d4_1",
+            "title": "Edmund Husserl Founds Phenomenology Around Intentionality",
+            "role": "PRECONDITION",
+            "explanation": "Logical Investigations (1900) establishes rigorous first-person study of lived consciousness as inherently relational 'aboutness' directed at a meaningful world."
+          },
+          {
+            "id": "phil_mm_d4_2",
+            "title": "Heidegger's Being and Time Replaces Cartesian Minds with Dasein",
+            "role": "TRIGGER",
+            "explanation": "In 1927, Heidegger shows practical 'ready-to-hand' coping inside a shared world precedes detached theoretical staring at bare objects."
+          },
+          {
+            "id": "phil_mm_d4_3",
+            "title": "Merleau-Ponty & Existentialists Deepen Embodied Perception",
+            "role": "RIPPLE",
+            "explanation": "Mid-century phenomenologists anchor perception, language, and freedom inside lived bodily engagement rather than disembodied logic."
+          },
+          {
+            "id": "phil_mm_d4_4",
+            "title": "Hubert Dreyfus Transforms AI & Embodied Cognitive Science",
+            "role": "RIPPLE",
+            "explanation": "Applying Heidegger's ready-to-hand coping (1972), Dreyfus exposes the limits of purely symbolic rule-based AI and inspires modern embodied robotics and UX design."
+          }
+        ],
+        "socraticSynthesis": "Phenomenology cured philosophy of the Cartesian spectator illusion—revealing that knowing, tool use, and intelligent action grow out of embodied, engaged care inside a lived world."
+      },
+      "codexConceptTitle": "Intentionality, Dasein, Ready-to-Hand & Authenticity",
+      "codexConceptSummary": "Husserl's intentionality and Heidegger's Being and Time reveal that human Dasein encounters reality primarily through engaged practical coping—calling us beyond conformist autopilot into authentic self-ownership."
+    },
+    {
+      "lessonId": "phil_mm_m4_kierkegaard_nietzsche",
+      "masteryTier": 2,
+      "themeTags": ["Kierkegaard", "Nietzsche", "Nihilism", "Eternal Recurrence", "Amor Fati"],
+      "yearStart": 1843,
+      "yearEnd": 1888,
+      "modernBridge": {
+        "headline": "Algorithmic Distraction, The 'Meaning Crisis' & Nietzsche's Last Man",
+        "modernConnection": "Modern commentators worried about scrolling numbness, irony poison, and young people feeling untethered from inherited institutions are revisiting the exact terrain Kierkegaard mapped in his Aesthetic Sphere and Nietzsche warned of in his blinking, comfort-addicted 'Last Man'—reminding us that meaning must be forged actively, never passively consumed.",
+        "everydayExample": "Applying Nietzsche's Eternal Recurrence test before taking a major job or relationship step—'Would I gladly sign up to live this choice and this character again and again?'—cuts instantly through shallow status-chasing."
+      },
+      "audioBriefingScript": "Long before Parisian cafés made existentialism famous, two solitary nineteenth-century rebels shook Western philosophy out of comfortable sleep: Søren Kierkegaard in Copenhagen and Friedrich Nietzsche wandering Alpine trails. Kierkegaard mocked grand abstract systems that explained the entire cosmos while forgetting the flesh-and-blood individual trying to decide how to live. Tracing humanity through the pleasure-chasing Aesthetic sphere, the duty-bound Ethical sphere, and the daring Religious sphere, Kierkegaard famously called anxiety 'the dizziness of freedom'—that electric vertigo on a cliff edge when you realize nothing stops you from choosing radically, demanding a wholehearted Leap of Faith. Four decades later, Nietzsche sent a frantic madman running into a bright marketplace crying 'God is dead—and we have killed him!' Far from cheering nihilism, Nietzsche trembled at the collapse of inherited cosmic anchors, warning humanity could either shrink into passive, comfort-numbed 'Last Men' or rise courageously to create life-affirming values. To test whether you truly love earthly existence, Nietzsche forged two unforgettable ideals: Amor Fati—wholehearted love of fate—and Eternal Recurrence, asking whether you live so vividly you could gladly relive this exact life forever.",
+      "forensicLab": {
+        "id": "phil_mm_for_4",
+        "documentTitle": "The Gay Science (§125 'The Madman' & §341 'The Greatest Weight')",
+        "documentOrigin": "Friedrich Nietzsche · Genoa / Leipzig, 1882 (trans. Walter Kaufmann)",
+        "fullExcerpt": "God is dead. God remains dead. And we have killed him. How shall we comfort ourselves, the murderers of all murderers? Is not the greatness of this deed too great for us? Must we ourselves not become gods simply to appear worthy of it? What, if some day or night a demon were to steal after you into your loneliest loneliness and say to you: This life as you now live it and have lived it, you will have to live once more and innumerable times more; and there will be nothing new in it, but every pain and every joy and every thought and sigh must return to you, all in the same succession and sequence.",
+        "phrases": [
+          {
+            "id": "phil_mm_f4_p1",
+            "phrase": "How shall we comfort ourselves, the murderers of all murderers?",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Exposes the myth that Nietzsche gloated over nihilism: his Madman speaks in trembling dread, grasping the immense spiritual vertigo of losing Europe's traditional moral anchor."
+          },
+          {
+            "id": "phil_mm_f4_p2",
+            "phrase": "Must we ourselves not become gods simply to appear worthy of it?",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Nietzsche challenges complacent secular readers in the marketplace who casually dropped faith without realizing the staggering creative responsibility of forging new values."
+          },
+          {
+            "id": "phil_mm_f4_p3",
+            "phrase": "you will have to live once more and innumerable times more",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "States the stark premise of the Eternal Recurrence thought experiment—stripping away fantasies of a separate painless afterlife to test earthly affirmation."
+          },
+          {
+            "id": "phil_mm_f4_p4",
+            "phrase": "every pain and every joy and every thought and sigh must return to you",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Audits the full existential 'ledger' of a human life: genuine Amor Fati refuses to cherry-pick cheap comfort while editing out hardship, demanding affirmation of the entire price of living."
+          }
+        ],
+        "historianTakeaway": "Reading §125 and §341 side-by-side reveals Nietzsche's true philosophical arc: diagnosing the terrifying vacuum of nihilism in order to ignite fierce, joyful affirmation of earthly life."
+      },
+      "codexConceptTitle": "Kierkegaard's Anxiety, Nietzsche's Nihilism & Eternal Recurrence",
+      "codexConceptSummary": "Kierkegaard confronts freedom's vertigo with wholehearted commitment, while Nietzsche diagnoses the collapse of inherited certainties and tests life-affirmation through Eternal Recurrence and Amor Fati."
+    },
+    {
+      "lessonId": "phil_mm_m4_sartre_beauvoir_camus",
+      "masteryTier": 3,
+      "themeTags": ["Sartre", "Bad Faith", "Simone de Beauvoir", "Situated Freedom", "Camus"],
+      "yearStart": 1942,
+      "yearEnd": 1949,
+      "modernBridge": {
+        "headline": "Corporate 'Just Following Policy' Excuses, Structural Equity & Lucid Resilience",
+        "modernConnection": "Every time an official hides behind 'I had no choice, that's just my role,' Sartre's café waiter and Bad Faith walk right into the boardroom. Meanwhile, Simone de Beauvoir's Situated Freedom powers modern equity movements showing true liberty requires social infrastructure, and Camus's Sisyphus steadies people facing overwhelming global uncertainty with lucid solidarity.",
+        "everydayExample": "Refusing to blame your job title for an unfair decision (rejecting Bad Faith) while actively working to expand opportunities for colleagues facing structural barriers unites Sartre's honesty with Beauvoir's solidarity."
+      },
+      "audioBriefingScript": "In war-torn and liberated Paris between 1942 and 1947, three extraordinary writers carried philosophy out of ivory towers into crowded cafés, theaters, and resistance presses. Jean-Paul Sartre distilled existentialism into three electric words: existence precedes essence. Unlike a factory-stamped paper-knife built from a preset blueprint, human beings arrive first and define ourselves purely through what we choose and do. Because that radical responsibility induces vertigo, we constantly flee into Bad Faith—mauvaise foi—like Sartre's stiffly theatrical café waiter pretending he is merely a mechanical role with no freedom left. Yet Simone de Beauvoir saw early Sartre's blind spot: a woman denied legal rights or a worker trapped in poverty does not inhabit the same abstract open field as a privileged professor. In The Ethics of Ambiguity (1947), Beauvoir anchored Situated Freedom and proved my liberty is morally bound to yours—'to will oneself free is also to will others free.' Meanwhile, Albert Camus named the aching clash between our human hunger for ultimate cosmic clarity and the universe's silence 'the Absurd,' answering neither with despair nor dogma, but with Sisyphus's lucid, sunlit revolt.",
+      "rashomon": {
+        "id": "phil_mm_rash_4",
+        "eventTitle": "Left Bank Café Debate: Freedom, Structure & The Absurd",
+        "dateLabel": "Paris · 1947",
+        "accounts": [
+          {
+            "id": "phil_mm_r4_a1",
+            "speakerRole": "Sartrean Existentialist",
+            "vantagePoint": "Radical Freedom & Anti-Bad Faith",
+            "accountText": "Stop hiding behind excuses—your upbringing, your job title, your social script! Even in harsh circumstances, you choose your attitude, your compliance, or your refusal every single morning. Pretending 'I had no choice' is classic Bad Faith—turning yourself from a free consciousness into an inert stone."
+          },
+          {
+            "id": "phil_mm_r4_a2",
+            "speakerRole": "Beauvoirian Ethicist",
+            "vantagePoint": "Situated Freedom & Mutual Liberation",
+            "accountText": "Yes, reject Bad Faith—but never pretend freedom floats weightlessly above material reality! Structural poverty, legal exclusion, and gender hierarchies genuinely narrow the concrete options people can open. Authentic freedom is never a solo trophy: because my own projects need free equals to recognize and sustain them, willing my freedom demands fighting for everyone else's."
+          },
+          {
+            "id": "phil_mm_r4_a3",
+            "speakerRole": "Camusian Absurdist",
+            "vantagePoint": "Lucid Revolt & Humanitarian Solidarity",
+            "accountText": "Beware turning even revolutionary freedom into a new dogmatic religion that excuses cruelty for 'History's grand future'! The universe offers no ultimate blueprint—that is the Absurd. Our task is simpler, braver, and more honest: stay wide awake without illusions, savor sunlit life fully, and stand beside fellow sufferers in lucid solidarity today."
+          }
+        ],
+        "factualConsensus": "All three thinkers reject pre-written cosmic essences, oppose authoritarian fatalism, and insist human beings must take lucid responsibility for how they respond to an uncertain world.",
+        "valueDivergencePrompt": "What core philosophical tension divides Sartre, Simone de Beauvoir, and Albert Camus in this postwar debate?",
+        "divergenceOptions": [
+          "How absolute individual responsibility interacts with real material constraints on situated freedom—and whether committed political ideology risks betraying lucid Absurdist revolt and human limits.",
+          "Whether Parisian cafés served better coffee before or after World War II.",
+          "Whether human beings are biologically stamped with an unchangeable Platonic essence before birth.",
+          "Whether Sisyphus rolled a boulder up a mountain in Greek mythology or sailed a wooden ship to Crete."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Reading Sartre, Beauvoir, and Camus in dialogue reveals existentialism's full richness: ruthless personal honesty against Bad Faith, structural solidarity for mutual freedom, and humane resistance against ideological fanaticism."
+      },
+      "codexConceptTitle": "Existence Precedes Essence, Bad Faith, Situated Freedom & The Absurd",
+      "codexConceptSummary": "Sartre unmasks Bad Faith, Beauvoir grounds freedom in social reality and mutual liberation, and Camus answers the Absurd with lucid revolt and solidarity."
+    },
+    {
+      "lessonId": "phil_mm_m4_reality_meaning_capstone",
+      "masteryTier": 3,
+      "themeTags": ["View from Nowhere", "Meaning in Life", "Susan Wolf", "Stereoscopic Vision", "Worldview"],
+      "yearStart": 1962,
+      "yearEnd": 2010,
+      "modernBridge": {
+        "headline": "Building a Resilient Personal Worldview in an Age of Science, AI & Uncertainty",
+        "modernConnection": "Modern citizens live constantly pulled between two extremes: cold reductionist data telling us we are mere algorithm-driven meat, and hyper-subjective echo chambers telling us anything you feel is equally true. Nagel's dual-standpoint realism, Sellars's stereoscopic vision, and Susan Wolf's Fitting Fulfillment offer an enduring compass for science, craft, and community.",
+        "everydayExample": "A pediatrician who loves both the hard molecular biology of immunology (objective scientific image) AND the irreplaceable dignity of every child in her clinic (subjective lived image) embodies stereoscopic meaning in action."
+      },
+      "audioBriefingScript": "We began this course nearly two and a half thousand years ago beside Parmenides' timeless Being and Heraclitus's rushing river, traveled through the Ship of Theseus, Einstein's Block Universe, Avicenna's Floating Man, Mary's Room, Frankfurt's neuro-chip, Heidegger's hammer, and Sisyphus's mountain. Step back now and ask: how do all sixteen lessons fit into one livable human worldview? In 1986, Thomas Nagel captured the master key in The View from Nowhere: human beings uniquely inhabit two irreducible standpoints at once—the impartial scientific view from outside ourselves, and the vivid, unrepeatable first-person view from inside our own conscious life. Wilfrid Sellars called philosophy's mission 'stereoscopic vision,' uniting both eyes so reality gains depth instead of going flat. Finally, Susan Wolf answered the question of meaning in 2010 with luminous simplicity: meaning arises wherever subjective attraction meets objective attractiveness—when you care deeply and actively about projects, people, truths, and beauty genuinely worth caring about. You do not need cosmic permanence or impossible dogma to live magnificently; you need ontological clarity, wonder at consciousness, compassionate accountability, and wholehearted engagement.",
+      "dilemma": {
+        "id": "phil_mm_dil_4",
+        "roleTitle": "Keynote Panelist · Public Philosophy & Worldview Forum",
+        "setting": "Capstone Civic Dialogue · Science, Meaning & Human Flourishing",
+        "scenario": "A generation of university students tells your forum they feel trapped between two bleak philosophies: 'Scientistic Reductionism' (we are just deterministic chemical dust in a meaningless Block Universe, so nothing really matters) and 'Hyper-Subjectivist Escapism' (ignore science and objective reality—whatever feels blissful on a screen is equally meaningful). What integrative philosophical worldview will you offer to reconcile scientific truth with deeply meaningful living?",
+        "constraints": [
+          "The worldview must remain intellectually honest toward physics, neuroscience, and causal realism—zero wishful anti-science escapism.",
+          "It must protect first-person conscious dignity, genuine empathy, and forward-looking responsibility against cynical reductionism.",
+          "It must give ordinary people an actionable, non-elitist standard for building meaningful finite lives."
+        ],
+        "options": [
+          {
+            "id": "phil_mm_dil4_a",
+            "label": "Champion stereoscopic vision (Nagel/Sellars) paired with Susan Wolf's Fitting Fulfillment and Beauvoir's situated solidarity",
+            "tradeOffSummary": "Accepts cosmic finitude and honest metaphysical humility without comforting fairy tales, while grounding deep everyday meaning in loving what is genuinely worthy.",
+            "consequence": "Equips citizens to embrace scientific discovery eagerly without falling into nihilism—channeling finite passion into craft, relationships, truth, beauty, and mutual liberation.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_mm_dil4_b",
+            "label": "Endorse strict eliminative scientism declaring consciousness, love, and meaning merely obsolete folk illusions",
+            "tradeOffSummary": "Achieves austere theoretical neatness by discarding the very first-person perspective that makes inquiry or ethics intelligible.",
+            "consequence": "Deepens alienation and passive nihilism while failing Nagel's View from Nowhere test—erasing the lived reality science exists to serve.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_mm_dil4_c",
+            "label": "Endorse pure subjectivism declaring that spending fifty years blissfully counting blades of grass or plugged into an Experience Machine is maximally meaningful",
+            "tradeOffSummary": "Eliminates all anxiety about objective standards, at the cost of hollowing out authentic achievement, truth, and human solidarity.",
+            "consequence": "Collapses under Susan Wolf's 'Blob' test and Robert Nozick's Experience Machine—leaving people disconnected from real contact with the world and others.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Contemporary humanistic philosophy converges around Sellars's stereoscopic vision, Nagel's dual-standpoint realism, and Susan Wolf's Fitting Fulfillment—honoring scientific objectivity and passionate, worthwhile human engagement together."
+      },
+      "codexConceptTitle": "The View from Nowhere, Stereoscopic Vision & Fitting Fulfillment",
+      "codexConceptSummary": "Thomas Nagel, Wilfrid Sellars, and Susan Wolf unite science and lived humanity—showing that deeply meaningful lives flourish where passionate subjective engagement meets projects of genuine objective worth."
     }
   ]
 }
