@@ -149,7 +149,7 @@ object CourseRegistry {
                     id = COURSE_GLOBAL_PHILOSOPHY,
                     mainTopicId = "philosophy",
                     title = "Global Philosophical Traditions",
-                    subtitle = "Upaniṣads, Vedānta, Sāṃkhya, Nāgārjuna, Confucianism, Daoism, Legalism & Zen",
+                    subtitle = "Indian Darśanas, East Asian Thought, Islamic Falsafa, African, Latin American & Indigenous",
                     eraCount = GlobalPhilosophyCatalog.eras.size,
                     lessonCount = GlobalPhilosophyCatalog.allLessons.size,
                     packAssetPath = "packs/global_philosophy_pack_v1.json",

@@ -1721,7 +1721,7 @@ class ContentPackIntegrityTest {
     }
 
     @Test
-    fun `Global Philosophy catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+    fun `Global Philosophy catalog and pack have 4 modules 16 lessons zero ID collisions and complete Pro Labs`() {
         val pack = ContentPackLoader.parseFromJsonString(
             ApplicationProvider.getApplicationContext<Context>()
                 .assets
@@ -1768,56 +1768,65 @@ class ContentPackIntegrityTest {
         assertTrue("Global Philosophy era IDs must not collide with other courses", gpEraIds.intersect(otherEraIds).isEmpty())
         assertTrue("Global Philosophy milestone IDs must not collide with other courses", gpMilestoneIds.intersect(otherMilestoneIds).isEmpty())
 
-        // CourseRegistry exposes all 4 Philosophy subtopics live, including Global Philosophy Step 1 (2 modules, 8 lessons)
+        // CourseRegistry exposes all 4 Philosophy subtopics live (16 Modules · 64 PRO lessons total)
         val philosophyTopic = CourseRegistry.mainTopics.first { it.id == "philosophy" }
         assertEquals(4, philosophyTopic.subtopics.count { it.isAvailable })
         assertEquals(0, philosophyTopic.subtopics.count { !it.isAvailable })
+        assertEquals(16, philosophyTopic.subtopics.sumOf { it.eraCount })
+        assertEquals(64, philosophyTopic.subtopics.sumOf { it.lessonCount })
         val gpSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_GLOBAL_PHILOSOPHY)
         assertNotNull("Expected global_philosophy in CourseRegistry", gpSubtopic)
         assertTrue(gpSubtopic!!.isAvailable)
-        assertEquals(2, gpSubtopic.eraCount)
-        assertEquals(8, gpSubtopic.lessonCount)
+        assertEquals(4, gpSubtopic.eraCount)
+        assertEquals(16, gpSubtopic.lessonCount)
 
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
         assertEquals(10, allLoaded.size)
-        assertEquals(8, allLoaded[CourseRegistry.COURSE_GLOBAL_PHILOSOPHY]?.enrichmentsByLessonId?.size)
+        assertEquals(16, allLoaded[CourseRegistry.COURSE_GLOBAL_PHILOSOPHY]?.enrichmentsByLessonId?.size)
 
-        // Step 1: 2 Modules · 8 Lessons · 24 StoryCards · 24 proScholarNotes · 8 mythBusts · >= 16 primarySourceQuotes
-        assertEquals(2, GlobalPhilosophyCatalog.eras.size)
-        assertEquals(listOf("phil_gp_mod1", "phil_gp_mod2"), GlobalPhilosophyCatalog.eras.map { it.id })
-        assertEquals(listOf(1, 2), GlobalPhilosophyCatalog.eras.map { it.orderIndex })
-        assertEquals(8, GlobalPhilosophyCatalog.allLessons.size)
-        assertEquals(24, GlobalPhilosophyCatalog.allLessons.sumOf { it.storyCards.size })
+        // Full course: 4 Modules · 16 Lessons · 48 StoryCards · 48 proScholarNotes · 16 mythBusts · >= 32 primarySourceQuotes
+        assertEquals(4, GlobalPhilosophyCatalog.eras.size)
         assertEquals(
-            "All 24 Global Philosophy StoryCards must have proScholarNote",
-            24,
+            listOf("phil_gp_mod1", "phil_gp_mod2", "phil_gp_mod3", "phil_gp_mod4"),
+            GlobalPhilosophyCatalog.eras.map { it.id }
+        )
+        assertEquals(listOf(1, 2, 3, 4), GlobalPhilosophyCatalog.eras.map { it.orderIndex })
+        assertEquals(16, GlobalPhilosophyCatalog.allLessons.size)
+        assertEquals(48, GlobalPhilosophyCatalog.allLessons.sumOf { it.storyCards.size })
+        assertEquals(
+            "All 48 Global Philosophy StoryCards must have proScholarNote",
+            48,
             GlobalPhilosophyCatalog.allLessons.flatMap { it.storyCards }.count { !it.proScholarNote.isNullOrBlank() }
         )
         assertEquals(
-            "All 24 Global Philosophy StoryCards must have globalContextNote",
-            24,
+            "All 48 Global Philosophy StoryCards must have globalContextNote",
+            48,
             GlobalPhilosophyCatalog.allLessons.flatMap { it.storyCards }.count { !it.globalContextNote.isNullOrBlank() }
         )
         assertEquals(
-            "All 8 Global Philosophy lessons must have exactly 1 mythBust",
-            8,
+            "All 16 Global Philosophy lessons must have exactly 1 mythBust",
+            16,
             GlobalPhilosophyCatalog.allLessons.flatMap { it.storyCards }.count { it.mythBust != null }
         )
         assertTrue(
-            "Global Philosophy Step 1 must have >= 16 primarySourceQuotes",
+            "Global Philosophy must have >= 32 primarySourceQuotes",
             GlobalPhilosophyCatalog.allLessons.flatMap { it.storyCards }.count {
                 !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank()
-            } >= 16
+            } >= 32
         )
         assertEquals(gpLessonIds, pack.enrichmentsByLessonId.keys)
 
-        // Distinct obsidian-dark Theme.kt shader palettes for Modules I & II
-        val p1 = eraAccentFor("phil_gp_mod1")
-        val p2 = eraAccentFor("phil_gp_mod2")
+        // Distinct obsidian-dark Theme.kt shader palettes for Modules I–IV
+        val palettes = listOf("phil_gp_mod1", "phil_gp_mod2", "phil_gp_mod3", "phil_gp_mod4").map { eraAccentFor(it) }
         val defaultFallback = eraAccentFor("unknown_fallback_era")
-        assertTrue("Expected distinct palette for phil_gp_mod1", p1.paletteLabel != defaultFallback.paletteLabel)
-        assertTrue("Expected distinct palette for phil_gp_mod2", p2.paletteLabel != defaultFallback.paletteLabel)
-        assertTrue("Expected distinct palettes across phil_gp_mod1 and phil_gp_mod2", p1.paletteLabel != p2.paletteLabel)
+        palettes.forEach { p ->
+            assertTrue("Expected distinct non-fallback palette for ${p.paletteLabel}", p.paletteLabel != defaultFallback.paletteLabel)
+        }
+        assertEquals(
+            "Expected 4 distinct palette labels across phil_gp_mod1..phil_gp_mod4",
+            4,
+            palettes.map { it.paletteLabel }.toSet().size
+        )
 
         for (module in GlobalPhilosophyCatalog.eras) {
             assertEquals("Expected 4 lessons in ${module.id}", 4, module.lessons.size)
@@ -1858,16 +1867,16 @@ class ContentPackIntegrityTest {
                 assertTrue("Invalid linkedLessonId ${ev.linkedLessonId}", ev.linkedLessonId in gpLessonIds)
             }
         }
-        assertEquals(2, pack.thesisByEraId.size)
+        assertEquals(4, pack.thesisByEraId.size)
 
-        // Balanced 2/2/2/2 Pro Labs & exact case-sensitive forensic substrings
-        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.causalDomino != null })
-        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.forensicLab != null })
-        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.rashomon != null })
-        assertEquals(2, pack.enrichmentsByLessonId.values.count { it.dilemma != null })
+        // Balanced 4/4/4/4 Pro Labs & exact case-sensitive forensic substrings
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.causalDomino != null })
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.forensicLab != null })
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.rashomon != null })
+        assertEquals(4, pack.enrichmentsByLessonId.values.count { it.dilemma != null })
 
         val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
-        assertEquals(2, forensicLabs.size)
+        assertEquals(4, forensicLabs.size)
         forensicLabs.forEach { lab ->
             assertTrue(lab.phrases.size >= 3)
             lab.phrases.forEach { phrase ->
@@ -1878,8 +1887,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // 6 strictly chronological time slices covering all 3 Global Philosophy tracks
-        assertEquals(6, pack.globalTimeSlices.size)
+        // 12 strictly chronological time slices covering all 3 Global Philosophy tracks
+        assertEquals(12, pack.globalTimeSlices.size)
         pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
             assertTrue("Global Philosophy slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
         }
@@ -1889,8 +1898,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // All 10 milestones & 8 lesson regions map to exactly one Global Philosophy track with zero orphans
-        assertEquals(10, GlobalPhilosophyCatalog.timelineMilestones.size)
+        // All 19 milestones & 16 lesson regions map to exactly one Global Philosophy track with zero orphans
+        assertEquals(19, GlobalPhilosophyCatalog.timelineMilestones.size)
         val allGpRegions = ChronoRegionTrack.globalPhilosophyTracks.flatMap { it.regions }.toSet()
         GlobalPhilosophyCatalog.timelineMilestones.forEach { m ->
             assertTrue("Global Philosophy milestone ${m.id} region ${m.region} unmapped", m.region in allGpRegions)
@@ -1903,10 +1912,10 @@ class ContentPackIntegrityTest {
             GlobalPhilosophyCatalog.timelineMilestones,
             pack.globalTimeSlices
         ).values.flatten()
-        assertEquals(10, assignedGpMilestones.size)
-        assertEquals(10, assignedGpMilestones.map { it.id }.toSet().size)
+        assertEquals(19, assignedGpMilestones.size)
+        assertEquals(19, assignedGpMilestones.map { it.id }.toSet().size)
 
-        // Global Philosophy glossary terms from Modules I & II are discoverable inline
+        // Global Philosophy glossary terms from Modules I–IV are discoverable inline
         val gpMod1Matches = HistoricalGlossary.findMatches(
             "Darśana, Brahman, Advaita Vedānta, Guṇas, Śūnyatā, and Cārvāka anchor classical Indian philosophy.",
             maxMatches = 6
@@ -1918,5 +1927,17 @@ class ContentPackIntegrityTest {
             maxMatches = 6
         )
         assertTrue("Expected Module II East Asian Philosophy glossary terms to match inline", gpMod2Matches.size >= 6)
+
+        val gpMod3Matches = HistoricalGlossary.findMatches(
+            "Falsafa, Kalām, Wājib al-Wujūd, Occasionalism, ʿAṣabiyyah, and Substantial Motion anchor Islamic and Persian philosophy.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module III Islamic & Persian Falsafa glossary terms to match inline", gpMod3Matches.size >= 6)
+
+        val gpMod4Matches = HistoricalGlossary.findMatches(
+            "Hatata, Sage Philosophy, Conceptual Decolonization, Philosophy of Liberation, Teotl, and Sumak Kawsay illuminate world philosophy.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module IV African, Latin American & Indigenous glossary terms to match inline", gpMod4Matches.size >= 6)
     }
 }

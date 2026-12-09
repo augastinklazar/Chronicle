@@ -2798,6 +2798,153 @@ object HistoricalGlossary {
             plainDefinition = "Kyoto School founder Nishida Kitarō's 'Logic of Place'—identifying the unobjectifiable experiential clearing (Absolute Nothingness / zettai mu) within which the split between knowing subject and known object appears.",
             whyItMatters = "Built the twentieth century's premier philosophical bridge between East Asian Zen and Western phenomenology.",
             eraAnchor = "Nishida Kitarō · 1911 – 1926"
+        ),
+        GlossaryEntry(
+            term = "Falsafa",
+            aliases = listOf("Bayt al-Ḥikma", "House of Wisdom"),
+            plainDefinition = "Classical Islamicate rational philosophy—catalyzed by the Abbasid Translation Movement around Baghdad's Bayt al-Ḥikma—that creatively synthesized Aristotelian, Neoplatonic, Persian, and Indian inquiry in Arabic.",
+            whyItMatters = "Transformed philosophy into an international Arabic-language enterprise whose concepts directly reshaped medieval Latin and Jewish thought.",
+            eraAnchor = "Abbasid Baghdad · c. 800 – 1200 CE"
+        ),
+        GlossaryEntry(
+            term = "Kalām",
+            aliases = listOf("Kalām Cosmological Argument", "al-Madīna al-Fāḍila"),
+            plainDefinition = "Islamic dialectical theology—developed by Muʿtazilite and Ashʿarite thinkers—using rigorous rational argumentation over atomism, divine justice, and temporal origination (including al-Kindī's finitude proofs of the cosmos).",
+            whyItMatters = "Forged a dynamic intellectual rivalry and cross-pollination with falsafa over causation, divine attributes, and political order.",
+            eraAnchor = "Classical Islamicate World · c. 750 – 1150 CE"
+        ),
+        GlossaryEntry(
+            term = "Essence vs. Existence",
+            aliases = listOf("Māhiyyah", "Wujūd"),
+            plainDefinition = "Ibn Sīnā's foundational modal distinction separating what a thing is (its essence or māhiyyah, e.g., a phoenix) from whether it actually exists (its existence or wujūd), showing that contingent beings need an external cause to exist.",
+            whyItMatters = "Became a cornerstone of both Islamic metaphysics and Latin Scholasticism via Thomas Aquinas.",
+            eraAnchor = "Ibn Sīnā (Avicenna) · c. 1020 CE"
+        ),
+        GlossaryEntry(
+            term = "Wājib al-Wujūd",
+            aliases = listOf("Necessary Existent", "Burhān al-Ṣiddīqīn"),
+            plainDefinition = "Ibn Sīnā's 'Necessary Existent'—the unique reality whose essence IS its existence, proved in his Burhān al-Ṣiddīqīn ('Proof of the Truthful') purely from the modal structure of contingency rather than physical motion.",
+            whyItMatters = "Recast natural theology around necessity and contingency, influencing Maimonides, Aquinas, Duns Scotus, and Spinoza.",
+            eraAnchor = "Ibn Sīnā · Al-Ishārāt & Al-Shifāʾ · c. 1027 CE"
+        ),
+        GlossaryEntry(
+            term = "Occasionalism",
+            aliases = listOf("Tahāfut al-Falāsifa", "Ashʿarite Occasionalism"),
+            plainDefinition = "The metaphysical doctrine championed by al-Ghazālī in Tahāfut al-Falāsifa (1095) holding that observable regularity—like fire burning cotton—is a divinely sustained habit rather than a logically necessary causal bond inside matter.",
+            whyItMatters = "Anticipated David Hume's critique of necessary connection by nearly seven centuries while safeguarding miracles and divine agency.",
+            eraAnchor = "Al-Ghazālī · 1095 CE"
+        ),
+        GlossaryEntry(
+            term = "Decisive Treatise",
+            aliases = listOf("Faṣl al-Maqāl", "Taʾwīl"),
+            plainDefinition = "Ibn Rushd's landmark legal-philosophical treatise (Faṣl al-Maqāl, 1179) arguing that demonstrative philosophy is not merely permitted but obligatory for capable scholars, and that scripture and reason harmonize via allegorical interpretation (taʾwīl).",
+            whyItMatters = "Articulated one of history's sharpest defenses of the unity of truth against anti-philosophical dogmatism.",
+            eraAnchor = "Ibn Rushd (Averroes) · 1179 CE"
+        ),
+        GlossaryEntry(
+            term = "ʿAṣabiyyah",
+            aliases = listOf("Asabiyyah", "Muqaddimah"),
+            plainDefinition = "Ibn Khaldūn's sociological concept in the Muqaddimah (1377) denoting the organic group solidarity that empowers cohesive peripheral groups to build dynasties—before urban luxury gradually erodes cohesion over three to four generations.",
+            whyItMatters = "Inaugurated empirical philosophy of history and structural sociology centuries before modern social science.",
+            eraAnchor = "Ibn Khaldūn · 1377 CE"
+        ),
+        GlossaryEntry(
+            term = "Ishrāq (Illuminationism)",
+            aliases = listOf("Ishrāq", "Knowledge by Presence"),
+            plainDefinition = "Suhrawardī's philosophy of Illuminationism replacing Aristotelian substance-matter ontology with a graduated hierarchy of light and anchoring epistemology in direct, non-representational 'knowledge by presence' (al-ʿilm al-ḥuḍūrī).",
+            whyItMatters = "Launched a vibrant Persian philosophical tradition bridging analytic rigor with experiential immediacy.",
+            eraAnchor = "Shihāb al-Dīn al-Suhrawardī · 1186 CE"
+        ),
+        GlossaryEntry(
+            term = "Aṣālat al-Wujūd",
+            aliases = listOf("Primacy of Existence", "Tashkīk al-Wujūd"),
+            plainDefinition = "Mullā Ṣadrā's ontological revolution declaring that concrete existence (wujūd) is fundamentally real and dynamically graded by intensity (tashkīk), whereas static essences (māhiyyāt) are merely mental abstractions.",
+            whyItMatters = "Reversed centuries of essentialist metaphysics and opened the door to dynamic process ontology in the Safavid School of Isfahan.",
+            eraAnchor = "Mullā Ṣadrā · Al-Asfār al-Arbaʿa · c. 1628 CE"
+        ),
+        GlossaryEntry(
+            term = "Substantial Motion",
+            aliases = listOf("al-ḥaraka al-jawhariyya", "Transcendent Theosophy"),
+            plainDefinition = "Mullā Ṣadrā's bold break with Aristotle arguing that change penetrates not only surface accidents like color or position, but the very substance of material and psychic beings in continuous evolutionary unfolding.",
+            whyItMatters = "Reframed the cosmos and human consciousness as living processes rather than static blocks, prefiguring modern process philosophy.",
+            eraAnchor = "Mullā Ṣadrā · Safavid Isfahan · c. 1628 CE"
+        ),
+        GlossaryEntry(
+            term = "Hatata",
+            aliases = listOf("ḥatäta", "Zera Yacob"),
+            plainDefinition = "The 1667 Geʿez philosophical treatise ('Inquiry') composed by Ethiopian thinker Zera Yacob, deploying independent rational examination to defend universal human equality, women's dignity, and religious toleration.",
+            whyItMatters = "Demonstrates an independent early-modern African rationalist enlightenment contemporaneous with Descartes and Spinoza.",
+            eraAnchor = "Zera Yacob · Ethiopia · 1667 CE"
+        ),
+        GlossaryEntry(
+            term = "Sage Philosophy",
+            aliases = listOf("Philosophic Sagacity", "philosophic sages"),
+            plainDefinition = "Kenyan philosopher Henry Odera Oruka's field-tested research program distinguishing folk sages who transmit communal custom from critical 'philosophic sages' who rationally interrogate and revise inherited norms.",
+            whyItMatters = "Refuted the colonial myth that oral African societies lacked individual critical philosophy.",
+            eraAnchor = "Henry Odera Oruka · Kenya · 1970s – 1990"
+        ),
+        GlossaryEntry(
+            term = "Conceptual Decolonization",
+            aliases = listOf("Kwasi Wiredu"),
+            plainDefinition = "Ghanaian philosopher Kwasi Wiredu's method of testing inherited philosophical concepts (like mind, truth, and personhood) across indigenous languages such as Akan to expose hidden European conceptual assumptions.",
+            whyItMatters = "Provides a rigorous linguistic and analytic tool for freeing global philosophy from unexamined Eurocentrism.",
+            eraAnchor = "Kwasi Wiredu · 1980 – 1996"
+        ),
+        GlossaryEntry(
+            term = "Akan Personhood",
+            aliases = listOf("onipa", "Moderate Communitarianism"),
+            plainDefinition = "The West African philosophical model—debated by Ifeanyi Menkiti and Kwame Gyekye—holding that full moral personhood (onipa) is achieved through communal responsibility while preserving individual autonomy and rights.",
+            whyItMatters = "Challenges hyper-atomistic Western individualism with a nuanced balance of community belonging and personal agency.",
+            eraAnchor = "Menkiti & Gyekye · 1984 – 1997"
+        ),
+        GlossaryEntry(
+            term = "Philosophy of Liberation",
+            aliases = listOf("ego conquiro", "Transmodernity"),
+            plainDefinition = "Enrique Dussel's Latin American ethical-political philosophy critiquing modernity's colonial underside ('ego conquiro' preceding 'ego cogito') and calling for pluriversal 'transmodernity' from the standpoint of excluded communities.",
+            whyItMatters = "Reframed modern philosophy's geography by linking epistemology directly to colonial history and global justice.",
+            eraAnchor = "Enrique Dussel · 1970s – 2013"
+        ),
+        GlossaryEntry(
+            term = "Conscientização",
+            aliases = listOf("Banking Model", "critical consciousness"),
+            plainDefinition = "Brazilian philosopher Paulo Freire's Pedagogy of the Oppressed (1968) concept of dialogical critical awakening—rejecting the passive 'banking model' of education so learners co-investigate and transform social reality.",
+            whyItMatters = "Reshaped global philosophy of education, literacy movements, and participatory democratic practice.",
+            eraAnchor = "Paulo Freire · 1968"
+        ),
+        GlossaryEntry(
+            term = "Teotl",
+            aliases = listOf("tlamatinime", "neltiliztli"),
+            plainDefinition = "In Nahua (Aztec) process metaphysics as reconstructed by James Maffie from tlamatinime ('knowers of things'), the single dynamic, self-generating sacred energy continuously weaving the cosmos rather than a static personal deity.",
+            whyItMatters = "Reveals a sophisticated pre-Columbian process pantheism centered on balance and rootedness (neltiliztli).",
+            eraAnchor = "Nahua Tlamatinime · c. 1400 – 1521 CE"
+        ),
+        GlossaryEntry(
+            term = "Nepantla",
+            aliases = listOf("tlalticpac"),
+            plainDefinition = "A Nahua philosophical concept—revived in Chicana feminist thought by Gloria Anzaldúa—naming the dynamic, creative 'in-between' balance amid tension on slippery earth (tlalticpac), rather than rigid either/or binaries.",
+            whyItMatters = "Offers a powerful relational model for navigating ethical balance, hybrid identity, and borderland epistemology.",
+            eraAnchor = "Nahua Thought & Gloria Anzaldúa · 1500s / 1987"
+        ),
+        GlossaryEntry(
+            term = "Sumak Kawsay (Buen Vivir)",
+            aliases = listOf("Sumak Kawsay", "Buen Vivir", "Pachamama"),
+            plainDefinition = "Andean Kichwa philosophy of 'harmonious collective living' grounded in reciprocity (ayni) among human communities and living ecological systems (Pachamama), rejecting GDP-only extractive growth and inspiring constitutional rights of nature.",
+            whyItMatters = "Became a real-world constitutional benchmark (Ecuador 2008, Bolivia 2009) for post-extractive ecological ethics.",
+            eraAnchor = "Andean Thought & Ecuador Constitution · 2008"
+        ),
+        GlossaryEntry(
+            term = "Relational Ontology",
+            aliases = listOf("Honorable Harvest", "grammar of animacy"),
+            plainDefinition = "An Indigenous and ecological philosophical framework—articulated by thinkers like Vine Deloria Jr., Kyle Powys Whyte, and Robin Wall Kimmerer—holding that land, rivers, and nonhuman species are reciprocal kin rather than inert property.",
+            whyItMatters = "Reshapes climate justice, environmental law, and sustainability ethics around mutual kinship and intergenerational duty.",
+            eraAnchor = "Indigenous Philosophy · 20th – 21st Century"
+        ),
+        GlossaryEntry(
+            term = "Fusion Philosophy",
+            aliases = listOf("Rooted Cosmopolitanism", "cross-cultural philosophy"),
+            plainDefinition = "Mark Siderits's and Jonardon Ganeri's constructive method of bringing concepts from multiple global traditions to bear jointly on live philosophical puzzles—paired with Kwame Anthony Appiah's rooted cosmopolitanism.",
+            whyItMatters = "Moves comparative philosophy beyond museum curation into genuinely collaborative, planetary problem-solving.",
+            eraAnchor = "Appiah, Siderits & Ganeri · 2006 – 2016"
         )
     )
 

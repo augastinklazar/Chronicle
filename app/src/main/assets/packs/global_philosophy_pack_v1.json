@@ -86,6 +86,90 @@
         "phil_gp_east_asia": "Nishida Kitarō and Kyoto School successors formulate Pure Experience and Basho (Absolute Nothingness), forging a rigorous two-way bridge between Zen Buddhism and Western phenomenology.",
         "phil_gp_world": "African sage philosophy and Ubuntu thinkers, Latin American philosophy of liberation, and Indigenous relational ontologies reshape twenty-first-century world philosophy beyond Eurocentric boundaries."
       }
+    },
+    {
+      "id": "phil_gp_slice_850",
+      "yearNumeric": 850,
+      "yearLabel": "c. 830 – 950 CE",
+      "sliceTitle": "Baghdad's House of Wisdom: Al-Kindī & Al-Fārābī Launch Falsafa",
+      "populationCenters": "Baghdad, Samarkand, Damascus, Aleppo, Cordoba, Chang'an",
+      "dominantTechnologies": "Abbasid Paper Mills, Multilingual Translation Bureaus, Astronomical Astrolabes",
+      "activeTradeCorridors": "Abbasid Silk Road Hubs, Indian Ocean Sea Lanes & Mediterranean Intellectual Routes",
+      "trackEvents": {
+        "phil_gp_south_asia": "Post-Śaṅkara Advaita commentators (Maṇḍana Miśra, Vācaspati Miśra) and Kashmir Śaiva philosophers refine non-dual consciousness debates alongside Nālandā's Buddhist logicians.",
+        "phil_gp_east_asia": "Late Tang Chan lineages consolidate Southern sudden-awakening teachings as early Neo-Confucian precursors like Han Yu revive classical ethical humanism.",
+        "phil_gp_world": "In Islamic & Persian Falsafa, Baghdad's House of Wisdom sparks the Graeco-Arabic translation revolution; Al-Kindī defends universal truth across cultures and Al-Fārābī composes The Virtuous City."
+      }
+    },
+    {
+      "id": "phil_gp_slice_1027",
+      "yearNumeric": 1027,
+      "yearLabel": "1027 – 1180 CE",
+      "sliceTitle": "Ibn Sīnā's Necessary Being, Al-Ghazālī's Occasionalism & Ibn Rushd",
+      "populationCenters": "Isfahan, Bukhara, Baghdad, Nishapur, Cordoba, Toledo, Cairo",
+      "dominantTechnologies": "Clinical Medical Encyclopedias, Madrasa Debate Colleges, Toledo Translation Workshops",
+      "activeTradeCorridors": "Persia–Levant–Andalusia Scholarly Corridor & Mediterranean Arabic-to-Latin Transmission",
+      "trackEvents": {
+        "phil_gp_south_asia": "Rāmānuja composes the Śrībhāṣya in Śrīraṅgam defending Viśiṣṭādvaita realism and intentional consciousness against Advaita Māyā.",
+        "phil_gp_east_asia": "Northern and Southern Song philosophers (Zhou Dunyi, Cheng brothers, and Zhu Xi) build systematic Neo-Confucian metaphysics while Song Chan masters compile classic kōans.",
+        "phil_gp_world": "In Islamic & Persian Falsafa, Ibn Sīnā splits essence from existence in Kitāb al-Shifāʾ (1027), Al-Ghazālī challenges necessary causation (1095), and Ibn Rushd defends demonstrative reason in Cordoba (1180)."
+      }
+    },
+    {
+      "id": "phil_gp_slice_1377",
+      "yearNumeric": 1377,
+      "yearLabel": "1377 – 1640 CE",
+      "sliceTitle": "Ibn Khaldūn's Sociology, Nahua Teotl & Mullā Ṣadrā's Process Being",
+      "populationCenters": "Tunis, Cairo, Shiraz, Isfahan, Timbuktu, Texcoco, Vijayanagara",
+      "dominantTechnologies": "Historical Archives, Painted Mesoamerican Codices, Safavid Madrasa Libraries",
+      "activeTradeCorridors": "Trans-Saharan Timbuktu Book Trade, Safavid–Mughal Persianate Republic of Letters & Mesoamerican Tribute Networks",
+      "trackEvents": {
+        "phil_gp_south_asia": "Mādhava Vidyāraṇya compiles sixteen rival darśanas in the Sarvadarśanasaṃgraha (1380) while Navya-Nyāya logicians in Mithila and Bengal pioneer hyper-precise formal epistemology.",
+        "phil_gp_east_asia": "Ming thinker Wang Yangming unveils the Unity of Knowledge and Action (c. 1518), while Korean Joseon Neo-Confucians debate the Four-Seven emotional psychology.",
+        "phil_gp_world": "In Islamic & Persian Falsafa and Latin American & Indigenous traditions, Ibn Khaldūn founds historical sociology via ʿAṣabiyyah (1377), Nahua tlamatinime articulate Teotl and Nepantla, and Mullā Ṣadrā proclaims Primacy of Existence (1628)."
+      }
+    },
+    {
+      "id": "phil_gp_slice_1667",
+      "yearNumeric": 1667,
+      "yearLabel": "1667 – 1691",
+      "sliceTitle": "Zera Yacob's Ethiopian Hatata & Sor Juana's Mexican Respuesta",
+      "populationCenters": "Aksum, Gondar, Mexico City, Amsterdam, London, Kyoto",
+      "dominantTechnologies": "Geʿez Parchment Manuscripts, Colonial American Print Shops, Optical Telescopes",
+      "activeTradeCorridors": "Red Sea–Horn of Africa Highland Networks & Transatlantic New Spain Intellectual Circuits",
+      "trackEvents": {
+        "phil_gp_south_asia": "Mughal prince Dārā Shukōh translates fifty Upaniṣads into Persian (Sirr-i Akbar, 1657), bridging Vedānta with Sufi and Persian philosophical vocabularies.",
+        "phil_gp_east_asia": "Tokugawa Japanese scholars (Itō Jinsai and Ogyū Sorai) critique Song Neo-Confucianism through philological 'Ancient Learning' while Huang Zongxi critiques imperial autocracy in China.",
+        "phil_gp_world": "Across African & Africana Thought and Latin American & Indigenous traditions, Zera Yacob defends universal reason and gender equality in Ethiopia's Hatata (1667), while Sor Juana defends women's right to philosophy in Mexico City (1691)."
+      }
+    },
+    {
+      "id": "phil_gp_slice_1968",
+      "yearNumeric": 1968,
+      "yearLabel": "1968 – 1977",
+      "sliceTitle": "Paulo Freire, Enrique Dussel & Vine Deloria Jr. Challenge Colonial Canons",
+      "populationCenters": "Santiago, Buenos Aires, Mexico City, Nairobi, Accra, Standing Rock",
+      "dominantTechnologies": "Popular Literacy Campaigns, Global Paperbacks, Postcolonial University Presses",
+      "activeTradeCorridors": "Global South Decolonial Networks, Pan-African Philosophy Congresses & Inter-American Conferences",
+      "trackEvents": {
+        "phil_gp_south_asia": "Bimal Krishna Matilal and Daya Krishna revolutionize contemporary Indian philosophy, dismantling colonial stereotypes and connecting Nyāya logic with analytic epistemology.",
+        "phil_gp_east_asia": "New Confucians (Mou Zongsan and Tu Weiming) and later Kyoto School thinker Nishitani Keiji address nihilism, modern science, and democratic human rights.",
+        "phil_gp_world": "Across Latin American & Indigenous and African & Africana Thought, Paulo Freire publishes Pedagogy of the Oppressed (1968), Vine Deloria Jr. writes God Is Red (1973), and Enrique Dussel launches Philosophy of Liberation (1977)."
+      }
+    },
+    {
+      "id": "phil_gp_slice_2008",
+      "yearNumeric": 2008,
+      "yearLabel": "1990 – 2026",
+      "sliceTitle": "Sage Philosophy, Constitutional Sumak Kawsay & Fusion Philosophy",
+      "populationCenters": "Nairobi, Accra, Quito, La Paz, Kyoto, Oxford, New York, Delhi",
+      "dominantTechnologies": "Open-Access Multilingual Digital Archives, Global Collaborative Seminars, AI Ethics Consortia",
+      "activeTradeCorridors": "Polycentric Global Philosophy Departments, Rights-of-Nature Courts & Cross-Cultural Research Labs",
+      "trackEvents": {
+        "phil_gp_south_asia": "Jonardon Ganeri, Jay Garfield, and Mark Siderits pioneer Fusion Philosophy—bringing Buddhist Abhidharma, Nāgārjuna, and Nyāya into active dialogue with neuroscience and AI consciousness.",
+        "phil_gp_east_asia": "Confucian role ethics, Daoist ecological systems thinking, and Zen mindfulness inform global bioethics, AI governance, and environmental philosophy.",
+        "phil_gp_world": "Across African & Africana Thought and Latin American & Indigenous traditions, Oruka's Sage Philosophy (1990), Wiredu's Conceptual Decolonization (1996), Ecuador's Sumak Kawsay constitution (2008), and Kimmerer's ecological reciprocity redefine world philosophy."
+      }
     }
   ],
   "eraThesisDefenses": [
@@ -284,6 +368,204 @@
           "label": "Dōgen's Being-Time (Uji) and Nishida's Basho are untranslatable into analytic English and cannot be evaluated philosophically.",
           "rigorPoints": 15,
           "feedback": "Underestimates cross-cultural philosophy: both thinkers crafted rigorous phenomenological arguments actively studied in contemporary metaphysics and philosophy of mind."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_gp_mod3",
+      "debatePrompt": "Evaluating eight centuries of Islamic, Arabic, and Persian Falsafa—from Baghdad's House of Wisdom and Ibn Sīnā to Al-Ghazālī, Ibn Rushd, Ibn Khaldūn, and Mullā Ṣadrā—was this tradition merely a custodial bridge preserving Greek texts for Europe, or an independent philosophical engine that transformed global metaphysics, causation, and social science?",
+      "schoolsContext": "Weigh Al-Kindī's cosmopolitanism and Al-Fārābī's Virtuous City, Ibn Sīnā's essence–existence split and modal logic, Al-Ghazālī's occasionalist critique versus Ibn Rushd's Decisive Treatise, Ibn Khaldūn's ʿAṣabiyyah, and Mullā Ṣadrā's Substantial Motion.",
+      "claims": [
+        {
+          "id": "phil_gp_t3_c1",
+          "slot": "CLAIM",
+          "label": "Islamic and Persian Falsafa was a transformative, self-sustaining philosophical engine that critically revised Greek thought—inventing essence–existence metaphysics, Humean-style causation skepticism, historical sociology, and dynamic process ontology across eight centuries.",
+          "rigorPoints": 40,
+          "feedback": "Scholarly synthesis: overturns the outdated 'passive librarian' myth while crediting both classical Arabic Falsafa and post-1198 Persian Illuminationist innovation."
+        },
+        {
+          "id": "phil_gp_t3_c2",
+          "slot": "CLAIM",
+          "label": "Medieval Islamic scholars merely copied Aristotle verbatim without innovating, and all rational philosophy ended permanently after Al-Ghazālī criticized Falsafa in 1095.",
+          "rigorPoints": 10,
+          "feedback": "Doubly false: Avicenna revolutionized modal logic and ontology before 1095, and Ibn Rushd, Suhrawardī, Ibn Khaldūn, and Mullā Ṣadrā all produced landmark philosophy centuries AFTER Al-Ghazālī."
+        },
+        {
+          "id": "phil_gp_t3_c3",
+          "slot": "CLAIM",
+          "label": "Falsafa thinkers rejected all religious dialogue and taught that philosophical truth directly contradicts scriptural truth ('Double Truth').",
+          "rigorPoints": 15,
+          "feedback": "Misreads Al-Kindī, Al-Fārābī, and Ibn Rushd: Faṣl al-Maqāl explicitly rejects 'Double Truth,' insisting truth cannot contradict truth."
+        },
+        {
+          "id": "phil_gp_t3_c4",
+          "slot": "CLAIM",
+          "label": "Because Falsafa flourished primarily in Baghdad and Persia, it exerted virtually no influence on Jewish or European Scholastic philosophy.",
+          "rigorPoints": 10,
+          "feedback": "Historically backwards: Ibn Sīnā and Ibn Rushd directly reshaped Maimonides, Thomas Aquinas, Duns Scotus, and the entire thirteenth-century University of Paris curriculum."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_gp_t3_e1",
+          "slot": "EVIDENCE",
+          "label": "Ibn Sīnā's Kitāb al-Shifāʾ invented the real essence–existence distinction and temporal-modal logic—allowing his Proof of the Truthful to argue for Wājib al-Wujūd even inside an eternal universe.",
+          "rigorPoints": 35,
+          "feedback": "Powerful primary evidence proving Avicenna surpassed Aristotle rather than merely preserving him.",
+          "linkedLessonId": "phil_gp_m3_ibn_sina_metaphysics"
+        },
+        {
+          "id": "phil_gp_t3_e2",
+          "slot": "EVIDENCE",
+          "label": "Al-Ghazālī's fire-and-cotton critique anticipated Hume's causation skepticism by 650 years, provoking Ibn Rushd's defense of inherent natural powers and the legal manifesto of The Decisive Treatise.",
+          "rigorPoints": 35,
+          "feedback": "High-rigor dialectical evidence showing fierce rational debate thriving inside classical Islamic jurisprudence and philosophy.",
+          "linkedLessonId": "phil_gp_m3_ghazali_ibn_rushd"
+        },
+        {
+          "id": "phil_gp_t3_e3",
+          "slot": "EVIDENCE",
+          "label": "Centuries after Ibn Rushd, Ibn Khaldūn founded historical sociology via ʿAṣabiyyah (1377), Suhrawardī pioneered Knowledge by Presence (1186), and Mullā Ṣadrā forged Primacy of Existence and Substantial Motion (1628).",
+          "rigorPoints": 35,
+          "feedback": "Decisive chronological proof dismantling the myth that Islamic philosophy ended in the twelfth century.",
+          "linkedLessonId": "phil_gp_m3_ibn_khaldun_mulla_sadra"
+        },
+        {
+          "id": "phil_gp_t3_e4",
+          "slot": "EVIDENCE",
+          "label": "Al-Kindī's cosmopolitan preface in Baghdad welcomed mathematical and philosophical proof from every nation, while Al-Fārābī's Virtuous City linked logic directly to cooperative civic flourishing.",
+          "rigorPoints": 30,
+          "feedback": "Solid foundational evidence highlighting the deliberate multicultural architecture of Abbasid Falsafa.",
+          "linkedLessonId": "phil_gp_m3_kindi_farabi_house_wisdom"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_gp_t3_r1",
+          "slot": "REBUTTAL",
+          "label": "While critics note that political patronage shifted and western Andalusian Falsafa declined after 1200, tracking the full geography from Tunis and Cairo to Safavid Isfahan reveals continuous innovation across logic, sociology, and process metaphysics.",
+          "rigorPoints": 35,
+          "feedback": "Balanced historical rebuttal: accounts for regional shifts without falling into Eurocentric decline myths."
+        },
+        {
+          "id": "phil_gp_t3_r2",
+          "slot": "REBUTTAL",
+          "label": "Because Al-Ghazālī argued for Occasionalism, he must have forbidden all Muslims from studying mathematics, medicine, or deductive logic.",
+          "rigorPoints": 10,
+          "feedback": "Explicitly contradicted by Al-Ghazālī's own Deliverance from Error, which endorsed logic and math as essential disciplines."
+        },
+        {
+          "id": "phil_gp_t3_r3",
+          "slot": "REBUTTAL",
+          "label": "Ibn Khaldūn's Muqaddimah was merely a random diary of North African battles with no general sociological concepts.",
+          "rigorPoints": 10,
+          "feedback": "Misses his explicit invention of ʿilm al-ʿumrān (science of civilization) grounded in ʿAṣabiyyah, division of labor, and fiscal dynamics."
+        },
+        {
+          "id": "phil_gp_t3_r4",
+          "slot": "REBUTTAL",
+          "label": "Persian Illuminationist philosophy had zero conceptual rigor because it used the metaphor of Light.",
+          "rigorPoints": 15,
+          "feedback": "Overlooks Suhrawardī's formal modal-logic reforms and Mullā Ṣadrā's systematic refutation of Aristotelian static substance."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_gp_mod4",
+      "debatePrompt": "Integrating African, Latin American, and Indigenous traditions into the heart of world philosophy—should global philosophy abandon universal truth claims in favor of sealed cultural relativism, or practice 'Fusion Philosophy' that tests every tradition's arguments together on live human problems?",
+      "schoolsContext": "Weigh Zera Yacob's Hatata, Oruka's Sage Philosophy, Wiredu's Conceptual Decolonization, Sor Juana's Respuesta, Dussel's Philosophy of Liberation, Freire's Conscientização, Nahua Teotl, Andean Sumak Kawsay, and Ganeri & Garfield's Fusion Philosophy.",
+      "claims": [
+        {
+          "id": "phil_gp_t4_c1",
+          "slot": "CLAIM",
+          "label": "True philosophical universality is polycentric, not Eurocentric: Fusion Philosophy rejects both colonial monopoly and lazy relativism by inviting African, Latin American, Indigenous, Asian, and European arguments to challenge and enrich one another on shared global dilemmas.",
+          "rigorPoints": 40,
+          "feedback": "Capstone-level synthesis: combines Kwasi Wiredu's cultural universals, Dussel's transmodern dialogue, and Ganeri & Garfield's problem-solving rigor."
+        },
+        {
+          "id": "phil_gp_t4_c2",
+          "slot": "CLAIM",
+          "label": "Each culture occupies an impenetrable intellectual island, so cross-cultural criticism or shared logical evaluation is impossible.",
+          "rigorPoints": 15,
+          "feedback": "Defeats itself: thinkers from Zera Yacob and Sor Juana to Kwasi Wiredu and Paulo Freire explicitly appealed to cross-cultural human reason and mutual liberation."
+        },
+        {
+          "id": "phil_gp_t4_c3",
+          "slot": "CLAIM",
+          "label": "Oral traditions and Indigenous relational ontologies belong strictly in anthropology departments rather than systematic philosophy.",
+          "rigorPoints": 10,
+          "feedback": "Refuted by Oruka's Sage Philosophy, Nahua Teotl process metaphysics, and Ecuador's constitutional Sumak Kawsay jurisprudence—remembering Socrates himself never wrote a book."
+        },
+        {
+          "id": "phil_gp_t4_c4",
+          "slot": "CLAIM",
+          "label": "Decolonizing philosophy means refusing ever to read European or Asian thinkers again so every region stays completely separate.",
+          "rigorPoints": 15,
+          "feedback": "Misreads Wiredu and Dussel: Conceptual Decolonization and Transmodernity call for equal, critical dialogue—never intellectual isolationism."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_gp_t4_e1",
+          "slot": "EVIDENCE",
+          "label": "Zera Yacob's 1667 Hatata in Ethiopia and Sor Juana's 1691 Respuesta in Mexico independently wielded universal reason against slavery, religious intolerance, and gender exclusion—proving rational critique was never exclusively European.",
+          "rigorPoints": 35,
+          "feedback": "Landmark historical proof of polycentric early modern rationalism across Africa and the Americas.",
+          "linkedLessonId": "phil_gp_m4_african_philosophy"
+        },
+        {
+          "id": "phil_gp_t4_e2",
+          "slot": "EVIDENCE",
+          "label": "Paulo Freire's Conscientização and Enrique Dussel's Philosophy of Liberation showed how abstract epistemology gains concrete ethical clarity when tested against the lived reality of excluded communities.",
+          "rigorPoints": 35,
+          "feedback": "Strong evidence demonstrating how Latin American philosophy reshaped global ethics and democratic education.",
+          "linkedLessonId": "phil_gp_m4_latin_american_thought"
+        },
+        {
+          "id": "phil_gp_t4_e3",
+          "slot": "EVIDENCE",
+          "label": "Nahua Teotl process metaphysics, Robin Wall Kimmerer's ecological reciprocity, and Andean Sumak Kawsay directly transformed modern environmental law by recognizing rivers and ecosystems as rights-bearing kin.",
+          "rigorPoints": 35,
+          "feedback": "Concrete twenty-first-century evidence showing Indigenous relational ontologies actively solving ecological crises.",
+          "linkedLessonId": "phil_gp_m4_indigenous_relational"
+        },
+        {
+          "id": "phil_gp_t4_e4",
+          "slot": "EVIDENCE",
+          "label": "Jonardon Ganeri, Jay Garfield, and Kwame Anthony Appiah demonstrate Fusion Philosophy and Rooted Cosmopolitanism in action—pairing Buddhist attention theory, Akan personhood, and analytic science at the same seminar table.",
+          "rigorPoints": 35,
+          "feedback": "Caps the entire four-course Philosophy curriculum with a living blueprint for cross-cultural inquiry.",
+          "linkedLessonId": "phil_gp_m4_world_philosophy_capstone"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_gp_t4_r1",
+          "slot": "REBUTTAL",
+          "label": "Skeptics rightly caution against shallow 'buffet-style' borrowing that strips concepts from their languages—which is precisely why Kwasi Wiredu's Conceptual Decolonization pairs rigorous linguistic precision with open cross-cultural debate.",
+          "rigorPoints": 35,
+          "feedback": "Outstanding methodological rebuttal: protects depth and fidelity while keeping global philosophy alive and collaborative."
+        },
+        {
+          "id": "phil_gp_t4_r2",
+          "slot": "REBUTTAL",
+          "label": "Because Ecuador's constitution faces practical enforcement hurdles, Andean Sumak Kawsay has zero philosophical value.",
+          "rigorPoints": 15,
+          "feedback": "Confuses political friction with conceptual invalidity—every constitutional ideal from human rights to separation of powers requires ongoing civic struggle."
+        },
+        {
+          "id": "phil_gp_t4_r3",
+          "slot": "REBUTTAL",
+          "label": "If non-literate elders practice Sage Philosophy, then books and formal logic become completely unnecessary.",
+          "rigorPoints": 10,
+          "feedback": "False dichotomy: Oruka valued BOTH critical oral dialogue and written analytical scholarship."
+        },
+        {
+          "id": "phil_gp_t4_r4",
+          "slot": "REBUTTAL",
+          "label": "Philosophy is purely for memorizing historical names and has no practical bearing on daily ethics or civic life.",
+          "rigorPoints": 10,
+          "feedback": "Contradicts the shared witness of Socrates, Wang Yangming, Freire, Dōgen, and Hadot's philosophy as a way of life."
         }
       ]
     }
@@ -678,6 +960,396 @@
       },
       "codexConceptTitle": "Uji (Being-Time) & Basho (Logic of Place)",
       "codexConceptSummary": "The East Asian non-dual arc from Huineng's sudden awakening and Dōgen's lived Being-Time to Nishida Kitarō's Absolute Nothingness."
+    },
+    {
+      "lessonId": "phil_gp_m3_kindi_farabi_house_wisdom",
+      "masteryTier": 2,
+      "themeTags": ["Falsafa", "House of Wisdom", "Al-Kindī", "Al-Fārābī"],
+      "yearStart": 830,
+      "yearEnd": 950,
+      "modernBridge": {
+        "headline": "Open Science, Cross-Cultural Translation & Intellectual Cosmopolitanism",
+        "modernConnection": "Al-Kindī's refusal to reject truth because of its foreign origin remains the ethical charter of international open science, while Al-Fārābī's Virtuous City anticipates modern civic-flourishing theories of democracy.",
+        "everydayExample": "Whenever an open-source research team across five continents builds on equations discovered in another century and language, it lives out Al-Kindī's ninth-century Baghdad ethos."
+      },
+      "audioBriefingScript": "Walk into ninth-century Abbasid Baghdad, and you are standing at one of human history's greatest crossroads of ideas. Fresh papermaking technology from Central Asia has just slashed the cost of books, and lavish state patronage supports the House of Wisdom—Bayt al-Ḥikma—and rival multilingual salons. Inside, Muslim, Christian, Jewish, and Sabian scholars work shoulder to shoulder translating Aristotle, Plato, Euclid, Galen, and Indian astronomical treatises into crystal-clear Arabic. This was never passive copying for a dusty vault. Out of this ferment rose Falsafa—systematic Islamic philosophy—alongside Kalām, rational dialectical theology. Its pioneering champion, Yaʿqūb ibn Isḥāq al-Kindī—a polymath who also invented frequency analysis in cryptography—confronted insular critics head-on in On First Philosophy: we must never be ashamed to welcome truth wherever it comes from, even from distant nations and tongues! A generation later, Central Asian logician Al-Fārābī earned the honorific 'The Second Teacher' after Aristotle himself. In The Virtuous City, Al-Fārābī argued that no human can achieve full moral or intellectual perfection alone: we need cooperative civic communities where demonstrative philosophy and vivid religious symbols point citizens toward shared happiness, proving cosmopolitan reason could bridge faiths and empires.",
+      "causalDomino": {
+        "id": "phil_gp_dom_3",
+        "catalystTitle": "The Abbasid Graeco-Arabic Translation Movement & Birth of Falsafa",
+        "catalystDate": "c. 800 – 950 CE",
+        "orderedChain": [
+          {
+            "id": "phil_gp_d3_c1",
+            "title": "Paper Technology & Abbasid Imperial Patronage Converge in Baghdad",
+            "role": "PRECONDITION",
+            "explanation": "Affordable Central Asian paper and competitive court patronage funded two centuries of multilingual scientific and philosophical translation across Muslim, Christian, and Jewish scholars."
+          },
+          {
+            "id": "phil_gp_d3_c2",
+            "title": "Al-Kindī Defends Universal Truth Beyond Cultural Borders",
+            "role": "TRIGGER",
+            "explanation": "In On First Philosophy, Al-Kindī refuted cultural insularity—harmonizing Aristotelian logic with mathematical proofs of temporal creation and launching Arabic philosophical vocabulary."
+          },
+          {
+            "id": "phil_gp_d3_c3",
+            "title": "Al-Fārābī Unites Logic, Language & Civic Flourishing in The Virtuous City",
+            "role": "TRIGGER",
+            "explanation": "Earning the title 'The Second Teacher,' Al-Fārābī integrated Platonic political ethics and Aristotelian demonstration into a unified blueprint for cooperative human happiness (saʿāda)."
+          },
+          {
+            "id": "phil_gp_d3_c4",
+            "title": "Falsafa Vocabulary Transforms Medieval Persia, Andalusia & Latin Europe",
+            "role": "RIPPLE",
+            "explanation": "Baghdad's technical innovations seeded Ibn Sīnā, Ibn Rushd, Maimonides, and the twelfth-century Toledo translations that ignited European university philosophy."
+          }
+        ],
+        "socraticSynthesis": "Abbasid Baghdad demonstrates how intellectual greatness rarely grows in isolation: translating, critiquing, and surpassing earlier traditions launched eight centuries of original global philosophy."
+      },
+      "codexConceptTitle": "Cosmopolitan Falsafa & The Virtuous City",
+      "codexConceptSummary": "Baghdad's translation revolution uniting Al-Kindī's borderless pursuit of truth with Al-Fārābī's civic vision of cooperative flourishing."
+    },
+    {
+      "lessonId": "phil_gp_m3_ibn_sina_metaphysics",
+      "masteryTier": 4,
+      "themeTags": ["Ibn Sīnā", "Avicenna", "Essence & Existence", "Modal Logic"],
+      "yearStart": 980,
+      "yearEnd": 1037,
+      "modernBridge": {
+        "headline": "Modal Metaphysics, Cosmological Explanations & Philosophy of Logic",
+        "modernConnection": "Ibn Sīnā's distinction between essence and existence, contingency versus necessity, and temporal-modal logic still anchors modern debates in analytic metaphysics and cosmological explanation.",
+        "everydayExample": "You can describe a completely valid architectural blueprint for a bridge down to the last bolt (its essence) without a single ton of steel actually standing over the river (its existence)—that exact gap is Avicenna's breakthrough."
+      },
+      "audioBriefingScript": "Few minds in history reshaped both medicine and pure philosophy as dramatically as Persian polymath Ibn Sīnā—known in Latin Europe as Avicenna. Writing portions of his vast encyclopedia Kitāb al-Shifāʾ, or The Healing, from memory while traveling on diplomatic campaigns or locked inside a fortress, Ibn Sīnā spotted a subtle distinction that Aristotle had left blurry—and used it to rebuild metaphysics from the ground up. Take any finite thing, from a golden phoenix to a real cedar tree. You can know completely WHAT it is—its essence, or māhiyyah—without knowing whether it actually exists—its wujūd! Because existence is never built into any finite thing's definition, every ordinary entity is radically contingent: it could exist or not exist, depending on external causes. Then came Ibn Sīnā's dazzling Proof of the Truthful. Suppose you gather EVERY contingent thing in the entire cosmos into one grand aggregate—even if that chain stretches infinitely backward in time! Because every link borrows existence from outside, the whole aggregate still requires a single Necessary Existent in itself—Wājib al-Wujūd—whose very essence IS pure existence. Paired with his original temporal-modal logic, Avicenna's revolution became the shared grammar of Islamic, Jewish, and Christian philosophy for centuries.",
+      "forensicLab": {
+        "id": "phil_gp_for_3",
+        "documentTitle": "Kitāb al-Shifāʾ & Al-Ishārāt (Synthesis on Essence, Contingency & Necessary Being)",
+        "documentOrigin": "Ibn Sīnā (Avicenna) · Isfahan, Persia (c. 1027 – 1030 CE)",
+        "fullExcerpt": "The notions of the existent, the thing, and the necessary are impressed in the soul in a primary way, not acquired from things better known than themselves. Now every finite thing whose essence does not entail existence is merely contingent in itself: it can exist or not exist, so its actual existence must be conferred by an external cause. Consider the entire aggregate of contingent existents: whether finite or infinite, it requires an external cause whose existence is necessary through itself.",
+        "phrases": [
+          {
+            "id": "phil_gp_f3_p1",
+            "phrase": "impressed in the soul in a primary way",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Establishes Avicenna's foundational epistemology: concepts like 'existent' and 'necessary' are primitive bedrock notions—just as axioms ground geometry without circular definitions."
+          },
+          {
+            "id": "phil_gp_f3_p2",
+            "phrase": "whose essence does not entail existence is merely contingent in itself",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Articulates the famous Māhiyyah–Wujūd split: knowing WHAT a finite entity is never guarantees THAT it exists."
+          },
+          {
+            "id": "phil_gp_f3_p3",
+            "phrase": "whether finite or infinite",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly addresses both Aristotelians (who held the cosmos was eternal) and Kalām theologians (who argued for a temporal beginning), proving Avicenna's modal argument works under EITHER cosmology."
+          },
+          {
+            "id": "phil_gp_f3_p4",
+            "phrase": "whose existence is necessary through itself.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Marks Ibn Sīnā's signature metaphysical destination (Wājib al-Wujūd): terminating ontological dependence in a unique self-existent reality whose essence and existence coincide."
+          }
+        ],
+        "historianTakeaway": "Ibn Sīnā shifted cosmological reasoning from 'what started the clock?' to 'what sustains contingent reality right now?'—a conceptual leap adopted by Maimonides, Aquinas, and Leibniz."
+      },
+      "codexConceptTitle": "Māhiyyah vs. Wujūd & The Necessary Existent",
+      "codexConceptSummary": "Avicenna's modal breakthrough separating what a thing is from that it exists, grounding contingency in a self-existent Necessary Being (Wājib al-Wujūd)."
+    },
+    {
+      "lessonId": "phil_gp_m3_ghazali_ibn_rushd",
+      "masteryTier": 4,
+      "themeTags": ["Al-Ghazālī", "Ibn Rushd", "Causation", "Reason & Faith"],
+      "yearStart": 1095,
+      "yearEnd": 1198,
+      "modernBridge": {
+        "headline": "Laws of Nature, Inductive Skepticism & Science–Faith Harmony",
+        "modernConnection": "Al-Ghazālī's fire-and-cotton argument directly prefigures modern Humean Regularity Theory versus Causal Dispositionalism in philosophy of science, while Ibn Rushd's Decisive Treatise remains a classic charter for scientific freedom.",
+        "everydayExample": "Whenever a scientist distinguishes observed correlation in a dataset from a proven underlying causal mechanism, they are navigating the exact epistemological fault line exposed by Al-Ghazālī and Ibn Rushd."
+      },
+      "audioBriefingScript": "Picture medieval philosophy's most electric intellectual duel—staged across a century and three thousand miles between Baghdad and Cordoba. In 1095, brilliant jurist and theologian Abū Ḥāmid al-Ghazālī unleashed The Incoherence of the Philosophers, targeting Avicenna's Aristotelian determinism. In his jaw-dropping Seventeenth Discussion, Al-Ghazālī asked a deceptively simple question: when glowing fire touches dry cotton and it bursts into flame, what do your eyes ACTUALLY witness? You see burning happen WITH the fire—never BY an invisible unbreakable force inside the fire! Six hundred and fifty years before David Hume's billiard balls, Al-Ghazālī argued no logical contradiction occurs if fire touches cotton without igniting; regular nature reflects God's consistent habit—Occasionalism—keeping both science predictable and divine freedom open. Eighty-five years later in Muslim Spain, Cordoba chief judge Ibn Rushd—famous across Europe as Averroes—fired back in The Incoherence of the Incoherence: strip real causal natures out of fire, water, and bread, and stable definitions, reliable language, and human knowledge all disintegrate! And in his bold legal manifesto, The Decisive Treatise, Ibn Rushd ruled philosophical inquiry an intellectual duty, declaring once and for all: 'Truth does not oppose truth, but agrees with and bears witness to it.'",
+      "rashomon": {
+        "id": "phil_gp_rash_3",
+        "eventTitle": "Fire, Cotton & Reason: The Baghdad–Cordoba Debate on Causation",
+        "dateLabel": "1095 – 1180 CE · Baghdad & Cordoba",
+        "accounts": [
+          {
+            "id": "phil_gp_r3_a1",
+            "speakerRole": "Abū Ḥāmid al-Ghazālī (Ashʿarite Occasionalist)",
+            "vantagePoint": "Critiquing Aristotelian causal necessity in Baghdad (1095)",
+            "accountText": "Logic and mathematics are indispensable, yet philosophers overstep when claiming fire MUST burn cotton by unbreakable necessity. Observation records only regular succession—never hidden causal compulsion. Because God directly creates nature's reliable habits (ʿāda) at every instant, everyday science stays trustworthy while divine freedom and miracles remain logically possible."
+          },
+          {
+            "id": "phil_gp_r3_a2",
+            "speakerRole": "Ibn Rushd / Averroes (Aristotelian Jurist)",
+            "vantagePoint": "Defending inherent natural causes and demonstrative reason in Cordoba (1180)",
+            "accountText": "Denying real inherent causal natures destroys human intelligence itself! We define 'fire' precisely by its characteristic power to heat and burn. If things lacked genuine secondary causes, every word would blur into nonsense and studying creation could never reveal divine wisdom. Reason and revelation are milk-sisters—truth never contradicts truth."
+          },
+          {
+            "id": "phil_gp_r3_a3",
+            "speakerRole": "Thirteenth-Century Parisian Scholastic Observer",
+            "vantagePoint": "Reading Arabic translations of both Avicenna and Averroes in Latin Paris",
+            "accountText": "Both masters shattered lazy dogmatism across Europe! Al-Ghazālī's sharp separation of logical necessity from observed regularity challenged deterministic physics, while Ibn Rushd's commentaries forced Thomas Aquinas and European universities to clarify the legitimate autonomy of natural science alongside theology."
+          }
+        ],
+        "factualConsensus": "Both Al-Ghazālī and Ibn Rushd were devout Islamic jurists who endorsed deductive logic and empirical observation while clashing fiercely over whether causal necessity resides inside natural substances.",
+        "valueDivergencePrompt": "What core philosophical tension divided Al-Ghazālī and Ibn Rushd in Discussion 17?",
+        "divergenceOptions": [
+          "Whether natural regularities are directly sustained divine habits without logically necessary creaturely force (Occasionalism), or flow from real inherent causal natures essential for reliable knowledge.",
+          "Whether formal deductive logic and mathematics should be outlawed in Islamic schools.",
+          "Whether fire actually burns cotton in ordinary everyday observation.",
+          "Whether Greek books should be burned rather than translated."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Far from 'faith versus reason,' the Al-Ghazālī–Ibn Rushd debate was a peak philosophical contest between empirical skepticism about causal necessity and scientific realism about natural natures."
+      },
+      "codexConceptTitle": "Occasionalism vs. Natural Causal Realism",
+      "codexConceptSummary": "Al-Ghazālī's proto-Humean critique of necessary causation answered by Ibn Rushd's defense of inherent natures and the unity of demonstrative truth."
+    },
+    {
+      "lessonId": "phil_gp_m3_ibn_khaldun_mulla_sadra",
+      "masteryTier": 3,
+      "themeTags": ["Ibn Khaldūn", "ʿAṣabiyyah", "Suhrawardī", "Mullā Ṣadrā"],
+      "yearStart": 1186,
+      "yearEnd": 1640,
+      "modernBridge": {
+        "headline": "Social Cohesion Cycles, Fiscal Curves & Process Metaphysics",
+        "modernConnection": "Ibn Khaldūn's ʿAṣabiyyah directly informs modern political sociology on institutional trust and polarization, while Mullā Ṣadrā's Substantial Motion resonates with modern process physics and dynamic systems ontology.",
+        "everydayExample": "Watch how a scrappy, mission-driven startup with fierce shared trust (ʿAṣabiyyah) grows wealthy, turns bureaucratic, and loses its cohesion to a hungrier challenger—that is Ibn Khaldūn's 1377 cycle unfolding today."
+      },
+      "audioBriefingScript": "Many outdated Western textbooks quietly end the chapter on Islamic philosophy in 1198 when Ibn Rushd died in Spain—leaving the false impression that intellectual creativity simply vanished. Travel across North Africa and into Persia over the next four centuries, and you discover two philosophical revolutions that shatter that myth completely! First, in 1377, Tunisian jurist-historian Ibn Khaldūn retreated to a desert castle and wrote the Muqaddimah, inventing 'the science of human civilization'—sociology and philosophy of history—centuries before Auguste Comte. Rejecting gullible chronicle-copying, Ibn Khaldūn traced the rise and fall of empires to ʿAṣabiyyah: group solidarity and social cohesion. Hardy frontier communities united by fierce ʿAṣabiyyah conquer wealthy, complacent dynasties—only for urban luxury and over-taxation to dissolve their own solidarity within four generations! Meanwhile, in Persia, visionary logician Suhrawardī pioneered Illuminationism and immediate 'Knowledge by Presence,' setting the stage for Safavid titan Mullā Ṣadrā in seventeenth-century Shiraz. Contemporaneous with Descartes, Mullā Ṣadrā reversed essentialism with Aṣālat al-Wujūd—Primacy of Existence—and Substantial Motion, declaring that reality itself is not static blocks, but graded, ceaselessly evolving existence in living flow.",
+      "dilemma": {
+        "id": "phil_gp_dil_3",
+        "roleTitle": "Vizier Advising a Third-Generation Dynasty",
+        "setting": "Maghreb Royal Court · Applying Ibn Khaldūn's Muqaddimah (c. 1380 CE)",
+        "scenario": "Your dynasty's founders conquered the capital two generations ago through fierce frontier solidarity (ʿAṣabiyyah). Now treasury reserves are falling, urban elites expect lavish stipends, and advisors urge doubling taxes on merchants and farmers to pay mercenary armies.",
+        "constraints": [
+          "Raising tax rates sharply crushes productive incentive, shrinking total tax revenue just as Ibn Khaldūn's fiscal law warns.",
+          "Replacing shared civic solidarity with paid mercenaries alienates loyal communities and deepens institutional distrust.",
+          "Sustaining urban crafts, trade, and scholarship requires predictable justice and property security."
+        ],
+        "options": [
+          {
+            "id": "phil_gp_dil3_o1",
+            "label": "Lower Crushing Taxes, Protect Property Justice & Rebuild Civic ʿAṣabiyyah",
+            "tradeOffSummary": "Trims short-term court luxury to restore merchant productivity, broaden the tax base, and slow generational solidarity decay.",
+            "consequence": "Directly reflects Ibn Khaldūn's core diagnosis in the Muqaddimah: 'injustice brings about the ruin of civilization,' whereas light equitable taxation and shared solidarity expand prosperity.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_gp_dil3_o2",
+            "label": "Double Commercial Taxes & Seize Merchant Guilds to Fund Palace Luxury",
+            "tradeOffSummary": "Generates an immediate cash windfall for one season while devastating commercial trust.",
+            "consequence": "Triggers the exact late-dynastic spiral Ibn Khaldūn documented—farmers abandon fields, revenues plummet, and a cohesive frontier challenger topples the state.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_gp_dil3_o3",
+            "label": "Abolish Urban Markets & Force All Citizens Back to Desert Nomadism",
+            "tradeOffSummary": "Attempts to restore primitive toughness artificially by destroying division of labor.",
+            "consequence": "Collapses the crafts, sciences, and surplus wealth that Ibn Khaldūn recognized as the genuine flowering of sedentary civilization (ḥaḍāra).",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Ibn Khaldūn observed that dynasties rarely resist late-stage luxury and fiscal extraction—making his Muqaddimah a timeless diagnostic warning on how social cohesion and justice sustain civilization."
+      },
+      "codexConceptTitle": "ʿAṣabiyyah & Mullā Ṣadrā's Substantial Motion",
+      "codexConceptSummary": "Post-classical Islamic innovation spanning Ibn Khaldūn's sociological cycle of civilizations and Mullā Ṣadrā's dynamic Primacy of Existence."
+    },
+    {
+      "lessonId": "phil_gp_m4_african_philosophy",
+      "masteryTier": 4,
+      "themeTags": ["African Philosophy", "Zera Yacob", "Sage Philosophy", "Kwasi Wiredu"],
+      "yearStart": 1667,
+      "yearEnd": 2022,
+      "modernBridge": {
+        "headline": "Decolonizing Knowledge, Oral Epistemology & Consensual Democracy",
+        "modernConnection": "Kwasi Wiredu's Conceptual Decolonization guides cross-cultural cognitive science and AI fairness auditing against hidden linguistic bias, while Akan consensual politics inspires deliberative-democracy reforms.",
+        "everydayExample": "Whenever you pause to notice how translating a nuanced idea into a dominant global language quietly alters its moral assumptions, you are practicing Kwasi Wiredu's Conceptual Decolonization."
+      },
+      "audioBriefingScript": "What happens to our familiar textbook story of the Enlightenment when we step inside a quiet mountain cave in northern Ethiopia in the year 1630? Fleeing bloody sectarian civil war, Ethiopian scholar Zera Yacob spent two years asking why rival believers all claimed exclusive divine truth while slaughtering their neighbors. In 1667—contemporary with Descartes and decades before John Locke's Letter Concerning Toleration—Zera Yacob wrote his Geʿez masterpiece Hatata, or 'Inquiry.' Holding up universal human reason as the supreme test of custom and scripture, he boldly condemned slavery, religious violence, and male supremacy, declaring husband and wife equal in marriage! Fast-forward to the twentieth century, when African philosophers dismantled colonial stereotypes on two fronts. In Kenya, Henry Odera Oruka interviewed non-literate elders to launch Sage Philosophy—proving that independent 'philosophic sages' critically cross-examine and dissent from their own communities' customs, just like Socrates in Athens. Meanwhile, Ghanaian analytic philosopher Kwasi Wiredu pioneered Conceptual Decolonization—testing philosophical concepts in indigenous Akan alongside English to strip away hidden colonial presuppositions and illuminate Akan relational personhood, where moral dignity blossoms through communal responsibility.",
+      "forensicLab": {
+        "id": "phil_gp_for_4",
+        "documentTitle": "Hatata (The Inquiry) · Chapters III–VI (Rationalist Synthesis Excerpt)",
+        "documentOrigin": "Zera Yacob · Aksum / Enfraz, Ethiopia (1667 CE)",
+        "fullExcerpt": "People of different religions accuse one another of error, each claiming their own scripture alone is true, yet they refuse to test their inherited customs by intelligence. He who investigates with the pure intelligence set by the Creator in the heart of each human and scrutinizes the order and laws of creation will discover the truth. God created men and women with equal reason; therefore husband and wife are equal in marriage, and no human tradition may sanctify slavery or hatred.",
+        "phrases": [
+          {
+            "id": "phil_gp_f4_p1",
+            "phrase": "refuse to test their inherited customs by intelligence.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Targets sectarian clerics and dogmatists across warring religious factions in seventeenth-century Ethiopia who enforced inherited authority through violence rather than reasoned debate."
+          },
+          {
+            "id": "phil_gp_f4_p2",
+            "phrase": "with the pure intelligence set by the Creator in the heart of each human",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Articulates Zera Yacob's universalist rationalism (ḥatäta): every human being possesses the same innate rational faculty regardless of ethnicity, nationality, or creed."
+          },
+          {
+            "id": "phil_gp_f4_p3",
+            "phrase": "husband and wife are equal in marriage",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Highlights Zera Yacob's remarkably progressive seventeenth-century normative stance—explicitly repudiating patriarchal laws and double standards centuries before modern suffrage."
+          },
+          {
+            "id": "phil_gp_f4_p4",
+            "phrase": "no human tradition may sanctify slavery or hatred.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Applies rational natural law directly to human rights—condemning chattel slavery as logically and morally indefensible during the exact century the transatlantic slave trade accelerated."
+          }
+        ],
+        "historianTakeaway": "Zera Yacob's 1667 Hatata proves Enlightenment rationalism, religious toleration, abolitionism, and gender equality emerged independently in Africa right alongside early modern Europe."
+      },
+      "codexConceptTitle": "Hatata Rationalism, Sage Philosophy & Conceptual Decolonization",
+      "codexConceptSummary": "Africa's written and oral critical traditions—from Zera Yacob's universal reason to Oruka's philosophic sages and Wiredu's linguistic self-awareness."
+    },
+    {
+      "lessonId": "phil_gp_m4_latin_american_thought",
+      "masteryTier": 4,
+      "themeTags": ["Latin American Philosophy", "Sor Juana", "Enrique Dussel", "Paulo Freire"],
+      "yearStart": 1691,
+      "yearEnd": 2023,
+      "modernBridge": {
+        "headline": "Critical Pedagogy, Feminist Epistemology & Global Structural Justice",
+        "modernConnection": "Paulo Freire's critique of passive 'banking' education drives modern active-learning and civic-media literacy, while Enrique Dussel's Transmodernity and Sor Juana's feminist epistemology shape global human-rights discourse.",
+        "everydayExample": "Compare a lecture that demands you memorize answers silently against a seminar that invites you to question real-world problems together—that exact contrast is Paulo Freire's Banking Model versus Conscientização."
+      },
+      "audioBriefingScript": "Inside a seventeenth-century Mexico City convent, scholar-poet Sor Juana Inés de la Cruz filled her quarters with four thousand books, telescopes, and musical instruments—the only sanctuary where a colonial woman could study freely. When a bishop scolded her to abandon philosophy for quiet obedience, Sor Juana fired back her 1691 masterpiece, Respuesta a Sor Filotea. With sparkling empirical wit, she pointed out that even cooking dinner reveals geometry and chemistry: 'If Aristotle had cooked, he would have written much more!'—inaugurating feminist epistemology in the Americas a century before Mary Wollstonecraft. Three centuries later, Latin American thinkers confronted an equally urgent question: how do you philosophize authentically after centuries of empire? Mexican thinker Leopoldo Zea exposed Europe's illusion of neutral universality, arguing every philosophy speaks from concrete history. Then Argentine-Mexican philosopher Enrique Dussel launched Philosophy of Liberation, pointing out that 1492's colonial 'I conquer' preceded Descartes's 'I think'—insisting genuine ethics starts from listening to the excluded Other. Simultaneously in Brazil, Paulo Freire's Pedagogy of the Oppressed overturned passive 'banking' schooling with Conscientização—dialogical critical consciousness uniting reflection and action as the practice of freedom.",
+      "rashomon": {
+        "id": "phil_gp_rash_4",
+        "eventTitle": "Whose Voice Counts as 'Universal' Reason? Three Latin American Perspectives",
+        "dateLabel": "1691 – 1977 · Mexico City, Recife & Buenos Aires",
+        "accounts": [
+          {
+            "id": "phil_gp_r4_a1",
+            "speakerRole": "Sor Juana Inés de la Cruz (1691)",
+            "vantagePoint": "Colonial Mexican polymath defending women's intellectual equality",
+            "accountText": "Who authorized male authorities to monopolize rational inquiry? Curiosity and logic belong equally to women's minds. Even barred from university halls, observing light, geometry, and chemistry in everyday life proves nature itself is an open book—and denying women education harms the entire community's wisdom."
+          },
+          {
+            "id": "phil_gp_r4_a2",
+            "speakerRole": "Paulo Freire (1968)",
+            "vantagePoint": "Brazilian educator-philosopher overturning the Banking Model",
+            "accountText": "Top-down schooling treats impoverished workers like passive piggy banks receiving slogans from above—domesticating them to accept injustice as fate. True liberation requires problem-posing dialogue where learners and teachers investigate reality together through Conscientização, fusing critical reflection with collective praxis."
+          },
+          {
+            "id": "phil_gp_r4_a3",
+            "speakerRole": "Enrique Dussel (1977)",
+            "vantagePoint": "Architect of Philosophy of Liberation & Transmodernity",
+            "accountText": "European modernity imagined itself a self-made miracle of pure 'I think,' erasing the colonial 'I conquer' that funded it. Authentic ethics does not refine closed empires from within—it listens to the exteriority of the excluded victim and builds a pluriversal Transmodernity co-authored by all humanity."
+          }
+        ],
+        "factualConsensus": "All three thinkers rejected the claim that marginalized peoples lack full rational agency and transformed philosophy into an instrument of intellectual dignity and human liberation.",
+        "valueDivergencePrompt": "How do Sor Juana, Paulo Freire, and Enrique Dussel each expand the classical boundaries of epistemology and ethics?",
+        "divergenceOptions": [
+          "By exposing how gender exclusion, authoritarian 'banking' education, and colonial power distort who gets recognized as a knower—centering everyday empirical observation, dialogical consciousness, and the excluded Other.",
+          "By arguing that formal reading, writing, and rational debate should be abandoned in favor of silence.",
+          "By claiming only European universities possess the capacity to formulate ethical principles.",
+          "By insisting education and politics should stay strictly separated from moral reflection."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Across three centuries, Latin American philosophy moved from Sor Juana's courageous defense of women's reason to Freire's liberating pedagogy and Dussel's global ethics of the Other."
+      },
+      "codexConceptTitle": "Liberation Ethics & Conscientização",
+      "codexConceptSummary": "Latin American philosophy's arc from Sor Juana's feminist epistemology and Zea's authenticity to Dussel's Transmodernity and Freire's liberating dialogue."
+    },
+    {
+      "lessonId": "phil_gp_m4_indigenous_relational",
+      "masteryTier": 3,
+      "themeTags": ["Indigenous Philosophy", "Teotl", "Relational Ontology", "Sumak Kawsay"],
+      "yearStart": 1450,
+      "yearEnd": 2026,
+      "modernBridge": {
+        "headline": "Constitutional Rights of Nature & Regenerative Ecology",
+        "modernConnection": "Andean Sumak Kawsay and Indigenous relational kinship have moved from philosophical concepts into binding legal personhood for rivers, forests, and watersheds in Ecuador, Bolivia, New Zealand, and Colombia.",
+        "everydayExample": "Notice the mental shift between asking 'What can I extract from this forest?' versus 'How do I practice reciprocal care with this watershed?'—that single shift embodies Indigenous relational ontology."
+      },
+      "audioBriefingScript": "For centuries, industrial modernity treated land, rivers, and forests as silent, dead property—raw piles of lumber, ore, and real estate waiting to be extracted. Indigenous philosophies across the Americas offer a breathtakingly rigorous alternative rooted in process metaphysics and relational kinship. Begin in fifteenth-century Mesoamerica, where Nahua philosophers called tlamatinime—celebrated by poet-king Nezahualcoyotl—viewed reality not as frozen objects, but as Teotl: a single sacred, self-generating energy weaving cosmos and breath in ceaseless motion. Because life on our 'slippery earth' is fragile, wisdom means Nepantla—creative middle-balance keeping opposing forces woven cleanly like threads on a loom. Travel north to Standing Rock Sioux philosopher Vine Deloria Jr. and Potawatomi botanist Robin Wall Kimmerer: Indigenous languages use a 'grammar of animacy' speaking of bays and maples as living relatives rather than dead 'its,' guiding ethics through the Honorable Harvest and gift reciprocity. And high in the Andes, Quechua Sumak Kawsay—Buen Vivir, or 'living well'—replaces limitless GDP extraction with communal balance and respect for Pachamama, winning constitutional Rights of Nature in Ecuador and Bolivia and reshaping twenty-first-century ecological law worldwide.",
+      "dilemma": {
+        "id": "phil_gp_dil_4",
+        "roleTitle": "Constitutional Watershed Commission Chair",
+        "setting": "Andean River Basin · Balancing Livelihoods & Sumak Kawsay (Present Day)",
+        "scenario": "A mining consortium offers rapid short-term royalties to open a copper pit at the headwaters of a glacial river sustaining farming villages, cloud forests, and Indigenous communities under a Rights of Nature constitution.",
+        "constraints": [
+          "Constitutional Article 71 recognizes Pachamama's independent right to maintain and regenerate its vital ecological cycles.",
+          "Local communities genuinely need reliable clinics, schools, and sustainable livelihoods—not romanticized poverty.",
+          "Tailings contamination would permanently poison downstream aquifers for centuries beyond the mine's twenty-year lifespan."
+        ],
+        "options": [
+          {
+            "id": "phil_gp_dil4_o1",
+            "label": "Enforce Constitutional Rights of Nature & Fund Regenerative Watershed Economy",
+            "tradeOffSummary": "Foregoes one-time extractive windfalls to protect irreversible headwater ecosystems while investing in community-governed agroecology, clean hydro-microgrids, and sustainable craft cooperatives.",
+            "consequence": "Honors Sumak Kawsay and the Honorable Harvest—preserving long-term multispecies flourishing and democratic community self-determination.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_gp_dil4_o2",
+            "label": "Approve Unconditional Headwater Extraction to Maximize Five-Year GDP Growth",
+            "tradeOffSummary": "Delivers rapid short-term state cash at the cost of permanent watershed collapse.",
+            "consequence": "Violates constitutional Rights of Nature, triggers community resistance, and externalizes centuries of ecological cleanup onto future generations.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_gp_dil4_o3",
+            "label": "Evict All Local Indigenous Farming Communities to Create an Empty Fortress Park",
+            "tradeOffSummary": "Treats nature as strictly separate from humans rather than reciprocal kinship.",
+            "consequence": "Repeats colonial conservation errors—ignoring Indigenous land stewardship that actually sustained local biodiversity for millennia.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "In landmark rulings such as Ecuador's 2021 Los Cedros cloud-forest decision, constitutional courts enforced Sumak Kawsay and Rights of Nature to halt destructive headwater mining while recognizing local stewardship."
+      },
+      "codexConceptTitle": "Teotl, Relational Kinship & Sumak Kawsay",
+      "codexConceptSummary": "Indigenous American process metaphysics and ecological reciprocity—from Nahua Nepantla and Kimmerer's Honorable Harvest to constitutional Rights of Nature."
+    },
+    {
+      "lessonId": "phil_gp_m4_world_philosophy_capstone",
+      "masteryTier": 5,
+      "themeTags": ["Fusion Philosophy", "Cosmopolitanism", "Capstone", "Way of Life"],
+      "yearStart": 1990,
+      "yearEnd": 2026,
+      "modernBridge": {
+        "headline": "Polycentric Problem-Solving for AI, Climate & Democratic Renewal",
+        "modernConnection": "Fusion philosophy equips twenty-first-century citizens and researchers to combine formal logic, Indian and Buddhist cognitive analysis, Confucian and Ubuntu relational ethics, and Indigenous ecology to solve planetary challenges.",
+        "everydayExample": "Next time you face a thorny ethical or career decision, test it through multiple lenses—check your hidden fallacies (Logic), weigh duty and care (Ethics), check for Bad Faith excuses (Existentialism), and ask who is excluded from the room (Global Philosophy)."
+      },
+      "audioBriefingScript": "Take a slow breath and look back at the astonishing intellectual terrain you have just crossed across all four Philosophy courses. You started in Logic and Epistemology—sharpening syllogisms, Bayesian updating, Indian Pramāṇas, and intellectual humility against echo chambers. You walked through Ethics and Moral Philosophy—testing virtue, Kantian dignity, utilitarian compassion, Ubuntu, and frontier AI dilemmas. You explored Metaphysics, Mind, and Reality—probing time, consciousness, free will, and existential courage. And here in Global Philosophical Traditions, you broke open narrow cultural walls to hear Nāgārjuna, Śaṅkara, Zhuangzi, Wang Yangming, Dōgen, Ibn Sīnā, Ibn Rushd, Zera Yacob, Sor Juana, Paulo Freire, and Indigenous thinkers speak as equals. Contemporary scholars Mark Siderits, Jay Garfield, and Jonardon Ganeri call this next horizon Fusion Philosophy: stopping the museum tour and inviting EVERY world tradition to the exact same seminar table to tackle live problems together. Paired with Kwame Anthony Appiah's Rooted Cosmopolitanism and Pierre Hadot's reminder that philosophy is a lived daily practice, you now carry a polycentric mental toolkit built not just for passing exams, but for thinking clearly, listening generously, and living with courage.",
+      "causalDomino": {
+        "id": "phil_gp_dom_4",
+        "catalystTitle": "From Parochial Canons to Polycentric Fusion Philosophy",
+        "catalystDate": "1911 – Present",
+        "orderedChain": [
+          {
+            "id": "phil_gp_d4_c1",
+            "title": "Nineteenth-Century Colonial Canons Confine 'Philosophy' to Europe",
+            "role": "PRECONDITION",
+            "explanation": "Academic gatekeeping relegated Indian, Chinese, Islamic, African, and Indigenous philosophy to 'religion' or 'anthropology,' starving mainstream inquiry of global insights."
+          },
+          {
+            "id": "phil_gp_d4_c2",
+            "title": "Kyoto School, Decolonial & African Thinkers Reclaim Polycentric Reason",
+            "role": "TRIGGER",
+            "explanation": "Nishida Kitarō, Matilal, Oruka, Wiredu, Dussel, and Maffie demonstrated rigorous analytical, phenomenological, and ethical depth across every inhabited continent."
+          },
+          {
+            "id": "phil_gp_d4_c3",
+            "title": "Ganeri, Garfield & Siderits Launch Cross-Cultural Fusion Philosophy",
+            "role": "TRIGGER",
+            "explanation": "Moving beyond passive historical comparison, fusion philosophers deploy concepts across Sanskrit, Chinese, Arabic, Akan, and Western traditions together to solve live contemporary problems."
+          },
+          {
+            "id": "phil_gp_d4_c4",
+            "title": "Philosophy Returns as a Living Global Practice Across Science, Ethics & Civic Life",
+            "role": "RIPPLE",
+            "explanation": "Logic, ethics, philosophy of mind, and global traditions converge into an integrated, cosmopolitan toolkit for navigating AI, climate justice, and the examined life."
+          }
+        ],
+        "socraticSynthesis": "Completing Chronicle's four-course Philosophy journey transforms philosophy from an isolated regional textbook into a living, borderless discipline of clarity, humility, and action."
+      },
+      "codexConceptTitle": "Fusion Philosophy & The Examined Worldview",
+      "codexConceptSummary": "Bringing humanity's full philosophical heritage—logic, ethics, mind, and global traditions—into collaborative dialogue as a lived way of life."
     }
   ]
 }

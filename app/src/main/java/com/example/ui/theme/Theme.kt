@@ -1191,6 +1191,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Jade-Ink Celadon-Amber · East Asian Thought"
     )
 
+    // Module III (Global Philosophical Traditions): Islamic, Arabic & Persian Falsafa — Deep Lapis-Gold Obsidian with Luminous Desert-Amber Glow (COBALT_STIPPLE)
+    "phil_gp_mod3" -> EraAccentPalette(
+        primary = Color(0xFFFBBF24),
+        secondary = Color(0xFF60A5FA),
+        gradientStart = Color(0xFF090E1C),
+        gradientMid = Color(0xFF1E3A8A),
+        gradientEnd = Color(0xFF92400E),
+        voidColor = Color(0xFF090E1C),
+        midColor = Color(0xFF1D4ED8),
+        luminousColor = Color(0xFFFDE68A),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer,
+        folderStock = FolderStockApricotDark,
+        paletteLabel = "Lapis-Gold Desert-Amber · Islamic Falsafa"
+    )
+
+    // Module IV (Global Philosophical Traditions): African, Latin American & Indigenous Philosophies — Deep Ochre-Emerald Obsidian with Warm Terracotta-Jade Glow (EMBER_RIBBON)
+    "phil_gp_mod4" -> EraAccentPalette(
+        primary = Color(0xFFFB923C),
+        secondary = Color(0xFF34D399),
+        gradientStart = Color(0xFF140D09),
+        gradientMid = Color(0xFF9A3412),
+        gradientEnd = Color(0xFF065F46),
+        voidColor = Color(0xFF140D09),
+        midColor = Color(0xFFB45309),
+        luminousColor = Color(0xFFFDBA74),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleGreenDarkContainer,
+        onContainer = OnGoogleGreenDarkContainer,
+        folderStock = FolderStockSageDark,
+        paletteLabel = "Ochre-Emerald Terracotta-Jade · World Philosophy"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,

@@ -11,12 +11,14 @@ object GlobalPhilosophyCatalog : CourseCatalog {
 
     override val courseId: String = CourseRegistry.COURSE_GLOBAL_PHILOSOPHY
     override val title: String = "Global Philosophical Traditions"
-    override val subtitle: String = "Classical Indian Darśanas, Śramaṇa Challengers, Confucianism, Daoism, Legalism, Chan/Zen & The Kyoto School."
+    override val subtitle: String = "Classical Indian Darśanas, East Asian Thought, Islamic & Persian Falsafa, African, Latin American & Indigenous Philosophies."
     override val spanLabel: String = "700 BCE – PRESENT"
 
     override val eras: List<HistoricalEra> = listOf(
         GlobalPhilosophyModules1And2.module1,
-        GlobalPhilosophyModules1And2.module2
+        GlobalPhilosophyModules1And2.module2,
+        GlobalPhilosophyModules3And4.module3,
+        GlobalPhilosophyModules3And4.module4
     )
 
     override val allLessons: List<HistoryLesson> = eras.flatMap { it.lessons }
@@ -119,6 +121,42 @@ object GlobalPhilosophyCatalog : CourseCatalog {
             linkedLessonId = "phil_gp_m1_upanishads_vedanta"
         ),
         TimelineMilestone(
+            id = "phil_gp_tm_house_wisdom_850ce",
+            yearNumeric = 850,
+            yearLabel = "c. 830 – 950 CE",
+            eraId = "phil_gp_mod3",
+            eraTitle = "Islamic, Arabic & Persian Falsafa",
+            region = "Islamic & Persian Falsafa",
+            title = "Baghdad's House of Wisdom: Al-Kindī & Al-Fārābī Launch Falsafa",
+            summary = "Abbasid translators render Greek and Indian science into Arabic, Al-Kindī defends universal truth regardless of cultural origin, and Al-Fārābī frames civic flourishing in The Virtuous City.",
+            parallelContext = "Runs alongside Tang Chan Buddhism in China and Śaṅkara's Vedānta synthesis in South Asia.",
+            linkedLessonId = "phil_gp_m3_kindi_farabi_house_wisdom"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_ibn_sina_1027",
+            yearNumeric = 1027,
+            yearLabel = "c. 1020 – 1037 CE",
+            eraId = "phil_gp_mod3",
+            eraTitle = "Islamic, Arabic & Persian Falsafa",
+            region = "Islamic & Persian Falsafa",
+            title = "Ibn Sīnā's Kitāb al-Shifāʾ Splits Essence from Existence",
+            summary = "Avicenna revolutionizes global metaphysics by distinguishing essence (māhiyyah) from existence (wujūd), proving the Necessary Existent (Wājib al-Wujūd) and inventing temporal-modal logic.",
+            parallelContext = "Directly transforms Maimonides in Cairo, Thomas Aquinas in Paris, and eight centuries of post-Avicennan Persian philosophy.",
+            linkedLessonId = "phil_gp_m3_ibn_sina_metaphysics"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_ghazali_rushd_1180",
+            yearNumeric = 1180,
+            yearLabel = "1095 – 1198 CE",
+            eraId = "phil_gp_mod3",
+            eraTitle = "Islamic, Arabic & Persian Falsafa",
+            region = "Islamic & Persian Falsafa",
+            title = "Al-Ghazālī's Occasionalism & Ibn Rushd's Decisive Treatise",
+            summary = "Al-Ghazālī critiques necessary causal force between fire and cotton centuries before Hume, while Cordoba jurist Ibn Rushd replies in The Incoherence of the Incoherence and insists 'truth does not oppose truth.'",
+            parallelContext = "Coincides with Suhrawardī's 1186 Illuminationism in Aleppo and Zhu Xi's Song Neo-Confucian synthesis in China.",
+            linkedLessonId = "phil_gp_m3_ghazali_ibn_rushd"
+        ),
+        TimelineMilestone(
             id = "phil_gp_tm_zhuxi_dogen_1230",
             yearNumeric = 1230,
             yearLabel = "1130 – 1529 CE",
@@ -131,6 +169,42 @@ object GlobalPhilosophyCatalog : CourseCatalog {
             linkedLessonId = "phil_gp_m2_chan_zen_kyoto"
         ),
         TimelineMilestone(
+            id = "phil_gp_tm_khaldun_sadra_1377",
+            yearNumeric = 1377,
+            yearLabel = "1377 – 1640 CE",
+            eraId = "phil_gp_mod3",
+            eraTitle = "Islamic, Arabic & Persian Falsafa",
+            region = "Islamic & Persian Falsafa",
+            title = "Ibn Khaldūn's Muqaddimah & Mullā Ṣadrā's Primacy of Existence",
+            summary = "Ibn Khaldūn pioneers historical sociology via social cohesion (ʿAṣabiyyah) in 1377, while Safavid thinker Mullā Ṣadrā unites dynamic Primacy of Existence (aṣālat al-wujūd) with Substantial Motion in Shiraz.",
+            parallelContext = "Refutes the myth that Islamic philosophy ended in 1198—flourishing right alongside Nahua tlamatinime and early modern Europe.",
+            linkedLessonId = "phil_gp_m3_ibn_khaldun_mulla_sadra"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_nahua_teotl_1470",
+            yearNumeric = 1470,
+            yearLabel = "c. 1450 – 1521",
+            eraId = "phil_gp_mod4",
+            eraTitle = "African, Latin American & Indigenous Philosophies",
+            region = "Latin American & Indigenous",
+            title = "Nahua Tlamatinime & Nezahualcoyotl Articulate Teotl & Nepantla",
+            summary = "Mesoamerican philosopher-poets conceptualize reality as Teotl—sacred dynamic energy in constant weaving motion—calling for creative middle-balance (nepantla) on a fragile, shifting earth.",
+            parallelContext = "Flourishes in Texcoco and Tenochtitlan contemporaneously with Wang Yangming in Ming China and Renaissance Florence.",
+            linkedLessonId = "phil_gp_m4_indigenous_relational"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_yacob_sorjuana_1667",
+            yearNumeric = 1667,
+            yearLabel = "1667 – 1691",
+            eraId = "phil_gp_mod4",
+            eraTitle = "African, Latin American & Indigenous Philosophies",
+            region = "African & Africana Thought",
+            title = "Zera Yacob's Hatata (Ethiopia) & Sor Juana's Respuesta (Mexico)",
+            summary = "Ethiopian rationalist Zera Yacob defends universal reason, toleration, and gender equality in his 1667 Hatata, while Mexican polymath Sor Juana Inés de la Cruz champions women's right to philosophy in 1691.",
+            parallelContext = "Demonstrates independent early modern rationalism and feminist epistemology flourishing simultaneously in Africa and the Americas.",
+            linkedLessonId = "phil_gp_m4_african_philosophy"
+        ),
+        TimelineMilestone(
             id = "phil_gp_tm_kyoto_school_1926",
             yearNumeric = 1926,
             yearLabel = "1911 – 1945",
@@ -141,6 +215,42 @@ object GlobalPhilosophyCatalog : CourseCatalog {
             summary = "Drawing on Zen practice, William James, and German phenomenology, Nishida Kitarō develops the Logic of Place (Basho) and Absolute Nothingness—creating twentieth-century philosophy's boldest East-West bridge.",
             parallelContext = "Sparks global dialogue with Martin Heidegger, continental phenomenology, and modern philosophy of mind and religion.",
             linkedLessonId = "phil_gp_m2_chan_zen_kyoto"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_freire_dussel_1968",
+            yearNumeric = 1968,
+            yearLabel = "1968 – 1977",
+            eraId = "phil_gp_mod4",
+            eraTitle = "African, Latin American & Indigenous Philosophies",
+            region = "Latin American & Indigenous",
+            title = "Paulo Freire's Conscientização & Enrique Dussel's Philosophy of Liberation",
+            summary = "Freire overturns passive 'banking' education through critical dialogue (1968), while Dussel exposes the colonial ego conquiro behind European modernity and centers ethics on the excluded Other (1977).",
+            parallelContext = "Advances alongside Leopoldo Zea's authenticity debates and Vine Deloria Jr.'s 1973 God Is Red on Indigenous spatial ontology.",
+            linkedLessonId = "phil_gp_m4_latin_american_thought"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_oruka_wiredu_1996",
+            yearNumeric = 1996,
+            yearLabel = "1990 – 1996",
+            eraId = "phil_gp_mod4",
+            eraTitle = "African, Latin American & Indigenous Philosophies",
+            region = "African & Africana Thought",
+            title = "Odera Oruka's Sage Philosophy & Kwasi Wiredu's Conceptual Decolonization",
+            summary = "Kenyan philosopher Oruka documents critical oral thinkers across East Africa (1990), while Ghanaian thinker Wiredu pioneers Conceptual Decolonization and Akan relational personhood (1996).",
+            parallelContext = "Reshapes global analytic and cross-cultural philosophy alongside Kwame Gyekye's moderate communitarianism.",
+            linkedLessonId = "phil_gp_m4_african_philosophy"
+        ),
+        TimelineMilestone(
+            id = "phil_gp_tm_sumak_fusion_2015",
+            yearNumeric = 2015,
+            yearLabel = "2008 – Present",
+            eraId = "phil_gp_mod4",
+            eraTitle = "African, Latin American & Indigenous Philosophies",
+            region = "African & Africana Thought",
+            title = "Constitutional Sumak Kawsay, Ecological Kinship & Fusion Philosophy",
+            summary = "Andean Sumak Kawsay enters constitutional Rights of Nature (2008), Kimmerer articulates ecological reciprocity (2013), and Ganeri & Garfield advance Fusion Philosophy uniting every world tradition as live partners.",
+            parallelContext = "Completes Chronicle's four-course Philosophy curriculum as a genuinely polycentric, living global conversation.",
+            linkedLessonId = "phil_gp_m4_world_philosophy_capstone"
         )
     ).sortedBy { it.yearNumeric }
 
