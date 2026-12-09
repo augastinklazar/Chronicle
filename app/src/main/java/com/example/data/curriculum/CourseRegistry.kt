@@ -92,7 +92,7 @@ object CourseRegistry {
                     id = COURSE_GOVERNANCE_GLOBAL,
                     mainTopicId = "polity",
                     title = "Governance & Global Institutions",
-                    subtitle = "State Capacity, Policy Cycles, Regulators, DPI, Budgets & Civic Voice",
+                    subtitle = "State Capacity, Budgets, UN Charter, Global Courts, Climate & AI Order",
                     eraCount = GovernanceGlobalCatalog.eras.size,
                     lessonCount = GovernanceGlobalCatalog.allLessons.size,
                     packAssetPath = "packs/governance_global_pack_v1.json",

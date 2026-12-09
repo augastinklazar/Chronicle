@@ -11,12 +11,14 @@ object GovernanceGlobalCatalog : CourseCatalog {
 
     override val courseId: String = "governance_global_order"
     override val title: String = "Governance & Global Institutions"
-    override val subtitle: String = "State Capacity, Public Policy Cycles, Independent Regulators, Digital Public Infrastructure, Budgets, Anti-Corruption & Civic Voice."
-    override val spanLabel: String = "1854 – PRESENT"
+    override val subtitle: String = "State Capacity, Public Budgets, UN Charter, Global Courts, Trade, Climate Commons & Frontier AI Order."
+    override val spanLabel: String = "1648 – PRESENT"
 
     override val eras: List<HistoricalEra> = listOf(
         GovernanceGlobalModules1And2.module1,
-        GovernanceGlobalModules1And2.module2
+        GovernanceGlobalModules1And2.module2,
+        GovernanceGlobalModules3And4.module3,
+        GovernanceGlobalModules3And4.module4
     )
 
     override val allLessons: List<HistoryLesson> = eras.flatMap { it.lessons }
@@ -129,6 +131,126 @@ object GovernanceGlobalCatalog : CourseCatalog {
             summary = "Deploys real-time, interoperable, zero-friction public payment rails at billion-person scale—slashing transaction friction while highlighting the vital need for offline inclusion safeguards.",
             parallelContext = "Three years before Banerjee, Duflo, and Kremer win the 2019 Nobel Prize for evidence-based RCT policy evaluation.",
             linkedLessonId = "gov_m1_digital_public_infra"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_westphalia_1648",
+            yearNumeric = 1648,
+            yearLabel = "Oct 1648",
+            eraId = "gov_mod3",
+            eraTitle = "Sovereignty & International Law",
+            region = "Global Order & Institutions",
+            title = "Peace of Westphalia Codifies Territorial Sovereignty",
+            summary = "Treaties of Münster and Osnabrück end Europe's Thirty Years' War, anchoring territorial sovereignty, legal state equality, and non-intervention.",
+            parallelContext = "Establishes the baseline interstate grammar later challenged by 21st-century interdependence and the 2005 UN Responsibility to Protect (R2P).",
+            linkedLessonId = "gov_m3_westphalia_sovereignty"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_bretton_woods_1944",
+            yearNumeric = 1944,
+            yearLabel = "Jul 1944",
+            eraId = "gov_mod4",
+            eraTitle = "Global Commons & 21st-Century Order",
+            region = "Public Finance & Budgets",
+            title = "Bretton Woods Conference Founds the IMF & World Bank",
+            summary = "Forty-four nations create quota-weighted global monetary and development institutions to prevent 1930s-style currency crashes and tariff spirals.",
+            parallelContext = "Joined by GATT (1947) and IMF Special Drawing Rights (1969) as the economic pillars of postwar multilateralism.",
+            linkedLessonId = "gov_m4_bretton_woods_wto"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_un_charter_1945",
+            yearNumeric = 1945,
+            yearLabel = "Jun 1945",
+            eraId = "gov_mod3",
+            eraTitle = "Sovereignty & International Law",
+            region = "Global Order & Institutions",
+            title = "United Nations Charter Signed in San Francisco",
+            summary = "Outlaws wars of territorial conquest under Article 2(4) while pairing a universal General Assembly with a binding Chapter VII Security Council and P5 veto.",
+            parallelContext = "Establishes the International Court of Justice (ICJ) in The Hague as the UN's principal judicial organ.",
+            linkedLessonId = "gov_m3_un_security_council"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_van_gend_1963",
+            yearNumeric = 1963,
+            yearLabel = "Feb 1963",
+            eraId = "gov_mod3",
+            eraTitle = "Sovereignty & International Law",
+            region = "Policy Design & Regulation",
+            title = "CJEU Decides Van Gend en Loos (EU Direct Effect)",
+            summary = "Declares European law a 'new legal order' empowering citizens to enforce supranational treaty rights directly in domestic courts—followed by Costa v. ENEL (1964).",
+            parallelContext = "Contrasts sharply with the 1967 ASEAN Way of informal consensus and non-interference across Southeast Asia.",
+            linkedLessonId = "gov_m3_regional_blocs"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_ost_1967",
+            yearNumeric = 1967,
+            yearLabel = "Jan 1967",
+            eraId = "gov_mod4",
+            eraTitle = "Global Commons & 21st-Century Order",
+            region = "Digital Public Infrastructure",
+            title = "Outer Space Treaty Bans Orbital Weapons & Celestial Claims",
+            summary = "Declares outer space the province of all mankind, forbids sovereignty claims over the Moon (Article II), and holds states liable for private launches (Article VI).",
+            parallelContext = "Now tested by commercial mega-constellations, orbital debris, and competing lunar frameworks like the Artemis Accords.",
+            linkedLessonId = "gov_m4_cyber_ai_governance"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_vclt_1969",
+            yearNumeric = 1969,
+            yearLabel = "May 1969",
+            eraId = "gov_mod3",
+            eraTitle = "Sovereignty & International Law",
+            region = "Global Order & Institutions",
+            title = "Vienna Convention on the Law of Treaties Codified",
+            summary = "Enshrines pacta sunt servanda (Article 26) and supreme peremptory jus cogens norms (Article 53) voiding any treaty that authorizes genocide, slavery, or torture.",
+            parallelContext = "Serves as the universal 'treaty of treaties' interpreted daily by the ICJ and national supreme courts.",
+            linkedLessonId = "gov_m3_icj_icc_treaties"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_wto_1995",
+            yearNumeric = 1995,
+            yearLabel = "Jan 1995",
+            eraId = "gov_mod4",
+            eraTitle = "Global Commons & 21st-Century Order",
+            region = "Public Finance & Budgets",
+            title = "World Trade Organization Launches Binding Dispute Settlement",
+            summary = "Institutionalizes Most-Favoured-Nation and National Treatment rules backed by a binding two-tier Appellate Body—later paralyzed by appointment deadlocks in 2019.",
+            parallelContext = "Illustrates Dani Rodrik's Globalization Trilemma between open trade rules, domestic democracy, and industrial sovereignty.",
+            linkedLessonId = "gov_m4_bretton_woods_wto"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_rome_statute_1998",
+            yearNumeric = 1998,
+            yearLabel = "Jul 1998",
+            eraId = "gov_mod3",
+            eraTitle = "Sovereignty & International Law",
+            region = "Global Order & Institutions",
+            title = "Rome Statute Creates the International Criminal Court (ICC)",
+            summary = "Establishes the first permanent treaty court prosecuting individuals for genocide, war crimes, and crimes against humanity under the principle of complementarity.",
+            parallelContext = "Followed by the African Union's Article 4(h) non-indifference clause (2000) and the 2005 UN R2P summit.",
+            linkedLessonId = "gov_m3_icj_icc_treaties"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_paris_2015",
+            yearNumeric = 2015,
+            yearLabel = "Dec 2015",
+            eraId = "gov_mod4",
+            eraTitle = "Global Commons & 21st-Century Order",
+            region = "Policy Design & Regulation",
+            title = "Paris Agreement Pioneers Universal Bottom-Up Climate NDCs",
+            summary = "Brings 195 nations together around CBDR-RC equity, Nationally Determined Contributions, legally binding transparency reviews, and a 5-year ambition ratchet.",
+            parallelContext = "Reflects Elinor Ostrom's Nobel-winning polycentric commons governance and later COP28 Loss and Damage finance.",
+            linkedLessonId = "gov_m4_climate_commons"
+        ),
+        TimelineMilestone(
+            id = "gov_tm_ai_act_2024",
+            yearNumeric = 2024,
+            yearLabel = "2024",
+            eraId = "gov_mod4",
+            eraTitle = "Global Commons & 21st-Century Order",
+            region = "Digital Public Infrastructure",
+            title = "EU AI Act & Global AI Safety Summits Shape Frontier Tech Rules",
+            summary = "Enacts the world's first risk-tiered AI statute alongside international AI Safety Institutes and public sovereign-compute initiatives for a multipolar digital century.",
+            parallelContext = "Connects domestic constitutional rights, national capacity, and global commons into multi-level 21st-century citizenship.",
+            linkedLessonId = "gov_m4_multipolar_capstone"
         )
     ).sortedBy { it.yearNumeric }
 

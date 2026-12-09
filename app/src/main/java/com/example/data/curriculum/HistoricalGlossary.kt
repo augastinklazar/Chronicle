@@ -1629,6 +1629,153 @@ object HistoricalGlossary {
             plainDefinition = "An independent, pluralistic press acting as an unofficial fourth branch of accountability—investigating state power, exposing corruption, and sustaining an informed democratic public sphere.",
             whyItMatters = "When local newsrooms collapse or succumb to partisan ad-capture, municipal corruption and sovereign borrowing costs rise measurably.",
             eraAnchor = "Democratic Public Sphere"
+        ),
+        // ─── International Law & Global Commons Glossary (Modules III–IV) ─────
+        GlossaryEntry(
+            term = "Westphalian Sovereignty",
+            aliases = listOf("Peace of Westphalia", "territorial sovereignty"),
+            plainDefinition = "The foundational 1648 international-law norm recognizing each state's exclusive domestic authority within fixed territorial borders, formal legal equality, and protection against foreign interference.",
+            whyItMatters = "Forms the baseline grammar of modern diplomacy—and remains in constant creative tension with human-rights law and economic interdependence.",
+            eraAnchor = "Münster & Osnabrück · 1648"
+        ),
+        GlossaryEntry(
+            term = "Responsibility to Protect (R2P)",
+            aliases = listOf("Responsibility to Protect", "R2P"),
+            plainDefinition = "The 2005 UN World Summit principle reframing sovereignty as a duty to protect populations from genocide, war crimes, ethnic cleansing, and crimes against humanity—with UNSC collective action as a last resort.",
+            whyItMatters = "Challenges absolute non-intervention during mass atrocities while fueling intense debate over selective enforcement and mission creep.",
+            eraAnchor = "UN World Summit · 2005"
+        ),
+        GlossaryEntry(
+            term = "Chapter VII",
+            aliases = listOf("Chapter 7"),
+            plainDefinition = "The binding enforcement chapter of the UN Charter empowering the Security Council to determine threats to peace, impose mandatory sanctions, or authorize collective military force.",
+            whyItMatters = "Separates legally binding Security Council mandates from non-binding General Assembly recommendations and consent-based peacekeeping.",
+            eraAnchor = "UN Charter · 1945"
+        ),
+        GlossaryEntry(
+            term = "P5 Veto",
+            aliases = listOf("Security Council veto", "Article 27"),
+            plainDefinition = "The power under UN Charter Article 27(3) allowing any one of the five permanent Security Council members (US, UK, France, Russia, China) to block a substantive resolution with a negative vote.",
+            whyItMatters = "Designed as a realist safety valve keeping superpowers inside the UN, yet repeatedly deadlocks Council responses and permanent-seat reform.",
+            eraAnchor = "UN Charter Art. 27 · 1945"
+        ),
+        GlossaryEntry(
+            term = "Jus Cogens",
+            aliases = listOf("peremptory norm", "peremptory norms"),
+            plainDefinition = "A supreme, unbreakable rule of international law—such as the prohibition of genocide, slavery, torture, and aggression—from which no state or treaty may ever derogate (Vienna Convention Art. 53).",
+            whyItMatters = "Acts as international law's universal constitutional floor, rendering any conflicting treaty legally void from birth.",
+            eraAnchor = "Vienna Convention · 1969"
+        ),
+        GlossaryEntry(
+            term = "Pacta Sunt Servanda",
+            plainDefinition = "The bedrock Latin principle codified in Vienna Convention Article 26 meaning 'agreements must be kept'—requiring every treaty in force to be performed in good faith.",
+            whyItMatters = "Sustains trust across thousands of trade, aviation, climate, and diplomatic treaties even without a world police force.",
+            eraAnchor = "Vienna Convention Art. 26 · 1969"
+        ),
+        GlossaryEntry(
+            term = "Customary International Law",
+            aliases = listOf("opinio juris"),
+            plainDefinition = "Unwritten binding international law formed when widespread, consistent state practice merges with opinio juris—states' conviction that the practice is legally required.",
+            whyItMatters = "Binds states even when they have not signed a particular treaty, as affirmed in ICJ Statute Article 38 and Nicaragua v. United States (1986).",
+            eraAnchor = "ICJ Statute Art. 38 · 1945"
+        ),
+        GlossaryEntry(
+            term = "Complementarity (ICC)",
+            aliases = listOf("Complementarity", "Rome Statute"),
+            plainDefinition = "The Rome Statute rule (Articles 1 & 17) making the International Criminal Court strictly a court of last resort—authorized to prosecute individuals only when domestic courts are genuinely unwilling or unable to act.",
+            whyItMatters = "Preserves national judicial primacy while nudging countries to strengthen domestic war-crimes accountability.",
+            eraAnchor = "Rome Statute · 1998"
+        ),
+        GlossaryEntry(
+            term = "Supranationalism",
+            aliases = listOf("pooled sovereignty", "supranational"),
+            plainDefinition = "A deep model of regional integration—exemplified by the European Union—where member states pool legislative and judicial authority in shared institutions whose rules override conflicting domestic laws.",
+            whyItMatters = "Generates unmatched single-market scale and global regulatory influence ('the Brussels Effect'), while sharpening democratic debates over national sovereignty.",
+            eraAnchor = "European Union · 1957 – Present"
+        ),
+        GlossaryEntry(
+            term = "Direct Effect (EU Law)",
+            aliases = listOf("Direct Effect", "Van Gend en Loos"),
+            plainDefinition = "The landmark doctrine established by the CJEU in Van Gend en Loos (1963) allowing ordinary citizens and businesses to invoke European treaty rights directly in their own national courts.",
+            whyItMatters = "Transformed European economic treaties into a constitutionalized legal order enforced from the bottom up by domestic judges.",
+            eraAnchor = "CJEU · 1963"
+        ),
+        GlossaryEntry(
+            term = "Minilateralism",
+            aliases = listOf("minilateral"),
+            plainDefinition = "Issue-focused diplomacy bringing together the smallest coalition of key states—such as the Quad, G20, BRICS+, or I2U2—needed to solve a targeted regional or global problem quickly.",
+            whyItMatters = "Delivers pragmatic speed when 193-nation universal bodies stall, though critics warn against sidelining smaller excluded nations.",
+            eraAnchor = "21st-Century Diplomacy"
+        ),
+        GlossaryEntry(
+            term = "Special Drawing Rights (SDRs)",
+            aliases = listOf("Special Drawing Rights", "SDRs"),
+            plainDefinition = "An international reserve asset created by the IMF in 1969, valued against a five-currency basket (USD, EUR, CNY, JPY, GBP), that central banks can exchange for hard currency during crises.",
+            whyItMatters = "Provides vital global liquidity buffers—such as the $650 billion 2021 pandemic allocation—without requiring individual countries to borrow at punitive market rates.",
+            eraAnchor = "IMF · 1969"
+        ),
+        GlossaryEntry(
+            term = "Most-Favoured-Nation (MFN)",
+            aliases = listOf("Most-Favoured-Nation", "MFN"),
+            plainDefinition = "GATT Article I's core WTO non-discrimination rule requiring any tariff cut or trade privilege granted to one member to be extended immediately and unconditionally to all WTO members.",
+            whyItMatters = "Prevents discriminatory tariff wars by locking equal baseline market access across more than 160 trading nations.",
+            eraAnchor = "GATT 1947 · WTO 1995"
+        ),
+        GlossaryEntry(
+            term = "Appellate Body",
+            aliases = listOf("WTO Appellate Body"),
+            plainDefinition = "The seven-member standing appeals court of the World Trade Organization's Dispute Settlement System—paralyzed since December 2019 due to blocked judicial appointments.",
+            whyItMatters = "Its loss of quorum weakened binding global trade adjudication just as industrial subsidies, export controls, and friend-shoring surged.",
+            eraAnchor = "WTO · 1995 – 2019"
+        ),
+        GlossaryEntry(
+            term = "Polycentric Governance",
+            aliases = listOf("polycentric", "Elinor Ostrom"),
+            plainDefinition = "Nobel laureate Elinor Ostrom's empirical model showing that shared natural and global commons thrive through nested, overlapping local, national, and international authorities rather than a single central dictator.",
+            whyItMatters = "Refutes Hardin's fatalistic Tragedy of the Commons and provides the institutional blueprint behind multi-level climate action.",
+            eraAnchor = "Elinor Ostrom · 1990"
+        ),
+        GlossaryEntry(
+            term = "Common But Differentiated Responsibilities (CBDR)",
+            aliases = listOf("CBDR-RC", "CBDR", "Common But Differentiated Responsibilities"),
+            plainDefinition = "The core UNFCCC climate-equity principle recognizing that while all nations share a duty to protect the climate, wealthier historic emitters hold greater mitigation and financing responsibilities.",
+            whyItMatters = "Anchors North–South climate diplomacy, finance commitments, and Loss and Damage negotiations from Rio (1992) through Paris (2015).",
+            eraAnchor = "UNFCCC · 1992"
+        ),
+        GlossaryEntry(
+            term = "Nationally Determined Contributions (NDCs)",
+            aliases = listOf("Nationally Determined Contributions", "NDCs", "NDC"),
+            plainDefinition = "Self-designed national climate action plans submitted by all 195 Paris Agreement parties—reviewed transparently and upgraded every five years through the treaty's ambition 'ratchet mechanism.'",
+            whyItMatters = "Enabled near-universal participation after Kyoto's rigid top-down caps stalled.",
+            eraAnchor = "Paris Agreement · 2015"
+        ),
+        GlossaryEntry(
+            term = "Multistakeholder Governance",
+            aliases = listOf("ICANN", "IETF"),
+            plainDefinition = "A decentralized internet-governance model uniting technical engineers, non-profit registries, businesses, civil society, and governments to maintain open global protocols rather than state-only control.",
+            whyItMatters = "Sustained a single interoperable global internet—now contested by state-led 'cyber-sovereignty' walls and splintered digital rules.",
+            eraAnchor = "Global Internet Architecture"
+        ),
+        GlossaryEntry(
+            term = "Outer Space Treaty",
+            aliases = listOf("OST", "non-appropriation"),
+            plainDefinition = "The landmark 1967 UN treaty banning nuclear weapons in orbit, barring national sovereignty claims over the Moon or planets (Article II), and making states legally liable for private launches (Article VI).",
+            whyItMatters = "Remains humanity's foundational orbital constitution—now tested by 10,000-satellite mega-constellations and lunar resource plans.",
+            eraAnchor = "United Nations · 1967"
+        ),
+        GlossaryEntry(
+            term = "Multipolarity",
+            aliases = listOf("multipolar", "multipolar order"),
+            plainDefinition = "An international system in which economic, technological, and strategic power is distributed across multiple major centers rather than one hegemon or two rigid Cold War superpowers.",
+            whyItMatters = "Drives agile multi-alignment diplomacy, minilateral coalitions, and renewed emphasis on domestic state resilience.",
+            eraAnchor = "21st-Century Global Order"
+        ),
+        GlossaryEntry(
+            term = "Sovereign Compute",
+            aliases = listOf("compute governance"),
+            plainDefinition = "National or federated public AI supercomputing clusters and open datasets built so countries and researchers can train and audit frontier AI without exclusive dependence on foreign tech monopolies.",
+            whyItMatters = "Connects AI safety, equitable Global South participation, and strategic digital autonomy.",
+            eraAnchor = "Frontier AI Governance · 2020s"
         )
     )
 

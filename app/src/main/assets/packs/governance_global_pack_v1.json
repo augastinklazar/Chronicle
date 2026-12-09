@@ -4,6 +4,20 @@
   "license": "CC-BY-SA-4.0 / Open Public Policy & Governance Curriculum",
   "globalTimeSlices": [
     {
+      "id": "gov_slice_1648",
+      "yearNumeric": 1648,
+      "yearLabel": "1648",
+      "sliceTitle": "Peace of Westphalia & The Birth of Sovereign States",
+      "populationCenters": "Münster, Osnabrück, Paris, London, Istanbul, Delhi",
+      "dominantTechnologies": "Diplomatic Envoys, Printed Treaty Charters, Territorial Cartography",
+      "activeTradeCorridors": "European Diplomatic Congresses & Early Modern Eurasian Maritime Empires",
+      "trackEvents": {
+        "gov_capacity": "Early modern states centralize tax collection, permanent diplomatic chancelleries, and bounded territorial administration out of Europe's Thirty Years' War.",
+        "gov_finance": "Sovereign treasuries formalize standing customs and war-debt ledgers—laying fiscal groundwork for modern public-credit states.",
+        "gov_civic": "The Treaties of Münster and Osnabrück codify territorial sovereignty, legal equality among states, and non-intervention as the baseline grammar of international law."
+      }
+    },
+    {
       "id": "gov_slice_1854",
       "yearNumeric": 1854,
       "yearLabel": "1854",
@@ -32,6 +46,20 @@
       }
     },
     {
+      "id": "gov_slice_1945",
+      "yearNumeric": 1945,
+      "yearLabel": "1944 – 1945",
+      "sliceTitle": "Bretton Woods & The UN Charter Architecture",
+      "populationCenters": "San Francisco, Bretton Woods, New York, The Hague, London",
+      "dominantTechnologies": "Multilateral Treaties, International Financial Quotas, Global Air & Radio Links",
+      "activeTradeCorridors": "Post-WWII Transatlantic Reconstruction & Emerging Decolonizing World",
+      "trackEvents": {
+        "gov_capacity": "Fifty nations sign the UN Charter establishing the UNGA, UNSC, and ICJ, outlawing territorial conquest under Article 2(4) while building specialized UN technical agencies.",
+        "gov_finance": "Bretton Woods (1944) creates the IMF and World Bank with quota-weighted voting, followed by GATT (1947) slashing beggar-thy-neighbor tariffs through Most-Favoured-Nation rules.",
+        "gov_civic": "Universal human-rights charters and anti-colonial self-determination movements begin turning international law from an imperial club into a global legal community."
+      }
+    },
+    {
       "id": "gov_slice_1952",
       "yearNumeric": 1952,
       "yearLabel": "1952",
@@ -43,6 +71,20 @@
         "gov_capacity": "Following the 1946 US Administrative Procedure Act's notice-and-comment breakthrough, newly independent states build planning commissions and specialized regulatory boards.",
         "gov_finance": "Singapore establishes the Corrupt Practices Investigation Bureau (CPIB) outside police command, demonstrating that autonomous anti-corruption enforcement can transform public finance integrity.",
         "gov_civic": "Scandinavian Ombudsman traditions gain global attention as citizens seek accessible non-judicial channels to challenge administrative delay and maladministration."
+      }
+    },
+    {
+      "id": "gov_slice_1967",
+      "yearNumeric": 1967,
+      "yearLabel": "1967 – 1969",
+      "sliceTitle": "Outer Space, Regional Blocs & The Law of Treaties",
+      "populationCenters": "Geneva, Vienna, Bangkok, Luxembourg, New York",
+      "dominantTechnologies": "Orbital Satellites, Supranational Courts, Codified Diplomatic Conventions",
+      "activeTradeCorridors": "European Common Market, Southeast Asian Diplomatic Network & Global Orbital Commons",
+      "trackEvents": {
+        "gov_capacity": "The 1967 Outer Space Treaty bans orbital nuclear weapons and celestial sovereignty claims, while Europe's CJEU deepens supranational law after Van Gend en Loos (1963).",
+        "gov_finance": "The IMF creates Special Drawing Rights (SDRs, 1969) as a multi-currency reserve asset to cushion global balance-of-payments liquidity.",
+        "gov_civic": "The 1969 Vienna Convention codifies pacta sunt servanda and unbreakable jus cogens norms, while ASEAN (1967) pioneers consensus-based regional diplomacy in Southeast Asia."
       }
     },
     {
@@ -74,6 +116,34 @@
       }
     },
     {
+      "id": "gov_slice_1995",
+      "yearNumeric": 1995,
+      "yearLabel": "1995 – 1998",
+      "sliceTitle": "Judicialized Global Trade & International Criminal Justice",
+      "populationCenters": "Geneva, Rome, The Hague, Brussels, Kyoto",
+      "dominantTechnologies": "Binding Trade Appellate Panels, Global Internet Protocols (ICANN/IETF), Permanent War-Crimes Courts",
+      "activeTradeCorridors": "Post-Cold War Hyper-Globalization, Global Value Chains & Multistakeholder Web",
+      "trackEvents": {
+        "gov_capacity": "The Kyoto Protocol (1997) tests top-down climate caps while ICANN (1998) formalizes multistakeholder technical governance of the global internet.",
+        "gov_finance": "The Marrakesh Agreement launches the World Trade Organization (1995) with binding two-tier Dispute Settlement and Most-Favoured-Nation trade rules.",
+        "gov_civic": "120 nations adopt the 1998 Rome Statute establishing the permanent International Criminal Court (ICC) anchored in complementarity—followed by the African Union's Article 4(h) non-indifference clause (2000)."
+      }
+    },
+    {
+      "id": "gov_slice_2015",
+      "yearNumeric": 2015,
+      "yearLabel": "2015",
+      "sliceTitle": "The Paris Climate Accord & Polycentric Global Commons",
+      "populationCenters": "Paris, New Delhi, Nairobi, Bonn, Suva, Beijing",
+      "dominantTechnologies": "Grid-Scale Solar & Batteries, Satellite Carbon Monitoring, National Climate Stocktakes",
+      "activeTradeCorridors": "Global Green-Energy Supply Chains & International Solar Alliance Networks",
+      "trackEvents": {
+        "gov_capacity": "195 parties adopt the Paris Agreement, pivoting from Kyoto's narrow caps to universal bottom-up Nationally Determined Contributions (NDCs) backed by a 5-year ambition ratchet.",
+        "gov_finance": "Climate finance, green multilateral development bank reform, and Loss and Damage advocacy reshape global development finance around equitable energy transitions.",
+        "gov_civic": "Inspired by Elinor Ostrom's polycentric commons research, cities, courts, youth coalitions, and Small Island States mobilize continuous pressure to close the climate ambition gap."
+      }
+    },
+    {
       "id": "gov_slice_2016",
       "yearNumeric": 2016,
       "yearLabel": "2016 – Present",
@@ -85,6 +155,20 @@
         "gov_capacity": "India deploys UPI (2016) and open-protocol DPI at billion-person scale, while Banerjee, Duflo, and Kremer's 2019 Nobel cements Randomized Controlled Trials in public-policy design.",
         "gov_finance": "Direct Benefit Transfers, real-time treasury dashboards, and open e-procurement cut middleman leakage—while exposing why offline fallback safeguards remain mandatory against exclusion errors.",
         "gov_civic": "Cross-border investigative journalism consortia, grassroots social auditors, and digital-rights defenders act as modern fourth-branch checks on both state secrecy and private data monopolies."
+      }
+    },
+    {
+      "id": "gov_slice_2024",
+      "yearNumeric": 2024,
+      "yearLabel": "2024 – Present",
+      "sliceTitle": "Frontier AI Governance, Minilateralism & Multipolar Order",
+      "populationCenters": "Brussels, New Delhi, Washington, Seoul, Johannesburg, Geneva",
+      "dominantTechnologies": "Frontier AI Foundation Models, Sovereign Compute Clusters, Low-Earth-Orbit Mega-Constellations",
+      "activeTradeCorridors": "Friend-Shored Tech Corridors, G20/Quad/BRICS+ Minilateral Diplomacy & Global AI Safety Institutes",
+      "trackEvents": {
+        "gov_capacity": "The EU enacts the risk-tiered AI Act (2024) while Bletchley/Seoul safety summits, Artemis orbital norms, and public sovereign-compute initiatives test borderless tech governance.",
+        "gov_finance": "With the WTO Appellate Body paralyzed since 2019, industrial subsidies, export controls, CBAM border tariffs, and parallel development banks reshape geoeconomics.",
+        "gov_civic": "Multi-level citizens connect local social audits, national constitutional courts, and minilateral or UN forums (including the 2022 UNGA Veto Initiative) to audit power across borders."
       }
     }
   ],
@@ -284,6 +368,204 @@
           "label": "There is no counter-argument because publishing raw budget PDFs online guarantees zero corruption automatically.",
           "rigorPoints": 5,
           "feedback": "Confuses passive data dumps with usable transparency: citizens, journalists, and auditors must be able to read, verify, and enforce accountability."
+        }
+      ]
+    },
+    {
+      "eraId": "gov_mod3",
+      "debatePrompt": "Can international law, the UN Charter, and supranational courts genuinely restrain sovereign great powers—or is global order ultimately governed by realist power balances and flexible minilateral clubs?",
+      "schoolsContext": "Compare Hans Morgenthau's Realism, Article 27 P5 veto paralysis, and ASEAN/minilateral pragmatism against Keohane & Nye's Liberal Institutionalism, Louis Henkin's compliance record, ICJ/ICC jurisprudence, and EU pooled sovereignty.",
+      "claims": [
+        {
+          "id": "gov_t3_c1",
+          "slot": "CLAIM",
+          "label": "International law and institutions powerfully stabilize daily global order through reciprocity, norms, and regional pooling—yet where existential great-power security clashes, realist veto limits force democracies to pair multilateral law with agile minilateral coalitions.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard IR synthesis: unites Henkin's everyday legal compliance and Keohane's regime theory with clear-eyed realism about UNSC veto ceilings."
+        },
+        {
+          "id": "gov_t3_c2",
+          "slot": "CLAIM",
+          "label": "Legal institutions like the ICJ, ICC complementarity, and EU direct effect steadily reshape state interests over decades—even when enforcement lags during acute geopolitical crises.",
+          "rigorPoints": 36,
+          "feedback": "Strong institutionalist-constructivist thesis grounded in Van Gend en Loos, jus cogens norms, and positive complementarity."
+        },
+        {
+          "id": "gov_t3_c3",
+          "slot": "CLAIM",
+          "label": "International law is purely empty rhetoric; because there is no world police force, states obey treaties zero percent of the time whenever self-interest shifts.",
+          "rigorPoints": 18,
+          "feedback": "Overstates realist cynicism: directly contradicted by Henkin's empirical observation that states obey aviation, maritime, diplomatic, and trade law routinely."
+        },
+        {
+          "id": "gov_t3_c4",
+          "slot": "CLAIM",
+          "label": "Every region should immediately copy the European Union's supranational supremacy and abolish national parliaments worldwide.",
+          "rigorPoints": 8,
+          "feedback": "Ignores post-colonial sovereignty histories across Asia and Africa where ASEAN consensus and AU Article 4(h) reflect distinct democratic realities."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "gov_t3_e1",
+          "slot": "EVIDENCE",
+          "label": "UN Charter Article 2(4) banning conquest paired with Article 27(3) P5 veto deadlocks and the 2022 UNGA Veto Initiative illustrating both legal norms and superpower limits.",
+          "rigorPoints": 35,
+          "feedback": "Sharp primary-charter evidence capturing the exact institutional bargain at the heart of the UN system.",
+          "linkedLessonId": "gov_m3_un_security_council"
+        },
+        {
+          "id": "gov_t3_e2",
+          "slot": "EVIDENCE",
+          "label": "The 1969 Vienna Convention (pacta sunt servanda, jus cogens), ICJ consent-based rulings, and ICC Rome Statute complementarity demonstrating how global law works without a world police.",
+          "rigorPoints": 34,
+          "feedback": "Rigorous legal evidence distinguishing state-to-state ICJ jurisdiction from individual ICC accountability.",
+          "linkedLessonId": "gov_m3_icj_icc_treaties"
+        },
+        {
+          "id": "gov_t3_e3",
+          "slot": "EVIDENCE",
+          "label": "CJEU's Van Gend en Loos direct effect contrasted with the ASEAN Way, AU Article 4(h) non-indifference, and Quad/G20/BRICS+ minilateralism.",
+          "rigorPoints": 31,
+          "feedback": "Strong comparative evidence showing the institutional spectrum from supranationalism to flexible minilateral clubs.",
+          "linkedLessonId": "gov_m3_regional_blocs"
+        },
+        {
+          "id": "gov_t3_e4",
+          "slot": "EVIDENCE",
+          "label": "Westphalian territorial sovereignty (1648) challenged by the 2005 UN Responsibility to Protect (R2P) and Stephen Krasner's multi-dimensional sovereignty framework.",
+          "rigorPoints": 29,
+          "feedback": "Foundational conceptual anchor explaining how sovereignty evolves without disappearing.",
+          "linkedLessonId": "gov_m3_westphalia_sovereignty"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "gov_t3_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet minilateral clubs like the Quad or BRICS+ risk fragmenting universal legal norms and sidelining smaller nations unless tethered back to UN Charter principles and transparent accountability.",
+          "rigorPoints": 25,
+          "feedback": "Masterful counter-acknowledgment balancing minilateral pragmatism against Stewart Patrick's warning on 'à la carte multilateralism.'"
+        },
+        {
+          "id": "gov_t3_r2",
+          "slot": "REBUTTAL",
+          "label": "Global South jurists rightly note that post-2011 Libya R2P overreach and non-ratification of the ICC by major powers expose selective double standards that weaken international law's legitimacy.",
+          "rigorPoints": 23,
+          "feedback": "High-rigor critical perspective directly engaging Brazil's 'Responsibility While Protecting' and universal credibility."
+        },
+        {
+          "id": "gov_t3_r3",
+          "slot": "REBUTTAL",
+          "label": "Even without P5 Charter amendment under Article 108, creative tools like Uniting for Peace (1950) and the 2022 Veto Initiative raise genuine diplomatic and reputational costs.",
+          "rigorPoints": 20,
+          "feedback": "Nuanced institutional rebuttal showing normative tools evolve even under formal amendment deadlock."
+        },
+        {
+          "id": "gov_t3_r4",
+          "slot": "REBUTTAL",
+          "label": "There is no counter-argument because the UN General Assembly can unilaterally arrest heads of state using its own standing army.",
+          "rigorPoints": 5,
+          "feedback": "Factually wrong on multiple levels: the UNGA passes non-binding resolutions and possesses no standing global police or army."
+        }
+      ]
+    },
+    {
+      "eraId": "gov_mod4",
+      "debatePrompt": "To govern 21st-century borderless commons—trade, climate, orbit, and frontier AI—should the world push for binding top-down global treaties or rely on Elinor Ostrom's polycentric bottom-up pledges and national capacity?",
+      "schoolsContext": "Weigh Dani Rodrik's Globalization Trilemma, WTO Appellate Body paralysis, and Kyoto's top-down cap limits against Elinor Ostrom's polycentric commons, Paris Agreement NDCs/CBDR-RC, Outer Space Treaty rules, EU AI Act risk tiers, and Robert Putnam's Two-Level Games.",
+      "claims": [
+        {
+          "id": "gov_t4_c1",
+          "slot": "CLAIM",
+          "label": "Effective 21st-century commons governance requires a hybrid polycentric model: lean binding global floor rules and transparent verification paired with flexible national pledges, equitable finance, and strong domestic state capacity.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard capstone synthesis uniting Ostrom's polycentricity, Bodansky's Paris hybrid architecture, and Putnam's Two-Level Games."
+        },
+        {
+          "id": "gov_t4_c2",
+          "slot": "CLAIM",
+          "label": "Bottom-up national sovereignty and regional standards—like EU AI Act tiers, sovereign compute, and national NDCs—are more resilient than stalled universal courts because they align with domestic democratic consent.",
+          "rigorPoints": 36,
+          "feedback": "Sharp Rodrik-Trilemma thesis respecting domestic legitimacy, while noting the coordination costs of fragmentation."
+        },
+        {
+          "id": "gov_t4_c3",
+          "slot": "CLAIM",
+          "label": "Only a single centralized world parliament imposing binding global carbon fines, tariff bans, and AI shutdowns can ever prevent planetary commons collapse.",
+          "rigorPoints": 18,
+          "feedback": "Echoes Garrett Hardin's monocentric Leviathan assumption—disproved empirically by Elinor Ostrom and politically unworkable in a multipolar world."
+        },
+        {
+          "id": "gov_t4_c4",
+          "slot": "CLAIM",
+          "label": "States should abandon all international climate, space, and trade treaties completely because pure unregulated competition solves every global externality automatically.",
+          "rigorPoints": 8,
+          "feedback": "Directly invites Hardin's classic commons ruin—orbital debris, runaway emissions, and beggar-thy-neighbor trade spirals."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "gov_t4_e1",
+          "slot": "EVIDENCE",
+          "label": "Elinor Ostrom's polycentric commons research and the 2015 Paris Agreement pairing universal bottom-up NDCs and CBDR-RC equity with legally binding 5-year Global Stocktakes.",
+          "rigorPoints": 35,
+          "feedback": "Flagship empirical and treaty evidence demonstrating how hybrid polycentric design outperforms Kyoto's narrow top-down caps.",
+          "linkedLessonId": "gov_m4_climate_commons"
+        },
+        {
+          "id": "gov_t4_e2",
+          "slot": "EVIDENCE",
+          "label": "The 1967 Outer Space Treaty's non-appropriation baseline paired with 2024 EU AI Act risk tiers, Bletchley/Seoul safety summits, and public sovereign-compute initiatives.",
+          "rigorPoints": 34,
+          "feedback": "Cutting-edge frontier evidence showing how clear baseline treaty floors and agile national/multistakeholder standards co-evolve.",
+          "linkedLessonId": "gov_m4_cyber_ai_governance"
+        },
+        {
+          "id": "gov_t4_e3",
+          "slot": "EVIDENCE",
+          "label": "Dani Rodrik's Globalization Trilemma, Bretton Woods quota tensions, and the 2019 WTO Appellate Body crisis illustrating why hyper-globalization collides with democratic industrial policy.",
+          "rigorPoints": 31,
+          "feedback": "Sharp economic evidence explaining why overly rigid supranational trade adjudication triggered political backlash.",
+          "linkedLessonId": "gov_m4_bretton_woods_wto"
+        },
+        {
+          "id": "gov_t4_e4",
+          "slot": "EVIDENCE",
+          "label": "Robert Putnam's Two-Level Games, EU subsidiarity, and Amartya Sen's public reasoning proving global agreements succeed only when anchored in domestic budgets, courts, and citizen audits.",
+          "rigorPoints": 30,
+          "feedback": "Capstone proof connecting domestic polity resilience directly to global governance effectiveness.",
+          "linkedLessonId": "gov_m4_multipolar_capstone"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "gov_t4_r1",
+          "slot": "REBUTTAL",
+          "label": "Still, voluntary bottom-up pledges risk chronic under-ambition and free-riding unless reinforced by honest Loss and Damage climate finance, open compute verification, and relentless civic accountability.",
+          "rigorPoints": 25,
+          "feedback": "Masterful counter-acknowledgment pinpointing the exact ambition gap of bottom-up systems and how to close it."
+        },
+        {
+          "id": "gov_t4_r2",
+          "slot": "REBUTTAL",
+          "label": "Unilateral border tools like CBAM tariffs or semiconductor export controls can provoke retaliatory 'weaponized interdependence' if deployed without transparent multilateral guardrails.",
+          "rigorPoints": 23,
+          "feedback": "Perceptive geoeconomic rebuttal integrating Farrell & Newman's warning on supply-chain coercion."
+        },
+        {
+          "id": "gov_t4_r3",
+          "slot": "REBUTTAL",
+          "label": "The 1987 Montreal Protocol shows that when affordable technical substitutes and dedicated transition funding align, binding global phase-out caps can succeed spectacularly.",
+          "rigorPoints": 21,
+          "feedback": "Strong historical nuance identifying the exact conditions where top-down treaties outperform pure voluntary pledges."
+        },
+        {
+          "id": "gov_t4_r4",
+          "slot": "REBUTTAL",
+          "label": "There is no counter-argument because domestic voters and municipal governments have zero stake in global climate or AI rules.",
+          "rigorPoints": 5,
+          "feedback": "Overlooks the defining reality of multi-level citizenship: climate floods, trade jobs, and AI tools hit local communities first."
         }
       ]
     }
@@ -678,6 +960,396 @@
       },
       "codexConceptTitle": "Social Capital, Civil Society & The Fourth Estate",
       "codexConceptSummary": "Bridging social capital (Putnam), vibrant voluntary associations (Tocqueville), and a financially independent Fourth Estate supply the civic trust and factual scrutiny that keep state power accountable."
+    },
+    {
+      "lessonId": "gov_m3_westphalia_sovereignty",
+      "masteryTier": 2,
+      "themeTags": ["Westphalian Sovereignty", "R2P", "Realism", "Liberal Institutionalism"],
+      "yearStart": 1648,
+      "yearEnd": 2005,
+      "modernBridge": {
+        "headline": "Why Every Border Crisis Collides with a 375-Year-Old Treaty from Germany",
+        "modernConnection": "Whenever governments invoke 'non-interference in internal affairs' against foreign sanctions—or when human-rights coalitions invoke Responsibility to Protect during mass atrocities—they are debating the exact boundaries of the 1648 Peace of Westphalia.",
+        "everydayExample": "Think of international aviation and postal delivery working seamlessly across rival borders every hour while security disputes flare: Stephen Krasner's dimensions of sovereignty explain why states eagerly share economic interdependence while guarding territorial control."
+      },
+      "audioBriefingScript": "In sixteen forty-eight, after thirty devastating years of European religious warfare, exhausted diplomats met in Münster and Osnabrück to sign the Peace of Westphalia. Their pragmatic settlement invented the enduring grammar of modern world politics: territorial sovereignty, formal legal equality among states, and a strict norm against outside rulers meddling inside a neighbor's borders. For centuries, Westphalian sovereignty gave emerging nations a vital legal shield against foreign domination. Yet the twentieth and twenty-first centuries exposed an agonizing paradox: what happens when a government uses sovereign borders to shield genocide against its own citizens? After the horrors of Rwanda and Srebrenica, all United Nations member states endorsed the Responsibility to Protect in two thousand five—reframing sovereignty as a conditional duty to protect populations from mass atrocities. International relations scholars still interpret this tension through three sharply different lenses: Realists see an anarchic arena of self-help and power balances, Liberal Institutionalists emphasize durable treaties and complex interdependence, and Constructivists show how shared global norms steadily reshape what sovereign states consider legitimate.",
+      "rashomon": {
+        "id": "gov_rash_3",
+        "eventTitle": "The Humanitarian Crisis Debate: Non-Intervention vs. Responsibility to Protect",
+        "dateLabel": "Post-2005 International Relations & R2P",
+        "accounts": [
+          {
+            "id": "gov_r3_a1",
+            "speakerRole": "Classical Realist Strategist",
+            "vantagePoint": "Priority: National Interest & Balance of Power",
+            "accountText": "Great powers never spend blood and treasure purely for abstract morality. Humanitarian interventions happen selectively against weak rivals—never against nuclear peers—and toppling a regime without a viable successor state breeds regional chaos that threatens our own vital security."
+          },
+          {
+            "id": "gov_r3_a2",
+            "speakerRole": "Liberal Institutionalist Jurist",
+            "vantagePoint": "Priority: Universal Human Dignity & R2P Pillars",
+            "accountText": "Absolute Westphalian non-intervention failed catastrophically in Rwanda and Srebrenica. The 2005 World Summit unanimously agreed that sovereignty implies responsibility: when a regime commits genocide, timely UN-authorized collective protection upholds both international law and long-term regional stability."
+          },
+          {
+            "id": "gov_r3_a3",
+            "speakerRole": "Global South Diplomat ('Responsibility While Protecting')",
+            "vantagePoint": "Priority: Sovereign Equality & Anti-Mission Creep",
+            "accountText": "We fully condemn mass atrocities and back R2P's peaceful prevention pillars. Yet after the 2011 Libya mandate morphed into unauthorized regime change, we insist any military authorization must remain strictly last-resort, proportionate, time-limited, and continuously accountable to the full Security Council."
+          }
+        ],
+        "factualConsensus": "All three perspectives acknowledge that mass atrocities within borders shock the global conscience, that post-intervention state collapse carries grave risks, and that enforcement inside an anarchic state system remains deeply uneven.",
+        "valueDivergencePrompt": "What core international-order dilemma separates these three viewpoints?",
+        "divergenceOptions": [
+          "Whether the 1648 Peace of Westphalia was signed in North America or Westphalia",
+          "How to balance Westphalian non-intervention and protection against selective regime-change abuse with a credible collective duty to halt genocide and mass atrocities",
+          "Whether sovereign states should abolish international postal and aviation treaties",
+          "Whether Constructivism forbids nations from maintaining diplomatic embassies"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Modern sovereignty is neither absolute license nor an open invitation to unilateral intervention; durable norms like Brazil's 'Responsibility While Protecting' try to pair early diplomatic prevention with strict legal guardrails whenever collective force is contemplated."
+      },
+      "codexConceptTitle": "Westphalian Sovereignty & R2P",
+      "codexConceptSummary": "The 1648 Peace of Westphalia anchored territorial non-intervention and legal state equality, later tested by complex interdependence and the 2005 UN Responsibility to Protect (R2P) duty against mass atrocities."
+    },
+    {
+      "lessonId": "gov_m3_un_security_council",
+      "masteryTier": 2,
+      "themeTags": ["UN Charter", "Chapter VII", "P5 Veto", "UNSC Reform"],
+      "yearStart": 1945,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Headlines Say 'UNSC Vetoed' Even When 140+ Nations Vote Yes in the General Assembly",
+        "modernConnection": "Every major geopolitical crisis exposes the UN Charter's deliberate two-chamber split: the 193-state General Assembly supplies unmatched global legitimacy, while the 15-member Security Council holds binding Chapter VII power constrained by the five permanent vetoes.",
+        "everydayExample": "Watch any televised UN emergency vote: when a single permanent member raises its hand to veto a ceasefire draft, the 2022 UNGA Veto Initiative now automatically summons that capital before all 193 nations within ten days to defend its decision publicly."
+      },
+      "audioBriefingScript": "When fifty nations gathered in San Francisco in June nineteen forty-five to sign the United Nations Charter, they carried the fresh memory of the League of Nations collapsing into World War Two. Their Charter wrote an extraordinary legal revolution into Article Two, Paragraph Four: outlawing wars of conquest and banning the threat or use of force across borders except in Article Fifty-One self-defense or under Security Council authorization. Yet to ensure victorious superpowers never walked out, the founders built a stark realist bargain into Article Twenty-Seven. While the General Assembly gives every country one equal vote, legally binding sanctions and military mandates under Chapter Seven belong solely to the fifteen-member Security Council—where any single permanent member among the United States, Britain, France, Russia, or China can cast a veto. That circuit-breaker kept great powers inside the UN for eighty years, yet freezes Council action whenever P5 interests clash—while Article One Hundred Eight's ratification hurdle keeps permanent-seat representation for Africa, Latin America, and India deadlocked.",
+      "dilemma": {
+        "id": "gov_dil_3",
+        "roleTitle": "Chair of the Intergovernmental UNSC Reform Negotiations",
+        "setting": "United Nations Headquarters, New York · Charter Reform Summit",
+        "scenario": "Nearly 80 years after 1945, Africa, Latin America, and India lack permanent seats on the Security Council, eroding global trust. Yet Article 108 lets any current P5 power veto Charter amendments, while the G4, Africa's Ezulwini Consensus, and Uniting for Consensus blocs remain sharply split.",
+        "constraints": [
+          "Must expand geographic legitimacy for Africa, Asia, and Latin America without making the Council too bloated to act quickly",
+          "Must navigate Charter Article 108 requiring a 2/3 UNGA vote PLUS ratification by all five incumbent P5 states",
+          "Must curb arbitrary veto paralysis during mass-atrocity crises without causing nuclear superpowers to exit the UN entirely"
+        ],
+        "options": [
+          {
+            "id": "gov_dil3_o1",
+            "label": "Demand Immediate Abolition of All P5 Vetoes via a Simple UNGA Majority Vote",
+            "tradeOffSummary": "Maximizes formal sovereign equality across all 193 member states on paper.",
+            "consequence": "Legally invalid under Charter Article 108 and guaranteed to trigger P5 rejection or superpower withdrawal—repeating the interwar collapse of the League of Nations.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "gov_dil3_o2",
+            "label": "Pursue a Phased Compact: Add Permanent Seats for Underrepresented Regions, Expand Longer-Term Elected Seats & Codify Voluntary Veto Restraint on Mass Atrocities + Veto Transparency",
+            "tradeOffSummary": "Balances realistic Article 108 diplomacy with deeper Global South representation and higher reputational accountability on veto use.",
+            "consequence": "Builds broad cross-regional momentum—extending real diplomatic innovations like the 2022 UNGA Veto Initiative (Res. 76/262) and the France–Mexico mass-atrocity veto restraint pledge while keeping all great powers inside the Charter.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "gov_dil3_o3",
+            "label": "Freeze the 1945 Council Forever and Transfer Zero Voice or Transparency to the General Assembly",
+            "tradeOffSummary": "Avoids contentious Charter negotiations and preserves incumbent P5 privileges untouched.",
+            "consequence": "Accelerates a crisis of multilateral legitimacy, driving major emerging powers away from UN channels toward fragmented competing blocs.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Because Article 108 blocks unilateral P5 override, reformers have paired long-term seat-expansion diplomacy (G4 & Ezulwini Consensus) with practical working-method breakthroughs like the 1965 elected-seat expansion and the 2022 UNGA Veto Initiative."
+      },
+      "codexConceptTitle": "UN Charter, Chapter VII & The P5 Veto",
+      "codexConceptSummary": "UN Charter Article 2(4) outlaws aggression while Chapter VII vests binding enforcement in the Security Council—creating an enduring tension between P5 veto realism and 21st-century global representation."
+    },
+    {
+      "lessonId": "gov_m3_icj_icc_treaties",
+      "masteryTier": 3,
+      "themeTags": ["International Law", "Vienna Convention", "ICJ", "ICC Complementarity"],
+      "yearStart": 1945,
+      "yearEnd": 1998,
+      "modernBridge": {
+        "headline": "How to Tell Apart ICJ 'Provisional Measures' and ICC 'Arrest Warrants' in Breaking News",
+        "modernConnection": "Media coverage routinely mixes up the two courts in The Hague—yet knowing that the ICJ adjudicates state-to-state treaty disputes (like consular rights or maritime borders) while the ICC indicts individual leaders only when domestic courts fail turns confusing headlines crystal clear.",
+        "everydayExample": "When India took Pakistan to The Hague in the 2019 Kulbhushan Jadhav consular-access case, it filed at the ICJ under the Vienna Convention—not the ICC—because it was a legal dispute between two sovereign states."
+      },
+      "audioBriefingScript": "How can international law possibly exist when there is no global parliament and no world police force? Legal scholar Louis Henkin offered the classic empirical answer: almost all nations observe almost all principles of international law almost all of the time—because reciprocity, diplomatic credibility, and domestic courts make stable rules indispensable. Article Thirty-Eight of the International Court of Justice Statute maps the architecture of global law: explicit written treaties governed by the nineteen sixty-nine Vienna Convention's bedrock rule pacta sunt servanda—agreements must be kept; Customary International Law forged when widespread state practice merges with opinio juris, the conviction of legal duty; and unbreakable peremptory norms called jus cogens banning genocide, torture, and slavery. In The Hague, two entirely separate courts interpret these rules. The UN's International Court of Justice settles disputes solely between consenting sovereign states. By contrast, the independent International Criminal Court—born of the nineteen ninety-eight Rome Statute—prosecutes individuals for atrocity crimes under complementarity, stepping in only when domestic courts prove genuinely unwilling or unable to act.",
+      "forensicLab": {
+        "id": "gov_for_3",
+        "documentTitle": "Vienna Convention on the Law of Treaties (Articles 26, 27 & 53)",
+        "documentOrigin": "United Nations Conference on the Law of Treaties · Vienna, 23 May 1969",
+        "fullExcerpt": "Every treaty in force is binding upon the parties to it and must be performed by them in good faith. A party may not invoke the provisions of its internal law as justification for its failure to perform a treaty. A treaty is void if, at the time of its conclusion, it conflicts with a peremptory norm of general international law. For the purposes of the present Convention, a peremptory norm of general international law is a norm accepted and recognized by the international community of States as a whole as a norm from which no derogation is permitted.",
+        "phrases": [
+          {
+            "id": "gov_f3_p1",
+            "phrase": "Every treaty in force is binding upon the parties to it and must be performed by them in good faith.",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Codifies Article 26—pacta sunt servanda—the foundational legal rule making international agreements predictable and enforceable across governments."
+          },
+          {
+            "id": "gov_f3_p2",
+            "phrase": "A party may not invoke the provisions of its internal law as justification for its failure to perform a treaty.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly warns national parliaments and executives (Article 27) that domestic statutes or political shifts cannot excuse breaching ratified international commitments."
+          },
+          {
+            "id": "gov_f3_p3",
+            "phrase": "A treaty is void if, at the time of its conclusion, it conflicts with a peremptory norm of general international law.",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Establishes a bold moral-constitutional hierarchy (Article 53 jus cogens) rejecting pure sovereign voluntarism—declaring agreements authorizing genocide or slavery legally null."
+          },
+          {
+            "id": "gov_f3_p4",
+            "phrase": "accepted and recognized by the international community of States as a whole as a norm from which no derogation is permitted.",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Sets a high consensus threshold protecting stable sovereign bargaining and trade expectations against unilateral claims inventing new peremptory overrides."
+          }
+        ],
+        "historianTakeaway": "The 1969 Vienna Convention serves as the 'treaty of treaties'—balancing sovereign consent (pacta sunt servanda) with an unbreakable universal constitutional ceiling (jus cogens)."
+      },
+      "codexConceptTitle": "Sources of Global Law, ICJ & ICC Complementarity",
+      "codexConceptSummary": "International law blends treaties (pacta sunt servanda), custom (practice + opinio juris), and unbreakable jus cogens norms—adjudicated between states at the ICJ and over individuals at the ICC via complementarity."
+    },
+    {
+      "lessonId": "gov_m3_regional_blocs",
+      "masteryTier": 3,
+      "themeTags": ["Supranationalism", "EU Direct Effect", "ASEAN Way", "Minilateralism"],
+      "yearStart": 1957,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why USB-C Chargers, Quad Summits & African Continental Trade Show Three Distinct Ways Nations Team Up",
+        "modernConnection": "Europe's pooled sovereignty sets global tech rules like USB-C and GDPR ('the Brussels Effect'), Southeast Asia preserves peace through quiet ASEAN consensus, and nimble minilateral groups like the Quad, G20, and BRICS+ move fast when universal UN treaties stall.",
+        "everydayExample": "Notice how a single EU parliamentary directive forced smartphone makers worldwide to adopt USB-C ports—demonstrating the regulatory reach of supranational pooled sovereignty compared to loosely coordinated intergovernmental summits."
+      },
+      "audioBriefingScript": "When sovereign countries decide to cooperate regionally, how much domestic authority should they actually share? Around the globe, three sharply different architectural models answer that question. After two world wars shattered Europe, six founding states pioneered deep supranationalism—pooling sovereign powers inside shared European Union institutions. In two landmark rulings, Van Gend en Loos in nineteen sixty-three and Costa versus ENEL in nineteen sixty-four, the Court of Justice of the European Union declared that European law possesses Direct Effect and Primacy—empowering ordinary citizens to enforce EU rules directly inside national courts over conflicting domestic statutes. By contrast, post-colonial nations across Asia and Africa built more sovereignty-protective frameworks. Founded in nineteen sixty-seven, ASEAN embraced the ASEAN Way of quiet consultation, consensus, and non-interference—sustaining regional peace across vast political diversity—while the African Union's Article Four-H codified collective 'non-indifference' against genocide and coups. Today, as universal one-hundred-ninety-three-nation forums stall, diplomacy increasingly leans on nimble minilateral clubs like the G20, Quad, BRICS+, and I2U2—trading universal inclusion for focused speed.",
+      "causalDomino": {
+        "id": "gov_dom_3",
+        "catalystTitle": "How European Coal Treaties Evolved Into a Supranational Legal Order",
+        "catalystDate": "1951 – Present",
+        "orderedChain": [
+          {
+            "id": "gov_d3_1",
+            "title": "Devastation of Two World Wars Drives Economic Interdependence",
+            "role": "PRECONDITION",
+            "explanation": "Postwar European leaders seek to bind French and German coal and steel industries so war between them becomes materially impossible."
+          },
+          {
+            "id": "gov_d3_2",
+            "title": "Treaty of Rome (1957) Creates Common Market & Shared Court",
+            "role": "TRIGGER",
+            "explanation": "Six founding states pool customs authority and establish a supranational European Commission and Court of Justice (CJEU)."
+          },
+          {
+            "id": "gov_d3_3",
+            "title": "Van Gend en Loos (1963) & Costa v. ENEL (1964) Constitutionalize EU Law",
+            "role": "RIPPLE",
+            "explanation": "The CJEU establishes Direct Effect and Primacy—turning ordinary European citizens and domestic judges into decentralized enforcers of supranational treaty rights."
+          },
+          {
+            "id": "gov_d3_4",
+            "title": "Single Market Scale Generates 'The Brussels Effect' & Sovereignty Debates",
+            "role": "RIPPLE",
+            "explanation": "Unified 27-state standards shape global privacy and AI markets while stirring enduring democratic debates over pooled sovereignty, exemplified by Brexit."
+          }
+        ],
+        "socraticSynthesis": "Europe's journey from trade treaty to supranational legal order illustrates both the extraordinary regulatory scale of pooled sovereignty and why regions like ASEAN and the AU deliberately choose looser intergovernmental designs."
+      },
+      "codexConceptTitle": "Supranationalism, Intergovernmentalism & Minilateralism",
+      "codexConceptSummary": "Regional order spans binding supranational pooling (EU Direct Effect & Primacy), sovereignty-guarding consensus (ASEAN Way & AU Art. 4(h)), and agile issue-based minilateral clubs (G20, Quad, BRICS+)."
+    },
+    {
+      "lessonId": "gov_m4_bretton_woods_wto",
+      "masteryTier": 3,
+      "themeTags": ["Bretton Woods", "IMF SDRs", "WTO MFN", "Appellate Body"],
+      "yearStart": 1944,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Semiconductor Export Controls, Green Subsidies & IMF Bailouts Dominate Global Headlines",
+        "modernConnection": "Every debate over sovereign debt restructuring, tariff hikes on electric vehicles, or friend-shoring chip factories plays out on top of the 1944 Bretton Woods financial pillars and the stressed 1995 WTO trade rulebook.",
+        "everydayExample": "Notice why an IMF bailout package in Sri Lanka or Argentina triggers fierce parliamentary protests over fuel subsidies and taxes—while tariffs on solar panels and EVs spark WTO security-exception disputes: Dani Rodrik's Globalization Trilemma plays out in real time."
+      },
+      "audioBriefingScript": "In July nineteen forty-four, before World War Two had even ended, forty-four Allied nations gathered in Bretton Woods, New Hampshire to prevent a repeat of the nineteen thirties—when retaliatory tariffs and collapsing currencies wrecked global trade. Guided by John Maynard Keynes and Harry Dexter White, they built the International Monetary Fund to backstop balance-of-payments crises and the World Bank to finance long-term development. Unlike the United Nations General Assembly, Bretton Woods voting tracks financial quotas—sparking enduring Global South demands for fairer voice and Special Drawing Rights liquidity. Three years later, the nineteen forty-seven GATT treaty slashed industrial tariffs through two classic rules later inherited by the nineteen ninety-five World Trade Organization: Most-Favoured-Nation equal treatment across all members and National Treatment forbidding hidden domestic discrimination. For twenty-four years, the WTO's binding Appellate Body policed global trade—until judicial appointment deadlocks paralyzed it in twenty nineteen. Today, Dani Rodrik's Globalization Trilemma is unmistakable as nations balance open commerce against domestic industrial policy, green subsidies, and friend-shored security supply chains.",
+      "causalDomino": {
+        "id": "gov_dom_4",
+        "catalystTitle": "From 1930s Tariff Chaos to WTO Binding Law—and Today's Geoeconomic Shift",
+        "catalystDate": "1930 – Present",
+        "orderedChain": [
+          {
+            "id": "gov_d4_1",
+            "title": "1930s Beggar-Thy-Neighbor Tariffs Deepen Global Depression",
+            "role": "PRECONDITION",
+            "explanation": "Smoot–Hawley tariffs and competitive currency devaluations collapse world trade by two-thirds, teaching postwar architects the ruinous cost of economic nationalism."
+          },
+          {
+            "id": "gov_d4_2",
+            "title": "Bretton Woods (1944) & GATT (1947) Institutionalize Open Rules",
+            "role": "TRIGGER",
+            "explanation": "The IMF, World Bank, and GATT's Most-Favoured-Nation rules stabilize currencies and slash average industrial tariffs across decades of rapid growth."
+          },
+          {
+            "id": "gov_d4_3",
+            "title": "WTO (1995) Creates Binding Two-Tier Trade Adjudication",
+            "role": "RIPPLE",
+            "explanation": "The Marrakesh Agreement integrates emerging giants into global value chains under the most judicialized dispute-settlement mechanism in international law."
+          },
+          {
+            "id": "gov_d4_4",
+            "title": "2019 Appellate Body Paralysis & Return of Strategic Industrial Policy",
+            "role": "RIPPLE",
+            "explanation": "Disputes over state subsidies, national security exceptions (Art. XXI), and resilient supply chains pivot commerce toward domestic subsidies and friend-shoring."
+          }
+        ],
+        "socraticSynthesis": "Global economic governance continuously oscillates across Dani Rodrik's Trilemma—seeking the sweet spot between open non-discriminatory trade rules, sovereign resilience, and democratic accountability."
+      },
+      "codexConceptTitle": "Bretton Woods, WTO Law & The Globalization Trilemma",
+      "codexConceptSummary": "Post-1944 economic governance unites quota-weighted IMF/World Bank finance with WTO MFN and National Treatment rules—now adapting to Appellate Body paralysis, industrial policy, and friend-shoring."
+    },
+    {
+      "lessonId": "gov_m4_climate_commons",
+      "masteryTier": 3,
+      "themeTags": ["Global Commons", "Elinor Ostrom", "Paris Agreement", "CBDR-RC"],
+      "yearStart": 1968,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Every COP Climate Summit Fights Over Trillions in Finance, CBDR & Loss and Damage",
+        "modernConnection": "Understanding the pivot from Kyoto's narrow top-down caps to Paris's universal bottom-up NDCs and Elinor Ostrom's polycentric governance explains why clean-energy cost curves, MDB climate finance, and domestic law now drive planetary climate progress.",
+        "everydayExample": "Watch why cities installing electric bus fleets, national grids slashing solar costs, and island states negotiating COP Loss and Damage funds all act simultaneously: that is Elinor Ostrom's polycentric commons governance operating across nested scales."
+      },
+      "audioBriefingScript": "In nineteen sixty-eight, biologist Garrett Hardin popularized a bleak phrase: the Tragedy of the Commons. When everyone shares an open pasture, ocean fishery, or planetary atmosphere, each user captures the full short-term gain of over-extraction while spreading the damage across everyone else—seemingly dooming shared resources unless ruled by a central Leviathan. Nobel laureate Elinor Ostrom disproved that fatalism through decades of field research from Nepal to Switzerland. Communities can govern shared commons sustainably through polycentric governance—overlapping local, national, and global rules backed by transparent monitoring and trust. Global climate diplomacy learned this exact lesson the hard way. The nineteen ninety-seven Kyoto Protocol tried rigid top-down emission caps solely on wealthy Annex One countries, triggering walkouts and leaving most rising global emissions uncovered. In twenty fifteen, the Paris Agreement pivoted to a hybrid polycentric breakthrough: all one hundred ninety-five nations submit self-designed Nationally Determined Contributions under Common But Differentiated Responsibilities, reinforced by legally binding transparency reviews, five-year ambition ratchets, and growing climate and Loss and Damage finance.",
+      "forensicLab": {
+        "id": "gov_for_4",
+        "documentTitle": "The Paris Agreement under the UNFCCC (Article 4, Paragraphs 2 & 3)",
+        "documentOrigin": "UN Climate Change Conference (COP21) · Paris, 12 December 2015",
+        "fullExcerpt": "Each Party shall prepare, communicate and maintain successive nationally determined contributions that it intends to achieve. Parties shall pursue domestic mitigation measures, with the aim of achieving the objectives of such contributions. Each Party's successive nationally determined contribution will represent a progression beyond the Party's then current nationally determined contribution and reflect its highest possible ambition, reflecting its common but differentiated responsibilities and respective capabilities, in the light of different national circumstances.",
+        "phrases": [
+          {
+            "id": "gov_f4_p1",
+            "phrase": "Each Party shall prepare, communicate and maintain successive nationally determined contributions",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Uses binding legal verb ('shall') for the PROCEDURAL obligation—requiring all 195 parties universally to submit and update national climate plans."
+          },
+          {
+            "id": "gov_f4_p2",
+            "phrase": "Parties shall pursue domestic mitigation measures, with the aim of achieving the objectives of such contributions.",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directs obligations straight into domestic ministries, parliaments, and regulators—recognizing that international pledges succeed only through domestic implementation."
+          },
+          {
+            "id": "gov_f4_p3",
+            "phrase": "will represent a progression beyond the Party's then current nationally determined contribution",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Encodes the normative 'ratchet mechanism' (no backsliding)—intentionally pairing softer verb 'will' with strong diplomatic expectation of rising ambition every five years."
+          },
+          {
+            "id": "gov_f4_p4",
+            "phrase": "reflecting its common but differentiated responsibilities and respective capabilities, in the light of different national circumstances.",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Reconciles historical-emissions equity and developing nations' poverty-reduction needs with universal participation through the nuanced Lima/Paris CBDR-RC compromise."
+          }
+        ],
+        "historianTakeaway": "Notice the masterclass in diplomatic drafting: Paris strategically pairs legally binding 'shall' procedural duties with flexible national pledges and CBDR-RC equity so 195 diverse states could sign—and ratchet upward together."
+      },
+      "codexConceptTitle": "Polycentric Commons, Paris NDCs & CBDR-RC",
+      "codexConceptSummary": "Elinor Ostrom's polycentricity informs the 2015 Paris Agreement's universal bottom-up NDCs, binding transparency reviews, 5-year ambition ratchet, CBDR-RC equity, and Loss & Damage climate finance."
+    },
+    {
+      "lessonId": "gov_m4_cyber_ai_governance",
+      "masteryTier": 4,
+      "themeTags": ["Cyber Governance", "Outer Space Treaty", "EU AI Act", "Sovereign Compute"],
+      "yearStart": 1967,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Why Undersea Cables, Satellite Constellations & Frontier AI Chips Are the New Geopolitical Borders",
+        "modernConnection": "Old maps drew lines on land and sea; 21st-century governance must coordinate global internet protocols (ICANN/IETF), orbital debris above 10,000 commercial satellites, and cross-border frontier AI safety without fracturing the open digital world.",
+        "everydayExample": "Whenever an AI chatbot adds watermarking, safety guardrails, or regional data disclosures—or when a rocket launch waits for national orbital-debris licensing—you are seeing the EU AI Act, Outer Space Treaty Article VI, and global tech governance at work."
+      },
+      "audioBriefingScript": "How do you draw sovereign legal borders across undersea fiber cables, ten thousand commercial satellites streaking through low-Earth orbit, and frontier artificial intelligence models trained across continents? Three borderless domains are rewriting twenty-first-century international governance in real time. First, cyberspace: the global internet grew under open multistakeholder coordination—engineers at the IETF and domain stewards at ICANN—yet now faces state-led cyber-sovereignty walls, data localization, and covert infrastructure attacks mapped by legal scholars in the Tallinn Manual. Second, outer space: the nineteen sixty-seven Outer Space Treaty brilliantly banned orbital nuclear weapons and territorial claims over the Moon while holding governments legally liable for private launches, yet mega-constellations and lunar mining plans now fuel rival norms like the Artemis Accords. Third, frontier AI: Europe's twenty twenty-four AI Act pioneered binding risk tiers, the Bletchley and Seoul summits launched linked AI Safety Institutes, and emerging democracies are building public sovereign compute so the world's intelligence layer stays safe, open, and equitable.",
+      "dilemma": {
+        "id": "gov_dil_4",
+        "roleTitle": "National Digital, Space & AI Governance Commissioner",
+        "setting": "Global Frontier-Tech Regulatory Summit · 2025",
+        "scenario": "Rapidly advancing frontier AI models and foreign low-Earth-orbit satellite constellations promise huge gains in rural telemedicine and scientific research—yet pose severe risks of deepfake election interference, monopolistic lock-in, and unverified orbital debris.",
+        "constraints": [
+          "Must protect citizens from high-risk AI harm, cyber vulnerabilities, and orbital collisions without crushing domestic startups",
+          "Must preserve open global scientific interoperability and avoid creating an isolated, innovation-starving 'splinternet'",
+          "Must prevent critical national AI and orbital infrastructure from becoming permanently dependent on two foreign monopolies"
+        ],
+        "options": [
+          {
+            "id": "gov_dil4_o1",
+            "label": "Enact Total Cyber-Sovereignty Firewalls & Ban All Foreign AI Models and Satellite Networks",
+            "tradeOffSummary": "Maximizes short-term state control over domestic information flows.",
+            "consequence": "Triggers technological isolation, cuts researchers and startups off from global open-source advances, and invites retaliatory digital fragmentation.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "gov_dil4_o2",
+            "label": "Adopt Risk-Tiered AI Safety & Open Orbital Traffic Standards, Join Cross-Border Safety Institutes & Invest in Public Sovereign Compute",
+            "tradeOffSummary": "Pairs targeted high-risk safety rules and international verification with open innovation and domestic compute autonomy.",
+            "consequence": "Synthesizes the strongest elements of the EU AI Act's risk tiers, Bletchley/Seoul safety cooperation, OST Article VI orbital supervision, and India-style public DPI/sovereign-compute access.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "gov_dil4_o3",
+            "label": "Impose Zero Safety Audits, Zero Orbital Debris Rules & Let Dominant Tech Platforms Self-Regulate Exclusively",
+            "tradeOffSummary": "Eliminates regulatory friction for incumbent frontier labs and launch providers.",
+            "consequence": "Leaves democratic elections, healthcare systems, and shared low-Earth orbits exposed to preventable systemic failures and entrenched monopoly capture.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Leading democratic frameworks increasingly converge on proportionate risk-tiered regulation, networked international AI Safety Institutes, enforceable orbital-debris licensing under OST Article VI, and public sovereign-compute capacity."
+      },
+      "codexConceptTitle": "Borderless Governance: Cyber, Orbit & Frontier AI",
+      "codexConceptSummary": "Governing cyberspace, orbital commons (1967 Outer Space Treaty), and frontier AI requires blending open multistakeholder protocols, proportionate risk-tiered safety law, and equitable sovereign compute."
+    },
+    {
+      "lessonId": "gov_m4_multipolar_capstone",
+      "masteryTier": 5,
+      "themeTags": ["Multipolarity", "Subsidiarity", "Two-Level Games", "Multi-Level Citizenship"],
+      "yearStart": 1949,
+      "yearEnd": 2025,
+      "modernBridge": {
+        "headline": "From Your City Ward Budget to Global AI & Climate Summits: One Connected Polity Map",
+        "modernConnection": "When an extreme heatwave, supply-chain disruption, or viral AI deepfake hits a town today, municipal resilience, national constitutional protections, comparative electoral incentives, and global cooperation all fire simultaneously.",
+        "everydayExample": "Next time you read a breaking headline—whether a municipal water crisis, a Supreme Court privacy order, a central-bank rate move, or a COP summit—you can immediately map which layer of polity holds the authority and where citizen accountability lives."
+      },
+      "audioBriefingScript": "Step back and trace the remarkable four-layer map you have mastered across Chronicle's entire Polity journey. At the foundation stands Constitutionalism and the Rule of Law—setting the supreme rights, separation of powers, and proportionality limits that protect human dignity. Above it sits Comparative Political Systems—the electoral formulas, federal bargains, and veto checks that channel rival ambitions into peaceful self-government. Next comes Domestic Governance—where street-level bureaucrats, honest public budgets, open Digital Public Infrastructure, and village Jan Sunwai social audits turn written statutes into lived clinics, schools, and clean water. Finally, at the global horizon, International Law and Multilateral Institutions coordinate trade, climate commons, orbital traffic, and frontier AI across borders. As Robert Putnam's Two-Level Games model proves, global treaties never work without domestic capacity, and Dr. B. R. Ambedkar's nineteen forty-nine closing address reminds us that no constitution or charter runs on autopilot. In a multipolar century, Amartya Sen's vision of democracy as public reasoning makes informed, multi-level citizenship the ultimate guardian of every layer.",
+      "rashomon": {
+        "id": "gov_rash_4",
+        "eventTitle": "A Cross-Border Heatwave & Supply Shock Hits a Coastal Metropolis: Who Holds the Levers?",
+        "dateLabel": "2020s Multipolar Governance Capstone",
+        "accounts": [
+          {
+            "id": "gov_r4_a1",
+            "speakerRole": "Municipal Ward Social Auditor",
+            "vantagePoint": "Priority: Local State Capacity & Grassroots Voice",
+            "accountText": "Global climate pledges mean nothing if our district cooling shelters are locked and municipal drainage funds vanished on paper. Give cities real fiscal devolution, open ward budgets, and street-level health workers accountable directly to residents."
+          },
+          {
+            "id": "gov_r4_a2",
+            "speakerRole": "National Constitutional Court Jurist",
+            "vantagePoint": "Priority: Rights Guardrails & Institutional Checks",
+            "accountText": "During emergencies, executives are always tempted to suspend due process, silence critical journalists, or pass unscrutinized off-budget decrees. Only entrenched constitutional rights, proportionality review, and independent watchdogs keep crisis response lawful and fair."
+          },
+          {
+            "id": "gov_r4_a3",
+            "speakerRole": "Multilateral Climate & Trade Negotiator",
+            "vantagePoint": "Priority: Cross-Border Rules & Commons Finance",
+            "accountText": "No lone city or single nation can cool the atmosphere or keep medical and solar supply chains open when rivals impose export bans. Without Paris NDC ratchets, Loss and Damage finance, and predictable trade and AI safety norms, domestic resilience gets overwhelmed."
+          }
+        ],
+        "factualConsensus": "All three practitioners agree that a 21st-century cross-border shock exposes every weakness across local service delivery, national legal guardrails, and international coordination simultaneously.",
+        "valueDivergencePrompt": "How does the constitutional principle of Subsidiarity and multi-level citizenship synthesize these three roles?",
+        "divergenceOptions": [
+          "By abolishing local municipalities so international negotiators can manage neighborhood drainage directly",
+          "By nesting each layer to its comparative strength—empowering capable local delivery, guarding national constitutional accountability, and coordinating transboundary commons globally through informed citizen voice",
+          "By shutting down international treaties and national courts so every city operates as an isolated medieval fortress",
+          "By proving that citizens have no meaningful role once professional bureaucrats and diplomats are hired"
+        ],
+        "correctDivergenceIndex": 1,
+        "historianSynthesis": "Across the entire Polity curriculum, durable freedom and prosperity depend on nested subsidiarity: capable local governance, restrained constitutional states, cooperative global rules, and active citizens auditing power at every tier."
+      },
+      "codexConceptTitle": "Multipolarity, Subsidiarity & Multi-Level Citizenship",
+      "codexConceptSummary": "Links domestic state capacity, constitutional rights, comparative institutions, and global commons through subsidiarity, Putnam's Two-Level Games, and Amartya Sen's democracy as public reasoning."
     }
   ]
 }

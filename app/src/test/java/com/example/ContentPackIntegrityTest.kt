@@ -13,6 +13,7 @@ import com.example.data.curriculum.IndianPolityCatalog
 import com.example.data.curriculum.WorldHistoryCatalog
 import com.example.model.ChronoRegionTrack
 import com.example.ui.screens.assignMilestonesToNearestSlices
+import com.example.ui.theme.eraAccentFor
 import com.example.ui.theme.selectCatalogSessionPalettes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -912,7 +913,7 @@ class ContentPackIntegrityTest {
     )
 
     @Test
-    fun `Governance and Global Institutions catalog and pack have 2 modules 8 lessons zero ID collisions and complete Pro Labs`() {
+    fun `Governance and Global Institutions catalog and pack have 4 modules 16 lessons zero ID collisions and complete Pro Labs`() {
         val pack = loadGovernanceGlobalPack()
         val govLessonIds = GovernanceGlobalCatalog.allLessons.map { it.id }.toSet()
         val govEraIds = GovernanceGlobalCatalog.eras.map { it.id }.toSet()
@@ -938,20 +939,45 @@ class ContentPackIntegrityTest {
         assertTrue("Governance era IDs must not collide with other courses", govEraIds.intersect(otherEraIds).isEmpty())
         assertTrue("Governance milestone IDs must not collide with other courses", govMilestoneIds.intersect(otherMilestoneIds).isEmpty())
 
-        assertEquals(2, GovernanceGlobalCatalog.eras.size)
-        assertEquals(8, GovernanceGlobalCatalog.allLessons.size)
-        assertEquals(24, GovernanceGlobalCatalog.allLessons.sumOf { it.storyCards.size })
+        assertEquals(4, GovernanceGlobalCatalog.eras.size)
+        assertEquals(listOf("gov_mod1", "gov_mod2", "gov_mod3", "gov_mod4"), GovernanceGlobalCatalog.eras.map { it.id })
+        assertEquals(16, GovernanceGlobalCatalog.allLessons.size)
+        assertEquals(48, GovernanceGlobalCatalog.allLessons.sumOf { it.storyCards.size })
+        assertEquals(
+            "All 48 Governance StoryCards must have proScholarNote",
+            48,
+            GovernanceGlobalCatalog.allLessons.flatMap { it.storyCards }.count { !it.proScholarNote.isNullOrBlank() }
+        )
+        assertEquals(
+            "All 16 Governance lessons must have exactly 1 mythBust",
+            16,
+            GovernanceGlobalCatalog.allLessons.flatMap { it.storyCards }.count { it.mythBust != null }
+        )
+        assertTrue(
+            "Governance course must have >= 32 primarySourceQuotes",
+            GovernanceGlobalCatalog.allLessons.flatMap { it.storyCards }.count {
+                !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank()
+            } >= 32
+        )
         assertEquals(govLessonIds, pack.enrichmentsByLessonId.keys)
+
+        // All 4 Governance modules resolve cleanly to distinct, non-fallback palettes in Theme.kt
+        val modulePalettes = listOf("gov_mod1", "gov_mod2", "gov_mod3", "gov_mod4").map { eraAccentFor(it) }
+        val defaultPaletteLabel = eraAccentFor("unknown_fallback_era").paletteLabel
+        modulePalettes.forEach { palette ->
+            assertTrue("Expected dedicated palette rather than default fallback", palette.paletteLabel != defaultPaletteLabel)
+        }
+        assertEquals(4, modulePalettes.map { it.paletteLabel }.toSet().size)
 
         val govSubtopic = CourseRegistry.subtopicById(CourseRegistry.COURSE_GOVERNANCE_GLOBAL)
         assertNotNull("Expected governance_global_order in CourseRegistry", govSubtopic)
         assertTrue(govSubtopic!!.isAvailable)
-        assertEquals(2, govSubtopic.eraCount)
-        assertEquals(8, govSubtopic.lessonCount)
+        assertEquals(4, govSubtopic.eraCount)
+        assertEquals(16, govSubtopic.lessonCount)
 
         val allLoaded = ContentPackLoader.loadAllLivePacks(ApplicationProvider.getApplicationContext())
         assertEquals(6, allLoaded.size)
-        assertEquals(8, allLoaded[CourseRegistry.COURSE_GOVERNANCE_GLOBAL]?.enrichmentsByLessonId?.size)
+        assertEquals(16, allLoaded[CourseRegistry.COURSE_GOVERNANCE_GLOBAL]?.enrichmentsByLessonId?.size)
 
         GovernanceGlobalCatalog.eras.forEach { module ->
             assertEquals("Module ${module.id} should have 4 lessons", 4, module.lessons.size)
@@ -969,7 +995,7 @@ class ContentPackIntegrityTest {
             module.lessons.forEach { lesson ->
                 assertEquals("Governance lesson ${lesson.id} must have 3 story cards", 3, lesson.storyCards.size)
                 assertEquals("Governance lesson ${lesson.id} must have 3 challenges", 3, lesson.challenges.size)
-                assertTrue("Governance lesson ${lesson.id} must have at least 1 mythBust", lesson.storyCards.any { it.mythBust != null })
+                assertEquals("Governance lesson ${lesson.id} must have exactly 1 mythBust", 1, lesson.storyCards.count { it.mythBust != null })
                 assertTrue(
                     "Governance lesson ${lesson.id} must have >= 2 primarySourceQuotes",
                     lesson.storyCards.count { !it.primarySourceQuote.isNullOrBlank() && !it.primarySourceAuthor.isNullOrBlank() } >= 2
@@ -996,10 +1022,11 @@ class ContentPackIntegrityTest {
                 assertTrue("Invalid linkedLessonId ${ev.linkedLessonId}", ev.linkedLessonId in govLessonIds)
             }
         }
+        assertEquals(4, pack.thesisByEraId.size)
 
-        // Exact forensic substrings across both Module I–II Forensic Labs
+        // Exact forensic substrings across all 4 Module I–IV Forensic Labs
         val forensicLabs = pack.enrichmentsByLessonId.values.mapNotNull { it.forensicLab }
-        assertEquals(2, forensicLabs.size)
+        assertEquals(4, forensicLabs.size)
         forensicLabs.forEach { lab ->
             assertTrue(lab.phrases.size >= 3)
             lab.phrases.forEach { phrase ->
@@ -1010,8 +1037,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // 6 strictly chronological time slices covering all 3 Governance tracks
-        assertEquals(6, pack.globalTimeSlices.size)
+        // 12 strictly chronological time slices covering all 3 Governance tracks
+        assertEquals(12, pack.globalTimeSlices.size)
         pack.globalTimeSlices.zipWithNext().forEach { (a, b) ->
             assertTrue("Governance slices not strictly chronological: ${a.yearNumeric} >= ${b.yearNumeric}", a.yearNumeric < b.yearNumeric)
         }
@@ -1021,8 +1048,8 @@ class ContentPackIntegrityTest {
             }
         }
 
-        // All 9 governance milestones & 8 lesson regions map to exactly one Governance track with zero orphans
-        assertEquals(9, GovernanceGlobalCatalog.timelineMilestones.size)
+        // All 19 governance milestones & 16 lesson regions map to exactly one Governance track with zero orphans
+        assertEquals(19, GovernanceGlobalCatalog.timelineMilestones.size)
         val allGovRegions = ChronoRegionTrack.governanceGlobalTracks.flatMap { it.regions }.toSet()
         GovernanceGlobalCatalog.timelineMilestones.forEach { m ->
             assertTrue("Governance milestone ${m.id} region ${m.region} unmapped", m.region in allGovRegions)
@@ -1035,10 +1062,10 @@ class ContentPackIntegrityTest {
             GovernanceGlobalCatalog.timelineMilestones,
             pack.globalTimeSlices
         ).values.flatten()
-        assertEquals(9, assignedGovMilestones.size)
-        assertEquals(9, assignedGovMilestones.map { it.id }.toSet().size)
+        assertEquals(19, assignedGovMilestones.size)
+        assertEquals(19, assignedGovMilestones.map { it.id }.toSet().size)
 
-        // Governance glossary terms from Modules I–II are discoverable inline
+        // Governance glossary terms from Modules I–IV are discoverable inline
         val govMod1Matches = HistoricalGlossary.findMatches(
             "Street-Level Bureaucrat, Flailing State, Cobra Effect, Randomized Controlled Trial (RCT), Regulatory Capture, and Digital Public Infrastructure (DPI) transform delivery.",
             maxMatches = 6
@@ -1050,5 +1077,17 @@ class ContentPackIntegrityTest {
             maxMatches = 6
         )
         assertTrue("Expected Module II Governance glossary terms to match inline", govMod2Matches.size >= 6)
+
+        val govMod3Matches = HistoricalGlossary.findMatches(
+            "Westphalian Sovereignty, Responsibility to Protect (R2P), Chapter VII, Jus Cogens, Pacta Sunt Servanda, and Supranationalism frame global law.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module III Governance glossary terms to match inline", govMod3Matches.size >= 6)
+
+        val govMod4Matches = HistoricalGlossary.findMatches(
+            "Special Drawing Rights (SDRs), Most-Favoured-Nation (MFN), Polycentric Governance, Nationally Determined Contributions (NDCs), Outer Space Treaty, and Sovereign Compute define global commons.",
+            maxMatches = 6
+        )
+        assertTrue("Expected Module IV Governance glossary terms to match inline", govMod4Matches.size >= 6)
     }
 }

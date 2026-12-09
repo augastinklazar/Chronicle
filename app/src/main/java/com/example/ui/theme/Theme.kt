@@ -859,6 +859,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Obsidian Amber-Teal · Public Finance"
     )
 
+    // Module III (Governance & Global): Sovereignty & International Law — Diplomatic Sapphire-Obsidian (COBALT_STIPPLE)
+    "gov_mod3" -> EraAccentPalette(
+        primary = Color(0xFF93C5FD),
+        secondary = Color(0xFFCBD5E1),
+        gradientStart = Color(0xFF080E1C),
+        gradientMid = Color(0xFF1E3A8A),
+        gradientEnd = Color(0xFF3B82F6),
+        voidColor = Color(0xFF080E1C),
+        midColor = Color(0xFF1E40AF),
+        luminousColor = Color(0xFFBFDBFE),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Diplomatic Sapphire · Global Law"
+    )
+
+    // Module IV (Governance & Global): Global Commons & 21st-Century Order — Deep Teal-Emerald Obsidian (GOOGLE_PRISM)
+    "gov_mod4" -> EraAccentPalette(
+        primary = Color(0xFF5EEAD4),
+        secondary = Color(0xFFFCD34D),
+        gradientStart = Color(0xFF071618),
+        gradientMid = Color(0xFF0D9488),
+        gradientEnd = Color(0xFF15803D),
+        voidColor = Color(0xFF071618),
+        midColor = Color(0xFF0D9488),
+        luminousColor = Color(0xFF99F6E4),
+        preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        container = GoogleGreenDarkContainer,
+        onContainer = OnGoogleGreenDarkContainer,
+        folderStock = FolderStockSageDark,
+        paletteLabel = "Teal-Emerald Prism · Global Commons"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,
