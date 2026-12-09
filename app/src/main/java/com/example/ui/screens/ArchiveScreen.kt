@@ -1,8 +1,19 @@
 package com.example.ui.screens
 
 import android.app.Activity
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,17 +36,22 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Stars
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.WorkspacePremium
@@ -48,58 +64,86 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import com.example.data.cloud.signInWithGoogleInteractive
 import com.example.data.cloud.signOutGoogle
 import com.example.data.curriculum.CourseRegistry
+import com.example.data.curriculum.GlossaryEntry
+import com.example.data.curriculum.HistoricalGlossary
 import com.example.data.curriculum.LoadedContentPack
 import com.example.data.local.CausalLinkEntity
 import com.example.data.local.FsrsRating
 import com.example.model.LessonEnrichment
 import com.example.model.ThemePolarity
-import com.example.ui.components.AnimatedLivingPrismHero
+import com.example.ui.components.ChronicleHaptics
 import com.example.ui.components.CircularArchivalStamp
 import com.example.ui.components.GoogleFourColorDots
-import com.example.ui.components.HairlineCenterDotDivider
+import com.example.ui.components.GradientActionButton
+import com.example.ui.components.GradientProgressBar
 import com.example.ui.components.InkHairlineCard
+import com.example.ui.components.KineticCounterText
 import com.example.ui.components.KineticHeadline
 import com.example.ui.components.ManilaFolderTabItem
 import com.example.ui.components.MasteryPentagonRadarCard
 import com.example.ui.components.StackedManilaFolderTabs
+import com.example.ui.components.TopographicContourCanvas
 import com.example.ui.components.premiumGradientTemplate
 import com.example.ui.components.staggeredMotionReveal
+import com.example.ui.components.tactileSpringPress
+import com.example.ui.theme.ChronicleMotion
 import com.example.ui.theme.FolderStockApricot
 import com.example.ui.theme.FolderStockApricotDark
+import com.example.ui.theme.FolderStockManila
+import com.example.ui.theme.FolderStockManilaDark
 import com.example.ui.theme.FolderStockRose
 import com.example.ui.theme.FolderStockRoseDark
 import com.example.ui.theme.FolderStockSage
 import com.example.ui.theme.FolderStockSageDark
+import com.example.ui.theme.GoogleAmberDark
+import com.example.ui.theme.GoogleAmberDarkContainer
+import com.example.ui.theme.GoogleBlueDark
+import com.example.ui.theme.GoogleBlueDarkContainer
+import com.example.ui.theme.GoogleCoralDark
+import com.example.ui.theme.GoogleCoralDarkContainer
+import com.example.ui.theme.GoogleGreenDark
+import com.example.ui.theme.GoogleGreenDarkContainer
+import com.example.ui.theme.GoogleSkyDark
 import com.example.ui.theme.GradientTemplateStyle
+import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.LocalAtmosphereChoice
 import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.LocalReducedMotion
+import com.example.ui.theme.OnGoogleAmberDarkContainer
+import com.example.ui.theme.OnGoogleBlueDarkContainer
+import com.example.ui.theme.OnGoogleCoralDarkContainer
+import com.example.ui.theme.OnGoogleGreenDarkContainer
 import com.example.ui.theme.eraAccentFor
 import com.example.ui.theme.pagePaletteFor
 import com.example.viewmodel.ChronicleUiState
@@ -111,7 +155,58 @@ import java.util.Locale
 private enum class CodexTab(val label: String) {
     REVIEW_QUEUE("Review Queue"),
     CAUSAL_WEB("Causal Web"),
-    NOTEBOOK("Scholar Notebook")
+    NOTEBOOK("Scholar Notebook"),
+    GLOSSARY("Glossary")
+}
+
+private enum class FsrsQueueFilter(val label: String) {
+    ALL("All"),
+    DUE_NOW("Due Now"),
+    FADING("Fading < 80%"),
+    STRONG("Strong >= 85%")
+}
+
+private enum class GlossaryDisciplineFilter(val label: String) {
+    ALL("All"),
+    WORLD_HISTORY("World History"),
+    INDIAN_HISTORY("Indian History"),
+    POLITY("Polity"),
+    PHILOSOPHY("Philosophy")
+}
+
+private fun matchesGlossaryDiscipline(
+    entry: GlossaryEntry,
+    filter: GlossaryDisciplineFilter
+): Boolean {
+    if (filter == GlossaryDisciplineFilter.ALL) return true
+    val haystack = "${entry.eraAnchor} ${entry.term} ${entry.plainDefinition}".lowercase(Locale.US)
+    val isIndian = listOf(
+        "india", "maurya", "gupta", "mughal", "chola", "harappa", "indus",
+        "vedic", "delhi", "maratha", "sultanate", "bengal", "ashoka",
+        "satavahana", "vijayanagara", "sangam", "gandhi", "raj"
+    ).any { haystack.contains(it) }
+    val isPolity = listOf(
+        "constitution", "article ", "amendment", "parliament", "federal",
+        "electoral", "judicial", "democracy", "sovereign", "treaty",
+        "imf", "governance", "legislat", "statute", "cabinet",
+        "republic", "rights", "policy", "diplomacy", "court"
+    ).any { haystack.contains(it) }
+    val isPhilosophy = listOf(
+        "epistem", "logic", "ethic", "moral", "metaphys", "ontolog",
+        "phenomenolog", "buddh", "advaita", "vedanta", "śaṅkara", "sankara",
+        "confuc", "dao", "tao", "stoic", "kant", "aristotle", "plato",
+        "hume", "heidegger", "dōgen", "dogen", "zhu xi", "nyāya", "nyaya",
+        "ubuntu", "philosoph", "qualia", "utilitar", "virtue", "gītā",
+        "gita", "syllog", "deontol", "existential", "mind"
+    ).any { haystack.contains(it) }
+
+    return when (filter) {
+        GlossaryDisciplineFilter.ALL -> true
+        GlossaryDisciplineFilter.INDIAN_HISTORY -> isIndian
+        GlossaryDisciplineFilter.POLITY -> isPolity
+        GlossaryDisciplineFilter.PHILOSOPHY -> isPhilosophy
+        GlossaryDisciplineFilter.WORLD_HISTORY -> !isPolity && !isPhilosophy
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -122,20 +217,27 @@ fun ArchiveScreen(
     cloudState: CloudAccountUiState,
     onReviewCodex: (conceptId: String, rating: FsrsRating) -> Unit,
     onDeleteAnnotation: (String) -> Unit,
-    onSetThemePolarity: (ThemePolarity) -> Unit,
+    onSetThemePolarity: (ThemePolarity) -> Unit = {},
     onRemoveBookmark: (String) -> Unit,
     onManualSync: () -> Unit,
     onAuthError: (String) -> Unit,
     modifier: Modifier = Modifier,
     enrichmentLookup: (String) -> LessonEnrichment? = { contentPack.enrichmentsByLessonId[it] }
 ) {
+    @Suppress("UNUSED_VARIABLE")
+    val polarityCallback = onSetThemePolarity
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
+    val reducedMotion = LocalReducedMotion.current
     val scope = rememberCoroutineScope()
     val credentialManager = remember(context) { CredentialManager.create(context) }
     var isAuthLoading by remember { mutableStateOf(false) }
 
     var activeTab by remember { mutableStateOf(CodexTab.REVIEW_QUEUE) }
+    var selectedFsrsFilter by remember { mutableStateOf(FsrsQueueFilter.ALL) }
+    var glossaryQuery by remember { mutableStateOf("") }
+    var selectedDisciplineFilter by remember { mutableStateOf(GlossaryDisciplineFilter.ALL) }
+    val expandedGlossaryTerms = remember { mutableStateMapOf<String, Boolean>() }
     var inspectedCausalLink by remember { mutableStateOf<CausalLinkEntity?>(null) }
 
     // Daily 2-Minute FSRS Chronicle Briefing modal state
@@ -150,6 +252,26 @@ fun ArchiveScreen(
     val causalLinksByEra = remember(uiState.causalLinks) {
         uiState.causalLinks.groupBy { it.eraId }
     }
+    val filteredCodexItems = remember(uiState.codexItems, selectedFsrsFilter) {
+        when (selectedFsrsFilter) {
+            FsrsQueueFilter.ALL -> uiState.codexItems
+            FsrsQueueFilter.DUE_NOW -> uiState.codexItems.filter { it.isDue }
+            FsrsQueueFilter.FADING -> uiState.codexItems.filter { it.retrievabilityPercent < 80 }
+            FsrsQueueFilter.STRONG -> uiState.codexItems.filter { it.retrievabilityPercent >= 85 }
+        }
+    }
+    val filteredGlossary = remember(glossaryQuery, selectedDisciplineFilter) {
+        val q = glossaryQuery.trim().lowercase(Locale.US)
+        HistoricalGlossary.entries.filter { entry ->
+            matchesGlossaryDiscipline(entry, selectedDisciplineFilter) && (
+                q.isEmpty() ||
+                    entry.term.lowercase(Locale.US).contains(q) ||
+                    entry.aliases.any { it.lowercase(Locale.US).contains(q) } ||
+                    entry.plainDefinition.lowercase(Locale.US).contains(q) ||
+                    entry.eraAnchor.lowercase(Locale.US).contains(q)
+                )
+        }
+    }
 
     Box(
         modifier = modifier
@@ -157,7 +279,8 @@ fun ArchiveScreen(
             .premiumGradientTemplate(
                 style = atmosphere.resolve(GradientTemplateStyle.GOOGLE_PRISM),
                 intensity = 0.40f,
-                scrimOverlay = false
+                scrimOverlay = false,
+                animate = !reducedMotion
             ),
         contentAlignment = Alignment.TopCenter
     ) {
@@ -170,57 +293,74 @@ fun ArchiveScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item(key = "archive_header") {
-                AnimatedLivingPrismHero(
-                    shape = RoundedCornerShape(28.dp),
-                    templateStyle = GradientTemplateStyle.COBALT_STIPPLE,
-                    intensity = 0.92f,
-                    showContours = true,
+                InkHairlineCard(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .staggeredMotionReveal(index = 0, key = "codex_hero")
+                        .staggeredMotionReveal(index = 0, key = "codex_hero"),
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.78f),
+                    accentColor = codexPalette.primary,
+                    cornerRadius = 28.dp,
+                    gradientOverlay = Brush.linearGradient(
+                        colors = listOf(
+                            codexPalette.midColor.copy(alpha = 0.24f),
+                            codexPalette.primary.copy(alpha = 0.14f),
+                            codexPalette.luminousColor.copy(alpha = 0.10f)
+                        )
+                    )
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 20.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                GoogleFourColorDots(dotSize = 5.dp)
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        TopographicContourCanvas(
+                            lineColor = codexPalette.midColor,
+                            ridgeCount = 5,
+                            alphaBase = 0.18f,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(136.dp)
+                                .align(Alignment.BottomCenter)
+                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 20.dp, vertical = 20.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    GoogleFourColorDots(dotSize = 5.dp)
+                                    Text(
+                                        text = "FSRS-4.5 PERSONAL CODEX",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = codexPalette.primary,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(6.dp))
+                                KineticHeadline(
+                                    text = "Personal Codex",
+                                    style = MaterialTheme.typography.displayMedium,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    staggerDelayMs = 40L
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = "FSRS-4.5 PERSONAL CODEX",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.90f),
-                                    fontWeight = FontWeight.Bold
+                                    text = "${uiState.activeTier.title} · Spaced memory, causal threads & glossary",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            KineticHeadline(
-                                text = "Personal Codex",
-                                style = MaterialTheme.typography.displayMedium,
-                                color = androidx.compose.ui.graphics.Color.White,
-                                staggerDelayMs = 40L
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = "${uiState.activeTier.title} · Spaced memory, causal threads & annotations",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f)
+                            Spacer(modifier = Modifier.width(10.dp))
+                            CircularArchivalStamp(
+                                topLabel = "FSRS",
+                                bottomLabel = "4.5",
+                                inkColor = MaterialTheme.colorScheme.onSurface,
+                                accentColor = codexPalette.primary,
+                                size = 62.dp
                             )
                         }
-                        Spacer(modifier = Modifier.width(10.dp))
-                        CircularArchivalStamp(
-                            topLabel = "FSRS",
-                            bottomLabel = "4.5",
-                            inkColor = androidx.compose.ui.graphics.Color.White,
-                            accentColor = androidx.compose.ui.graphics.Color.White,
-                            size = 62.dp
-                        )
                     }
                 }
             }
@@ -241,26 +381,28 @@ fun ArchiveScreen(
                 ) {
                     StatTile(
                         icon = Icons.Default.Stars,
-                        value = "${uiState.stats.totalXp}",
+                        numericValue = uiState.stats.totalXp,
                         label = "Scholar XP",
                         modifier = Modifier.weight(1f)
                     )
                     StatTile(
                         icon = Icons.Default.LocalFireDepartment,
-                        value = "${uiState.stats.currentStreakDays}d",
-                        label = "Streak (Best ${uiState.stats.longestStreakDays}d)",
+                        numericValue = uiState.stats.currentStreakDays,
+                        suffix = "d",
+                        label = "Streak · Best ${uiState.stats.longestStreakDays}d",
                         modifier = Modifier.weight(1f)
                     )
                     StatTile(
                         icon = Icons.Default.School,
-                        value = "${uiState.totalCompletedLessons}/${uiState.totalLessonsCount}",
+                        numericValue = uiState.totalCompletedLessons,
+                        suffix = "/${uiState.totalLessonsCount}",
                         label = "Stories Sealed",
                         modifier = Modifier.weight(1f)
                     )
                 }
             }
 
-            // Personal Codex Physical Manila Folder Switcher: Review Queue | Causal Web | Scholar Notebook
+            // 4-Tab Codex Switcher: Review | Causal Web | Notebook | Glossary
             item(key = "codex_tab_bar") {
                 val codexFolderTabs = remember(
                     uiState.codexItems.size,
@@ -278,17 +420,24 @@ fun ArchiveScreen(
                         ),
                         ManilaFolderTabItem(
                             id = CodexTab.CAUSAL_WEB.name.lowercase(),
-                            label = "Causal Web",
+                            label = "Causal",
                             badge = "${uiState.causalLinks.size}",
                             stockColor = if (isDark) FolderStockSageDark else FolderStockSage,
                             gradientColors = eraAccentFor("era_2", isDark).gradientColors
                         ),
                         ManilaFolderTabItem(
                             id = CodexTab.NOTEBOOK.name.lowercase(),
-                            label = "Notebook",
+                            label = "Notes",
                             badge = "${uiState.sourceAnnotations.size}",
                             stockColor = if (isDark) FolderStockRoseDark else FolderStockRose,
                             gradientColors = codexPalette.colors
+                        ),
+                        ManilaFolderTabItem(
+                            id = CodexTab.GLOSSARY.name.lowercase(),
+                            label = "Glossary",
+                            badge = "${HistoricalGlossary.entries.size}",
+                            stockColor = if (isDark) FolderStockManilaDark else FolderStockManila,
+                            gradientColors = eraAccentFor("era_1", isDark).gradientColors
                         )
                     )
                 }
@@ -304,73 +453,315 @@ fun ArchiveScreen(
                 )
             }
 
-            when (activeTab) {
-                CodexTab.REVIEW_QUEUE -> {
-                    item(key = "fsrs_briefing_card") {
-                        val reviewable = uiState.codexItems.sortedBy { it.retrievabilityPercent }
-                        InkHairlineCard(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("fsrs_briefing_card"),
-                            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-                            borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
-                        ) {
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Default.Psychology, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-                                    Spacer(modifier = Modifier.width(8.dp))
+            // Directional AnimatedContent stage for active tab header, controls, and empty states
+            item(key = "codex_tab_stage") {
+                AnimatedContent(
+                    targetState = activeTab,
+                    transitionSpec = {
+                        if (reducedMotion) {
+                            fadeIn(ChronicleMotion.effectFast()) togetherWith
+                                fadeOut(ChronicleMotion.effectFast())
+                        } else {
+                            val dir = if (targetState.ordinal >= initialState.ordinal) 1 else -1
+                            (slideInHorizontally(ChronicleMotion.effectFast()) { width -> dir * (width / 25) } +
+                                fadeIn(ChronicleMotion.effectFast())) togetherWith
+                                (slideOutHorizontally(ChronicleMotion.effectFast()) { width -> -dir * (width / 25) } +
+                                    fadeOut(ChronicleMotion.effectFast()))
+                        }
+                    },
+                    label = "codex_tab_stage_transition"
+                ) { tab ->
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        when (tab) {
+                            CodexTab.REVIEW_QUEUE -> {
+                                val reviewable = uiState.codexItems.sortedBy { it.retrievabilityPercent }
+                                InkHairlineCard(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("fsrs_briefing_card"),
+                                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                                    borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+                                ) {
+                                    Column(modifier = Modifier.padding(16.dp)) {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(
+                                                Icons.Default.Psychology,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Text(
+                                                text = "DAILY 2-MINUTE CHRONICLE BRIEFING · FSRS-4.5",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.primary,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                        Spacer(modifier = Modifier.height(6.dp))
+                                        if (reviewable.isEmpty()) {
+                                            Text(
+                                                text = "Complete your first story on the Journey Map to seed your Personal Codex. FSRS-4.5 will track memory stability and resurface fading concepts.",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        } else {
+                                            Text(
+                                                text = "${uiState.dueCodexCount} of ${reviewable.size} unlocked concepts ready for active recall reinforcement.",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.onSurface
+                                            )
+                                            Spacer(modifier = Modifier.height(12.dp))
+                                            GradientActionButton(
+                                                text = "Start 2-Minute FSRS Briefing (${reviewable.take(5).size})",
+                                                gradientStart = codexPalette.colors.firstOrNull() ?: MaterialTheme.colorScheme.primary,
+                                                gradientEnd = codexPalette.colors.lastOrNull() ?: MaterialTheme.colorScheme.secondary,
+                                                gradientColors = codexPalette.colors,
+                                                leadingIcon = Icons.Default.Psychology,
+                                                onClick = {
+                                                    briefingQueue = reviewable.take(5)
+                                                    briefingIndex = 0
+                                                    showBriefingAnswer = false
+                                                    briefingActive = true
+                                                },
+                                                modifier = Modifier.testTag("launch_fsrs_briefing_button")
+                                            )
+                                        }
+                                    }
+                                }
+
+                                if (uiState.codexItems.isNotEmpty()) {
+                                    LazyRow(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        items(FsrsQueueFilter.entries, key = { it.name }) { filter ->
+                                            val selected = selectedFsrsFilter == filter
+                                            FilterChip(
+                                                selected = selected,
+                                                onClick = {
+                                                    ChronicleHaptics.tick(haptic)
+                                                    selectedFsrsFilter = filter
+                                                },
+                                                label = {
+                                                    Text(
+                                                        text = filter.label,
+                                                        style = MaterialTheme.typography.labelMedium
+                                                    )
+                                                },
+                                                colors = FilterChipDefaults.filterChipColors(
+                                                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                                ),
+                                                modifier = Modifier.testTag("fsrs_filter_${filter.name.lowercase()}")
+                                            )
+                                        }
+                                    }
                                     Text(
-                                        text = "DAILY 2-MINUTE CHRONICLE BRIEFING · FSRS-4.5",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = FontWeight.Bold
+                                        text = "CODEX MEMORY STABILITY (${filteredCodexItems.size}/${uiState.codexItems.size})",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.secondary
                                     )
                                 }
-                                Spacer(modifier = Modifier.height(6.dp))
-                                if (reviewable.isEmpty()) {
-                                    Text(
-                                        text = "Complete your first story on the Journey Map to seed your Personal Codex. FSRS-4.5 will track memory stability and resurface fading concepts.",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                } else {
-                                    Text(
-                                        text = "${uiState.dueCodexCount} of ${reviewable.size} unlocked concepts ready for active recall reinforcement.",
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Spacer(modifier = Modifier.height(10.dp))
-                                    Button(
-                                        onClick = {
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                            briefingQueue = reviewable.take(5)
-                                            briefingIndex = 0
-                                            showBriefingAnswer = false
-                                            briefingActive = true
-                                        },
-                                        shape = RoundedCornerShape(8.dp),
+                            }
+
+                            CodexTab.CAUSAL_WEB -> {
+                                Text(
+                                    text = "UNLOCKED CAUSAL WEB (${uiState.causalLinks.size} DIRECTED EDGES)",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.secondary
+                                )
+                                if (uiState.causalLinks.isEmpty()) {
+                                    Surface(
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .height(48.dp)
-                                            .testTag("launch_fsrs_briefing_button")
+                                            .testTag("causal_web_empty_state")
                                     ) {
-                                        Text("Start 2-Minute FSRS Briefing (${reviewable.take(5).size} concepts)")
+                                        Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(Icons.Default.Link, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            Spacer(modifier = Modifier.width(10.dp))
+                                            Text(
+                                                text = "Complete stories and Causal Domino labs to map directed Cause -> Effect chains across world history here.",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
                                     }
+                                }
+                            }
+
+                            CodexTab.NOTEBOOK -> {
+                                Text(
+                                    text = "FORENSIC SCHOLAR NOTEBOOK (${uiState.sourceAnnotations.size})",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.secondary
+                                )
+                                if (uiState.sourceAnnotations.isEmpty()) {
+                                    Surface(
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(Icons.Default.EditNote, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            Spacer(modifier = Modifier.width(10.dp))
+                                            Text(
+                                                text = "Corroborated Forensic Lab tags and your own story annotations automatically appear in this scholarly notebook.",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
+                            CodexTab.GLOSSARY -> {
+                                OutlinedTextField(
+                                    value = glossaryQuery,
+                                    onValueChange = { glossaryQuery = it },
+                                    singleLine = true,
+                                    placeholder = {
+                                        Text(
+                                            text = "Search 400+ terms across History, Polity & Philosophy...",
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    },
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = Icons.Default.Search,
+                                            contentDescription = "Search glossary"
+                                        )
+                                    },
+                                    trailingIcon = if (glossaryQuery.isNotEmpty()) {
+                                        {
+                                            IconButton(onClick = { glossaryQuery = "" }) {
+                                                Icon(
+                                                    imageVector = Icons.Default.Close,
+                                                    contentDescription = "Clear search"
+                                                )
+                                            }
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    shape = RoundedCornerShape(16.dp),
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f),
+                                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.65f)
+                                    ),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("codex_glossary_search")
+                                )
+
+                                LazyRow(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    items(GlossaryDisciplineFilter.entries, key = { it.name }) { filter ->
+                                        val selected = selectedDisciplineFilter == filter
+                                        FilterChip(
+                                            selected = selected,
+                                            onClick = {
+                                                ChronicleHaptics.tick(haptic)
+                                                selectedDisciplineFilter = filter
+                                            },
+                                            label = {
+                                                Text(
+                                                    text = filter.label,
+                                                    style = MaterialTheme.typography.labelMedium
+                                                )
+                                            },
+                                            colors = FilterChipDefaults.filterChipColors(
+                                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                            ),
+                                            modifier = Modifier.testTag("glossary_filter_${filter.name.lowercase()}")
+                                        )
+                                    }
+                                }
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = "HISTORICAL & CONCEPTUAL GLOSSARY (${filteredGlossary.size})",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.secondary
+                                    )
+                                    Text(
+                                        text = "Tap any entry for context",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
                                 }
                             }
                         }
                     }
+                }
+            }
 
-                    if (uiState.codexItems.isNotEmpty()) {
-                        item(key = "codex_index_header") {
-                            Text(
-                                text = "CODEX MEMORY STABILITY (${uiState.codexItems.size})",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.secondary
-                            )
+            when (activeTab) {
+                CodexTab.REVIEW_QUEUE -> {
+                    if (uiState.codexItems.isNotEmpty() && filteredCodexItems.isEmpty()) {
+                        item(key = "codex_filter_empty") {
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.40f),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = "No Codex concepts currently match “${selectedFsrsFilter.label}”.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(14.dp)
+                                )
+                            }
                         }
-                        items(uiState.codexItems, key = { it.entity.conceptId }) { item ->
-                            InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
+                    } else {
+                        items(filteredCodexItems, key = { it.entity.conceptId }) { item ->
+                            val barGradient = when {
+                                item.retrievabilityPercent >= 85 -> listOf(GoogleGreenDark, GoogleSkyDark)
+                                item.retrievabilityPercent >= 80 -> listOf(GoogleBlueDark, GoogleSkyDark)
+                                else -> listOf(GoogleCoralDark, GoogleAmberDark)
+                            }
+                            val pillColor = when {
+                                item.retrievabilityPercent >= 85 -> GoogleGreenDark
+                                item.retrievabilityPercent >= 80 -> GoogleBlueDark
+                                else -> GoogleAmberDark
+                            }
+                            val cardInteraction = remember(item.entity.conceptId) { MutableInteractionSource() }
+                            InkHairlineCard(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .tactileSpringPress(
+                                        interactionSource = cardInteraction,
+                                        pressedScale = ChronicleMotion.PRESS_SCALE_CARD
+                                    )
+                                    .clickable(
+                                        interactionSource = cardInteraction,
+                                        indication = LocalIndication.current,
+                                        role = Role.Button
+                                    ) {
+                                        ChronicleHaptics.tick(haptic)
+                                        briefingQueue = listOf(item)
+                                        briefingIndex = 0
+                                        showBriefingAnswer = false
+                                        briefingActive = true
+                                    }
+                                    .testTag("codex_concept_card_${item.entity.conceptId}")
+                            ) {
                                 Column(modifier = Modifier.padding(14.dp)) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
@@ -383,24 +774,39 @@ fun ArchiveScreen(
                                             color = MaterialTheme.colorScheme.onSurface,
                                             modifier = Modifier.weight(1f)
                                         )
-                                        Text(
-                                            text = "${item.retrievabilityPercent}% · ${String.format(Locale.US, "%.1fd", item.entity.stability)} · ${item.entity.reps}r",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = if (item.retrievabilityPercent >= 85) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
-                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Surface(
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = pillColor.copy(alpha = 0.14f),
+                                            border = BorderStroke(1.dp, pillColor.copy(alpha = 0.30f))
+                                        ) {
+                                            Text(
+                                                text = "${item.retrievabilityPercent}% · ${String.format(Locale.US, "%.1fd", item.entity.stability)} · ${item.entity.reps}r",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontFamily = JetBrainsMonoFamily,
+                                                color = pillColor,
+                                                fontWeight = FontWeight.SemiBold,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                            )
+                                        }
                                     }
-                                    Spacer(modifier = Modifier.height(6.dp))
-                                    LinearProgressIndicator(
-                                        progress = { item.retrievabilityPercent / 100f },
-                                        modifier = Modifier.fillMaxWidth().height(4.dp),
-                                        color = if (item.retrievabilityPercent >= 85) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
-                                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    GradientProgressBar(
+                                        progress = item.retrievabilityPercent / 100f,
+                                        gradientColors = barGradient,
+                                        height = 5.dp
                                     )
-                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Spacer(modifier = Modifier.height(8.dp))
                                     Text(
                                         text = item.entity.summary,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Text(
+                                        text = "Tap to launch focused 1-card FSRS review",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                 }
                             }
@@ -409,36 +815,7 @@ fun ArchiveScreen(
                 }
 
                 CodexTab.CAUSAL_WEB -> {
-                    item(key = "causal_web_header") {
-                        Text(
-                            text = "UNLOCKED CAUSAL WEB (${uiState.causalLinks.size} DIRECTED EDGES)",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                    }
-
-                    if (uiState.causalLinks.isEmpty()) {
-                        item(key = "causal_web_empty") {
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("causal_web_empty_state")
-                            ) {
-                                Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Default.Link, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Text(
-                                        text = "Complete stories and Causal Domino labs to map directed Cause -> Effect chains across world history here.",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        }
-                    } else {
+                    if (uiState.causalLinks.isNotEmpty()) {
                         CourseRegistry.allCatalogs.flatMap { it.eras }.forEach { era ->
                             val eraLinks = causalLinksByEra[era.id].orEmpty()
                             if (eraLinks.isNotEmpty()) {
@@ -452,21 +829,30 @@ fun ArchiveScreen(
                                     )
                                 }
                                 items(eraLinks, key = { it.linkId }) { link ->
+                                    val linkInteraction = remember(link.linkId) { MutableInteractionSource() }
                                     Surface(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable(role = Role.Button) {
-                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            .tactileSpringPress(
+                                                interactionSource = linkInteraction,
+                                                pressedScale = ChronicleMotion.PRESS_SCALE_CARD
+                                            )
+                                            .clickable(
+                                                interactionSource = linkInteraction,
+                                                indication = LocalIndication.current,
+                                                role = Role.Button
+                                            ) {
+                                                ChronicleHaptics.tick(haptic)
                                                 inspectedCausalLink = link
                                             }
                                             .testTag("causal_link_card_${link.linkId}"),
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(14.dp),
                                         color = MaterialTheme.colorScheme.surface,
                                         border = BorderStroke(1.dp, accent.primary.copy(alpha = 0.4f))
                                     ) {
                                         Column(modifier = Modifier.padding(14.dp)) {
                                             Surface(
-                                                shape = RoundedCornerShape(4.dp),
+                                                shape = RoundedCornerShape(6.dp),
                                                 color = accent.container
                                             ) {
                                                 Text(
@@ -517,33 +903,7 @@ fun ArchiveScreen(
                 }
 
                 CodexTab.NOTEBOOK -> {
-                    item(key = "annotations_header") {
-                        Text(
-                            text = "FORENSIC SCHOLAR NOTEBOOK (${uiState.sourceAnnotations.size})",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                    }
-                    if (uiState.sourceAnnotations.isEmpty()) {
-                        item(key = "annotations_empty") {
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Default.EditNote, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Text(
-                                        text = "Corroborated Forensic Lab tags and your own story annotations automatically appear in this scholarly notebook.",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        }
-                    } else {
+                    if (uiState.sourceAnnotations.isNotEmpty()) {
                         items(uiState.sourceAnnotations, key = { it.annotationId }) { ann ->
                             InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
                                 Column(modifier = Modifier.padding(14.dp)) {
@@ -620,6 +980,42 @@ fun ArchiveScreen(
                         }
                     }
                 }
+
+                CodexTab.GLOSSARY -> {
+                    if (filteredGlossary.isEmpty()) {
+                        item(key = "glossary_empty") {
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Default.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Text(
+                                        text = "No glossary entries matched “$glossaryQuery”. Try clearing filters or searching another era or concept.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        items(filteredGlossary, key = { "gloss_${it.term}" }) { entry ->
+                            val isExpanded = expandedGlossaryTerms[entry.term] == true
+                            GlossaryIndexCard(
+                                entry = entry,
+                                expanded = isExpanded,
+                                reducedMotion = reducedMotion,
+                                onToggleExpand = {
+                                    ChronicleHaptics.tick(haptic)
+                                    expandedGlossaryTerms[entry.term] = !isExpanded
+                                }
+                            )
+                        }
+                    }
+                }
             }
 
             // Optional Google Sign-In & Cloud Sync Card
@@ -687,9 +1083,13 @@ fun ArchiveScreen(
                 }
             }
 
-            // Obsidian Dark Theme Card
+            // Display & Motion Status Card
             item(key = "polarity_card") {
-                InkHairlineCard(modifier = Modifier.fillMaxWidth()) {
+                InkHairlineCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("display_motion_card")
+                ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -697,21 +1097,27 @@ fun ArchiveScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
                             Text(
-                                text = "APPEARANCE",
+                                text = "DISPLAY & MOTION",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold
                             )
-                            Spacer(modifier = Modifier.height(3.dp))
                             Text(
-                                text = "Obsidian Dark · Material 3",
+                                text = "Atmosphere · ${atmosphere.label}",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Adaptive dark jewel-tone gradients tuned for clear contrast.",
+                                text = if (reducedMotion) {
+                                    "Reduced Motion · On (static surfaces & fade transitions)"
+                                } else {
+                                    "Kinetic Springs · Active (Obsidian Dark · Material 3)"
+                                },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -864,6 +1270,12 @@ fun ArchiveScreen(
                     ) { Text("Done") }
                 } else {
                     val enrichment = enrichmentLookup(currentItem.entity.lessonId)
+                    val progressFraction = ((briefingIndex + 1f) / briefingQueue.size.coerceAtLeast(1)).coerceIn(0f, 1f)
+                    GradientProgressBar(
+                        progress = progressFraction,
+                        gradientColors = codexPalette.colors,
+                        height = 5.dp
+                    )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
@@ -871,12 +1283,14 @@ fun ArchiveScreen(
                         Text(
                             text = "FSRS-4.5 BRIEFING · ${briefingIndex + 1} OF ${briefingQueue.size}",
                             style = MaterialTheme.typography.labelSmall,
+                            fontFamily = JetBrainsMonoFamily,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = "Stability ${String.format(Locale.US, "%.1fd", currentItem.entity.stability)} · ${currentItem.retrievabilityPercent}% recall",
                             style = MaterialTheme.typography.labelSmall,
+                            fontFamily = JetBrainsMonoFamily,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -891,63 +1305,84 @@ fun ArchiveScreen(
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
-                    if (!showBriefingAnswer) {
-                        Button(
-                            onClick = { showBriefingAnswer = true },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(48.dp)
-                                .testTag("fsrs_reveal_button"),
-                            shape = RoundedCornerShape(10.dp)
-                        ) { Text("Reveal Codex Synthesis") }
-                    } else {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                        ) {
-                            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text(currentItem.entity.summary, style = MaterialTheme.typography.bodyMedium)
-                                if (enrichment != null) {
-                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                                    Text(
-                                        text = "BRIDGE TO TODAY: ${enrichment.modernBridge.modernConnection}",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            }
-                        }
-
-                        Text(
-                            text = "How effortlessly did you recall this connection?",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            FsrsRating.entries.forEach { rating ->
-                                val isPrimary = rating == FsrsRating.GOOD || rating == FsrsRating.EASY
-                                Button(
-                                    onClick = {
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        onReviewCodex(currentItem.entity.conceptId, rating)
-                                        showBriefingAnswer = false
-                                        briefingIndex += 1
-                                    },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (isPrimary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-                                        contentColor = if (isPrimary) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                                    ),
-                                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
-                                    shape = RoundedCornerShape(8.dp),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .testTag("fsrs_rate_${rating.name.lowercase()}")
+                    AnimatedContent(
+                        targetState = showBriefingAnswer,
+                        transitionSpec = {
+                            fadeIn(ChronicleMotion.effectFast()) togetherWith
+                                fadeOut(ChronicleMotion.effectFast())
+                        },
+                        label = "fsrs_briefing_reveal"
+                    ) { answerRevealed ->
+                        if (!answerRevealed) {
+                            GradientActionButton(
+                                text = "Reveal Codex Synthesis",
+                                gradientStart = codexPalette.colors.firstOrNull() ?: MaterialTheme.colorScheme.primary,
+                                gradientEnd = codexPalette.colors.lastOrNull() ?: MaterialTheme.colorScheme.secondary,
+                                gradientColors = codexPalette.colors,
+                                onClick = { showBriefingAnswer = true },
+                                modifier = Modifier.testTag("fsrs_reveal_button")
+                            )
+                        } else {
+                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                                 ) {
-                                    Text(rating.label, style = MaterialTheme.typography.labelSmall)
+                                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(currentItem.entity.summary, style = MaterialTheme.typography.bodyMedium)
+                                        if (enrichment != null) {
+                                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                                            Text(
+                                                text = "BRIDGE TO TODAY: ${enrichment.modernBridge.modernConnection}",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                        }
+                                    }
+                                }
+
+                                Text(
+                                    text = "How effortlessly did you recall this connection?",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    FsrsRating.entries.forEach { rating ->
+                                        val (containerColor, contentColor) = when (rating) {
+                                            FsrsRating.AGAIN -> GoogleCoralDarkContainer to OnGoogleCoralDarkContainer
+                                            FsrsRating.HARD -> GoogleAmberDarkContainer to OnGoogleAmberDarkContainer
+                                            FsrsRating.GOOD -> GoogleBlueDarkContainer to OnGoogleBlueDarkContainer
+                                            FsrsRating.EASY -> GoogleGreenDarkContainer to OnGoogleGreenDarkContainer
+                                        }
+                                        Button(
+                                            onClick = {
+                                                ChronicleHaptics.confirm(haptic)
+                                                onReviewCodex(currentItem.entity.conceptId, rating)
+                                                showBriefingAnswer = false
+                                                briefingIndex += 1
+                                            },
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = containerColor,
+                                                contentColor = contentColor
+                                            ),
+                                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
+                                            shape = RoundedCornerShape(10.dp),
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .testTag("fsrs_rate_${rating.name.lowercase()}")
+                                        ) {
+                                            Text(
+                                                text = rating.label,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.SemiBold,
+                                                maxLines = 1
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -1053,21 +1488,144 @@ private fun CloudSyncCardSection(
 }
 
 @Composable
+private fun GlossaryIndexCard(
+    entry: GlossaryEntry,
+    expanded: Boolean,
+    reducedMotion: Boolean,
+    onToggleExpand: () -> Unit
+) {
+    val cardInteraction = remember(entry.term) { MutableInteractionSource() }
+    InkHairlineCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .tactileSpringPress(
+                interactionSource = cardInteraction,
+                pressedScale = ChronicleMotion.PRESS_SCALE_CARD
+            )
+            .clickable(
+                interactionSource = cardInteraction,
+                indication = LocalIndication.current,
+                role = Role.Button,
+                onClick = onToggleExpand
+            )
+            .testTag("glossary_card_${entry.term.lowercase(Locale.US).replace(' ', '_')}")
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = entry.term,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f)
+                ) {
+                    Text(
+                        text = entry.eraAnchor,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontFamily = JetBrainsMonoFamily,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .widthIn(max = 172.dp)
+                            .padding(horizontal = 8.dp, vertical = 3.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(4.dp))
+                Icon(
+                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                    contentDescription = if (expanded) "Collapse details" else "Expand details",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = entry.plainDefinition,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            AnimatedVisibility(
+                visible = expanded,
+                enter = if (reducedMotion) {
+                    fadeIn(ChronicleMotion.effectFast())
+                } else {
+                    expandVertically(ChronicleMotion.spatialSpring()) + fadeIn(ChronicleMotion.effectFast())
+                },
+                exit = if (reducedMotion) {
+                    fadeOut(ChronicleMotion.effectFast())
+                } else {
+                    shrinkVertically(ChronicleMotion.spatialSpring()) + fadeOut(ChronicleMotion.effectFast())
+                }
+            ) {
+                Column(modifier = Modifier.padding(top = 10.dp)) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "WHY IT MATTERS",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(
+                        text = entry.whyItMatters,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    if (entry.aliases.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "Also known as: ${entry.aliases.joinToString(" · ")}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun StatTile(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
-    value: String,
+    numericValue: Int,
     label: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    suffix: String = ""
 ) {
     InkHairlineCard(modifier = modifier) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.height(6.dp))
-            Text(value, style = MaterialTheme.typography.headlineSmall)
-            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            KineticCounterText(
+                targetValue = numericValue,
+                suffix = suffix,
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

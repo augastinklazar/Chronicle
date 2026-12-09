@@ -74,6 +74,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -89,6 +90,19 @@ import kotlinx.coroutines.delay
 import java.util.Calendar
 
 /**
+ * Semantic haptic feedback vocabulary shared across Chronicle navigation, tabs, and FSRS grading.
+ */
+object ChronicleHaptics {
+    fun tick(haptic: HapticFeedback) {
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+    }
+
+    fun confirm(haptic: HapticFeedback) {
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+    }
+}
+
+/**
  * Kinetic word-by-word editorial headline reveal with staggered spring lift and crisp opacity settle.
  * Re-animates smoothly whenever [text] changes (e.g., advancing story chapters).
  */
@@ -102,6 +116,7 @@ fun KineticHeadline(
     staggerDelayMs: Long = 38L,
     centerAligned: Boolean = false
 ) {
+    val reducedMotion = LocalReducedMotion.current
     val words = remember(text) { text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() } }
 
     FlowRow(
@@ -110,33 +125,38 @@ fun KineticHeadline(
         verticalArrangement = Arrangement.spacedBy(0.dp)
     ) {
         words.forEachIndexed { index, word ->
-            var revealed by remember(text, index) { mutableStateOf(false) }
-            LaunchedEffect(text, index) {
-                delay(index * staggerDelayMs)
-                revealed = true
-            }
-            val alpha by animateFloatAsState(
-                targetValue = if (revealed) 1f else 0f,
-                animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
-                label = "kinetic_word_alpha_$index"
-            )
-            val translateY by animateFloatAsState(
-                targetValue = if (revealed) 0f else 18f,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioLowBouncy,
-                    stiffness = Spring.StiffnessMediumLow
-                ),
-                label = "kinetic_word_y_$index"
-            )
-            Text(
-                text = word,
-                style = style,
-                color = color,
-                modifier = Modifier.graphicsLayer {
-                    this.alpha = alpha
-                    translationY = translateY
+            if (reducedMotion) {
+                Text(
+                    text = word,
+                    style = style,
+                    color = color
+                )
+            } else {
+                var revealed by remember(text, index) { mutableStateOf(false) }
+                LaunchedEffect(text, index) {
+                    delay(index * staggerDelayMs)
+                    revealed = true
                 }
-            )
+                val alpha by animateFloatAsState(
+                    targetValue = if (revealed) 1f else 0f,
+                    animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
+                    label = "kinetic_word_alpha_$index"
+                )
+                val translateY by animateFloatAsState(
+                    targetValue = if (revealed) 0f else 18f,
+                    animationSpec = ChronicleMotion.expressiveSpring(),
+                    label = "kinetic_word_y_$index"
+                )
+                Text(
+                    text = word,
+                    style = style,
+                    color = color,
+                    modifier = Modifier.graphicsLayer {
+                        this.alpha = alpha
+                        translationY = translateY
+                    }
+                )
+            }
         }
     }
 }
@@ -219,25 +239,27 @@ fun GradientProgressBar(
     height: Dp = 6.dp,
     trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest
 ) {
+    val reducedMotion = LocalReducedMotion.current
     val clamped = progress.coerceIn(0f, 1f)
     val animatedProgress by animateFloatAsState(
         targetValue = clamped,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioNoBouncy,
-            stiffness = Spring.StiffnessMediumLow
-        ),
+        animationSpec = if (reducedMotion) tween(0) else ChronicleMotion.spatialSpring(),
         label = "gradient_progress"
     )
-    val sheenTransition = rememberInfiniteTransition(label = "progress_sheen")
-    val sheenPhaseState = sheenTransition.animateFloat(
-        initialValue = -0.6f,
-        targetValue = 1.6f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 3600, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "progress_sheen_phase"
-    )
+    val sheenPhaseState = if (!reducedMotion) {
+        val sheenTransition = rememberInfiniteTransition(label = "progress_sheen")
+        sheenTransition.animateFloat(
+            initialValue = -0.6f,
+            targetValue = 1.6f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 3600, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "progress_sheen_phase"
+        )
+    } else {
+        null
+    }
 
     Box(
         modifier = modifier
@@ -257,7 +279,7 @@ fun GradientProgressBar(
                         drawContent()
                         val w = size.width
                         val h = size.height
-                        if (w > 4f && h > 0f) {
+                        if (sheenPhaseState != null && w > 4f && h > 0f) {
                             val cx = w * sheenPhaseState.value
                             val band = (w * 0.42f).coerceAtLeast(36f)
                             drawRect(
@@ -297,26 +319,28 @@ fun GradientActionButton(
     contentColor: Color? = null
 ) {
     val haptic = LocalHapticFeedback.current
+    val reducedMotion = LocalReducedMotion.current
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (isPressed && enabled) 0.972f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        ),
+        targetValue = if (isPressed && enabled && !reducedMotion) ChronicleMotion.PRESS_SCALE_BUTTON else 1f,
+        animationSpec = ChronicleMotion.snappySpring(),
         label = "cta_press_scale"
     )
-    val sheenTransition = rememberInfiniteTransition(label = "cta_sheen")
-    val sheenPhaseState = sheenTransition.animateFloat(
-        initialValue = -0.8f,
-        targetValue = 1.8f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 4400, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "cta_sheen_phase"
-    )
+    val sheenPhaseState = if (!reducedMotion && enabled) {
+        val sheenTransition = rememberInfiniteTransition(label = "cta_sheen")
+        sheenTransition.animateFloat(
+            initialValue = -0.8f,
+            targetValue = 1.8f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 4400, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "cta_sheen_phase"
+        )
+    } else {
+        null
+    }
 
     val activeColors = gradientColors?.takeIf { it.size >= 2 } ?: listOf(gradientStart, gradientEnd)
     val resolvedContentColor = contentColor ?: run {
@@ -339,7 +363,7 @@ fun GradientActionButton(
             )
             .drawWithContent {
                 drawContent()
-                if (enabled) {
+                if (enabled && sheenPhaseState != null) {
                     val w = size.width
                     val h = size.height
                     val cx = w * sheenPhaseState.value
@@ -374,7 +398,7 @@ fun GradientActionButton(
                 indication = null,
                 role = Role.Button
             ) {
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                ChronicleHaptics.tick(haptic)
                 onClick()
             },
         contentAlignment = Alignment.Center

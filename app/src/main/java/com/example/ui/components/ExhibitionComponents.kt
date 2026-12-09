@@ -3,11 +3,10 @@ package com.example.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -26,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -41,7 +41,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,6 +59,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -66,12 +71,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ui.theme.ChronicleMotion
 import com.example.ui.theme.GoogleBlue
 import com.example.ui.theme.GoogleDisplayFamily
 import com.example.ui.theme.GoogleGreen
 import com.example.ui.theme.GoogleRed
 import com.example.ui.theme.GoogleYellow
 import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.LocalReducedMotion
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -87,17 +94,22 @@ fun Modifier.vintagePaperBackdrop(): Modifier {
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
     val secondaryContainer = MaterialTheme.colorScheme.secondaryContainer
     val isDark = LocalChronicleDarkMode.current
+    val reducedMotion = LocalReducedMotion.current
 
-    val infiniteTransition = rememberInfiniteTransition(label = "m3_ambient_drift")
-    val phaseState = infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = (2f * PI).toFloat(),
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 26000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "m3_ambient_phase"
-    )
+    val phaseState = if (!reducedMotion) {
+        val infiniteTransition = rememberInfiniteTransition(label = "m3_ambient_drift")
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = (2f * PI).toFloat(),
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 26000, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "m3_ambient_phase"
+        )
+    } else {
+        null
+    }
 
     return this
         .background(bg)
@@ -125,7 +137,7 @@ fun Modifier.vintagePaperBackdrop(): Modifier {
             )
 
             onDrawBehind {
-                val phase = phaseState.value
+                val phase = phaseState?.value ?: 0.5f
                 val dx = cos(phase) * w * 0.05f
                 val dy = sin(phase) * h * 0.025f
 
@@ -147,16 +159,21 @@ fun GoogleFourColorDots(
     modifier: Modifier = Modifier,
     dotSize: Dp = 6.dp
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "google_dots_wave")
-    val wavePhase = infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = (2f * PI).toFloat(),
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 2800, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "google_dots_phase"
-    )
+    val reducedMotion = LocalReducedMotion.current
+    val wavePhase = if (!reducedMotion) {
+        val infiniteTransition = rememberInfiniteTransition(label = "google_dots_wave")
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = (2f * PI).toFloat(),
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 2800, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "google_dots_phase"
+        )
+    } else {
+        null
+    }
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -166,13 +183,19 @@ fun GoogleFourColorDots(
             Box(
                 modifier = Modifier
                     .size(dotSize)
-                    .graphicsLayer {
-                        val wave = sin(wavePhase.value - idx * 0.7f)
-                        translationY = -wave * 2.2f
-                        val scale = 0.92f + (wave + 1f) * 0.08f
-                        scaleX = scale
-                        scaleY = scale
-                    }
+                    .then(
+                        if (wavePhase != null) {
+                            Modifier.graphicsLayer {
+                                val wave = sin(wavePhase.value - idx * 0.7f)
+                                translationY = -wave * 2.2f
+                                val scale = 0.92f + (wave + 1f) * 0.08f
+                                scaleX = scale
+                                scaleY = scale
+                            }
+                        } else {
+                            Modifier
+                        }
+                    )
                     .clip(CircleShape)
                     .background(color)
             )
@@ -231,16 +254,21 @@ fun CircularArchivalStamp(
     size: Dp = 60.dp,
     modifier: Modifier = Modifier
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "m3_badge_spin")
-    val angleState = infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 36000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "m3_badge_angle"
-    )
+    val reducedMotion = LocalReducedMotion.current
+    val angleState = if (!reducedMotion) {
+        val infiniteTransition = rememberInfiniteTransition(label = "m3_badge_spin")
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 36000, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "m3_badge_angle"
+        )
+    } else {
+        null
+    }
 
     Box(
         modifier = modifier.size(size),
@@ -266,7 +294,7 @@ fun CircularArchivalStamp(
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
-                .graphicsLayer { rotationZ = angleState.value }
+                .graphicsLayer { rotationZ = angleState?.value ?: 0f }
         ) {
             val r = this.size.minDimension / 2f
             val center = Offset(this.size.width / 2f, this.size.height / 2f)
@@ -363,9 +391,16 @@ data class ManilaFolderTabItem(
     val gradientColors: List<Color>? = null
 )
 
+private data class TabPillBounds(
+    val xPx: Float,
+    val widthPx: Int,
+    val heightPx: Int
+)
+
 /**
  * Material 3 Expressive Segmented Pill Selector Strip.
- * Uses clean tonal containers, multi-color gradient active pill indicators, and tactile spring feedback.
+ * Uses clean tonal containers, a spring-animated sliding pill indicator tracking measured tab bounds,
+ * auto-scrolling for 5+ tabs, and tactile haptic feedback.
  */
 @Composable
 fun StackedManilaFolderTabs(
@@ -376,12 +411,58 @@ fun StackedManilaFolderTabs(
     testTagPrefix: String = "folder_tab"
 ) {
     val haptic = LocalHapticFeedback.current
+    val reducedMotion = LocalReducedMotion.current
+    val density = LocalDensity.current
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
     val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer
     val surfaceContainer = MaterialTheme.colorScheme.surfaceContainer
     val onSurfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant
 
     val useScrollable = tabs.size > 4
+    val scrollState = rememberScrollState()
+    val tabBounds = remember { mutableStateMapOf<String, TabPillBounds>() }
+    val selectedTab = tabs.firstOrNull { it.id == selectedId }
+    val selectedBounds = tabBounds[selectedId]
+
+    val targetStartColor = selectedTab?.gradientColors?.firstOrNull() ?: primaryContainer
+    val targetEndColor = selectedTab?.gradientColors?.lastOrNull() ?: primaryContainer
+    val pillStartColor by animateColorAsState(
+        targetValue = targetStartColor,
+        animationSpec = ChronicleMotion.effectFast(),
+        label = "m3_sliding_pill_start"
+    )
+    val pillEndColor by animateColorAsState(
+        targetValue = targetEndColor,
+        animationSpec = ChronicleMotion.effectFast(),
+        label = "m3_sliding_pill_end"
+    )
+
+    val targetOffsetDp = with(density) { (selectedBounds?.xPx ?: 0f).toDp() }
+    val targetWidthDp = with(density) { (selectedBounds?.widthPx ?: 0).toDp() }
+    val targetHeightDp = with(density) { (selectedBounds?.heightPx ?: 0).toDp() }
+
+    val animatedOffsetX by animateDpAsState(
+        targetValue = targetOffsetDp,
+        animationSpec = if (reducedMotion) tween(0) else ChronicleMotion.snappySpring(),
+        label = "m3_sliding_pill_x"
+    )
+    val animatedWidth by animateDpAsState(
+        targetValue = targetWidthDp,
+        animationSpec = if (reducedMotion) tween(0) else ChronicleMotion.snappySpring(),
+        label = "m3_sliding_pill_w"
+    )
+
+    LaunchedEffect(selectedId, selectedBounds, useScrollable) {
+        if (useScrollable && selectedBounds != null) {
+            val targetScroll = (selectedBounds.xPx - 48f).coerceAtLeast(0f).toInt()
+            if (reducedMotion) {
+                scrollState.scrollTo(targetScroll)
+            } else {
+                scrollState.animateScrollTo(targetScroll)
+            }
+        }
+    }
+
     Surface(
         shape = RoundedCornerShape(24.dp),
         color = surfaceContainer.copy(alpha = 0.84f),
@@ -397,10 +478,10 @@ fun StackedManilaFolderTabs(
         ),
         modifier = modifier.fillMaxWidth()
     ) {
-        val rowModifier = if (useScrollable) {
+        val containerModifier = if (useScrollable) {
             Modifier
                 .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
+                .horizontalScroll(scrollState)
                 .padding(4.dp)
         } else {
             Modifier
@@ -408,82 +489,106 @@ fun StackedManilaFolderTabs(
                 .padding(4.dp)
         }
 
-        Row(
-            modifier = rowModifier,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            tabs.forEachIndexed { index, tab ->
-                val isSelected = tab.id == selectedId
-                val hasMultiGradient = isSelected && !tab.gradientColors.isNullOrEmpty() && tab.gradientColors.size >= 2
-                val pillBg by animateColorAsState(
-                    targetValue = if (isSelected && !hasMultiGradient) primaryContainer else Color.Transparent,
-                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                    label = "m3_pill_bg_$index"
-                )
-                val pillFg by animateColorAsState(
-                    targetValue = when {
-                        hasMultiGradient -> Color.White
-                        isSelected -> onPrimaryContainer
-                        else -> onSurfaceVariant
-                    },
-                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                    label = "m3_pill_fg_$index"
-                )
-
-                val itemMod = if (useScrollable) {
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                } else {
-                    Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                }
-
+        Box(modifier = containerModifier) {
+            if (selectedBounds != null && targetWidthDp > 0.dp && targetHeightDp > 0.dp) {
                 Box(
-                    modifier = itemMod
-                        .then(
-                            if (hasMultiGradient) {
-                                Modifier.background(Brush.horizontalGradient(tab.gradientColors!!))
-                            } else {
-                                Modifier.background(pillBg)
-                            }
+                    modifier = Modifier
+                        .offset(x = animatedOffsetX)
+                        .size(width = animatedWidth, height = targetHeightDp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(
+                            Brush.horizontalGradient(listOf(pillStartColor, pillEndColor))
                         )
-                        .clickable(role = Role.Tab) {
-                            if (!isSelected) {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onSelect(tab.id)
+                )
+            }
+
+            Row(
+                modifier = if (useScrollable) Modifier else Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                tabs.forEachIndexed { index, tab ->
+                    val isSelected = tab.id == selectedId
+                    val hasMultiGradient = isSelected && !tab.gradientColors.isNullOrEmpty() && tab.gradientColors.size >= 2
+                    val fallbackSelectedBg = isSelected && selectedBounds == null
+                    val pillFg by animateColorAsState(
+                        targetValue = when {
+                            hasMultiGradient -> Color.White
+                            isSelected -> onPrimaryContainer
+                            else -> onSurfaceVariant
+                        },
+                        animationSpec = ChronicleMotion.effectFast(),
+                        label = "m3_pill_fg_$index"
+                    )
+
+                    val itemMod = if (useScrollable) {
+                        Modifier
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                    } else {
+                        Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                    }
+
+                    Box(
+                        modifier = itemMod
+                            .onGloballyPositioned { coords ->
+                                val next = TabPillBounds(
+                                    xPx = coords.positionInParent().x,
+                                    widthPx = coords.size.width,
+                                    heightPx = coords.size.height
+                                )
+                                if (tabBounds[tab.id] != next) {
+                                    tabBounds[tab.id] = next
+                                }
                             }
-                        }
-                        .testTag("${testTagPrefix}_${tab.id}"),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = tab.label,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            color = pillFg,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        if (!tab.badge.isNullOrBlank()) {
-                            Text(
-                                text = tab.badge,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                                color = when {
-                                    hasMultiGradient -> Color.White.copy(alpha = 0.88f)
-                                    isSelected -> MaterialTheme.colorScheme.primary
-                                    else -> onSurfaceVariant.copy(alpha = 0.78f)
-                                },
-                                maxLines = 1
+                            .then(
+                                if (fallbackSelectedBg) {
+                                    if (hasMultiGradient) {
+                                        Modifier.background(Brush.horizontalGradient(tab.gradientColors!!))
+                                    } else {
+                                        Modifier.background(primaryContainer)
+                                    }
+                                } else {
+                                    Modifier
+                                }
                             )
+                            .clickable(role = Role.Tab) {
+                                if (!isSelected) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onSelect(tab.id)
+                                }
+                            }
+                            .testTag("${testTagPrefix}_${tab.id}"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                text = tab.label,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                color = pillFg,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            if (!tab.badge.isNullOrBlank()) {
+                                Text(
+                                    text = tab.badge,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                    color = when {
+                                        hasMultiGradient -> Color.White.copy(alpha = 0.88f)
+                                        isSelected -> MaterialTheme.colorScheme.primary
+                                        else -> onSurfaceVariant.copy(alpha = 0.78f)
+                                    },
+                                    maxLines = 1
+                                )
+                            }
                         }
                     }
                 }

@@ -1,10 +1,6 @@
 package com.example.ui.components
 
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,6 +10,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -23,8 +20,10 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.ui.theme.ChronicleMotion
 import com.example.ui.theme.GradientTemplateStyle
 import com.example.ui.theme.LocalAtmosphereChoice
+import com.example.ui.theme.LocalReducedMotion
 import kotlinx.coroutines.delay
 
 /**
@@ -34,11 +33,13 @@ import kotlinx.coroutines.delay
  */
 fun Modifier.everChangingHomeAuroraBackdrop(): Modifier = composed {
     val atmosphere = LocalAtmosphereChoice.current
+    val reducedMotion = LocalReducedMotion.current
     val resolved = atmosphere.resolve(GradientTemplateStyle.GOOGLE_PRISM)
     this.premiumGradientTemplate(
         style = resolved,
         intensity = 0.42f,
-        scrimOverlay = false
+        scrimOverlay = false,
+        animate = !reducedMotion
     )
 }
 
@@ -89,6 +90,7 @@ fun Modifier.contextualMultiColorBackdrop(
     preferredTemplate: GradientTemplateStyle = GradientTemplateStyle.GOOGLE_PRISM
 ): Modifier = composed {
     val atmosphere = LocalAtmosphereChoice.current
+    val reducedMotion = LocalReducedMotion.current
     val resolvedStyle = atmosphere.resolve(preferredTemplate)
     val useOverrides = atmosphere.fixedTemplate == null && colors.size >= 3
     val normalizedIntensity = (intensity * 0.45f).coerceIn(0.24f, 0.72f)
@@ -99,44 +101,48 @@ fun Modifier.contextualMultiColorBackdrop(
         scrimOverlay = false,
         voidTint = if (useOverrides) colors[0] else null,
         midTint = if (useOverrides) colors[1] else null,
-        luminousTint = if (useOverrides) colors[2] else null
+        luminousTint = if (useOverrides) colors[2] else null,
+        animate = !reducedMotion
     )
 }
 
 /**
  * Staggered spring-physics entrance reveal for cards and list items.
- * Delivers signature Google Material 3 Expressive upward glide + gentle scale-in.
+ * Persists revealed state via [rememberSaveable] to prevent scroll-replay flicker,
+ * short-circuits immediately when [LocalReducedMotion] is active or [index] exceeds
+ * [ChronicleMotion.STAGGER_CAP_INDEX], and uses [ChronicleMotion] tokens.
  */
 fun Modifier.staggeredMotionReveal(
     index: Int,
     key: Any? = Unit,
-    staggerMs: Long = 55L,
-    slideDistancePx: Float = 36f
+    staggerMs: Long = ChronicleMotion.STAGGER_ITEM_MS,
+    slideDistancePx: Float = 32f
 ): Modifier = composed {
-    var visible by remember(key) { mutableStateOf(false) }
-    LaunchedEffect(key) {
-        delay((index.coerceAtMost(8)) * staggerMs)
-        visible = true
+    val reducedMotion = LocalReducedMotion.current
+    if (reducedMotion || index > ChronicleMotion.STAGGER_CAP_INDEX) {
+        return@composed this
+    }
+    val saveKey = remember(key, index) { "${key?.hashCode() ?: 0}_$index" }
+    var hasRevealed by rememberSaveable(saveKey) { mutableStateOf(false) }
+    LaunchedEffect(saveKey) {
+        if (!hasRevealed) {
+            delay(index.coerceAtLeast(0) * staggerMs)
+            hasRevealed = true
+        }
     }
     val alpha by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(durationMillis = 380, easing = FastOutSlowInEasing),
+        targetValue = if (hasRevealed) 1f else 0f,
+        animationSpec = ChronicleMotion.effectStandard(),
         label = "stagger_alpha_$index"
     )
     val offsetY by animateFloatAsState(
-        targetValue = if (visible) 0f else slideDistancePx,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioLowBouncy,
-            stiffness = Spring.StiffnessMediumLow
-        ),
+        targetValue = if (hasRevealed) 0f else slideDistancePx,
+        animationSpec = ChronicleMotion.expressiveSpring(),
         label = "stagger_y_$index"
     )
     val scale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.965f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioLowBouncy,
-            stiffness = Spring.StiffnessMediumLow
-        ),
+        targetValue = if (hasRevealed) 1f else 0.965f,
+        animationSpec = ChronicleMotion.expressiveSpring(),
         label = "stagger_scale_$index"
     )
     this.graphicsLayer {

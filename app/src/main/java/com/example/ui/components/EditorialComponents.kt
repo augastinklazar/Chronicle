@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import com.example.model.HistoricalEra
 import com.example.ui.theme.CormorantDisplayFamily
 import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.eraAccentFor
 import kotlin.math.PI
 import kotlin.math.cos
@@ -121,11 +122,12 @@ fun WaxSealBadge(
     pulseHalo: Boolean = false,
     modifier: Modifier = Modifier
 ) {
+    val reducedMotion = LocalReducedMotion.current
     Box(
         modifier = modifier.size(size),
         contentAlignment = Alignment.Center
     ) {
-        if (pulseHalo) {
+        if (pulseHalo && !reducedMotion) {
             val infiniteTransition = rememberInfiniteTransition(label = "seal_pulse")
             val pulseScaleState = infiniteTransition.animateFloat(
                 initialValue = 1.0f,
@@ -345,16 +347,21 @@ private fun ModernOrbitalCanvasArt(
     paperColor: Color,
     modifier: Modifier = Modifier
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "orbital_banner")
-    val orbitAngleState = infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = (2f * PI).toFloat(),
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 16000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "satellite_orbit"
-    )
+    val reducedMotion = LocalReducedMotion.current
+    val orbitAngleState = if (!reducedMotion) {
+        val infiniteTransition = rememberInfiniteTransition(label = "orbital_banner")
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = (2f * PI).toFloat(),
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 16000, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "satellite_orbit"
+        )
+    } else {
+        null
+    }
 
     Canvas(
         modifier = modifier.background(
@@ -367,7 +374,7 @@ private fun ModernOrbitalCanvasArt(
             )
         )
     ) {
-        val orbitAngle = orbitAngleState.value
+        val orbitAngle = orbitAngleState?.value ?: 0.8f
         val cx = size.width * 0.5f
         val cy = size.height * 0.52f
         val radius = size.minDimension * 0.34f

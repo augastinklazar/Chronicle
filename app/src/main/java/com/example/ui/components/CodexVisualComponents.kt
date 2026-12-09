@@ -1,14 +1,19 @@
 package com.example.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -27,8 +32,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -44,7 +55,10 @@ import com.example.data.local.CausalLinkEntity
 import com.example.data.local.LessonProgressEntity
 import com.example.data.local.MasteryTelemetryEntity
 import com.example.model.MasteryTier
+import com.example.ui.theme.ChronicleMotion
+import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.LocalChronicleDarkMode
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.eraAccentFor
 import kotlin.math.PI
 import kotlin.math.cos
@@ -64,6 +78,7 @@ fun MasteryPentagonRadarCard(
     activeTier: MasteryTier,
     modifier: Modifier = Modifier
 ) {
+    val reducedMotion = LocalReducedMotion.current
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
     val outline = MaterialTheme.colorScheme.outline
@@ -77,6 +92,17 @@ fun MasteryPentagonRadarCard(
         "Synthesis" to telemetry.synthesisScore
     )
     val normalized = axes.map { (_, score) -> (score / 100f).coerceIn(0.12f, 1f) }
+    var mounted by remember { mutableStateOf(reducedMotion) }
+    LaunchedEffect(Unit) {
+        mounted = true
+    }
+    val radarSpec = if (reducedMotion) tween<Float>(0) else ChronicleMotion.expressiveSpring()
+    val r0 by animateFloatAsState(if (mounted) normalized[0] else 0.15f, radarSpec, label = "radar_0")
+    val r1 by animateFloatAsState(if (mounted) normalized[1] else 0.15f, radarSpec, label = "radar_1")
+    val r2 by animateFloatAsState(if (mounted) normalized[2] else 0.15f, radarSpec, label = "radar_2")
+    val r3 by animateFloatAsState(if (mounted) normalized[3] else 0.15f, radarSpec, label = "radar_3")
+    val r4 by animateFloatAsState(if (mounted) normalized[4] else 0.15f, radarSpec, label = "radar_4")
+    val animatedRadii = listOf(r0, r1, r2, r3, r4)
 
     InkHairlineCard(
         modifier = modifier
@@ -110,6 +136,7 @@ fun MasteryPentagonRadarCard(
                     Text(
                         text = "T${activeTier.level}/5",
                         style = MaterialTheme.typography.labelMedium,
+                        fontFamily = JetBrainsMonoFamily,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -165,7 +192,7 @@ fun MasteryPentagonRadarCard(
                     val points = mutableListOf<Offset>()
                     for (i in 0 until 5) {
                         val angle = (-PI / 2.0) + (2.0 * PI * i / 5.0)
-                        val r = maxR * normalized[i]
+                        val r = maxR * animatedRadii[i]
                         val pt = Offset(cx + (r * cos(angle)).toFloat(), cy + (r * sin(angle)).toFloat())
                         points.add(pt)
                         if (i == 0) dataPath.moveTo(pt.x, pt.y) else dataPath.lineTo(pt.x, pt.y)
@@ -185,22 +212,45 @@ fun MasteryPentagonRadarCard(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    axes.forEach { (axisName, score) ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                    axes.forEachIndexed { index, (axisName, score) ->
+                        val barFraction = animatedRadii[index].coerceIn(0.08f, 1f)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(surfaceVariant.copy(alpha = 0.24f))
                         ) {
-                            Text(
-                                text = axisName,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Text(
-                                text = "$score pts",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .matchParentSize()
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth(barFraction)
+                                        .fillMaxHeight()
+                                        .background(primary.copy(alpha = 0.16f))
+                                )
+                            }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = axisName,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = "$score pts",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontFamily = JetBrainsMonoFamily,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
                         }
                     }
                 }
