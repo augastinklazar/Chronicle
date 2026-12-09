@@ -14,6 +14,7 @@ object CourseRegistry {
     const val COURSE_INDIAN_POLITY = "indian_polity"
     const val COURSE_COMPARATIVE_POLITY = "comparative_political_systems"
     const val COURSE_CONSTITUTIONAL_THEORY = "constitutional_theory"
+    const val COURSE_GOVERNANCE_GLOBAL = "governance_global_order"
 
     val mainTopics: List<MainTopic> = listOf(
         MainTopic(
@@ -88,14 +89,14 @@ object CourseRegistry {
                     accentHex = 0xFF9F1239
                 ),
                 SubtopicCourse(
-                    id = "governance_global_order",
+                    id = COURSE_GOVERNANCE_GLOBAL,
                     mainTopicId = "polity",
                     title = "Governance & Global Institutions",
-                    subtitle = "State Capacity, Regulators, Fiscal Power & International Law",
-                    eraCount = 4,
-                    lessonCount = 16,
-                    packAssetPath = "",
-                    isAvailable = false,
+                    subtitle = "State Capacity, Policy Cycles, Regulators, DPI, Budgets & Civic Voice",
+                    eraCount = GovernanceGlobalCatalog.eras.size,
+                    lessonCount = GovernanceGlobalCatalog.allLessons.size,
+                    packAssetPath = "packs/governance_global_pack_v1.json",
+                    isAvailable = true,
                     accentHex = 0xFF0F766E
                 )
             )
@@ -200,7 +201,8 @@ object CourseRegistry {
         IndianHistoryCatalog,
         IndianPolityCatalog,
         ComparativePolityCatalog,
-        ConstitutionalTheoryCatalog
+        ConstitutionalTheoryCatalog,
+        GovernanceGlobalCatalog
     )
 
     val liveCourses: List<SubtopicCourse> = mainTopics

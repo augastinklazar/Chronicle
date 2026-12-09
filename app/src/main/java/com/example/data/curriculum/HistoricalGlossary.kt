@@ -1490,6 +1490,145 @@ object HistoricalGlossary {
             plainDefinition = "Jürgen Habermas's vision of pluralistic civic solidarity anchored in shared commitment to equal constitutional rights and fair democratic procedures rather than ethnic or cultural homogeneity.",
             whyItMatters = "Offers diverse modern democracies a principled bond that welcomes honest self-critique whenever reality falls short of constitutional ideals.",
             eraAnchor = "Jürgen Habermas · 1986"
+        ),
+        // ─── Governance & Global Institutions Glossary ───────────────────────
+        GlossaryEntry(
+            term = "Street-Level Bureaucrat",
+            aliases = listOf("street-level bureaucrats", "street-level bureaucracy"),
+            plainDefinition = "Michael Lipsky's term for frontline public workers—teachers, beat police officers, nurses, and tax clerks—whose daily triage decisions under resource limits effectively define what public policy means in practice.",
+            whyItMatters = "Explains why top-down laws stall unless governments also reform frontline workloads, training, and local incentives.",
+            eraAnchor = "Michael Lipsky · 1980"
+        ),
+        GlossaryEntry(
+            term = "Flailing State",
+            aliases = listOf("flailing states"),
+            plainDefinition = "Economist Lant Pritchett's diagnosis of states whose elite national institutions (central banks, election boards, space agencies) perform brilliantly while routine district offices fail to deliver basic services reliably.",
+            whyItMatters = "Separates episodic national logistical successes from the harder daily challenge of building local administrative capacity.",
+            eraAnchor = "Lant Pritchett · 2009"
+        ),
+        GlossaryEntry(
+            term = "Cobra Effect",
+            aliases = listOf("perverse incentive", "perverse incentives"),
+            plainDefinition = "An unintended policy backfire—named after colonial Delhi's cobra bounty that spurred snake breeding—where poorly designed incentives worsen the very problem a government tried to solve.",
+            whyItMatters = "Reminds policymakers to model human responses and run small field pilots before rolling out nationwide subsidies or penalties.",
+            eraAnchor = "Public Policy Design"
+        ),
+        GlossaryEntry(
+            term = "Randomized Controlled Trial (RCT)",
+            aliases = listOf("Randomized Controlled Trials", "RCT", "RCTs"),
+            plainDefinition = "An experimental policy evaluation method—popularized by Nobel laureates Banerjee, Duflo, and Kremer—randomly assigning communities to treatment and control groups to isolate what truly works.",
+            whyItMatters = "Replaces ideological guesswork with hard causal evidence before spending billions scaling social programs.",
+            eraAnchor = "Banerjee, Duflo & Kremer · 2019"
+        ),
+        GlossaryEntry(
+            term = "Delegated Legislation",
+            aliases = listOf("subordinate legislation", "administrative rulemaking"),
+            plainDefinition = "Technical rules, safety standards, and tariffs issued by expert ministries or independent regulators under authority granted by a parent parliamentary statute.",
+            whyItMatters = "Allows modern states to regulate fast-moving telecom, finance, and drug safety markets—while demanding notice-and-comment transparency and judicial oversight.",
+            eraAnchor = "Modern Administrative State"
+        ),
+        GlossaryEntry(
+            term = "Regulatory Capture",
+            aliases = listOf("captured regulator", "revolving door"),
+            plainDefinition = "Nobel economist George Stigler's warning that regulated industries can co-opt the very agencies meant to police them—using lobbying, technical dominance, and post-retirement jobs to block competitors.",
+            whyItMatters = "Demonstrates why independent regulators require public consultations, reasoned written orders, and strict cooling-off periods.",
+            eraAnchor = "George Stigler · 1971"
+        ),
+        GlossaryEntry(
+            term = "Digital Public Infrastructure (DPI)",
+            aliases = listOf("Digital Public Infrastructure", "DPI", "India Stack", "X-Road"),
+            plainDefinition = "Open, interoperable digital rails—such as identity verification, real-time payments (UPI), and encrypted data exchange (Estonia's X-Road)—built as shared public utilities rather than closed private monopolies.",
+            whyItMatters = "Slashes transaction friction and expands inclusion at population scale when paired with strong privacy laws and offline human fallbacks.",
+            eraAnchor = "Estonia & India · 2001 – Present"
+        ),
+        GlossaryEntry(
+            term = "Revenue Expenditure",
+            aliases = listOf("Revex", "revenue spending"),
+            plainDefinition = "Recurring government outlays—such as civil-service salaries, pensions, interest payments, and routine subsidies—that keep the state running without creating lasting physical or financial assets.",
+            whyItMatters = "Borrowing heavily to fund routine Revenue Expenditure crowds out productive public investment and burdens future taxpayers.",
+            eraAnchor = "Public Finance"
+        ),
+        GlossaryEntry(
+            term = "Capital Expenditure",
+            aliases = listOf("Capex", "capital spending"),
+            plainDefinition = "Government spending that builds long-lived public assets—highways, railways, power grids, labs, schools, and hospitals—or reduces long-term liabilities.",
+            whyItMatters = "Generates a far higher multi-year economic multiplier than routine consumption spending, boosting future productivity and tax revenues.",
+            eraAnchor = "Public Finance"
+        ),
+        GlossaryEntry(
+            term = "Fiscal Deficit",
+            plainDefinition = "The gap between a government's total annual expenditure and its non-borrowing receipts—representing the total new debt the state must borrow that year.",
+            whyItMatters = "Tracks sovereign borrowing sustainability, inflation risk, and how much private credit government borrowing absorbs.",
+            eraAnchor = "FRBM & Macroeconomics"
+        ),
+        GlossaryEntry(
+            term = "Primary Deficit",
+            plainDefinition = "A government's Fiscal Deficit minus interest payments on previously accumulated debt—revealing whether current-year policy spending exceeds current revenues on its own.",
+            whyItMatters = "Separates inherited debt-service burdens from today's active fiscal discipline.",
+            eraAnchor = "Public Finance"
+        ),
+        GlossaryEntry(
+            term = "Consolidated Fund",
+            aliases = listOf("Consolidated Fund of India"),
+            plainDefinition = "The central treasury account into which all tax revenues, loans, and repayments flow—governed by the constitutional rule that no money may be withdrawn without legislative Appropriation Act approval.",
+            whyItMatters = "Operationalizes Parliament's historic 'power of the purse' over executive spending.",
+            eraAnchor = "Article 266 · Public Finance"
+        ),
+        GlossaryEntry(
+            term = "Budget Guillotine",
+            aliases = listOf("guillotine"),
+            plainDefinition = "A parliamentary procedure putting all remaining undiscussed ministerial spending demands to an immediate block vote when the scheduled budget debate deadline expires.",
+            whyItMatters = "Reveals a real-world oversight gap when sprawling budgets pass without detailed line-by-line legislative scrutiny.",
+            eraAnchor = "Parliamentary Budget Procedure"
+        ),
+        GlossaryEntry(
+            term = "Rent-Seeking",
+            aliases = listOf("economic rents"),
+            plainDefinition = "Capturing wealth through monopoly licenses, rigged public tenders, or political favoritism rather than creating new economic value or competing fairly.",
+            whyItMatters = "Explains how unchecked regulatory monopolies distort markets and fuel systemic corruption (Klitgaard's C = M + D − A).",
+            eraAnchor = "Public Choice Economics"
+        ),
+        GlossaryEntry(
+            term = "Ombudsman",
+            aliases = listOf("Lokpal", "Lokayukta"),
+            plainDefinition = "An independent public-grievance watchdog—originating in Sweden in 1809 and adapted in India as the Lokpal and Lokayuktas—empowered to investigate administrative abuse and corruption outside regular ministries.",
+            whyItMatters = "Gives ordinary citizens a low-cost, impartial channel to challenge bureaucratic maladministration and bribery.",
+            eraAnchor = "Sweden 1809 · Lokpal 2013"
+        ),
+        GlossaryEntry(
+            term = "Exit, Voice, and Loyalty",
+            aliases = listOf("Exit and Voice", "Hirschman"),
+            plainDefinition = "Albert O. Hirschman's framework contrasting market 'Exit' (leaving a failing provider for a rival) with civic 'Voice' (protesting, petitioning, and organizing to fix a shared institution from within).",
+            whyItMatters = "Shows why public schools and clinics deteriorate rapidly when affluent citizens quietly Exit instead of strengthening collective Voice.",
+            eraAnchor = "Albert O. Hirschman · 1970"
+        ),
+        GlossaryEntry(
+            term = "Social Audit",
+            aliases = listOf("social audits"),
+            plainDefinition = "A formal community-led verification process in which citizens cross-check official government financial records, work orders, and muster rolls directly against physical projects on the ground.",
+            whyItMatters = "Catches ghost workers, fake bills, and substandard public works that distant top-down paper audits routinely miss.",
+            eraAnchor = "MGNREGA & Grassroots Governance"
+        ),
+        GlossaryEntry(
+            term = "Jan Sunwai",
+            aliases = listOf("public hearing"),
+            plainDefinition = "Open village public hearings—pioneered by Rajasthan's Mazdoor Kisan Shakti Sangathan (MKSS) in 1994—where official public-works records are read aloud so residents can verify wages and materials face-to-face.",
+            whyItMatters = "Catalyzed India's 2005 Right to Information Act and turned transparency into a tangible tool for rural workers.",
+            eraAnchor = "Rajasthan · 1994"
+        ),
+        GlossaryEntry(
+            term = "Social Capital",
+            aliases = listOf("bridging social capital", "bonding social capital"),
+            plainDefinition = "Robert Putnam's concept of the horizontal civic networks, voluntary associations, and norms of mutual trust that enable communities to solve shared public problems—especially when 'bridging' across diverse groups.",
+            whyItMatters = "Explains why two regions with identical constitutions and budgets often achieve dramatically different quality of public governance.",
+            eraAnchor = "Robert Putnam · 1993"
+        ),
+        GlossaryEntry(
+            term = "Fourth Estate",
+            aliases = listOf("investigative journalism", "public sphere"),
+            plainDefinition = "An independent, pluralistic press acting as an unofficial fourth branch of accountability—investigating state power, exposing corruption, and sustaining an informed democratic public sphere.",
+            whyItMatters = "When local newsrooms collapse or succumb to partisan ad-capture, municipal corruption and sovereign borrowing costs rise measurably.",
+            eraAnchor = "Democratic Public Sphere"
         )
     )
 

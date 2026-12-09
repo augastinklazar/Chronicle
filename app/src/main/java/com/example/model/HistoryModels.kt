@@ -393,6 +393,39 @@ data class ChronoRegionTrack(
             CTH_INTERPRETATION,
             CTH_RIGHTS
         )
+
+        val GOV_CAPACITY = ChronoRegionTrack(
+            id = "gov_capacity",
+            shortLabel = "State Capacity & DPI",
+            regions = setOf(
+                "State Capacity & Bureaucracy",
+                "Policy Design & Regulation",
+                "Digital Public Infrastructure"
+            )
+        )
+        val GOV_FINANCE = ChronoRegionTrack(
+            id = "gov_finance",
+            shortLabel = "Budgets & Integrity",
+            regions = setOf(
+                "Public Finance & Budgets",
+                "Anti-Corruption & Oversight"
+            )
+        )
+        val GOV_CIVIC = ChronoRegionTrack(
+            id = "gov_civic",
+            shortLabel = "Civic Voice & Global",
+            regions = setOf(
+                "Social Audits & Citizen Voice",
+                "Civil Society & Fourth Estate",
+                "Global Order & Institutions"
+            )
+        )
+
+        val governanceGlobalTracks: List<ChronoRegionTrack> = listOf(
+            GOV_CAPACITY,
+            GOV_FINANCE,
+            GOV_CIVIC
+        )
     }
 }
 
