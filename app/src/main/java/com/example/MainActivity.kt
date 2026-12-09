@@ -5,12 +5,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -42,6 +46,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -68,7 +73,6 @@ import com.example.data.cloud.authStateFlow
 import com.example.data.curriculum.ContentPackLoader
 import com.example.data.curriculum.CourseRegistry
 import com.example.data.local.ChronicleDatabase
-import com.example.ui.components.vintagePaperBackdrop
 import com.example.ui.screens.ArchiveScreen
 import com.example.ui.screens.CatalogScreen
 import com.example.ui.screens.JourneyMapScreen
@@ -76,6 +80,13 @@ import com.example.ui.screens.LessonFlowScreen
 import com.example.ui.screens.ThesisDefenseScreen
 import com.example.ui.screens.TimelineScreen
 import com.example.ui.theme.ChronicleTheme
+import com.example.ui.theme.GoogleBlueDarkContainer
+import com.example.ui.theme.GoogleLavenderDarkContainer
+import com.example.ui.theme.GoogleSkyDarkContainer
+import com.example.ui.theme.ObsidianContainerLow
+import com.example.ui.theme.OnGoogleBlueDarkContainer
+import com.example.ui.theme.OnGoogleLavenderDarkContainer
+import com.example.ui.theme.OnGoogleSkyDarkContainer
 import com.example.viewmodel.ChronicleViewModel
 import com.example.viewmodel.LessonSessionViewModel
 import com.google.firebase.Firebase
@@ -166,7 +177,10 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
         )
     }
 
-    ChronicleTheme(polarity = uiState.themePolarity) {
+    ChronicleTheme(
+        polarity = uiState.themePolarity,
+        atmosphere = uiState.selectedAtmosphere
+    ) {
         val navController = rememberNavController()
         val backStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = backStackEntry?.destination?.route
@@ -179,7 +193,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
-                .vintagePaperBackdrop()
+                .background(MaterialTheme.colorScheme.background)
         ) {
             val useNavigationRail = maxWidth >= 600.dp
 
@@ -307,6 +321,7 @@ fun ChronicleAppRoot(repository: ChronicleRepository) {
                                             launchSingleTop = true
                                         }
                                     },
+                                    onSelectAtmosphere = chronicleViewModel::selectAtmosphere,
                                     onComingSoonClicked = { topicTitle ->
                                         scope.launch {
                                             snackbarHostState.showSnackbar(
@@ -461,42 +476,66 @@ private fun ExhibitionNavigationDock(
 ) {
     val haptic = LocalHapticFeedback.current
 
-    NavigationBar(
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        tonalElevation = 2.dp,
-        windowInsets = NavigationBarDefaults.windowInsets
-    ) {
-        TopDestinations.forEach { dest ->
-            val selected = currentRoute == dest.route
-            NavigationBarItem(
-                selected = selected,
-                onClick = {
-                    if (!selected) {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onNavigate(dest.route)
-                    }
-                },
-                icon = {
-                    Icon(
-                        imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                        contentDescription = dest.label
+    Column(modifier = Modifier.fillMaxWidth()) {
+        // Subtle 0.75dp top-lit specular hairline divider
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(0.75.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = 0.05f),
+                            Color.White.copy(alpha = 0.22f),
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.28f),
+                            Color.White.copy(alpha = 0.16f),
+                            Color.White.copy(alpha = 0.05f)
+                        )
                     )
-                },
-                label = {
-                    Text(
-                        text = dest.label,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
-                    )
-                },
-                colors = NavigationBarItemDefaults.colors(
-                    indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
-                    selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                ),
-                modifier = Modifier.testTag("nav_${dest.route}")
-            )
+                )
+        )
+        NavigationBar(
+            containerColor = ObsidianContainerLow.copy(alpha = 0.94f),
+            tonalElevation = 0.dp,
+            windowInsets = NavigationBarDefaults.windowInsets
+        ) {
+            TopDestinations.forEach { dest ->
+                val selected = currentRoute == dest.route
+                val (pillBg, pillFg) = when (dest.route) {
+                    ROUTE_JOURNEY -> GoogleBlueDarkContainer to OnGoogleBlueDarkContainer
+                    ROUTE_TIMELINE -> GoogleSkyDarkContainer to OnGoogleSkyDarkContainer
+                    else -> GoogleLavenderDarkContainer to OnGoogleLavenderDarkContainer
+                }
+                NavigationBarItem(
+                    selected = selected,
+                    onClick = {
+                        if (!selected) {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onNavigate(dest.route)
+                        }
+                    },
+                    icon = {
+                        Icon(
+                            imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                            contentDescription = dest.label
+                        )
+                    },
+                    label = {
+                        Text(
+                            text = dest.label,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+                        )
+                    },
+                    colors = NavigationBarItemDefaults.colors(
+                        indicatorColor = pillBg,
+                        selectedIconColor = pillFg,
+                        selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    modifier = Modifier.testTag("nav_${dest.route}")
+                )
+            }
         }
     }
 }

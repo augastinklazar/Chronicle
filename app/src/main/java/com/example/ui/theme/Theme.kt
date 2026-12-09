@@ -15,6 +15,69 @@ import androidx.compose.ui.unit.dp
 import com.example.data.curriculum.CourseRegistry
 import com.example.model.ThemePolarity
 
+/**
+ * Four signature editorial dark animated gradient archetypes.
+ */
+enum class GradientTemplateStyle(
+    val displayName: String,
+    val swatchColors: List<Color>
+) {
+    AURORA_SILK(
+        displayName = "Aurora Silk",
+        swatchColors = listOf(Color(0xFF081516), Color(0xFF1B9661), Color(0xFF86FFF6))
+    ),
+    COBALT_STIPPLE(
+        displayName = "Cobalt Noir",
+        swatchColors = listOf(Color(0xFF1A1A22), Color(0xFF5865F2), Color(0xFFD2B7E3))
+    ),
+    EMBER_RIBBON(
+        displayName = "Ember Ribbon",
+        swatchColors = listOf(Color(0xFF12383B), Color(0xFF897151), Color(0xFFFA883F))
+    ),
+    GOOGLE_PRISM(
+        displayName = "Google Prism",
+        swatchColors = listOf(Color(0xFF4285F4), Color(0xFF1E8E3E), Color(0xFFF9AB00), Color(0xFFD93025))
+    )
+}
+
+/**
+ * User-selectable Atmosphere mode in the Catalog switcher.
+ * [AUTO] lets each screen, course, and era express its curated [GradientTemplateStyle].
+ */
+enum class AtmosphereChoice(
+    val label: String,
+    val fixedTemplate: GradientTemplateStyle?,
+    val swatchColors: List<Color>
+) {
+    AUTO(
+        label = "Auto",
+        fixedTemplate = null,
+        swatchColors = listOf(Color(0xFF8AB4F8), Color(0xFF6DD58C), Color(0xFFFDD663))
+    ),
+    AURORA_SILK(
+        label = "Aurora Silk",
+        fixedTemplate = GradientTemplateStyle.AURORA_SILK,
+        swatchColors = GradientTemplateStyle.AURORA_SILK.swatchColors
+    ),
+    COBALT_STIPPLE(
+        label = "Cobalt Noir",
+        fixedTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        swatchColors = GradientTemplateStyle.COBALT_STIPPLE.swatchColors
+    ),
+    EMBER_RIBBON(
+        label = "Ember Ribbon",
+        fixedTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        swatchColors = GradientTemplateStyle.EMBER_RIBBON.swatchColors
+    ),
+    GOOGLE_PRISM(
+        label = "Google Prism",
+        fixedTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        swatchColors = GradientTemplateStyle.GOOGLE_PRISM.swatchColors
+    );
+
+    fun resolve(fallback: GradientTemplateStyle): GradientTemplateStyle = fixedTemplate ?: fallback
+}
+
 @Immutable
 data class EraAccentPalette(
     val primary: Color,
@@ -22,6 +85,10 @@ data class EraAccentPalette(
     val gradientStart: Color,
     val gradientMid: Color,
     val gradientEnd: Color,
+    val voidColor: Color,
+    val midColor: Color,
+    val luminousColor: Color,
+    val preferredTemplate: GradientTemplateStyle,
     val container: Color,
     val onContainer: Color,
     val folderStock: Color,
@@ -41,9 +108,9 @@ data class EraAccentPalette(
     )
 
     fun softWashBrush(
-        alphaStart: Float = 0.24f,
-        alphaMid: Float = 0.14f,
-        alphaEnd: Float = 0.06f
+        alphaStart: Float = 0.22f,
+        alphaMid: Float = 0.13f,
+        alphaEnd: Float = 0.05f
     ): Brush = Brush.linearGradient(
         colors = listOf(
             gradientStart.copy(alpha = alphaStart),
@@ -67,276 +134,360 @@ data class ContextualGradientPalette(
     val onAccent: Color,
     val colors: List<Color>,
     val ambientOrbs: List<Color>,
+    val voidColor: Color,
+    val midColor: Color,
+    val luminousColor: Color,
+    val preferredTemplate: GradientTemplateStyle,
     val container: Color,
     val onContainer: Color
 ) {
     fun linearBrush(): Brush = Brush.linearGradient(colors = colors)
     fun horizontalBrush(): Brush = Brush.horizontalGradient(colors = colors)
-    fun softWash(alpha: Float = 0.22f): Brush = Brush.linearGradient(
+    fun softWash(alpha: Float = 0.20f): Brush = Brush.linearGradient(
         colors = colors.mapIndexed { idx, c ->
             val factor = when (idx) {
                 0 -> alpha
-                colors.lastIndex -> alpha * 0.45f
-                else -> alpha * 0.72f
+                colors.lastIndex -> alpha * 0.42f
+                else -> alpha * 0.70f
             }
             c.copy(alpha = factor)
         }
     )
 }
 
-/**
- * Chronicle is exclusively crafted in Premium Google Obsidian Dark mode.
- */
 val LocalChronicleDarkMode = compositionLocalOf { true }
+val LocalAtmosphereChoice = compositionLocalOf { AtmosphereChoice.AUTO }
 
 /**
- * Rich, dark jewel-tone 3-color gradient palettes per Era:
- * - [primary] & [secondary]: luminous Google Dark pastels (>= 8:1 contrast on obsidian cards).
- * - [gradientStart]/[gradientMid]/[gradientEnd]: deep velvet jewel tones (>= 7.5:1 contrast with white text).
+ * Curated dark-mode Era palettes mapping each historical era to its shadow void,
+ * jewel mid-band, luminous highlight core, and editorial gradient template.
  */
 fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = true): EraAccentPalette = when (eraId) {
-    // Era I (World): Dawn Horizon — Deep Cobalt -> Abyssal Teal -> Burnished Bronze
+    // Era I (World): Dawn Horizon — Aurora Silk (Abyssal Teal -> Emerald -> Cyan)
     "era_1" -> EraAccentPalette(
-        primary = Color(0xFF8AB4F8),
-        secondary = Color(0xFF5EEAD4),
-        gradientStart = Color(0xFF153E8A),
-        gradientMid = Color(0xFF0B5C5E),
-        gradientEnd = Color(0xFF7A4408),
-        container = Color(0xFF10284D),
-        onContainer = Color(0xFFE0EEFF),
+        primary = GoogleBlueDark,
+        secondary = GoogleGreenDark,
+        gradientStart = Color(0xFF0D2847),
+        gradientMid = Color(0xFF13695E),
+        gradientEnd = Color(0xFF1B5B8A),
+        voidColor = Color(0xFF081516),
+        midColor = Color(0xFF1B9661),
+        luminousColor = Color(0xFF86FFF6),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer,
         folderStock = FolderStockManilaDark,
-        paletteLabel = "Dawn Cobalt · Teal · Bronze"
+        paletteLabel = "Aurora Silk · Dawn Teal"
     )
 
-    // Era I (India): Indus & Vedic — Midnight Sapphire -> Indus Teal -> Dark Terracotta
+    // Era I (India): Indus & Vedic — Ember Ribbon (Petrol -> Ochre -> Terracotta Ember)
     "ind_era1" -> EraAccentPalette(
-        primary = Color(0xFF7DD3FC),
-        secondary = Color(0xFFFDBA74),
-        gradientStart = Color(0xFF143B7C),
-        gradientMid = Color(0xFF0C5E59),
-        gradientEnd = Color(0xFF8A3310),
-        container = Color(0xFF0D2D4F),
-        onContainer = Color(0xFFDCEFFF),
-        folderStock = FolderStockManilaDark,
-        paletteLabel = "Indus Sapphire · Terracotta"
+        primary = GoogleAmberDark,
+        secondary = GoogleSkyDark,
+        gradientStart = Color(0xFF12383B),
+        gradientMid = Color(0xFF7B572E),
+        gradientEnd = Color(0xFF9A3E18),
+        voidColor = Color(0xFF141B20),
+        midColor = Color(0xFF897151),
+        luminousColor = Color(0xFFFA883F),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleAmberDarkContainer,
+        onContainer = OnGoogleAmberDarkContainer,
+        folderStock = FolderStockApricotDark,
+        paletteLabel = "Ember Ribbon · Indus Ochre"
     )
 
-    // Era II (World): Classical & Axial — Deep Emerald -> Midnight Aegean -> Royal Indigo
+    // Era II (World): Classical & Axial — Cobalt Stipple (Charcoal-Indigo -> Cobalt -> Lilac)
     "era_2" -> EraAccentPalette(
-        primary = Color(0xFF6EE7B7),
-        secondary = Color(0xFF7DD3FC),
-        gradientStart = Color(0xFF0A5942),
-        gradientMid = Color(0xFF0B527A),
-        gradientEnd = Color(0xFF312B85),
-        container = Color(0xFF0B3829),
-        onContainer = Color(0xFFD1FAE5),
-        folderStock = FolderStockSageDark,
-        paletteLabel = "Aegean Emerald · Indigo"
+        primary = GoogleSkyDark,
+        secondary = GoogleLavenderDark,
+        gradientStart = Color(0xFF1C2340),
+        gradientMid = Color(0xFF39469B),
+        gradientEnd = Color(0xFF5D4B8C),
+        voidColor = Color(0xFF1A1A22),
+        midColor = Color(0xFF5865F2),
+        luminousColor = Color(0xFFD2B7E3),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleSkyDarkContainer,
+        onContainer = OnGoogleSkyDarkContainer,
+        folderStock = FolderStockSlateDark,
+        paletteLabel = "Cobalt Noir · Classical"
     )
 
-    // Era II (India): Maurya & Ashoka — Forest Emerald -> Deep Peacock -> Antique Gold
+    // Era II (India): Maurya & Ashoka — Aurora Silk (Deep Forest -> Emerald -> Dharma Gold)
     "ind_era2" -> EraAccentPalette(
-        primary = Color(0xFF6DD58C),
-        secondary = Color(0xFFFCD34D),
-        gradientStart = Color(0xFF0D5632),
-        gradientMid = Color(0xFF0A576E),
-        gradientEnd = Color(0xFF7D4A0A),
-        container = Color(0xFF0D3821),
-        onContainer = Color(0xFFD2F9DF),
+        primary = GoogleGreenDark,
+        secondary = GoogleAmberDark,
+        gradientStart = Color(0xFF0C3326),
+        gradientMid = Color(0xFF156E4C),
+        gradientEnd = Color(0xFF7D5012),
+        voidColor = Color(0xFF081516),
+        midColor = Color(0xFF1B9661),
+        luminousColor = Color(0xFFA7F3D0),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleGreenDarkContainer,
+        onContainer = OnGoogleGreenDarkContainer,
         folderStock = FolderStockSageDark,
-        paletteLabel = "Maurya Emerald · Gold"
+        paletteLabel = "Aurora Silk · Maurya Emerald"
     )
 
-    // Era III (World): Silk Roads — Deep Amber -> Burnt Sienna -> Dark Mulberry
+    // Era III (World): Silk Roads — Ember Ribbon (Petrol -> Ochre -> Vermilion Flame)
     "era_3" -> EraAccentPalette(
-        primary = Color(0xFFFCD34D),
-        secondary = Color(0xFFF9A8D4),
-        gradientStart = Color(0xFF7E3C06),
-        gradientMid = Color(0xFF8F2B18),
-        gradientEnd = Color(0xFF7B194D),
-        container = Color(0xFF3E2408),
-        onContainer = Color(0xFFFFF0C8),
+        primary = GoogleAmberDark,
+        secondary = GoogleCoralDark,
+        gradientStart = Color(0xFF142E34),
+        gradientMid = Color(0xFF8A5A2B),
+        gradientEnd = Color(0xFF9C3419),
+        voidColor = Color(0xFF141B20),
+        midColor = Color(0xFF897151),
+        luminousColor = Color(0xFFFA883F),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleAmberDarkContainer,
+        onContainer = OnGoogleAmberDarkContainer,
         folderStock = FolderStockApricotDark,
-        paletteLabel = "Silk Amber · Mulberry"
+        paletteLabel = "Ember Ribbon · Silk Road"
     )
 
-    // Era III (India): Chola Seas & Kingdoms — Temple Bronze -> Deep Vermilion -> Abyssal Azure
+    // Era III (India): Chola Seas & Kingdoms — Ember Ribbon (Deep Sea -> Bronze -> Coral)
     "ind_era3" -> EraAccentPalette(
-        primary = Color(0xFFFDD663),
-        secondary = Color(0xFF7DD3FC),
-        gradientStart = Color(0xFF7C3F08),
-        gradientMid = Color(0xFF83173A),
-        gradientEnd = Color(0xFF0B4D78),
-        container = Color(0xFF3D220A),
-        onContainer = Color(0xFFFFEFC7),
+        primary = GoogleAmberDark,
+        secondary = GoogleSkyDark,
+        gradientStart = Color(0xFF10343B),
+        gradientMid = Color(0xFF855628),
+        gradientEnd = Color(0xFF9E3622),
+        voidColor = Color(0xFF12232B),
+        midColor = Color(0xFF897151),
+        luminousColor = Color(0xFFFA883F),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleAmberDarkContainer,
+        onContainer = OnGoogleAmberDarkContainer,
         folderStock = FolderStockApricotDark,
-        paletteLabel = "Chola Bronze · Ocean"
+        paletteLabel = "Ember Ribbon · Chola Bronze"
     )
 
-    // Era IV (World): Renaissance & Oceans — Venetian Ruby -> Deep Orchid -> Florentine Gold
+    // Era IV (World): Renaissance & Oceans — Ember Ribbon (Venetian Obsidian -> Vermilion -> Gold)
     "era_4" -> EraAccentPalette(
-        primary = Color(0xFFFDA4AF),
-        secondary = Color(0xFFE9D5FF),
-        gradientStart = Color(0xFF801831),
-        gradientMid = Color(0xFF631B75),
-        gradientEnd = Color(0xFF82370D),
-        container = Color(0xFF471425),
-        onContainer = Color(0xFFFFE4EC),
+        primary = GoogleCoralDark,
+        secondary = GoogleAmberDark,
+        gradientStart = Color(0xFF281722),
+        gradientMid = Color(0xFF8C2A24),
+        gradientEnd = Color(0xFF964B18),
+        voidColor = Color(0xFF17131A),
+        midColor = Color(0xFFA8422B),
+        luminousColor = Color(0xFFFA883F),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleCoralDarkContainer,
+        onContainer = OnGoogleCoralDarkContainer,
         folderStock = FolderStockRoseDark,
-        paletteLabel = "Venetian Ruby · Orchid"
+        paletteLabel = "Ember Ribbon · Renaissance"
     )
 
-    // Era IV (India): Sultanate & Mughal — Mughal Ruby -> Imperial Amethyst -> Deep Lapis
+    // Era IV (India): Sultanate & Mughal — Cobalt Stipple (Ruby Indigo -> Amethyst -> Lavender)
     "ind_era4" -> EraAccentPalette(
-        primary = Color(0xFFF9A8D4),
-        secondary = Color(0xFFC4B5FD),
-        gradientStart = Color(0xFF78143B),
-        gradientMid = Color(0xFF491F7D),
-        gradientEnd = Color(0xFF163780),
-        container = Color(0xFF421431),
-        onContainer = Color(0xFFFCE7F3),
+        primary = GoogleLavenderDark,
+        secondary = GoogleCoralDark,
+        gradientStart = Color(0xFF241838),
+        gradientMid = Color(0xFF632B7A),
+        gradientEnd = Color(0xFF8A2B48),
+        voidColor = Color(0xFF1A1624),
+        midColor = Color(0xFF6D45B8),
+        luminousColor = Color(0xFFD2B7E3),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer,
         folderStock = FolderStockRoseDark,
-        paletteLabel = "Mughal Ruby · Lapis"
+        paletteLabel = "Cobalt Noir · Mughal Lapis"
     )
 
-    // Era V (India): Freedom Struggle & Swaraj — Midnight Indigo -> Deep Saffron -> Forest Emerald
+    // Era V (India): Swaraj Freedom — Ember Ribbon (Indigo Night -> Saffron -> Emerald)
     "ind_era5" -> EraAccentPalette(
-        primary = Color(0xFFC4B5FD),
-        secondary = Color(0xFF6EE7B7),
-        gradientStart = Color(0xFF2E2780),
-        gradientMid = Color(0xFF7B4109),
-        gradientEnd = Color(0xFF0B593F),
-        container = Color(0xFF241B57),
-        onContainer = Color(0xFFEDE9FE),
+        primary = GoogleLavenderDark,
+        secondary = GoogleAmberDark,
+        gradientStart = Color(0xFF1C2045),
+        gradientMid = Color(0xFF854D14),
+        gradientEnd = Color(0xFF125A42),
+        voidColor = Color(0xFF141824),
+        midColor = Color(0xFF897151),
+        luminousColor = Color(0xFFFA883F),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer,
         folderStock = FolderStockSlateDark,
-        paletteLabel = "Swaraj Indigo · Saffron"
+        paletteLabel = "Ember Ribbon · Swaraj"
     )
 
-    // Era VI (India): Constitutional Republic — Chakra Sapphire -> Deep Sky -> Dark Teal
+    // Era VI (India): Constitutional Republic — Google Prism
     "ind_era6" -> EraAccentPalette(
-        primary = Color(0xFF7FCFFF),
-        secondary = Color(0xFF6DD58C),
-        gradientStart = Color(0xFF123F85),
-        gradientMid = Color(0xFF095478),
-        gradientEnd = Color(0xFF0B5E54),
-        container = Color(0xFF0B3052),
-        onContainer = Color(0xFFD6F0FF),
+        primary = GoogleBlueDark,
+        secondary = GoogleGreenDark,
+        gradientStart = Color(0xFF132E5C),
+        gradientMid = Color(0xFF0E5A70),
+        gradientEnd = Color(0xFF105B42),
+        voidColor = ObsidianVoid,
+        midColor = Color(0xFF4285F4),
+        luminousColor = GoogleGreenDark,
+        preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer,
         folderStock = FolderStockSlateDark,
-        paletteLabel = "Republic Sapphire · Teal"
+        paletteLabel = "Google Prism · Republic"
     )
 
-    // Era V (World) / Default: Modern & Orbital — Deep Cobalt -> Abyssal Cyan -> Velvet Violet
+    // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
-        primary = Color(0xFF8AB4F8),
-        secondary = Color(0xFFC4B5FD),
-        gradientStart = Color(0xFF133E87),
-        gradientMid = Color(0xFF0A566E),
-        gradientEnd = Color(0xFF4A2385),
-        container = Color(0xFF102A54),
-        onContainer = Color(0xFFDCEBFF),
+        primary = GoogleBlueDark,
+        secondary = GoogleSkyDark,
+        gradientStart = Color(0xFF0D254A),
+        gradientMid = Color(0xFF0E5E6E),
+        gradientEnd = Color(0xFF3E2978),
+        voidColor = Color(0xFF081516),
+        midColor = Color(0xFF1B9661),
+        luminousColor = Color(0xFF86FFF6),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer,
         folderStock = FolderStockSlateDark,
-        paletteLabel = "Orbital Cobalt · Violet"
+        paletteLabel = "Aurora Silk · Orbital"
     )
 }
 
 /**
- * Distinct dark jewel-tone multi-color gradient identity for each subject discipline in the Library.
+ * Distinct editorial dark palettes & template archetypes for each Library Discipline.
  */
 fun topicPaletteFor(topicId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = true): ContextualGradientPalette = when (topicId) {
     "history" -> ContextualGradientPalette(
-        label = "Cobalt · Teal · Bronze",
-        primary = Color(0xFF8AB4F8),
+        label = "Aurora Silk · History",
+        primary = GoogleBlueDark,
         onAccent = Color.White,
-        colors = listOf(Color(0xFF17448F), Color(0xFF0D5E5C), Color(0xFF7F470A)),
-        ambientOrbs = listOf(Color(0xFF1D4ED8), Color(0xFF0D9488), Color(0xFFB45309)),
-        container = Color(0xFF11284B),
-        onContainer = Color(0xFFDCEBFF)
+        colors = listOf(Color(0xFF12366E), Color(0xFF146E5A), Color(0xFF1C5E80)),
+        ambientOrbs = listOf(Color(0xFF4285F4), Color(0xFF1B9661), Color(0xFF86FFF6)),
+        voidColor = Color(0xFF081516),
+        midColor = Color(0xFF1B9661),
+        luminousColor = Color(0xFF86FFF6),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer
     )
     "philosophy" -> ContextualGradientPalette(
-        label = "Indigo · Amethyst · Rose",
-        primary = Color(0xFFC4B5FD),
+        label = "Cobalt Noir · Philosophy",
+        primary = GoogleLavenderDark,
         onAccent = Color.White,
-        colors = listOf(Color(0xFF3730A3), Color(0xFF5B21B6), Color(0xFF831843)),
-        ambientOrbs = listOf(Color(0xFF4F46E5), Color(0xFF7C3AED), Color(0xFFBE185D)),
-        container = Color(0xFF251A4A),
-        onContainer = Color(0xFFEDE9FE)
+        colors = listOf(Color(0xFF23254A), Color(0xFF4A4FB8), Color(0xFF6B4C8C)),
+        ambientOrbs = listOf(Color(0xFF37395B), Color(0xFF5865F2), Color(0xFFD2B7E3)),
+        voidColor = Color(0xFF1A1A22),
+        midColor = Color(0xFF5865F2),
+        luminousColor = Color(0xFFD2B7E3),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleLavenderDarkContainer,
+        onContainer = OnGoogleLavenderDarkContainer
     )
     "economics" -> ContextualGradientPalette(
-        label = "Emerald · Cyan · Gold",
-        primary = Color(0xFF6EE7B7),
+        label = "Google Prism · Economics",
+        primary = GoogleGreenDark,
         onAccent = Color.White,
-        colors = listOf(Color(0xFF065F46), Color(0xFF0C5A75), Color(0xFF854D0E)),
-        ambientOrbs = listOf(Color(0xFF059669), Color(0xFF0284C7), Color(0xFFB45309)),
-        container = Color(0xFF0B3328),
-        onContainer = Color(0xFFD1FAE5)
+        colors = listOf(Color(0xFF0F4C36), Color(0xFF134878), Color(0xFF7D5610)),
+        ambientOrbs = listOf(Color(0xFF1E8E3E), Color(0xFF4285F4), Color(0xFFF9AB00)),
+        voidColor = ObsidianVoid,
+        midColor = Color(0xFF1E8E3E),
+        luminousColor = GoogleAmberDark,
+        preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        container = GoogleGreenDarkContainer,
+        onContainer = OnGoogleGreenDarkContainer
     )
     else -> ContextualGradientPalette(
-        label = "Sapphire · Cyan · Emerald",
-        primary = Color(0xFF7DD3FC),
+        label = "Aurora Silk · Science",
+        primary = GoogleSkyDark,
         onAccent = Color.White,
-        colors = listOf(Color(0xFF1E3A8A), Color(0xFF0E5C73), Color(0xFF065F46)),
-        ambientOrbs = listOf(Color(0xFF2563EB), Color(0xFF0891B2), Color(0xFF10B981)),
-        container = Color(0xFF0E2B4A),
-        onContainer = Color(0xFFE0F2FE)
+        colors = listOf(Color(0xFF0D2D5E), Color(0xFF0E616E), Color(0xFF146E4E)),
+        ambientOrbs = listOf(Color(0xFF4285F4), Color(0xFF1DE7A6), Color(0xFF86FFF6)),
+        voidColor = Color(0xFF0D1824),
+        midColor = Color(0xFF1B9661),
+        luminousColor = Color(0xFF86FFF6),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleSkyDarkContainer,
+        onContainer = OnGoogleSkyDarkContainer
     )
 }
 
 /**
- * Deep jewel-tone multi-color palette per live course (World History vs Indian History).
+ * Course palettes mapping World History -> AURORA_SILK and Indian History -> EMBER_RIBBON.
  */
 fun coursePaletteFor(courseId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = true): ContextualGradientPalette =
     if (courseId == CourseRegistry.COURSE_INDIAN_HISTORY) {
         ContextualGradientPalette(
-            label = "Saffron · Ruby · Peacock",
-            primary = Color(0xFFFCD34D),
+            label = "Ember Ribbon · Indian History",
+            primary = GoogleAmberDark,
             onAccent = Color.White,
-            colors = listOf(Color(0xFF8A3A0A), Color(0xFF831843), Color(0xFF0E5E5C)),
-            ambientOrbs = listOf(Color(0xFFC2410C), Color(0xFFBE185D), Color(0xFF0D9488)),
-            container = Color(0xFF3B200B),
-            onContainer = Color(0xFFFFEDD5)
+            colors = listOf(Color(0xFF12383B), Color(0xFF895D34), Color(0xFFB5411D)),
+            ambientOrbs = listOf(Color(0xFF12383B), Color(0xFF897151), Color(0xFFFA883F)),
+            voidColor = Color(0xFF141B20),
+            midColor = Color(0xFF897151),
+            luminousColor = Color(0xFFFA883F),
+            preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+            container = GoogleAmberDarkContainer,
+            onContainer = OnGoogleAmberDarkContainer
         )
     } else {
         ContextualGradientPalette(
-            label = "Google Cobalt · Ocean · Emerald",
-            primary = Color(0xFF8AB4F8),
+            label = "Aurora Silk · World History",
+            primary = GoogleBlueDark,
             onAccent = Color.White,
-            colors = listOf(Color(0xFF15438F), Color(0xFF0B5678), Color(0xFF0A5C48)),
-            ambientOrbs = listOf(Color(0xFF1A73E8), Color(0xFF0284C7), Color(0xFF059669)),
-            container = Color(0xFF0F2B52),
-            onContainer = Color(0xFFDCEBFF)
+            colors = listOf(Color(0xFF0D2A4A), Color(0xFF156E5B), Color(0xFF16527C)),
+            ambientOrbs = listOf(Color(0xFF0D1824), Color(0xFF1B9661), Color(0xFF86FFF6)),
+            voidColor = Color(0xFF081516),
+            midColor = Color(0xFF1B9661),
+            luminousColor = Color(0xFF86FFF6),
+            preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+            container = GoogleBlueDarkContainer,
+            onContainer = OnGoogleBlueDarkContainer
         )
     }
 
 /**
- * Deep obsidian-jewel multi-color palette per feature screen (Chrono-Atlas, Personal Codex, Thesis Seminar).
+ * Top-level page palettes:
+ * - Timeline / Chrono-Atlas -> COBALT_STIPPLE
+ * - Archive / Personal Codex -> GOOGLE_PRISM
+ * - Socratic Thesis Seminar -> EMBER_RIBBON
  */
 fun pagePaletteFor(pageKey: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = true): ContextualGradientPalette = when (pageKey) {
     "timeline" -> ContextualGradientPalette(
-        label = "Atlas Midnight · Indigo · Ruby",
-        primary = Color(0xFF7DD3FC),
+        label = "Cobalt Noir · Chrono-Atlas",
+        primary = GoogleSkyDark,
         onAccent = Color.White,
-        colors = listOf(Color(0xFF0C4A6E), Color(0xFF3730A3), Color(0xFF881337)),
-        ambientOrbs = listOf(Color(0xFF0284C7), Color(0xFF4F46E5), Color(0xFFBE123C)),
-        container = Color(0xFF0E2947),
-        onContainer = Color(0xFFE0F2FE)
+        colors = listOf(Color(0xFF1F223A), Color(0xFF424CA6), Color(0xFF6B5796)),
+        ambientOrbs = listOf(Color(0xFF37395B), Color(0xFF5865F2), Color(0xFFD2B7E3)),
+        voidColor = Color(0xFF1A1A22),
+        midColor = Color(0xFF5865F2),
+        luminousColor = Color(0xFFD2B7E3),
+        preferredTemplate = GradientTemplateStyle.COBALT_STIPPLE,
+        container = GoogleSkyDarkContainer,
+        onContainer = OnGoogleSkyDarkContainer
     )
     "codex" -> ContextualGradientPalette(
-        label = "Codex Cobalt · Violet · Emerald",
-        primary = Color(0xFFA8C7FA),
+        label = "Google Prism · Personal Codex",
+        primary = GoogleBlueDark,
         onAccent = Color.White,
-        colors = listOf(Color(0xFF163D85), Color(0xFF4C1D95), Color(0xFF065F46)),
-        ambientOrbs = listOf(Color(0xFF2563EB), Color(0xFF7C3AED), Color(0xFF059669)),
-        container = Color(0xFF17254A),
-        onContainer = Color(0xFFE0E7FF)
+        colors = listOf(Color(0xFF14356B), Color(0xFF3D267A), Color(0xFF105B3E)),
+        ambientOrbs = listOf(Color(0xFF4285F4), Color(0xFF1E8E3E), Color(0xFFF9AB00)),
+        voidColor = ObsidianVoid,
+        midColor = Color(0xFF4285F4),
+        luminousColor = GoogleGreenDark,
+        preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        container = GoogleBlueDarkContainer,
+        onContainer = OnGoogleBlueDarkContainer
     )
     else -> ContextualGradientPalette(
-        label = "Seminar Ruby · Indigo · Bronze",
-        primary = Color(0xFFFDA4AF),
+        label = "Ember Ribbon · Socratic Seminar",
+        primary = GoogleCoralDark,
         onAccent = Color.White,
-        colors = listOf(Color(0xFF881337), Color(0xFF312E81), Color(0xFF78350F)),
-        ambientOrbs = listOf(Color(0xFFBE123C), Color(0xFF4338CA), Color(0xFFB45309)),
-        container = Color(0xFF3B1426),
-        onContainer = Color(0xFFFFE4E6)
+        colors = listOf(Color(0xFF162C33), Color(0xFF804E2A), Color(0xFF9C321C)),
+        ambientOrbs = listOf(Color(0xFF12383B), Color(0xFF897151), Color(0xFFFA883F)),
+        voidColor = Color(0xFF141B20),
+        midColor = Color(0xFF897151),
+        luminousColor = Color(0xFFFA883F),
+        preferredTemplate = GradientTemplateStyle.EMBER_RIBBON,
+        container = GoogleCoralDarkContainer,
+        onContainer = OnGoogleCoralDarkContainer
     )
 }
 
@@ -348,16 +499,16 @@ fun lessonBlockPaletteFor(
     eraAccent: EraAccentPalette,
     @Suppress("UNUSED_PARAMETER") isDark: Boolean = true
 ): List<Color> = when (blockKey) {
-    "rashomon" -> listOf(Color(0xFF7C3A08), Color(0xFF831843), Color(0xFF1E3A8A))
-    "legacy" -> listOf(Color(0xFF0B5C5A), Color(0xFF0C4A6E), Color(0xFF4C1D95))
-    "domino" -> listOf(Color(0xFF065F46), Color(0xFF0E5C73), Color(0xFF1E3A8A))
-    "forensic" -> listOf(Color(0xFF881337), Color(0xFF4C1D95), Color(0xFF7C3A08))
-    "dilemma" -> listOf(Color(0xFF8A3310), Color(0xFF881337), Color(0xFF312E81))
+    "rashomon" -> listOf(Color(0xFF12383B), Color(0xFF895D34), Color(0xFF9E361E))
+    "legacy" -> listOf(Color(0xFF0C383A), Color(0xFF156E5A), Color(0xFF39469B))
+    "domino" -> listOf(Color(0xFF0E4D36), Color(0xFF125A6E), Color(0xFF1D438A))
+    "forensic" -> listOf(Color(0xFF281D3A), Color(0xFF5642A8), Color(0xFF94364E))
+    "dilemma" -> listOf(Color(0xFF162C33), Color(0xFF854E22), Color(0xFFA8351D))
     "celebration" -> listOf(
-        Color(0xFF15438F),
-        Color(0xFF881337),
-        Color(0xFF7C4306),
-        Color(0xFF065F46)
+        Color(0xFF133A78),
+        Color(0xFF156E52),
+        Color(0xFF8C5A10),
+        Color(0xFF8E2B24)
     )
     else -> eraAccent.gradientColors
 }
@@ -375,17 +526,17 @@ private val GoogleDarkColorScheme = darkColorScheme(
     onTertiary = OnGoogleGreenDark,
     tertiaryContainer = GoogleGreenDarkContainer,
     onTertiaryContainer = OnGoogleGreenDarkContainer,
-    background = GoogleBackgroundDark,
+    background = ObsidianVoid,
     onBackground = GoogleInkDark,
-    surface = GoogleSurfaceDark,
+    surface = ObsidianContainerLow,
     onSurface = GoogleInkDark,
-    surfaceVariant = GoogleSurfaceContainerHighDark,
+    surfaceVariant = ObsidianContainerHigh,
     onSurfaceVariant = GoogleSubtleInkDark,
-    surfaceContainerLowest = Color(0xFF0E1014),
-    surfaceContainerLow = GoogleSurfaceContainerLowDark,
-    surfaceContainer = GoogleSurfaceContainerDark,
-    surfaceContainerHigh = GoogleSurfaceContainerHighDark,
-    surfaceContainerHighest = GoogleSurfaceContainerHighestDark,
+    surfaceContainerLowest = ObsidianContainerLowest,
+    surfaceContainerLow = ObsidianContainerLow,
+    surfaceContainer = ObsidianContainer,
+    surfaceContainerHigh = ObsidianContainerHigh,
+    surfaceContainerHighest = ObsidianContainerHighest,
     outline = GoogleOutlineDark,
     outlineVariant = GoogleOutlineVariantDark
 )
@@ -401,9 +552,13 @@ val ChronicleShapes = Shapes(
 @Composable
 fun ChronicleTheme(
     @Suppress("UNUSED_PARAMETER") polarity: ThemePolarity = ThemePolarity.DARK,
+    atmosphere: AtmosphereChoice = AtmosphereChoice.AUTO,
     content: @Composable () -> Unit
 ) {
-    CompositionLocalProvider(LocalChronicleDarkMode provides true) {
+    CompositionLocalProvider(
+        LocalChronicleDarkMode provides true,
+        LocalAtmosphereChoice provides atmosphere
+    ) {
         MaterialTheme(
             colorScheme = GoogleDarkColorScheme,
             typography = ChronicleTypography,

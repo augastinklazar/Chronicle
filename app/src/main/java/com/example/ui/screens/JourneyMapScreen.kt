@@ -94,15 +94,15 @@ import com.example.ui.components.KineticCounterText
 import com.example.ui.components.KineticHeadline
 import com.example.ui.components.KnowledgeConstellationView
 import com.example.ui.components.ManilaFolderTabItem
+import com.example.ui.components.PremiumTemplateHeroCard
 import com.example.ui.components.StackedManilaFolderTabs
-import com.example.ui.components.TopographicContourCanvas
 import com.example.ui.components.WaxSealBadge
-import com.example.ui.components.contextualMultiColorBackdrop
-import com.example.ui.components.multiColorGradientBorder
+import com.example.ui.components.premiumGradientTemplate
 import com.example.ui.components.staggeredMotionReveal
 import com.example.ui.components.tactileSpringPress
 import com.example.ui.theme.CormorantDisplayFamily
 import com.example.ui.theme.EraAccentPalette
+import com.example.ui.theme.LocalAtmosphereChoice
 import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.coursePaletteFor
 import com.example.ui.theme.eraAccentFor
@@ -164,11 +164,20 @@ fun JourneyMapScreen(
     val activeEraAccent = remember(activeEraState?.era?.id, isDark) {
         eraAccentFor(activeEraState?.era?.id ?: defaultEraId, isDark)
     }
+    val atmosphere = LocalAtmosphereChoice.current
+    val useEraTints = atmosphere.fixedTemplate == null
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .contextualMultiColorBackdrop(colors = activeEraAccent.gradientColors),
+            .premiumGradientTemplate(
+                style = atmosphere.resolve(activeEraAccent.preferredTemplate),
+                intensity = 0.42f,
+                scrimOverlay = false,
+                voidTint = if (useEraTints) activeEraAccent.voidColor else null,
+                midTint = if (useEraTints) activeEraAccent.midColor else null,
+                luminousTint = if (useEraTints) activeEraAccent.luminousColor else null
+            ),
         contentAlignment = Alignment.TopCenter
     ) {
         LazyColumn(
@@ -360,36 +369,30 @@ private fun ExhibitionCharcoalMasthead(
 ) {
     val isIndianCourse = courseId == CourseRegistry.COURSE_INDIAN_HISTORY
     val isDark = LocalChronicleDarkMode.current
+    val atmosphere = LocalAtmosphereChoice.current
     val coursePalette = remember(courseId, isDark) { coursePaletteFor(courseId, isDark) }
     val headerShape = RoundedCornerShape(28.dp)
+    val useCourseTints = atmosphere.fixedTemplate == null
 
-    Surface(
+    PremiumTemplateHeroCard(
+        style = atmosphere.resolve(coursePalette.preferredTemplate),
         shape = headerShape,
-        color = MaterialTheme.colorScheme.surface.copy(alpha = if (isDark) 0.90f else 0.94f),
-        tonalElevation = 1.dp,
+        intensity = 0.72f,
+        scrimOverlay = true,
+        voidTint = if (useCourseTints) coursePalette.voidColor else null,
+        midTint = if (useCourseTints) coursePalette.midColor else null,
+        luminousTint = if (useCourseTints) coursePalette.luminousColor else null,
+        accentGlowColor = coursePalette.primary,
+        showContours = true,
         modifier = Modifier
             .fillMaxWidth()
             .staggeredMotionReveal(index = 0, key = courseId)
-            .multiColorGradientBorder(
-                colors = coursePalette.colors,
-                width = 1.25.dp,
-                shape = headerShape,
-                alpha = 0.55f
-            )
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(4.dp)
-                    .background(coursePalette.horizontalBrush())
-            )
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(coursePalette.softWash(alpha = 0.12f))
-                    .padding(horizontal = 18.dp, vertical = 16.dp)
-            ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp)
+        ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -397,7 +400,8 @@ private fun ExhibitionCharcoalMasthead(
             ) {
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    color = Color(0xFF090B0F).copy(alpha = 0.52f),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.20f)),
                     modifier = Modifier
                         .clickable(role = Role.Button, onClick = onOpenCatalog)
                         .testTag("switch_course_library_button")
@@ -410,13 +414,13 @@ private fun ExhibitionCharcoalMasthead(
                         Icon(
                             imageVector = Icons.Default.AutoStories,
                             contentDescription = "Open Chronicle Library",
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            tint = Color.White,
                             modifier = Modifier.size(15.dp)
                         )
                         Text(
                             text = "Library · Switch",
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            color = Color.White,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
@@ -436,14 +440,14 @@ private fun ExhibitionCharcoalMasthead(
                     Text(
                         text = courseSpanLabel,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.SemiBold
+                        color = coursePalette.primary,
+                        fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     KineticHeadline(
                         text = courseTitle,
                         style = MaterialTheme.typography.displayMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = Color.White,
                         staggerDelayMs = 40L
                     )
                 }
@@ -453,8 +457,8 @@ private fun ExhibitionCharcoalMasthead(
                 CircularArchivalStamp(
                     topLabel = if (isIndianCourse) "IND" else "WLD",
                     bottomLabel = if (isIndianCourse) "30K+" else "70K",
-                    inkColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    accentColor = MaterialTheme.colorScheme.primary,
+                    inkColor = Color.White,
+                    accentColor = Color.White,
                     size = 58.dp
                 )
             }
@@ -468,7 +472,8 @@ private fun ExhibitionCharcoalMasthead(
             ) {
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh
+                    color = Color(0xFF090B0F).copy(alpha = 0.50f),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f))
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -478,21 +483,22 @@ private fun ExhibitionCharcoalMasthead(
                         Icon(
                             imageVector = Icons.Default.LocalFireDepartment,
                             contentDescription = "Streak",
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = Color(0xFFFDD663),
                             modifier = Modifier.size(14.dp)
                         )
                         KineticCounterText(
                             targetValue = streakDays,
                             suffix = "d",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = Color.White
                         )
                     }
                 }
 
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh
+                    color = Color(0xFF090B0F).copy(alpha = 0.50f),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f))
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -502,14 +508,14 @@ private fun ExhibitionCharcoalMasthead(
                         Icon(
                             imageVector = Icons.Default.Stars,
                             contentDescription = "Scholar XP",
-                            tint = MaterialTheme.colorScheme.tertiary,
+                            tint = Color(0xFF6DD58C),
                             modifier = Modifier.size(14.dp)
                         )
                         KineticCounterText(
                             targetValue = totalXp,
                             suffix = " XP",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = Color.White
                         )
                     }
                 }
@@ -518,7 +524,8 @@ private fun ExhibitionCharcoalMasthead(
 
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer,
+                    color = Color(0xFF090B0F).copy(alpha = 0.64f),
+                    border = BorderStroke(1.dp, coursePalette.primary.copy(alpha = 0.52f)),
                     modifier = Modifier
                         .clickable(role = Role.Button, onClick = onOpenBeginnerGuide)
                         .testTag("open_beginner_primer_button")
@@ -531,13 +538,13 @@ private fun ExhibitionCharcoalMasthead(
                         Icon(
                             imageVector = Icons.Default.HelpOutline,
                             contentDescription = "History in 60 seconds starter guide",
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            tint = coursePalette.primary,
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
                             text = "60s Guide",
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            color = Color.White,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
@@ -556,30 +563,29 @@ private fun ExhibitionCharcoalMasthead(
                     Icon(
                         imageVector = syncIcon,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.tertiary,
+                        tint = Color(0xFF6DD58C),
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = activeTierLabel,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = Color.White.copy(alpha = 0.86f)
                     )
                 }
                 Text(
                     text = "$completedLessons / $totalLessons sealed",
                     style = MaterialTheme.typography.labelSmall,
-                    color = coursePalette.primary,
+                    color = Color.White,
                     fontWeight = FontWeight.SemiBold
                 )
             }
-        }
         }
     }
 }
 
 /**
- * Animated Multi-Color Living Prism Featured Continue Card driven by the next lesson's Era palette.
+ * Animated Multi-Color Living Prism Featured Continue Card driven by the next lesson's Era template.
  */
 @Composable
 private fun ExhibitionFeaturedHeroCard(
@@ -596,22 +602,15 @@ private fun ExhibitionFeaturedHeroCard(
 
     AnimatedLivingPrismHero(
         shape = RoundedCornerShape(28.dp),
-        overrideColors = eraAccent.gradientColors,
+        overrideColors = listOf(eraAccent.voidColor, eraAccent.midColor, eraAccent.luminousColor),
+        templateStyle = eraAccent.preferredTemplate,
+        intensity = 0.95f,
+        showContours = true,
         modifier = Modifier
             .fillMaxWidth()
             .staggeredMotionReveal(index = 1, key = lesson.id)
             .testTag("continue_story_card")
     ) {
-        TopographicContourCanvas(
-            lineColor = Color.White,
-            ridgeCount = 5,
-            alphaBase = 0.22f,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(155.dp)
-                .align(Alignment.BottomCenter)
-        )
-
         Column(modifier = Modifier.padding(20.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),

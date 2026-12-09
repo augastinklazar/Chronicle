@@ -25,6 +25,7 @@ import com.example.model.HistoricalEra
 import com.example.model.MasteryTier
 import com.example.model.ThemePolarity
 import com.example.model.TimelineMilestone
+import com.example.ui.theme.AtmosphereChoice
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -78,7 +79,8 @@ data class ChronicleUiState(
     val masteryTelemetry: MasteryTelemetryEntity = MasteryTelemetryEntity(),
     val thesisDefensesByEra: Map<String, ThesisDefenseEntity> = emptyMap(),
     val activeTier: MasteryTier = MasteryTier.ORIENTATION,
-    val contentPackVersion: String = "2.0.0"
+    val contentPackVersion: String = "2.0.0",
+    val selectedAtmosphere: AtmosphereChoice = AtmosphereChoice.AUTO
 )
 
 data class TimelineUiState(
@@ -119,6 +121,13 @@ class ChronicleViewModel(
     private val _activeCourseId = MutableStateFlow(CourseRegistry.COURSE_WORLD_HISTORY)
     val activeCourseId: StateFlow<String> = _activeCourseId.asStateFlow()
 
+    private val _selectedAtmosphere = MutableStateFlow(AtmosphereChoice.AUTO)
+    val selectedAtmosphere: StateFlow<AtmosphereChoice> = _selectedAtmosphere.asStateFlow()
+
+    fun selectAtmosphere(choice: AtmosphereChoice) {
+        _selectedAtmosphere.value = choice
+    }
+
     val activeCatalog: CourseCatalog
         get() = CourseRegistry.catalogById(_activeCourseId.value)
 
@@ -149,9 +158,10 @@ class ChronicleViewModel(
 
     val chronicleState: StateFlow<ChronicleUiState> = combine(
         _activeCourseId,
+        _selectedAtmosphere,
         coreBundleFlow,
         codexBundleFlow
-    ) { courseId, core, codexBundle ->
+    ) { courseId, atmosphereChoice, core, codexBundle ->
         val catalog = CourseRegistry.catalogById(courseId)
         val pack = repository.packForCourse(courseId)
         val progressMap = core.progressMap
@@ -238,7 +248,8 @@ class ChronicleViewModel(
             masteryTelemetry = codexBundle.telemetry,
             thesisDefensesByEra = codexBundle.thesisDefenses,
             activeTier = MasteryTier.fromLevel(codexBundle.telemetry.activeTier),
-            contentPackVersion = pack.packVersion
+            contentPackVersion = pack.packVersion,
+            selectedAtmosphere = atmosphereChoice
         )
     }.stateIn(
         scope = viewModelScope,

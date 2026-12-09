@@ -68,12 +68,13 @@ import com.example.ui.components.EditorialSpecRuleRow
 import com.example.ui.components.HairlineCenterDotDivider
 import com.example.ui.components.InkHairlineCard
 import com.example.ui.components.KineticHeadline
-import com.example.ui.components.contextualMultiColorBackdrop
 import com.example.ui.components.multiColorGradientBorder
+import com.example.ui.components.premiumGradientTemplate
 import com.example.ui.theme.CormorantDisplayFamily
+import com.example.ui.theme.GradientTemplateStyle
+import com.example.ui.theme.LocalAtmosphereChoice
 import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.eraAccentFor
-import com.example.ui.theme.pagePaletteFor
 import com.example.viewmodel.TimelineUiState
 import kotlin.math.abs
 
@@ -114,15 +115,18 @@ fun TimelineScreen(
     modifier: Modifier = Modifier
 ) {
     val haptic = LocalHapticFeedback.current
-    val isDark = LocalChronicleDarkMode.current
-    val atlasPalette = remember(isDark) { pagePaletteFor("timeline", isDark) }
+    val atmosphere = LocalAtmosphereChoice.current
     var inspectedMilestone by remember { mutableStateOf<TimelineMilestone?>(null) }
     var inspectedSlice by remember { mutableStateOf<GlobalTimeSlice?>(null) }
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .contextualMultiColorBackdrop(colors = atlasPalette.colors),
+            .premiumGradientTemplate(
+                style = atmosphere.resolve(GradientTemplateStyle.COBALT_STIPPLE),
+                intensity = 0.45f,
+                scrimOverlay = false
+            ),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(

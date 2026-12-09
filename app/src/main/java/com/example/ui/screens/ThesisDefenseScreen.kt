@@ -55,10 +55,11 @@ import com.example.model.SocraticThesisData
 import com.example.model.ThesisArgumentPiece
 import com.example.ui.components.InkHairlineCard
 import com.example.ui.components.WaxSealBadge
-import com.example.ui.components.contextualMultiColorBackdrop
+import com.example.ui.components.premiumGradientTemplate
+import com.example.ui.theme.GradientTemplateStyle
+import com.example.ui.theme.LocalAtmosphereChoice
 import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.eraAccentFor
-import com.example.ui.theme.pagePaletteFor
 
 @Composable
 fun ThesisDefenseScreen(
@@ -82,9 +83,9 @@ fun ThesisDefenseScreen(
     BackHandler { onBack() }
     val haptic = LocalHapticFeedback.current
     val isDark = LocalChronicleDarkMode.current
+    val atmosphere = LocalAtmosphereChoice.current
     val era = CourseRegistry.findEra(eraId) ?: WorldHistoryCatalog.eras.first()
     val eraAccent = eraAccentFor(era.id, isDark)
-    val seminarPalette = remember(isDark) { pagePaletteFor("thesis", isDark) }
 
     var selectedClaim by remember { mutableStateOf<ThesisArgumentPiece?>(null) }
     var selectedEvidence by remember { mutableStateOf<ThesisArgumentPiece?>(null) }
@@ -94,7 +95,11 @@ fun ThesisDefenseScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .contextualMultiColorBackdrop(colors = seminarPalette.colors),
+            .premiumGradientTemplate(
+                style = atmosphere.resolve(GradientTemplateStyle.EMBER_RIBBON),
+                intensity = 0.34f,
+                scrimOverlay = false
+            ),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(

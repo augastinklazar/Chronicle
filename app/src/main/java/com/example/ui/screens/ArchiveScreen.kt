@@ -89,8 +89,7 @@ import com.example.ui.components.KineticHeadline
 import com.example.ui.components.ManilaFolderTabItem
 import com.example.ui.components.MasteryPentagonRadarCard
 import com.example.ui.components.StackedManilaFolderTabs
-import com.example.ui.components.TopographicContourCanvas
-import com.example.ui.components.contextualMultiColorBackdrop
+import com.example.ui.components.premiumGradientTemplate
 import com.example.ui.components.staggeredMotionReveal
 import com.example.ui.theme.FolderStockApricot
 import com.example.ui.theme.FolderStockApricotDark
@@ -98,6 +97,8 @@ import com.example.ui.theme.FolderStockRose
 import com.example.ui.theme.FolderStockRoseDark
 import com.example.ui.theme.FolderStockSage
 import com.example.ui.theme.FolderStockSageDark
+import com.example.ui.theme.GradientTemplateStyle
+import com.example.ui.theme.LocalAtmosphereChoice
 import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.eraAccentFor
 import com.example.ui.theme.pagePaletteFor
@@ -144,6 +145,7 @@ fun ArchiveScreen(
     var showBriefingAnswer by remember { mutableStateOf(false) }
 
     val isDark = LocalChronicleDarkMode.current
+    val atmosphere = LocalAtmosphereChoice.current
     val codexPalette = remember(isDark) { pagePaletteFor("codex", isDark) }
     val causalLinksByEra = remember(uiState.causalLinks) {
         uiState.causalLinks.groupBy { it.eraId }
@@ -152,7 +154,11 @@ fun ArchiveScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .contextualMultiColorBackdrop(colors = codexPalette.colors),
+            .premiumGradientTemplate(
+                style = atmosphere.resolve(GradientTemplateStyle.GOOGLE_PRISM),
+                intensity = 0.40f,
+                scrimOverlay = false
+            ),
         contentAlignment = Alignment.TopCenter
     ) {
         LazyColumn(
@@ -166,20 +172,13 @@ fun ArchiveScreen(
             item(key = "archive_header") {
                 AnimatedLivingPrismHero(
                     shape = RoundedCornerShape(28.dp),
-                    overrideColors = codexPalette.colors,
+                    templateStyle = GradientTemplateStyle.COBALT_STIPPLE,
+                    intensity = 0.92f,
+                    showContours = true,
                     modifier = Modifier
                         .fillMaxWidth()
                         .staggeredMotionReveal(index = 0, key = "codex_hero")
                 ) {
-                    TopographicContourCanvas(
-                        lineColor = androidx.compose.ui.graphics.Color.White,
-                        ridgeCount = 4,
-                        alphaBase = 0.18f,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(105.dp)
-                            .align(Alignment.BottomCenter)
-                    )
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()

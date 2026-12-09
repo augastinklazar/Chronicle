@@ -101,10 +101,11 @@ import com.example.ui.components.KineticDateBadge
 import com.example.ui.components.KineticHeadline
 import com.example.ui.components.TopographicContourCanvas
 import com.example.ui.components.WaxSealBadge
-import com.example.ui.components.contextualMultiColorBackdrop
 import com.example.ui.components.multiColorGradientBorder
+import com.example.ui.components.premiumGradientTemplate
 import com.example.ui.theme.DeepExhibitionCharcoal
 import com.example.ui.theme.EraAccentPalette
+import com.example.ui.theme.LocalAtmosphereChoice
 import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.eraAccentFor
 import com.example.ui.theme.lessonBlockPaletteFor
@@ -150,11 +151,21 @@ fun LessonFlowScreen(
     val activeBlockColors = remember(activeBlockPaletteKey, eraAccent, isDark) {
         lessonBlockPaletteFor(activeBlockPaletteKey, eraAccent, isDark)
     }
+    val atmosphere = LocalAtmosphereChoice.current
+    val isCelebration = activeBlock is LessonBlock.Celebration
+    val useEraTints = atmosphere.fixedTemplate == null
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .contextualMultiColorBackdrop(colors = activeBlockColors, intensity = 1.05f),
+            .premiumGradientTemplate(
+                style = atmosphere.resolve(eraAccent.preferredTemplate),
+                intensity = if (isCelebration) 0.56f else 0.32f,
+                scrimOverlay = false,
+                voidTint = if (useEraTints) eraAccent.voidColor else null,
+                midTint = if (useEraTints) eraAccent.midColor else null,
+                luminousTint = if (useEraTints) eraAccent.luminousColor else null
+            ),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -1162,6 +1173,10 @@ private fun CelebrationBlockView(
     ) {
         AnimatedLivingPrismHero(
             shape = RoundedCornerShape(28.dp),
+            overrideColors = listOf(eraAccent.voidColor, eraAccent.midColor, eraAccent.luminousColor),
+            templateStyle = eraAccent.preferredTemplate,
+            intensity = 0.95f,
+            showContours = true,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(

@@ -188,7 +188,7 @@ fun TopographicContourCanvas(
     lineColor: Color,
     modifier: Modifier = Modifier,
     ridgeCount: Int = 6,
-    alphaBase: Float = 0.18f
+    alphaBase: Float = 0.12f
 ) {
     Canvas(modifier = modifier) {
         val w = size.width
@@ -212,8 +212,8 @@ fun TopographicContourCanvas(
             }
             drawPath(
                 path = path,
-                color = lineColor.copy(alpha = (alphaBase * (0.5f + t * 0.45f)).coerceIn(0.06f, 0.45f)),
-                style = Stroke(width = 1.2.dp.toPx(), cap = StrokeCap.Round)
+                color = lineColor.copy(alpha = (alphaBase * (0.5f + t * 0.45f)).coerceIn(0.04f, 0.24f)),
+                style = Stroke(width = 1.1.dp.toPx(), cap = StrokeCap.Round)
             )
         }
     }
@@ -384,8 +384,17 @@ fun StackedManilaFolderTabs(
     val useScrollable = tabs.size > 4
     Surface(
         shape = RoundedCornerShape(24.dp),
-        color = surfaceContainer.copy(alpha = 0.90f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.40f)),
+        color = surfaceContainer.copy(alpha = 0.84f),
+        border = BorderStroke(
+            width = 1.dp,
+            brush = Brush.linearGradient(
+                listOf(
+                    Color.White.copy(alpha = 0.16f),
+                    Color.White.copy(alpha = 0.05f),
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.20f)
+                )
+            )
+        ),
         modifier = modifier.fillMaxWidth()
     ) {
         val rowModifier = if (useScrollable) {

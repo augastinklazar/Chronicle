@@ -63,17 +63,42 @@ import kotlin.math.sin
 @Composable
 fun InkHairlineCard(
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
-    borderColor: Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.84f),
+    borderColor: Color = Color.Unspecified,
+    accentColor: Color = MaterialTheme.colorScheme.primary,
     cornerRadius: Dp = 24.dp,
     gradientOverlay: Brush? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val resolvedBorder = when {
+        borderColor == Color.Transparent -> null
+        borderColor == Color.Unspecified -> BorderStroke(
+            width = 1.dp,
+            brush = Brush.linearGradient(
+                colors = listOf(
+                    Color.White.copy(alpha = 0.18f),
+                    Color.White.copy(alpha = 0.06f),
+                    accentColor.copy(alpha = 0.22f)
+                )
+            )
+        )
+        else -> BorderStroke(
+            width = 1.dp,
+            brush = Brush.linearGradient(
+                colors = listOf(
+                    Color.White.copy(alpha = 0.18f),
+                    borderColor.copy(alpha = (borderColor.alpha * 0.45f).coerceIn(0.06f, 0.30f)),
+                    borderColor.copy(alpha = borderColor.alpha.coerceAtLeast(0.24f))
+                )
+            )
+        )
+    }
+
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(cornerRadius),
         color = containerColor,
-        border = BorderStroke(1.dp, borderColor),
+        border = resolvedBorder,
         tonalElevation = 1.dp
     ) {
         val innerMod = if (gradientOverlay != null) {

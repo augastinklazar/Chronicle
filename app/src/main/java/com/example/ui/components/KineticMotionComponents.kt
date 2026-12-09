@@ -2,9 +2,14 @@ package com.example.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -62,6 +67,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -199,7 +206,8 @@ fun KineticCounterText(
 }
 
 /**
- * Spring-animated gradient progress track with soft pill cap.
+ * Spring-animated gradient progress track with soft pill cap and subtle moving light sheen.
+ * Shimmer phase is read strictly inside [drawWithContent] for zero per-frame recompositions.
  */
 @Composable
 fun GradientProgressBar(
@@ -207,7 +215,7 @@ fun GradientProgressBar(
     gradientColors: List<Color>,
     modifier: Modifier = Modifier,
     height: Dp = 6.dp,
-    trackColor: Color = MaterialTheme.colorScheme.surfaceVariant
+    trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest
 ) {
     val clamped = progress.coerceIn(0f, 1f)
     val animatedProgress by animateFloatAsState(
@@ -218,6 +226,17 @@ fun GradientProgressBar(
         ),
         label = "gradient_progress"
     )
+    val sheenTransition = rememberInfiniteTransition(label = "progress_sheen")
+    val sheenPhaseState = sheenTransition.animateFloat(
+        initialValue = -0.6f,
+        targetValue = 1.6f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 3600, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "progress_sheen_phase"
+    )
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -232,14 +251,34 @@ fun GradientProgressBar(
                     .fillMaxHeight()
                     .clip(CircleShape)
                     .background(Brush.horizontalGradient(gradientColors))
+                    .drawWithContent {
+                        drawContent()
+                        val w = size.width
+                        val h = size.height
+                        if (w > 4f && h > 0f) {
+                            val cx = w * sheenPhaseState.value
+                            val band = (w * 0.42f).coerceAtLeast(36f)
+                            drawRect(
+                                brush = Brush.linearGradient(
+                                    colors = listOf(
+                                        Color.Transparent,
+                                        Color.White.copy(alpha = 0.24f),
+                                        Color.Transparent
+                                    ),
+                                    start = Offset(cx - band, 0f),
+                                    end = Offset(cx + band, h)
+                                )
+                            )
+                        }
+                    }
             )
         }
     }
 }
 
 /**
- * Tactile spring-pressed gradient CTA button with crisp sheen, automatic WCAG AA contrast,
- * and guaranteed 50dp+ touch target.
+ * Tactile spring-pressed gradient CTA button with animated specular sheen, automatic WCAG AA
+ * contrast, and guaranteed 52dp touch target.
  */
 @Composable
 fun GradientActionButton(
@@ -266,6 +305,17 @@ fun GradientActionButton(
         ),
         label = "cta_press_scale"
     )
+    val sheenTransition = rememberInfiniteTransition(label = "cta_sheen")
+    val sheenPhaseState = sheenTransition.animateFloat(
+        initialValue = -0.8f,
+        targetValue = 1.8f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 4400, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "cta_sheen_phase"
+    )
+
     val activeColors = gradientColors?.takeIf { it.size >= 2 } ?: listOf(gradientStart, gradientEnd)
     val resolvedContentColor = contentColor ?: run {
         val avgLuminance = activeColors.map { it.luminance() }.average().toFloat()
@@ -285,9 +335,35 @@ fun GradientActionButton(
             .background(
                 Brush.horizontalGradient(colors = activeColors)
             )
+            .drawWithContent {
+                drawContent()
+                if (enabled) {
+                    val w = size.width
+                    val h = size.height
+                    val cx = w * sheenPhaseState.value
+                    val band = (w * 0.28f).coerceAtLeast(48f)
+                    drawRect(
+                        brush = Brush.linearGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                Color.White.copy(alpha = 0.18f),
+                                Color.Transparent
+                            ),
+                            start = Offset(cx - band, 0f),
+                            end = Offset(cx + band * 0.6f, h)
+                        )
+                    )
+                }
+            }
             .border(
                 width = 1.dp,
-                color = Color.White.copy(alpha = 0.22f),
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = 0.28f),
+                        Color.White.copy(alpha = 0.08f),
+                        Color.White.copy(alpha = 0.18f)
+                    )
+                ),
                 shape = CircleShape
             )
             .clickable(

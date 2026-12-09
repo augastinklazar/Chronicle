@@ -15,11 +15,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -58,7 +61,6 @@ import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.CourseRegistry
 import com.example.model.MainTopic
 import com.example.model.SubtopicCourse
-import com.example.ui.components.AnimatedLivingPrismHero
 import com.example.ui.components.CircularArchivalStamp
 import com.example.ui.components.GoogleFourColorDots
 import com.example.ui.components.GradientProgressBar
@@ -66,12 +68,16 @@ import com.example.ui.components.HairlineCenterDotDivider
 import com.example.ui.components.InkHairlineCard
 import com.example.ui.components.KineticCounterText
 import com.example.ui.components.KineticHeadline
-import com.example.ui.components.TopographicContourCanvas
+import com.example.ui.components.PremiumTemplateHeroCard
 import com.example.ui.components.everChangingHomeAuroraBackdrop
 import com.example.ui.components.multiColorGradientBorder
+import com.example.ui.components.premiumGradientTemplate
 import com.example.ui.components.staggeredMotionReveal
 import com.example.ui.components.tactileSpringPress
+import com.example.ui.theme.AtmosphereChoice
 import com.example.ui.theme.GoogleDisplayFamily
+import com.example.ui.theme.GradientTemplateStyle
+import com.example.ui.theme.LocalAtmosphereChoice
 import com.example.ui.theme.LocalChronicleDarkMode
 import com.example.ui.theme.coursePaletteFor
 import com.example.ui.theme.topicPaletteFor
@@ -84,10 +90,12 @@ fun CatalogScreen(
     cloudStatus: CloudSyncStatus,
     onSelectCourse: (courseId: String) -> Unit,
     onComingSoonClicked: (topicTitle: String) -> Unit,
+    onSelectAtmosphere: (AtmosphereChoice) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val haptic = LocalHapticFeedback.current
     val isDark = LocalChronicleDarkMode.current
+    val activeAtmosphere = LocalAtmosphereChoice.current
 
     Box(
         modifier = modifier
@@ -107,7 +115,19 @@ fun CatalogScreen(
                 CatalogGoogleHeroHeader(
                     uiState = uiState,
                     cloudStatus = cloudStatus,
+                    atmosphere = activeAtmosphere,
                     modifier = Modifier.staggeredMotionReveal(index = 0, key = "catalog_hero")
+                )
+            }
+
+            item(key = "atmosphere_picker") {
+                AtmospherePickerStrip(
+                    selected = activeAtmosphere,
+                    onSelect = { choice ->
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onSelectAtmosphere(choice)
+                    },
+                    modifier = Modifier.staggeredMotionReveal(index = 1, key = "atmosphere_picker")
                 )
             }
 
@@ -116,7 +136,7 @@ fun CatalogScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 4.dp)
-                        .staggeredMotionReveal(index = 1, key = "catalog_section"),
+                        .staggeredMotionReveal(index = 2, key = "catalog_section"),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -192,9 +212,109 @@ fun CatalogScreen(
 }
 
 @Composable
+private fun AtmospherePickerStrip(
+    selected: AtmosphereChoice,
+    onSelect: (AtmosphereChoice) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "ATMOSPHERE",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = if (selected == AtmosphereChoice.AUTO) "Adaptive per era" else selected.label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+
+        LazyRow(
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("atmosphere_picker_row"),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(AtmosphereChoice.entries, key = { it.name }) { choice ->
+                val isSelected = choice == selected
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.92f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.82f)
+                    },
+                    border = BorderStroke(
+                        width = if (isSelected) 1.25.dp else 1.dp,
+                        brush = if (isSelected) {
+                            Brush.linearGradient(
+                                listOf(
+                                    Color.White.copy(alpha = 0.28f),
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
+                                )
+                            )
+                        } else {
+                            Brush.linearGradient(
+                                listOf(
+                                    Color.White.copy(alpha = 0.14f),
+                                    Color.White.copy(alpha = 0.05f)
+                                )
+                            )
+                        }
+                    ),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .clickable(role = Role.Tab) { onSelect(choice) }
+                        .testTag("atmosphere_chip_${choice.name.lowercase()}")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(10.dp)
+                                .clip(CircleShape)
+                                .background(Brush.linearGradient(choice.swatchColors))
+                        )
+                        Text(
+                            text = choice.label,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (isSelected) {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun CatalogGoogleHeroHeader(
     uiState: ChronicleUiState,
     cloudStatus: CloudSyncStatus,
+    atmosphere: AtmosphereChoice,
     modifier: Modifier = Modifier
 ) {
     val totalSealedAcrossCourses = remember(uiState.courseProgressByCourseId) {
@@ -206,22 +326,17 @@ private fun CatalogGoogleHeroHeader(
     val overallProgress = (totalSealedAcrossCourses.toFloat() / totalAvailableAcrossCourses.toFloat())
         .coerceIn(0f, 1f)
 
-    AnimatedLivingPrismHero(
+    PremiumTemplateHeroCard(
+        style = atmosphere.resolve(GradientTemplateStyle.AURORA_SILK),
         shape = RoundedCornerShape(30.dp),
+        intensity = 1.0f,
+        scrimOverlay = true,
+        accentGlowColor = Color(0xFF86FFF6),
+        showContours = true,
         modifier = modifier
             .fillMaxWidth()
             .testTag("catalog_masthead")
     ) {
-        TopographicContourCanvas(
-            lineColor = Color.White,
-            ridgeCount = 5,
-            alphaBase = 0.22f,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(125.dp)
-                .align(Alignment.BottomCenter)
-        )
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -441,9 +556,9 @@ private fun MainTopicExhibitionCard(
             )
             .testTag("catalog_topic_${topic.id}"),
         containerColor = if (topic.isAvailable) {
-            MaterialTheme.colorScheme.surface.copy(alpha = if (isDark) 0.88f else 0.92f)
+            MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.84f)
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = if (isDark) 0.78f else 0.86f)
+            MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.78f)
         },
         borderColor = Color.Transparent,
         gradientOverlay = palette.softWash(alpha = if (topic.isAvailable) 0.14f else 0.09f),
@@ -601,12 +716,17 @@ private fun SubtopicCourseShelfCard(
             .testTag("catalog_course_${course.id}")
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // Vivid multi-color ribbon bar along the top edge
+            // Live animated mini gradient template ribbon along the top edge (Aurora Silk / Ember Ribbon)
+            val resolvedCourseStyle = LocalAtmosphereChoice.current.resolve(coursePalette.preferredTemplate)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(4.dp)
-                    .background(coursePalette.horizontalBrush())
+                    .height(7.dp)
+                    .premiumGradientTemplate(
+                        style = resolvedCourseStyle,
+                        intensity = 0.96f,
+                        scrimOverlay = false
+                    )
             )
 
             Column(
