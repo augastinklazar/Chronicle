@@ -125,7 +125,7 @@ object CourseRegistry {
                     id = COURSE_ETHICS_MORAL,
                     mainTopicId = "philosophy",
                     title = "Ethics & Moral Philosophy",
-                    subtitle = "Virtue, Duty, Utility, Care, Metaethics, Pluralism & Moral Psychology",
+                    subtitle = "Virtue, Duty, Utility, Metaethics, Global Traditions, Bioethics, Climate & AI",
                     eraCount = EthicsMoralCatalog.eras.size,
                     lessonCount = EthicsMoralCatalog.allLessons.size,
                     packAssetPath = "packs/ethics_moral_pack_v1.json",

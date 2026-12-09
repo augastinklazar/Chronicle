@@ -11,17 +11,31 @@ object EthicsMoralCatalog : CourseCatalog {
 
     override val courseId: String = CourseRegistry.COURSE_ETHICS_MORAL
     override val title: String = "Ethics & Moral Philosophy"
-    override val subtitle: String = "Virtue Ethics, Kantian Duty, Utilitarianism, Contractualism, Care Ethics, Metaethics, Value Pluralism & Moral Psychology."
-    override val spanLabel: String = "399 BCE – PRESENT"
+    override val subtitle: String = "Virtue, Duty, Utility, Care, Metaethics, Global Moral Traditions, Bioethics, Climate, AI & Moral Uncertainty."
+    override val spanLabel: String = "500 BCE – PRESENT"
 
     override val eras: List<HistoricalEra> = listOf(
         EthicsMoralModules1And2.module1,
-        EthicsMoralModules1And2.module2
+        EthicsMoralModules1And2.module2,
+        EthicsMoralModules3And4.module3,
+        EthicsMoralModules3And4.module4
     )
 
     override val allLessons: List<HistoryLesson> = eras.flatMap { it.lessons }
 
     override val timelineMilestones: List<TimelineMilestone> = listOf(
+        TimelineMilestone(
+            id = "phil_eth_tm_confucius_500bce",
+            yearNumeric = -500,
+            yearLabel = "c. 500 BCE",
+            eraId = "phil_eth_mod3",
+            eraTitle = "Global Moral Traditions",
+            region = "Global Moral Traditions",
+            title = "Confucius's Ren & Li, Buddhist Sīla & Jain Ahiṃsā Reshape Axial Ethics",
+            summary = "Confucius grounds social harmony in humaneness (ren) and ritual (li), while Mahāvīra and the Buddha expand compassion (karuṇā) and non-violence (ahiṃsā) to all living beings.",
+            parallelContext = "Marks an extraordinary simultaneous Axial-Age leap in relational and universal moral philosophy across India and China.",
+            linkedLessonId = "phil_eth_m3_confucian_daoist_ethics"
+        ),
         TimelineMilestone(
             id = "phil_eth_tm_euthyphro_399bce",
             yearNumeric = -399,
@@ -43,20 +57,56 @@ object EthicsMoralCatalog : CourseCatalog {
             region = "Virtue & Character",
             title = "Aristotle's Nicomachean Ethics Defines Eudaimonia & Practical Wisdom",
             summary = "Centers ethics on lifelong human flourishing, character habituation, the Doctrine of the Mean, and phronēsis—while analyzing akrasia (weakness of will).",
-            parallelContext = "Parallels Confucian cultivation of ren (humaneness) and the Buddhist Middle Way across Axial-Age Asia.",
+            parallelContext = "Parallels Mencius's four innate sprouts of virtue and the Buddhist Middle Way across Axial-Age Asia.",
             linkedLessonId = "phil_eth_m1_virtue_eudaimonia"
         ),
         TimelineMilestone(
             id = "phil_eth_tm_mozi_300bce",
             yearNumeric = -300,
-            yearLabel = "c. 300 BCE",
-            eraId = "phil_eth_mod1",
-            eraTitle = "Normative Ethics: Virtue, Duty & Consequences",
+            yearLabel = "c. 430 – 250 BCE",
+            eraId = "phil_eth_mod3",
+            eraTitle = "Global Moral Traditions",
             region = "Global Moral Traditions",
-            title = "Mohist Impartial Concern & Bhagavad Gītā Duty Ethics Flourish in Asia",
-            summary = "Mozi champions universal impartial welfare (jian ai) in China while India's Gītā explores niṣkāma karma (principled duty detached from selfish reward).",
-            parallelContext = "Anticipates the core European divide between utilitarian consequences and Kantian duty by two millennia.",
-            linkedLessonId = "phil_eth_m1_utilitarianism"
+            title = "Mozi's Impartial Care, Mencius's Sprouts & Xunzi's Moral Craft",
+            summary = "Mozi champions universal impartial care (jian ai) against family partiality, while Mencius and Xunzi debate whether moral goodness grows from innate sprouts or disciplined craft.",
+            parallelContext = "Anticipates Europe's clashes among utilitarian impartiality, care ethics, and Rousseau vs. Hobbes by two millennia.",
+            linkedLessonId = "phil_eth_m3_confucian_daoist_ethics"
+        ),
+        TimelineMilestone(
+            id = "phil_eth_tm_gita_200bce",
+            yearNumeric = -200,
+            yearLabel = "c. 200 BCE",
+            eraId = "phil_eth_mod3",
+            eraTitle = "Global Moral Traditions",
+            region = "Global Moral Traditions",
+            title = "Bhagavad Gītā Articulates Niṣkāma Karma & Lokasaṃgraha",
+            summary = "Confronts Arjuna's Kurukshetra duty clash through desireless action (niṣkāma karma) and world-welfare (lokasaṃgraha)—later reframed by Amartya Sen as nīti versus nyāya.",
+            parallelContext = "Parallels Stoic civic duty and Kant's non-egoistic good will while preserving deep awareness of tragic moral cost.",
+            linkedLessonId = "phil_eth_m3_dharma_gita"
+        ),
+        TimelineMilestone(
+            id = "phil_eth_tm_stoic_175ce",
+            yearNumeric = 175,
+            yearLabel = "c. 120 – 175 CE",
+            eraId = "phil_eth_mod3",
+            eraTitle = "Global Moral Traditions",
+            region = "Global Moral Traditions",
+            title = "Hierocles' Concentric Circles & Marcus Aurelius's Cosmopolis",
+            summary = "Stoic oikeiōsis teaches pulling outer circles of humanity steadily inward until every human being counts as a fellow citizen of one shared world-city.",
+            parallelContext = "Provides the classical Mediterranean blueprint for modern cosmopolitanism and international human rights.",
+            linkedLessonId = "phil_eth_m3_ubuntu_stoicism"
+        ),
+        TimelineMilestone(
+            id = "phil_eth_tm_santideva_700ce",
+            yearNumeric = 700,
+            yearLabel = "c. 700 CE",
+            eraId = "phil_eth_mod3",
+            eraTitle = "Global Moral Traditions",
+            region = "Global Moral Traditions",
+            title = "Śāntideva's Bodhicaryāvatāra Proves Suffering Is Ownerless",
+            summary = "At Nalanda University, Śāntideva argues from Buddhist no-self that pain must be warded off simply because it is pain—demolishing egoistic boundaries between self and other.",
+            parallelContext = "Independently echoed twelve centuries later in Derek Parfit's Reasons and Persons (1984).",
+            linkedLessonId = "phil_eth_m3_buddhist_jain_ethics"
         ),
         TimelineMilestone(
             id = "phil_eth_tm_hume_1739",
@@ -119,6 +169,18 @@ object EthicsMoralCatalog : CourseCatalog {
             linkedLessonId = "phil_eth_m2_euthyphro_is_ought"
         ),
         TimelineMilestone(
+            id = "phil_eth_tm_nuremberg_1947",
+            yearNumeric = 1947,
+            yearLabel = "1947",
+            eraId = "phil_eth_mod4",
+            eraTitle = "Applied & Frontier Ethics",
+            region = "Bioethics & Climate",
+            title = "The Nuremberg Code Establishes Voluntary Informed Consent in Medicine",
+            summary = "Responds to wartime medical atrocities by declaring voluntary, informed human consent non-negotiable—paving the way for the 1979 Belmont Report and clinical Principlism.",
+            parallelContext = "Coincides with the 1948 Universal Declaration of Human Rights enshrining inviolable human dignity worldwide.",
+            linkedLessonId = "phil_eth_m4_bioethics_autonomy"
+        ),
+        TimelineMilestone(
             id = "phil_eth_tm_berlin_1958",
             yearNumeric = 1958,
             yearLabel = "1958",
@@ -131,6 +193,18 @@ object EthicsMoralCatalog : CourseCatalog {
             linkedLessonId = "phil_eth_m2_relativism_pluralism"
         ),
         TimelineMilestone(
+            id = "phil_eth_tm_rawls_belmont_1979",
+            yearNumeric = 1979,
+            yearLabel = "1971 – 1979",
+            eraId = "phil_eth_mod4",
+            eraTitle = "Applied & Frontier Ethics",
+            region = "Bioethics & Climate",
+            title = "Rawls's Reflective Equilibrium, Singer's Animal Liberation & Belmont Principlism",
+            summary = "A single transformational decade launches Reflective Equilibrium (1971), anti-speciesism (1975), the Belmont Report (1979), and Beauchamp & Childress's four bioethical principles.",
+            parallelContext = "Marks the rebirth of applied philosophy inside hospitals, legislatures, and environmental movements.",
+            linkedLessonId = "phil_eth_m4_bioethics_autonomy"
+        ),
+        TimelineMilestone(
             id = "phil_eth_tm_williams_gilligan_1982",
             yearNumeric = 1982,
             yearLabel = "1976 – 1982",
@@ -141,6 +215,42 @@ object EthicsMoralCatalog : CourseCatalog {
             summary = "Williams and Nagel expose how luck penetrates moral blame, Carol Gilligan champions relational care ethics, and Susan Wolf critiques joyless moral fanaticism.",
             parallelContext = "Reshapes contemporary ethics around realistic human psychology, vulnerability, and balanced flourishing.",
             linkedLessonId = "phil_eth_m2_moral_psychology"
+        ),
+        TimelineMilestone(
+            id = "phil_eth_tm_parfit_1984",
+            yearNumeric = 1984,
+            yearLabel = "1984",
+            eraId = "phil_eth_mod4",
+            eraTitle = "Applied & Frontier Ethics",
+            region = "Bioethics & Climate",
+            title = "Derek Parfit's Reasons and Persons Opens Intergenerational Population Ethics",
+            summary = "Unveils the Non-Identity Problem and the Repugnant Conclusion—transforming how philosophers, economists, and courts reason about duties to unborn generations.",
+            parallelContext = "Echoes Śāntideva's reductionist self-and-compassion argument while founding contemporary climate and longtermist ethics.",
+            linkedLessonId = "phil_eth_m4_climate_future_generations"
+        ),
+        TimelineMilestone(
+            id = "phil_eth_tm_ubuntu_1995",
+            yearNumeric = 1995,
+            yearLabel = "1995 – 1999",
+            eraId = "phil_eth_mod3",
+            eraTitle = "Global Moral Traditions",
+            region = "Global Moral Traditions",
+            title = "South Africa's TRC & Constitutional Court Bring Ubuntu to Global Law",
+            summary = "Desmond Tutu's Truth and Reconciliation Commission and the Makwanyane judgment elevate Southern African relational harmony and restorative justice onto the world stage.",
+            parallelContext = "Inspires restorative justice reforms and relational human-rights scholarship across Africa, Europe, and the Americas.",
+            linkedLessonId = "phil_eth_m3_ubuntu_stoicism"
+        ),
+        TimelineMilestone(
+            id = "phil_eth_tm_ai_climate_2020",
+            yearNumeric = 2020,
+            yearLabel = "2011 – 2026",
+            eraId = "phil_eth_mod4",
+            eraTitle = "Applied & Frontier Ethics",
+            region = "AI & Future Generations",
+            title = "Climate Storm, AI Value Alignment, CRISPR & Moral Uncertainty",
+            summary = "Stephen Gardiner diagnoses climate buck-passing, computer scientists prove algorithmic fairness impossibility, CRISPR tests heritable limits, and MacAskill formalizes Moral Uncertainty.",
+            parallelContext = "Unites classical wisdom and frontier science to navigate humanity's highest-stakes technological century.",
+            linkedLessonId = "phil_eth_m4_moral_navigation_capstone"
         )
     ).sortedBy { it.yearNumeric }
 

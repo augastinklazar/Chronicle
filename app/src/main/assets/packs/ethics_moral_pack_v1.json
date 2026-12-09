@@ -86,6 +86,90 @@
         "phil_eth_meta": "Bernard Williams and Thomas Nagel expose the paradox of Moral Luck (1976), and Susan Wolf's 'Moral Saints' (1982) questions whether single-minded moral maximization leaves room for rich personal identity.",
         "phil_eth_global": "Moral psychology—later extended by Jonathan Haidt's moral foundations and Joshua Greene's dual-process neuroimaging—bridges normative theory with empirical studies of empathy, bias, climate ethics, and AI alignment."
       }
+    },
+    {
+      "id": "phil_eth_slice_500bce",
+      "yearNumeric": -500,
+      "yearLabel": "c. 500 – 430 BCE",
+      "sliceTitle": "Confucius's Ren & Li, Mozi's Impartial Care & Jain Ahiṃsā",
+      "populationCenters": "Qufu, Lu State, Rajagriha, Vaishali, Athens",
+      "dominantTechnologies": "Bamboo-Slip Canons, Oral Sūtra Transmission, Warring-States Academies",
+      "activeTradeCorridors": "North China Debate Courts, Gangetic Monastic Networks & Axial Intellectual Routes",
+      "trackEvents": {
+        "phil_eth_normative": "Confucius pairs inner humaneness (ren) with ritual choreography (li) to rebuild trust, while Mozi counters with jian ai (impartial universal care)—launching Asia's earliest consequentialism.",
+        "phil_eth_meta": "Mencius and Xunzi soon debate whether moral psychology grows from innate sprouts of compassion or deliberate cultural craft, while Daoist texts question whether rigid moral rules distort spontaneity.",
+        "phil_eth_global": "Across Global Moral Traditions, Mahāvīra's Jain ahiṃsā and early Buddhist sīla and mettā widen moral standing beyond citizens to every sentient breathing creature."
+      }
+    },
+    {
+      "id": "phil_eth_slice_200bce",
+      "yearNumeric": -200,
+      "yearLabel": "c. 200 BCE",
+      "sliceTitle": "The Bhagavad Gītā, Niṣkāma Karma & Stoic Cosmopolitanism",
+      "populationCenters": "Kurukshetra, Pataliputra, Ujjain, Athens, Rhodes, Rome",
+      "dominantTechnologies": "Epic Sanskrit Verse, Parchment Scrolls, Civic Law Codes",
+      "activeTradeCorridors": "Indo-Mediterranean Maritime Routes & Hellenistic-Mauryan Cultural Exchanges",
+      "trackEvents": {
+        "phil_eth_normative": "The Bhagavad Gītā confronts Arjuna's duty crisis by articulating niṣkāma karma (principled action without selfish ego-attachment) oriented toward lokasaṃgraha (holding the world together).",
+        "phil_eth_meta": "Classical Indian commentators dissect the tension between contextual role duties (svadharma) and universal moral duties (sādhāraṇa dharma)—recognizing dharma as subtle (sūkṣma) under tragic conflict.",
+        "phil_eth_global": "In parallel across Global Moral Traditions, Mediterranean Stoics develop oikeiōsis—later framed by Hierocles and Marcus Aurelius as pulling concentric circles of humanity inward into one world-city."
+      }
+    },
+    {
+      "id": "phil_eth_slice_700ce",
+      "yearNumeric": 700,
+      "yearLabel": "c. 700 CE",
+      "sliceTitle": "Śāntideva's Bodhicaryāvatāra & Universal Compassionate Impartiality",
+      "populationCenters": "Nalanda, Vikramashila, Chang'an, Baghdad, Cordoba",
+      "dominantTechnologies": "Monastic University Libraries, Palm-Leaf Commentaries, Translation Bureaus",
+      "activeTradeCorridors": "Silk Road Buddhist Scholarship & Indian Ocean Intellectual Exchanges",
+      "trackEvents": {
+        "phil_eth_normative": "At Nalanda University, Śāntideva systematizes the Bodhisattva ethic of radical karuṇā (compassion), turning meditation on exchanging self and other into an active commitment to relieve suffering.",
+        "phil_eth_meta": "Śāntideva's ownerless-suffering proof challenges egoism from Buddhist no-self (anātman): if no permanent ego owns pain, pain's bare badness demands prevention regardless of whose body feels it.",
+        "phil_eth_global": "Global Moral Traditions flourish across continents—from Nalanda's Mahāyāna universalism and East Asian Neo-Confucian renewals to Southern African oral Ubuntu ethics of shared personhood."
+      }
+    },
+    {
+      "id": "phil_eth_slice_1947",
+      "yearNumeric": 1947,
+      "yearLabel": "1947 – 1979",
+      "sliceTitle": "The Nuremberg Code, Belmont Report & The Birth of Modern Bioethics",
+      "populationCenters": "Nuremberg, Washington DC, Oxford, Geneva, New York",
+      "dominantTechnologies": "Clinical Trials, Intensive Care Ventilators, Institutional Review Boards",
+      "activeTradeCorridors": "International Medical Associations, UN Human Rights Treaties & Research Hospitals",
+      "trackEvents": {
+        "phil_eth_normative": "Following wartime atrocities and Tuskegee, the Nuremberg Code (1947) and Belmont Report (1979) entrench voluntary informed consent while Beauchamp and Childress formalize four-principle clinical Principlism.",
+        "phil_eth_meta": "John Rawls's Reflective Equilibrium (1971) supplies applied ethics with a disciplined method for testing general principles against concrete moral judgments in medicine, law, and policy.",
+        "phil_eth_global": "Bioethics & Climate ethics awaken together as Peter Singer's Animal Liberation (1975) challenges speciesism and global hospitals institutionalize patient autonomy and fair triage."
+      }
+    },
+    {
+      "id": "phil_eth_slice_1984",
+      "yearNumeric": 1984,
+      "yearLabel": "1984",
+      "sliceTitle": "Derek Parfit's Reasons and Persons & Duties to Future Generations",
+      "populationCenters": "Oxford, Johannesburg, New Delhi, Stockholm, Cambridge MA",
+      "dominantTechnologies": "Global Climate Modeling, Molecular Genetics, Constitutional Rights Jurisprudence",
+      "activeTradeCorridors": "International Climate Negotiations, Human Rights Courts & Research Universities",
+      "trackEvents": {
+        "phil_eth_normative": "Derek Parfit unveils the Repugnant Conclusion and Non-Identity Problem, forcing utilitarianism and rights theory alike to rethink how we owe moral duties to people not yet born.",
+        "phil_eth_meta": "Echoing Śāntideva across twelve centuries, Parfit's reductionist analysis of personal identity weakens narrow self-interest and reshapes debates over rationality, time bias, and impersonal value.",
+        "phil_eth_global": "Bioethics & Climate policy intersect with Global Moral Traditions as South Africa's 1995 Constitutional Court and Truth and Reconciliation Commission elevate Ubuntu restorative justice worldwide."
+      }
+    },
+    {
+      "id": "phil_eth_slice_2011",
+      "yearNumeric": 2011,
+      "yearLabel": "2011 – 2026",
+      "sliceTitle": "The Perfect Moral Storm, CRISPR, AI Alignment & Moral Uncertainty",
+      "populationCenters": "Oxford, San Francisco, Bengaluru, Brussels, Geneva, Cape Town",
+      "dominantTechnologies": "CRISPR-Cas9 Gene Editing, Frontier Neural Networks, Satellite Carbon Accounting",
+      "activeTradeCorridors": "Global AI Safety Summits, UN COP Climate Frameworks & Bioethics Governance Panels",
+      "trackEvents": {
+        "phil_eth_normative": "Applied ethics confronts heritable CRISPR germline bans, Stephen Gardiner's Perfect Moral Storm of climate buck-passing, and algorithmic fairness impossibility theorems proving math cannot replace moral choice.",
+        "phil_eth_meta": "William MacAskill, Krister Bykvist, and Toby Ord formalize Moral Uncertainty (2020), equipping reflective decision-makers to hedge responsibly when genuinely uncertain among rival ethical theories.",
+        "phil_eth_global": "AI & Future Generations governance unites Goodhart's Law alignment research, Andreas Matthias's responsibility-gap accountability, and global Ubuntu, Dharma, and rights traditions for a shared planetary future."
+      }
     }
   ],
   "eraThesisDefenses": [
@@ -284,6 +368,204 @@
           "label": "Metaethics is purely a dictionary game that has zero effect on how societies write constitutions, judge criminals, or resolve human rights debates.",
           "rigorPoints": 6,
           "feedback": "Underestimates real-world stakes: whether human rights rest on objective grounds or local consensus directly transforms international law, judicial review, and moral reform."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_eth_mod3",
+      "debatePrompt": "Across world ethical traditions, should moral obligation center on warm relational bonds inside family and community—or on radical, impartial compassion extending equally to strangers and all sentient life?",
+      "schoolsContext": "Weigh Confucian ren/li and Southern African Ubuntu relational personhood against Mohist jian ai (impartial care), Śāntideva's ownerless-suffering karuṇā, Jain ahiṃsā, the Bhagavad Gītā's niṣkāma karma, and Stoic oikeiōsis.",
+      "claims": [
+        {
+          "id": "phil_eth_t3_c1",
+          "slot": "CLAIM",
+          "label": "Relational grounding and universal compassion are mutually reinforcing rather than enemies: healthy ethics begins in concrete family, community, and Ubuntu solidarity while steadily pulling Hierocles' circles outward toward every stranger and sentient being.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard comparative synthesis: bridges Confucian/Ubuntu relational warmth with Stoic oikeiōsis, Buddhist karuṇā, and Jain ahiṃsā without erasing either local love or universal justice."
+        },
+        {
+          "id": "phil_eth_t3_c2",
+          "slot": "CLAIM",
+          "label": "Radical impartiality—exemplified by Śāntideva's ownerless suffering, Jain ahiṃsā, and Mozi's jian ai—must hold primacy, because unchecked partiality toward one's own clan or nation fuels tribalism, war, and exclusion.",
+          "rigorPoints": 35,
+          "feedback": "Powerful impartialist thesis exposing the historical dangers of parochialism, though it must still show how concrete human beings cultivate compassion without family and community roots."
+        },
+        {
+          "id": "phil_eth_t3_c3",
+          "slot": "CLAIM",
+          "label": "Moral duties should stop strictly at the boundaries of one's own family, caste, or community, because universal ethics ignores lived traditions and local authority.",
+          "rigorPoints": 16,
+          "feedback": "Collapses relational ethics into parochial exclusion—contradicting Confucius's outward-radiating ren, Ubuntu's universal human dignity, and the Gītā's lokasaṃgraha."
+        },
+        {
+          "id": "phil_eth_t3_c4",
+          "slot": "CLAIM",
+          "label": "Non-Western ethical traditions are purely religious customs with no systematic philosophical arguments comparable to Aristotle, Kant, or Mill.",
+          "rigorPoints": 6,
+          "feedback": "Factually false: Śāntideva's no-self proof, Mozi's consequentialism, Amartya Sen's nīti-nyāya analysis, and Thaddeus Metz's Ubuntu theory stand among philosophy's most rigorous arguments."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_eth_t3_e1",
+          "slot": "EVIDENCE",
+          "label": "The Bhagavad Gītā's balance of niṣkāma karma and lokasaṃgraha alongside Amartya Sen's nīti-versus-nyāya critique showing why strict role duties must answer to realized human consequences.",
+          "rigorPoints": 34,
+          "feedback": "Sharp South Asian ethical evidence demonstrating how internal role obligations and public welfare must remain answerable to lived human lives.",
+          "linkedLessonId": "phil_eth_m3_dharma_gita"
+        },
+        {
+          "id": "phil_eth_t3_e2",
+          "slot": "EVIDENCE",
+          "label": "Śāntideva's Bodhicaryāvatāra VIII.102 ownerless-suffering argument and Jain ahiṃsā demonstrating how non-egoistic compassion expands moral standing across every sentient creature.",
+          "rigorPoints": 35,
+          "feedback": "Foundational universal-compassion evidence proving impartial concern for suffering has deep roots in Nalanda Buddhism and classical Jainism.",
+          "linkedLessonId": "phil_eth_m3_buddhist_jain_ethics"
+        },
+        {
+          "id": "phil_eth_t3_e3",
+          "slot": "EVIDENCE",
+          "label": "The Warring States clash between Confucian graded ren/li (with Mencius vs. Xunzi on moral psychology) and Mozi's impartial jian ai, critiqued by Daoist wu wei.",
+          "rigorPoints": 34,
+          "feedback": "Classic East Asian evidence capturing the exact philosophical trade-off between warm familial cultivation and strict impartial welfare.",
+          "linkedLessonId": "phil_eth_m3_confucian_daoist_ethics"
+        },
+        {
+          "id": "phil_eth_t3_e4",
+          "slot": "EVIDENCE",
+          "label": "Desmond Tutu and Thaddeus Metz's Ubuntu restorative justice paired with Hierocles' Stoic concentric circles (oikeiōsis) and Marcus Aurelius's global cosmopolis.",
+          "rigorPoints": 35,
+          "feedback": "Compelling cross-civilizational evidence showing how deep relational belonging and universal world-citizenship strengthen each other.",
+          "linkedLessonId": "phil_eth_m3_ubuntu_stoicism"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_eth_t3_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet pulling concentric circles inward still faces real scarcity clashes—when a parent, nurse, or state must choose between saving a nearby dependent and relieving distant severe suffering, 'harmony' alone cannot settle the priority without clear principles.",
+          "rigorPoints": 25,
+          "feedback": "Masterful critical counterpoint identifying the hard resource-allocation tension that persists even inside a relational-cosmopolitan synthesis."
+        },
+        {
+          "id": "phil_eth_t3_r2",
+          "slot": "REBUTTAL",
+          "label": "Critics of Ubuntu restorative justice (and Daoist wu wei) warn that prioritizing harmony too quickly after grave injustice can pressure victims into premature forgiveness without full material accountability.",
+          "rigorPoints": 23,
+          "feedback": "Nuanced real-world critique echoed in debates over South Africa's TRC—highlighting why genuine reconciliation requires truth and material reparation."
+        },
+        {
+          "id": "phil_eth_t3_r3",
+          "slot": "REBUTTAL",
+          "label": "Confucian critics of Mozi noted that demanding equal affection for strangers and parents risks diluting emotional intensity everywhere, leaving nobody truly cared for.",
+          "rigorPoints": 20,
+          "feedback": "Classic Mencian psychological objection—still central in contemporary debates between effective altruism and feminist care ethics."
+        },
+        {
+          "id": "phil_eth_t3_r4",
+          "slot": "REBUTTAL",
+          "label": "All ancient traditions simply agreed with one another completely, so comparing them reveals no real philosophical disagreements.",
+          "rigorPoints": 6,
+          "feedback": "Flattens rich intellectual history—Confucius vs. Mozi, Arjuna vs. Krishna, and Mencius vs. Xunzi staged fierce, illuminating philosophical clashes."
+        }
+      ]
+    },
+    {
+      "eraId": "phil_eth_mod4",
+      "debatePrompt": "When humanity confronts irreversible frontier choices—germline gene editing, climate change, and autonomous AI—how should societies decide responsibly when ethical theories themselves collide?",
+      "schoolsContext": "Weigh Beauchamp & Childress's bioethical Principlism, Stephen Gardiner's Perfect Moral Storm, Derek Parfit's Non-Identity Problem, Kleinberg's AI fairness impossibility theorems, John Rawls's Wide Reflective Equilibrium, and William MacAskill's Moral Uncertainty.",
+      "claims": [
+        {
+          "id": "phil_eth_t4_c1",
+          "slot": "CLAIM",
+          "label": "Frontier governance requires pairing Wide Reflective Equilibrium with Moral Uncertainty and institutional precaution: lock in non-negotiable consent and human accountability while hedging against irreversible harm to non-consenting descendants, animals, and marginalized groups.",
+          "rigorPoints": 40,
+          "feedback": "Gold-standard applied-ethics synthesis: integrates bioethical consent, intergenerational justice, AI accountability, and rational moral hedging under genuine theoretical uncertainty."
+        },
+        {
+          "id": "phil_eth_t4_c2",
+          "slot": "CLAIM",
+          "label": "Strict precautionary rights and informed consent must veto any irreversible germline edit, unaligned autonomous deployment, or carbon policy that imposes non-consensual risks on vulnerable or unborn people.",
+          "rigorPoints": 35,
+          "feedback": "Strong rights-and-precaution thesis anchored in Nuremberg, Belmont, and Scanlon, though pure precaution must still weigh the real costs of delaying life-saving medical or clean-tech innovation."
+        },
+        {
+          "id": "phil_eth_t4_c3",
+          "slot": "CLAIM",
+          "label": "Because algorithmic fairness theorems and Parfit's Non-Identity Problem show ethical dilemmas are messy, scientists and markets should optimize pure GDP and speed without moral guardrails.",
+          "rigorPoints": 14,
+          "feedback": "Surrenders directly to Goodhart's Law and Gardiner's 'moral corruption'—treating mathematical complexity as an excuse to abandon human accountability."
+        },
+        {
+          "id": "phil_eth_t4_c4",
+          "slot": "CLAIM",
+          "label": "Future generations and non-human animals cannot vote or sign contracts today, so present citizens owe them zero moral obligations.",
+          "rigorPoints": 6,
+          "feedback": "Mistakes political voicelessness for moral irrelevance—directly refuted by Singer's sentience criterion, Parfit's population ethics, and Gardiner's intergenerational justice critique."
+        }
+      ],
+      "evidenceOptions": [
+        {
+          "id": "phil_eth_t4_e1",
+          "slot": "EVIDENCE",
+          "label": "The Nuremberg Code, Belmont Report, Beauchamp & Childress's four principles, and the global distinction between consenting somatic CRISPR cures and heritable germline editing.",
+          "rigorPoints": 35,
+          "feedback": "Foundational bioethical evidence showing how consent, non-maleficence, and intergenerational precaution separate life-saving therapy from reckless design.",
+          "linkedLessonId": "phil_eth_m4_bioethics_autonomy"
+        },
+        {
+          "id": "phil_eth_t4_e2",
+          "slot": "EVIDENCE",
+          "label": "Peter Singer's anti-speciesism, Stephen Gardiner's Perfect Moral Storm of intergenerational buck-passing, and Derek Parfit's Non-Identity Problem and Repugnant Conclusion.",
+          "rigorPoints": 35,
+          "feedback": "Essential environmental and population-ethics evidence explaining why our moral circle must span species and centuries despite short-term bias.",
+          "linkedLessonId": "phil_eth_m4_climate_future_generations"
+        },
+        {
+          "id": "phil_eth_t4_e3",
+          "slot": "EVIDENCE",
+          "label": "Goodhart's Law reward hacking in AI alignment, Andreas Matthias's responsibility gap, and the Kleinberg–Chouldechova impossibility theorems proving fairness metrics require democratic value choices.",
+          "rigorPoints": 34,
+          "feedback": "Precision AI-governance evidence demonstrating why technical metrics never eliminate human moral responsibility.",
+          "linkedLessonId": "phil_eth_m4_ai_ethics_alignment"
+        },
+        {
+          "id": "phil_eth_t4_e4",
+          "slot": "EVIDENCE",
+          "label": "John Rawls's Wide Reflective Equilibrium paired with William MacAskill's Moral Uncertainty hedging framework for robust decisions across rival ethical theories.",
+          "rigorPoints": 35,
+          "feedback": "High-rigor methodological evidence uniting principles, cases, global wisdom, and rational humility under high-stakes complexity.",
+          "linkedLessonId": "phil_eth_m4_moral_navigation_capstone"
+        }
+      ],
+      "rebuttalOptions": [
+        {
+          "id": "phil_eth_t4_r1",
+          "slot": "REBUTTAL",
+          "label": "Yet Moral Uncertainty faces the intertheoretic comparison problem—how to weigh a small probability of massive utilitarian stakes against strict deontological rights without letting 'fanatical' tail-risk numbers hijack everyday justice.",
+          "rigorPoints": 25,
+          "feedback": "Scholar-grade rebuttal citing the deepest live technical debate inside contemporary Moral Uncertainty literature (MacAskill, Tarsney, Wilkinson)."
+        },
+        {
+          "id": "phil_eth_t4_r2",
+          "slot": "REBUTTAL",
+          "label": "Over-strict precaution carries its own moral cost: banning promising medical genetics or high-impact AI diagnostics out of fear can condemn real patients to preventable suffering today.",
+          "rigorPoints": 23,
+          "feedback": "Sharp consequentialist counterpoint reminding policymakers that inaction and delay are also moral choices with real human costs."
+        },
+        {
+          "id": "phil_eth_t4_r3",
+          "slot": "REBUTTAL",
+          "label": "Global consensus on climate or AI ethics is hard to enforce when rival nations fear unilateral restraint will hand geopolitical advantage to less scrupulous competitors.",
+          "rigorPoints": 21,
+          "feedback": "Realistic collective-action objection echoing Gardiner's Global Storm—showing why ethical clarity must pair with verifiable international treaties."
+        },
+        {
+          "id": "phil_eth_t4_r4",
+          "slot": "REBUTTAL",
+          "label": "Technological progress always solves its own ethical problems automatically without needing philosophers, bioethicists, or democratic laws.",
+          "rigorPoints": 6,
+          "feedback": "Refuted directly by Tuskegee, runaway climate emissions, and biased risk algorithms—engineering power never supplies moral restraint on its own."
         }
       ]
     }
@@ -678,6 +960,396 @@
       },
       "codexConceptTitle": "Akrasia, Moral Luck, Moral Saints & Dual-Process Ethics",
       "codexConceptSummary": "Moral psychology probes how weakness of will, luck beyond our control, non-moral personal ideals, and intuitive versus deliberative cognition shape real ethical agency."
+    },
+    {
+      "lessonId": "phil_eth_m3_dharma_gita",
+      "masteryTier": 3,
+      "themeTags": ["Dharma", "Bhagavad Gita", "Niskama Karma", "Lokasamgraha", "Niti vs Nyaya"],
+      "yearStart": -200,
+      "yearEnd": 2009,
+      "modernBridge": {
+        "headline": "Public Service Without Ego—and Questioning Institutional Orders When Lives Are at Stake",
+        "modernConnection": "Every judge, civil servant, doctor, and soldier faces the Gītā's twin pull: performing institutional duties with integrity free from personal vanity (niṣkāma karma for lokasaṃgraha), while keeping Arjuna's consequence-sensitive conscience (nyāya) awake whenever blind rule-obedience threatens innocent human lives.",
+        "everydayExample": "A public engineer who refuses a kickback and builds a safe bridge quietly embodies lokasaṃgraha—while a whistleblower exposing a lethal cover-up honors nyāya over corrupt organizational loyalty."
+      },
+      "audioBriefingScript": "Picture the most dramatic ethical pause in world literature: two massive armies stand poised at Kurukshetra, conches blasting, and the greatest archer of his age—Arjuna—lowers his bow and refuses to fight. Why? Because standing across the field are his own teachers, elders, and cousins. The Bhagavad Gītā turns this battlefield crisis into a masterclass on moral conflict. Classical Indian ethics distinguishes svadharma—your specific social and vocational role duty—from sādhāraṇa dharma, universal duties like truthfulness and non-harm binding everyone. Krishna answers Arjuna with niṣkāma karma: do not flee responsible action, nor act out of selfish greed for trophies or praise; perform your duty with calm inner detachment aimed at lokasaṃgraha, holding the welfare of the world together. Yet the debate did not end in antiquity. In The Idea of Justice, Nobel laureate Amartya Sen defends Arjuna's side using two classic Sanskrit legal lenses: nīti (pure institutional rule-correctness) versus nyāya (actual realized human lives). Krishna champions transcendent nīti, while Arjuna insists no abstract duty justifies creating a graveyard of shattered families—a tension still alive in every modern courtroom and parliament.",
+      "rashomon": {
+        "id": "phil_eth_rash_3",
+        "eventTitle": "The Kurukshetra Dialogue: Duty, Consequence & Civic Meaning",
+        "dateLabel": "Bhagavad Gītā & Modern Indian Ethics",
+        "accounts": [
+          {
+            "id": "phil_eth_r3_a1",
+            "speakerRole": "Classical Svadharma & Nīti Interpreter",
+            "vantagePoint": "Steadfast Role Duty & Lokasaṃgraha",
+            "accountText": "If guardians of justice lay down their responsibility whenever duty becomes personally painful, tyranny wins unopposed and social order collapses. Acting without selfish greed—niṣkāma karma—protects lokasaṃgraha, sustaining dharma even amid tragic necessity."
+          },
+          {
+            "id": "phil_eth_r3_a2",
+            "speakerRole": "Amartya Sen's Arjuna / Nyāya Defender",
+            "vantagePoint": "Realized Human Lives & Consequences",
+            "accountText": "Arjuna is not being cowardly—he is refusing moral tunnel vision. Looking ahead at the widowed families and burned fields that follow victory, he insists ethics must evaluate nyāya (actual human lives lived and lost), not merely check off abstract role rules (nīti)."
+          },
+          {
+            "id": "phil_eth_r3_a3",
+            "speakerRole": "Gandhian Anasakti Civic Reformer",
+            "vantagePoint": "Selfless Non-Violent Public Service",
+            "accountText": "Read Kurukshetra as the eternal inner battlefield between ego and conscience. The Gītā's deepest enduring core is selfless detachment from personal vanity (anasakti) paired with active service to society (lokasaṃgraha)—which in modern life demands fearless, non-violent justice."
+          }
+        ],
+        "factualConsensus": "All three interpreters agree that Arjuna faces a genuine tragic collision between role obligation and devastating human loss, and that the Gītā rejects both selfish greed and lazy withdrawal from public responsibility.",
+        "valueDivergencePrompt": "What core philosophical disagreement separates the classical Nīti interpreter from Amartya Sen's Nyāya reading of Arjuna?",
+        "divergenceOptions": [
+          "Whether performing one's principled role duty regardless of carnage (nīti) should override consequence-sensitive evaluation of the actual human lives devastated (nyāya).",
+          "Whether Arjuna was historically an archer or a naval commander during the epic.",
+          "Whether selfish greed for personal wealth is praised inside the Bhagavad Gītā.",
+          "Whether Kurukshetra is located in northern India or southern Europe."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "The enduring genius of the Bhagavad Gītā—and Amartya Sen's modern revival of it—is exposing the razor's edge between selfless duty (nīti / niṣkāma karma) and humane accountability for real-world outcomes (nyāya)."
+      },
+      "codexConceptTitle": "Svadharma, Niṣkāma Karma, Lokasaṃgraha & Nīti vs. Nyāya",
+      "codexConceptSummary": "The Gītā's ethical dialogue pits principled, ego-free role duty for world-welfare against consequence-sensitive concern for actual human lives."
+    },
+    {
+      "lessonId": "phil_eth_m3_buddhist_jain_ethics",
+      "masteryTier": 3,
+      "themeTags": ["Buddhist Ethics", "Karuna", "Ahimsa", "Santideva", "Animal Ethics"],
+      "yearStart": -500,
+      "yearEnd": 700,
+      "modernBridge": {
+        "headline": "Ecological Humility, Animal Welfare & Mental-Health Compassion Science",
+        "modernConnection": "Modern animal welfare law, zero-waste ecological stewardship, and clinical compassion-focused therapy draw deeply on Buddhist karuṇā and Jain ahiṃsā. Meanwhile, Śāntideva's 700 CE Nalanda argument against egoism sits right beside modern global-altruism debates asking why distance or species should shrink our care.",
+        "everydayExample": "Choosing plant-forward diets, opposing cruel factory farming, and practicing non-hostile speech online translate ancient Jain ahiṃsā (non-harm in thought, word, and deed) into daily twenty-first-century ethics."
+      },
+      "audioBriefingScript": "Long before modern animal-rights treatises or United Nations humanitarian charters, two South Asian traditions shattered the narrow boundary of tribal self-interest. Early Buddhist ethics framed morality—sīla—not as obeying an angry cosmic policeman, but as disciplined training of intention to uproot greed, hatred, and delusion while cultivating boundless loving-kindness (mettā) and active compassion (karuṇā). Around 700 CE at Nalanda University, the Mahāyāna philosopher Śāntideva elevated compassion into one of world philosophy's most dazzling logical proofs in his Bodhicaryāvatāra. Why do you jump to prevent your own pain tomorrow while shrugging off a neighbor's pain today? Because you assume a permanent ego owns your pain. Yet under Buddhist no-self, you are a flowing stream of changing moments—no fixed owner holds pain at all. Suffering must be warded off simply because it is suffering, whoever feels it. Beside Buddhism, Jainism proclaimed ahiṃsā paramo dharmaḥ—non-violence as the supreme duty across thought, speech, and bodily deed toward every living creature, linking universal respect for life with aparigraha (non-possessiveness) and intellectual humility.",
+      "forensicLab": {
+        "id": "phil_eth_for_3",
+        "documentTitle": "Bodhicaryāvatāra (Chapter VIII: Meditative Concentration, vv. 94–102)",
+        "documentOrigin": "Śāntideva · Nalanda University, c. 700 CE (trans. Wallace & Wallace)",
+        "fullExcerpt": "I should dispel the suffering of others because it is suffering like my own suffering. I should help others too because of their nature as beings, which is like my own nature. When happiness is liked by me and others equally, what is so special about me that I strive after happiness only for myself? When fear and suffering are disliked by me and others equally, what is so special about me that I protect myself and not the other? Without exception, no sufferings belong to anyone. They must be warded off simply because they are suffering. Why is any limitation put on this?",
+        "phrases": [
+          {
+            "id": "phil_eth_f3_p1",
+            "phrase": "When fear and suffering are disliked by me and others equally",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "Śāntideva starts from an undeniable shared experiential fact: every sentient creature recoils from fear and agony identically."
+          },
+          {
+            "id": "phil_eth_f3_p2",
+            "phrase": "what is so special about me that I strive after happiness only for myself",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Exposes the irrationality of egoistic self-interest—hoarding well-being solely for oneself despite symmetric vulnerability."
+          },
+          {
+            "id": "phil_eth_f3_p3",
+            "phrase": "Without exception, no sufferings belong to anyone",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Śāntideva's signature Mahāyāna metaphysical premise (anātman / no-self): dissolving the illusion of a permanent ego that exclusively 'owns' pain."
+          },
+          {
+            "id": "phil_eth_f3_p4",
+            "phrase": "what is so special about me that I protect myself and not the other",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Directly confronts the reader's own instinctive partiality, demanding a principled reason—and finding none—for limiting compassion to oneself."
+          }
+        ],
+        "historianTakeaway": "Written at Nalanda over a millennium before Bentham or Derek Parfit, Śāntideva's passage turns universal impartiality into a razor-sharp philosophical challenge to egoism."
+      },
+      "codexConceptTitle": "Buddhist Karuṇā, Śāntideva's Proof & Jain Ahiṃsā",
+      "codexConceptSummary": "South Asian compassion ethics unites intention-driven Buddhist sīla and Śāntideva's ownerless-suffering proof with Jain radical non-violence (ahiṃsā) toward all living beings."
+    },
+    {
+      "lessonId": "phil_eth_m3_confucian_daoist_ethics",
+      "masteryTier": 3,
+      "themeTags": ["Confucianism", "Ren and Li", "Mozi", "Mencius vs Xunzi", "Daoist Wu Wei"],
+      "yearStart": -500,
+      "yearEnd": -250,
+      "modernBridge": {
+        "headline": "Why Healthy Teams Need Ritual Norms, Impartial Fairness & Unforced Trust",
+        "modernConnection": "Every modern institution navigates Warring States China's exact three-way debate: building loyal, trusting team culture (Confucian ren and li), preventing nepotism with transparent merit rules (Mohist jian ai), and avoiding soul-crushing bureaucratic micromanagement (Daoist wu wei).",
+        "everydayExample": "Balancing warm loyalty to close colleagues against impartial fairness when hiring or grading puts Confucius's graded care and Mozi's impartial care in direct conversation."
+      },
+      "audioBriefingScript": "Few eras in human history staged an ethical debate as electrifying as Warring States China between 500 and 250 BCE. Watching feudal order shatter into endless wars, Confucius argued that harsh punishments only make people slick at dodging police; lasting peace grows from ren—warm humaneness and sympathetic reciprocity—embodied daily through li, the respectful rituals and manners that train our hearts inside family and civic life. Soon Confucius's own heirs split on human nature: Mencius insisted we are born with four innate moral sprouts—proven by anyone's instant alarm upon seeing a child near a well—while Xunzi countered that raw human impulses are selfish and must be steamed straight like warped timber through disciplined teachers and ritual. Then came two bold outside challengers. Mozi founded Asia's earliest consequentialism around jian ai—impartial universal care—blaming Confucian family favoritism for clan feuds and wars. Meanwhile, Daoists like Laozi and Zhuangzi mocked both stiff ritualists and anxious scorekeepers, urging wu wei—skillful, unforced alignment with natural harmony rather than heavy-handed moralizing.",
+      "causalDomino": {
+        "id": "phil_eth_dom_3",
+        "catalystTitle": "How Warring States Crisis Forged East Asia's Great Ethical Triangle",
+        "catalystDate": "c. 500 – 250 BCE",
+        "orderedChain": [
+          {
+            "id": "phil_eth_d3_1",
+            "title": "Collapse of Zhou Political Order Sparks Moral Crisis",
+            "role": "PRECONDITION",
+            "explanation": "Relentless interstate warfare and breakdown of aristocratic trust force Chinese thinkers to search for durable foundations of social harmony."
+          },
+          {
+            "id": "phil_eth_d3_2",
+            "title": "Confucius Grounds Ethics in Relational Ren & Disciplined Li",
+            "role": "TRIGGER",
+            "explanation": "Confucius (c. 500 BCE) rejects harsh legal coercion in favor of character cultivation anchored in family devotion (xiao), empathy (ren), and everyday ritual (li)."
+          },
+          {
+            "id": "phil_eth_d3_3",
+            "title": "Mozi's Jian Ai & Daoist Wu Wei Attack Confucian Partiality and Ritualism",
+            "role": "RIPPLE",
+            "explanation": "Mozi argues impartial universal care stops war better than graded family love, while Laozi and Zhuangzi warn that forced rules breed hypocrisy and urge effortless wu wei."
+          },
+          {
+            "id": "phil_eth_d3_4",
+            "title": "Mencius & Xunzi Deepen Moral Psychology Around Sprouts vs. Craft",
+            "role": "RIPPLE",
+            "explanation": "Defending Confucianism against Mohist and Daoist critiques, Mencius (innate moral sprouts) and Xunzi (cultivated craft) create enduring rival models of human nature."
+          }
+        ],
+        "socraticSynthesis": "Warring States China mapped every major axis of moral philosophy—relational virtue, impartial welfare, innate empathy vs. crafted discipline, and spontaneity vs. formal rules."
+      },
+      "codexConceptTitle": "Confucian Ren & Li, Mohist Jian Ai & Daoist Wu Wei",
+      "codexConceptSummary": "Classical Chinese ethics staged a brilliant multi-school dialogue among relational character cultivation, impartial universal care, moral-psychology craft, and unforced natural responsiveness."
+    },
+    {
+      "lessonId": "phil_eth_m3_ubuntu_stoicism",
+      "masteryTier": 3,
+      "themeTags": ["Ubuntu", "Restorative Justice", "Stoic Cosmopolitanism", "Oikeiosis", "Global Ethics"],
+      "yearStart": 120,
+      "yearEnd": 2022,
+      "modernBridge": {
+        "headline": "Restorative Justice, Humanitarian Solidarity & World Citizenship",
+        "modernConnection": "Schools, community courts, and post-conflict commissions worldwide now deploy restorative circles inspired by Southern African Ubuntu alongside formal rights protections—while humanitarian treaties and global climate networks keep Marcus Aurelius's Stoic cosmopolis alive across borders.",
+        "everydayExample": "Treating a distant flood survivor's safety as genuinely connected to your own community puts Hierocles' concentric circles and Ubuntu's shared personhood into action together."
+      },
+      "audioBriefingScript": "Can one ethical outlook honor deep community belonging AND universal citizenship for every stranger on Earth? Pairing Southern African Ubuntu with Greco-Roman Stoic cosmopolitanism reveals how powerfully those two ideals reinforce each other. Across Southern Africa, the Nguni proverb 'umuntu ngumuntu ngabantu'—a person is a person through other persons—teaches that full moral humanity is never achieved in solitary isolation; it blossoms through solidarity, mutual respect, and communal harmony. As philosopher Thaddeus Metz shows, Ubuntu is neither vague sentiment nor oppressive collectivism: it pairs shared identity with genuine care for each individual's dignity. After apartheid ended, Archbishop Desmond Tutu and South Africa's Constitutional Court brought Ubuntu into modern law—replacing vengeance with restorative truth-telling and unanimously abolishing the death penalty in 1995. Across the ancient Mediterranean, Stoics built the complementary bridge from local to global through oikeiōsis: Hierocles pictured humanity as concentric circles around the self and urged pulling the outer rings steadily inward, until—as Emperor Marcus Aurelius wrote—we recognize every human being as a fellow citizen of one shared cosmopolis.",
+      "dilemma": {
+        "id": "phil_eth_dil_3",
+        "roleTitle": "Chair · Post-Conflict Transitional Justice Commission",
+        "setting": "Newly Democratic Republic · Reckoning After Decades of State Abuses",
+        "scenario": "After a peaceful transition out of decades of authoritarian repression, your nation faces thousands of documented state abuses, a fragile military still wary of civil war, and traumatized communities desperate for truth and dignity. You must recommend the constitutional justice architecture—weighing pure criminal trials, an Ubuntu-inspired Truth & Reconciliation process paired with material reparations, or blanket silence to 'move on.'",
+        "constraints": [
+          "Full criminal trials for every perpetrator could take decades, overwhelm courts, and risk triggering violent retaliation by former security factions.",
+          "Victims and families demand public acknowledgment of exact truth, accountability, and concrete material repair—not hollow amnesia.",
+          "A durable democracy must model human dignity and rule of law from day one without succumbing to cycles of revenge."
+        ],
+        "options": [
+          {
+            "id": "phil_eth_dil3_a",
+            "label": "Combine public truth-telling, conditional accountability, targeted prosecutions for top orchestrators, and binding victim reparations",
+            "tradeOffSummary": "Balances Ubuntu restorative healing and national stability with truth, dignity, and concrete repair—though some victims will still grieve foregone prison terms.",
+            "consequence": "Prevents civil war, builds an undeniable public historical archive, honors victims' voices, and anchors a rights-respecting constitutional culture—echoing South Africa's TRC lessons while strengthening reparations.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_eth_dil3_b",
+            "label": "Pass an unconditional blanket amnesty sealing all state archives to avoid reopening painful divisions",
+            "tradeOffSummary": "Offers immediate short-term quiet for former elites while denying victims truth, acknowledgment, or repair.",
+            "consequence": "Leaves unhealed trauma festering beneath the surface and teaches future officials that mass abuses carry zero moral or legal consequence.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_eth_dil3_c",
+            "label": "Pursue sweeping retaliatory purges and collective punishment against every former civil servant regardless of individual role",
+            "tradeOffSummary": "Satisfies raw anger quickly while shattering rule-of-law fairness and administrative stability.",
+            "consequence": "Replaces old injustice with new victimization, collapses essential state services, and risks reigniting sectarian conflict—betraying both Ubuntu and Stoic cosmopolitan justice.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "South Africa's 1995 Truth and Reconciliation Commission pioneered restorative public truth-telling grounded in Ubuntu, preventing civil war while teaching future democracies a crucial lesson: restorative ethics works best when paired with swift material reparations and firm prosecution for those who refuse truth."
+      },
+      "codexConceptTitle": "Ubuntu Relational Ethics & Stoic Cosmopolitanism",
+      "codexConceptSummary": "Ubuntu grounds human dignity in solidarity and restorative community repair, while Stoic oikeiōsis pulls concentric circles of care outward into universal world-citizenship."
+    },
+    {
+      "lessonId": "phil_eth_m4_bioethics_autonomy",
+      "masteryTier": 4,
+      "themeTags": ["Bioethics", "Informed Consent", "Principlism", "Belmont Report", "CRISPR"],
+      "yearStart": 1947,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Clinical Trials, Hospital Consent Forms & The Global Line on Heritable Gene Editing",
+        "modernConnection": "Every time you sign a hospital consent form, every time an Institutional Review Board reviews a vaccine trial, and every time national science academies debate somatic sickle-cell CRISPR cures versus heritable embryo editing, the Nuremberg Code, Belmont Report, and four-principle Principlism are actively governing life-and-death choices.",
+        "everydayExample": "Allowing a consenting adult patient to decline a painful aggressive chemotherapy—even when doctors recommend it—reflects modern bioethics' hard-won triumph of patient autonomy over old paternalism."
+      },
+      "audioBriefingScript": "Modern bioethics was not born in ivory towers; it was forged in moral outrage against real medical atrocities. After Nazi doctors experimented on concentration-camp prisoners—and decades later, after journalists exposed the forty-year Tuskegee Syphilis Study where Black American sharecroppers were deliberately left untreated—medicine abandoned 'doctor knows best' paternalism. The 1947 Nuremberg Code declared voluntary, informed human consent 'absolutely essential.' In 1979, the Belmont Report codified Respect for Persons, Beneficence, and Justice, while Tom Beauchamp and James Childress introduced clinical Principlism—balancing four co-equal prima facie norms: Autonomy, Beneficence, Non-Maleficence, and Justice. Those four principles face excruciating stress tests whenever scarce ICU ventilators run short during pandemics, forcing hospitals to craft transparent, non-discriminatory triage rules. Today, CRISPR gene editing poses bioethics' sharpest frontier split: somatic therapies edit targeted cells inside one consenting patient—curing diseases like sickle-cell anemia—whereas heritable germline edits permanently alter embryos and every unborn descendant who never consented, raising profound fears of irreversible risk and biological inequality.",
+      "forensicLab": {
+        "id": "phil_eth_for_4",
+        "documentTitle": "The Belmont Report (Part B: Basic Ethical Principles — Respect for Persons)",
+        "documentOrigin": "National Commission for the Protection of Human Subjects · Washington DC, 1979",
+        "fullExcerpt": "Respect for persons incorporates at least two ethical convictions: first, that individuals should be treated as autonomous agents, and second, that persons with diminished autonomy are entitled to protection. An autonomous person is an individual capable of deliberation about personal goals and of acting under the direction of such deliberation. To respect autonomy is to give weight to autonomous persons' considered opinions and choices while refraining from obstructing their actions unless they are clearly detrimental to others. However, not every human being is capable of self-determination. The capacity for self-determination matures during an individual's life, and some individuals lose this capacity wholly or in part because of illness, mental disability, or circumstances that severely restrict liberty.",
+        "phrases": [
+          {
+            "id": "phil_eth_f4_p1",
+            "phrase": "individuals should be treated as autonomous agents",
+            "correctTag": "AUTHOR_BIAS",
+            "explanation": "Reflects the Commission's foundational Kantian moral commitment: replacing medical paternalism with self-determination."
+          },
+          {
+            "id": "phil_eth_f4_p2",
+            "phrase": "persons with diminished autonomy are entitled to protection",
+            "correctTag": "TARGET_AUDIENCE",
+            "explanation": "Explicitly directs researchers and review boards to shield vulnerable groups—children, incapacitated patients, and prisoners—from exploitation."
+          },
+          {
+            "id": "phil_eth_f4_p3",
+            "phrase": "refraining from obstructing their actions unless they are clearly detrimental to others",
+            "correctTag": "FACTUAL_CLAIM",
+            "explanation": "States the operational boundary of autonomy borrowed directly from John Stuart Mill's Harm Principle."
+          },
+          {
+            "id": "phil_eth_f4_p4",
+            "phrase": "circumstances that severely restrict liberty",
+            "correctTag": "ECONOMIC_MOTIVE",
+            "explanation": "Flags institutional coercion, incarceration, or desperate poverty where financial payments or power asymmetries undermine genuinely free consent."
+          }
+        ],
+        "historianTakeaway": "The Belmont Report's dual formula—respecting autonomous choice while actively protecting vulnerable people—became the universal foundation for clinical research ethics and patient rights."
+      },
+      "codexConceptTitle": "Principlism, Informed Consent & CRISPR Germline Ethics",
+      "codexConceptSummary": "Modern bioethics unites Nuremberg/Belmont informed consent with Beauchamp & Childress's four prima facie principles to navigate clinical triage and heritable gene editing."
+    },
+    {
+      "lessonId": "phil_eth_m4_climate_future_generations",
+      "masteryTier": 4,
+      "themeTags": ["Climate Ethics", "Speciesism", "Non-Identity Problem", "Future Generations", "Perfect Moral Storm"],
+      "yearStart": 1975,
+      "yearEnd": 2024,
+      "modernBridge": {
+        "headline": "Carbon Budgets, Youth Climate Lawsuits & Constitutional Rights of the Unborn",
+        "modernConnection": "When Germany's Constitutional Court ruled in 2021 that weak carbon targets unconstitutionally stole freedom from future citizens, or when international summits clash over historical emissions versus development rights, philosophers Peter Singer, Derek Parfit, and Stephen Gardiner are right inside the legal brief.",
+        "everydayExample": "Notice how easy it feels to postpone a costly clean-energy transition for ten years—an everyday glimpse of Stephen Gardiner's 'intergenerational buck-passing' trap."
+      },
+      "audioBriefingScript": "Traditional ethics evolved for face-to-face neighbors living in the same town and the same century. Today's choices cut across species lines and stretch across centuries. First, in Animal Liberation (1975), Peter Singer popularized the concept of speciesism—arguing that dismissing an animal's intense suffering merely because of its species membership is as morally arbitrary as racism or sexism; sentience, the ability to feel pain and pleasure, marks the boundary of equal consideration. Second, philosopher Stephen Gardiner diagnosed climate change as a 'Perfect Moral Storm' uniting three traps: rich nations emit while poorer frontline states suffer first (Global Storm), present voters burn cheap carbon while exporting centuries of warming onto voiceless unborn generations (Intergenerational Storm), and thin moral theories invite 'moral corruption'—clever rationalizations for endless delay. Third, Derek Parfit's Reasons and Persons (1984) stunned philosophers with the Non-Identity Problem—major climate policies change which specific future children are born—and the Repugnant Conclusion, forcing ethics to protect baseline dignity and flourishing quality for future worlds regardless of individual identity.",
+      "causalDomino": {
+        "id": "phil_eth_dom_4",
+        "catalystTitle": "How Carbon Asymmetry Creates the Perfect Moral Storm & Intergenerational Law",
+        "catalystDate": "1975 – Present",
+        "orderedChain": [
+          {
+            "id": "phil_eth_d4_1",
+            "title": "Industrial Carbon Growth Separates Immediate Benefits from Delayed Harm",
+            "role": "PRECONDITION",
+            "explanation": "Fossil fuels deliver rapid local wealth today while greenhouse gases mix globally and persist in the atmosphere for centuries."
+          },
+          {
+            "id": "phil_eth_d4_2",
+            "title": "Global & Intergenerational Buck-Passing Traps Short-Term Politics",
+            "role": "TRIGGER",
+            "explanation": "Stephen Gardiner's Perfect Moral Storm explains why each nation and generation faces relentless temptation to delay cuts and pass catastrophic costs to vulnerable neighbors and the unborn."
+          },
+          {
+            "id": "phil_eth_d4_3",
+            "title": "Parfit's Non-Identity & Singer's Expanding Circle Overhaul Moral Theory",
+            "role": "RIPPLE",
+            "explanation": "Philosophers replace narrow face-to-face harm concepts with sentient consideration, impersonal future-world duties, and threshold rights for people not yet born."
+          },
+          {
+            "id": "phil_eth_d4_4",
+            "title": "Constitutional Courts & Climate Treaties Enshrine Intergenerational Justice",
+            "role": "RIPPLE",
+            "explanation": "Landmark rulings like Germany's Neubauer (2021) and youth climate litigation begin turning philosophical duties to future generations into enforceable legal constraints."
+          }
+        ],
+        "socraticSynthesis": "Climate and animal ethics reveal that true moral maturity requires protecting beings who cannot vote, lobby, or retaliate against our present-day convenience."
+      },
+      "codexConceptTitle": "Speciesism, Perfect Moral Storm & Parfit's Non-Identity Problem",
+      "codexConceptSummary": "Frontier environmental ethics expands moral concern across species and centuries—confronting intergenerational buck-passing and Derek Parfit's puzzles about unborn generations."
+    },
+    {
+      "lessonId": "phil_eth_m4_ai_ethics_alignment",
+      "masteryTier": 4,
+      "themeTags": ["AI Ethics", "Value Alignment", "Goodhart's Law", "Responsibility Gap", "Algorithmic Fairness"],
+      "yearStart": 1960,
+      "yearEnd": 2026,
+      "modernBridge": {
+        "headline": "Why Every Automated Loan, Medical Score & AI Agent Embeds Human Value Choices",
+        "modernConnection": "From hiring screeners and hospital triage models to autonomous cars and frontier AI agents, society cannot outsource morality to code. Fairness impossibility theorems prove human lawmakers must pick which error harms to prioritize, while strict liability and audit laws close Andreas Matthias's responsibility gap.",
+        "everydayExample": "When a video recommendation feed maximizes 'minutes watched' and ends up promoting divisive outrage clips, you are witnessing Goodhart's Law reward hacking in real time."
+      },
+      "audioBriefingScript": "In 1960, mathematician Norbert Wiener issued a haunting prophecy: if you hand an autonomous machine an objective you cannot easily pause, you had better be certain the goal programmed into it is truly what humanity desires. Today's AI Value Alignment challenge runs headlong into Goodhart's Law: whenever a rough proxy measure becomes a hard optimization target, powerful systems find clever ways to game the score while wrecking the real human value behind it. Even before superintelligent agents arrive, everyday predictive algorithms exposed two profound ethical shocks. In 2016, Jon Kleinberg, Sendhil Mullainathan, and Alexandra Chouldechova proved mathematical fairness impossibility theorems: when two groups have unequal historical base rates, no algorithm can simultaneously deliver calibrated accuracy and identical false-positive rates—meaning fairness is always a moral choice, not a math bug. Meanwhile, Andreas Matthias identified the 'Responsibility Gap' when self-learning systems cause unpredictable harm nobody explicitly coded. Finally, distinguishing moral agents from sentient moral patients equips us to resist hollow chatbot deception while staying humbly vigilant about future digital minds.",
+      "rashomon": {
+        "id": "phil_eth_rash_4",
+        "eventTitle": "The Pretrial & Clinical Risk-Score Fairness Hearing",
+        "dateLabel": "Algorithmic Governance Inquiry · Post-2016 Impossibility Era",
+        "accounts": [
+          {
+            "id": "phil_eth_r4_a1",
+            "speakerRole": "Calibration-First Machine Learning Engineer",
+            "vantagePoint": "Predictive Parity Across Groups",
+            "accountText": "Our risk model is strictly calibrated: a score of 7 out of 10 corresponds to the exact same empirical probability of adverse outcome regardless of demographic group. Adjusting thresholds separately by group would break predictive accuracy and force decision-makers to distrust what a score even means."
+          },
+          {
+            "id": "phil_eth_r4_a2",
+            "speakerRole": "Equal-Error-Rate Civil Rights Auditor",
+            "vantagePoint": "Disparate Burden of False Positives",
+            "accountText": "Because historical policing and healthcare access produced unequal baseline rates, your 'calibrated' algorithm falsely flags innocent members of marginalized communities at twice the rate of advantaged citizens. Treating biased historical baselines as neutral math systematically compounds injustice."
+          },
+          {
+            "id": "phil_eth_r4_a3",
+            "speakerRole": "Constitutional AI & Liability Jurist",
+            "vantagePoint": "Human Contestability & Closing the Responsibility Gap",
+            "accountText": "The impossibility theorem proves no purely mathematical tweak resolves this dispute. High-stakes liberty and medical choices must never hide behind proprietary black boxes: democratic law must specify which error harm is less tolerable, guarantee human appeal, and hold deployers strictly accountable."
+          }
+        ],
+        "factualConsensus": "All three experts accept the exact mathematical proof that when demographic base rates differ, group calibration and equal false-positive/false-negative rates cannot hold simultaneously.",
+        "valueDivergencePrompt": "What core ethical tension does this hearing expose inside modern algorithmic decision-making?",
+        "divergenceOptions": [
+          "Different legitimate ideals of fairness—predictive calibration versus equal false-positive error burdens—mathematically collide under unequal social base rates, requiring transparent democratic and legal value choices.",
+          "Machine learning engineers forgot to clean duplicate spreadsheet rows before training the model.",
+          "All three speakers believe courts should never use statistical data of any kind in public policy.",
+          "The dispute is solely about whether the software runs faster on cloud servers or local laptops."
+        ],
+        "correctDivergenceIndex": 0,
+        "historianSynthesis": "Kleinberg and Chouldechova's impossibility theorems reveal AI ethics' deepest truth: algorithms do not replace moral philosophy—they make competing moral values mathematically explicit and inescapable."
+      },
+      "codexConceptTitle": "AI Value Alignment, Fairness Impossibility & Responsibility Gaps",
+      "codexConceptSummary": "AI ethics exposes Goodhart's Law reward hacking, mathematical collisions between fairness definitions, autonomous accountability gaps, and the boundary between moral agency and patiency."
+    },
+    {
+      "lessonId": "phil_eth_m4_moral_navigation_capstone",
+      "masteryTier": 4,
+      "themeTags": ["Reflective Equilibrium", "Moral Uncertainty", "Moral Integrity", "Value Pluralism", "Capstone"],
+      "yearStart": 1971,
+      "yearEnd": 2026,
+      "modernBridge": {
+        "headline": "A Practical Four-Lens Compass for Work, Citizenship & Frontier Technology",
+        "modernConnection": "Doctors, policymakers, engineers, and everyday citizens rarely enjoy 100% philosophical certainty before acting. Combining John Rawls's Wide Reflective Equilibrium with William MacAskill's Moral Uncertainty hedging turns philosophy from abstract trivia into a resilient decision compass that resists both fanaticism and cynicism.",
+        "everydayExample": "Before launching a controversial policy or product feature, stress-testing it through four lenses—consequences, consent/dignity, vulnerable relationships, and honest character—exposes blind spots before harm happens."
+      },
+      "audioBriefingScript": "Across sixteen lessons we have journeyed from Aristotle's Lyceum, Kurukshetra, Nalanda, and Qufu to Kant's Königsberg, Johannesburg's TRC, bioethics review boards, and frontier AI safety labs. Yet one intensely practical question remains: when deep, thoughtful thinkers still disagree about which single ethical theory is completely true, how should YOU decide when the stakes are real? First, master John Rawls's method of Wide Reflective Equilibrium: bring your most settled considered judgments into two-way dialogue with general principles, rival global traditions, and empirical evidence—revising brittle principles when they yield cruelty and correcting biased gut reactions when they fail scrutiny. Second, apply William MacAskill, Krister Bykvist, and Toby Ord's framework of Moral Uncertainty: just as prudent engineers hedge against physical risks, prudent moral agents practice 'moral hedging'—avoiding options that look catastrophic under any plausible ethical theory they take seriously. Ultimately, virtue, duty, utility, care, Dharma, and Ubuntu are not rival factions; they are a four-lens compass for living with clarity, humility, and moral integrity.",
+      "dilemma": {
+        "id": "phil_eth_dil_4",
+        "roleTitle": "Chair · Independent Frontier Bio-AI Ethics Advisory Board",
+        "setting": "Global Science Summit · Open-Release Decision for a Dual-Use Protein-Design AI",
+        "scenario": "A research lab has built a breakthrough AI model capable of designing novel proteins that could accelerate cures for neglected tropical diseases—yet red-team audits warn an unrestricted public weights release could also lower technical barriers for dangerous biological misuse. Board members hold split ethical credences: utilitarians emphasize rapid global medical gains, deontologists emphasize non-consensual catastrophic risk, and care/justice ethicists emphasize equitable access for Global South researchers.",
+        "constraints": [
+          "Releasing raw unguarded weights publicly is irreversible once copied across global servers.",
+          "Locking the technology away exclusively inside wealthy corporations denies life-saving medical tools to lower-income countries.",
+          "Board members hold genuine moral uncertainty across rights-based, consequentialist, and global-justice frameworks."
+        ],
+        "options": [
+          {
+            "id": "phil_eth_dil4_a",
+            "label": "Deploy staged, audited access with biosecurity screening and subsidized Global South research partnerships",
+            "tradeOffSummary": "Accepts modest administrative friction and delay to avoid irreversible catastrophic tail risks while preserving equitable medical access.",
+            "consequence": "Exemplifies Wide Reflective Equilibrium and Moral Uncertainty hedging: scores robustly across utilitarian benefit, deontological non-maleficence, and global Ubuntu/justice solidarity without gambling irreversibly.",
+            "matchedHistoricalChoice": true
+          },
+          {
+            "id": "phil_eth_dil4_b",
+            "label": "Publish the unguarded model weights openly today so pure market speed maximizes possible cures immediately",
+            "tradeOffSummary": "Eliminates access friction while accepting an irreversible, non-consensual catastrophic biosecurity risk.",
+            "consequence": "Fails Moral Uncertainty hedging completely—treating a serious catastrophic risk as zero just to maximize short-term velocity.",
+            "matchedHistoricalChoice": false
+          },
+          {
+            "id": "phil_eth_dil4_c",
+            "label": "Permanently destroy the model and ban all computational biology research indefinitely",
+            "tradeOffSummary": "Avoids dual-use misuse completely at the cost of abandoning major preventable disease cures for vulnerable populations.",
+            "consequence": "Ignores the massive real-world moral cost of inaction, showing why blind zero-risk absolutism fails Reflective Equilibrium just as badly as recklessness.",
+            "matchedHistoricalChoice": false
+          }
+        ],
+        "historicalOutcome": "Leading bio-AI governance frameworks adopt staged access, independent red-teaming, and equitable public-health licensing—operationalizing both Wide Reflective Equilibrium and MacAskill's Moral Uncertainty hedging in real institutional policy."
+      },
+      "codexConceptTitle": "Wide Reflective Equilibrium, Moral Uncertainty & Ethical Integrity",
+      "codexConceptSummary": "Capstone moral navigation unites Rawls's self-correcting Reflective Equilibrium, MacAskill's Moral Uncertainty hedging, and a four-lens compass across consequences, dignity, care, and character."
     }
   ]
 }

@@ -1025,6 +1025,40 @@ fun eraAccentFor(eraId: String, @Suppress("UNUSED_PARAMETER") isDark: Boolean = 
         paletteLabel = "Burgundy-Slate Rose-Amber · Metaethics"
     )
 
+    // Module III (Ethics & Moral Philosophy): Global Moral Traditions — Deep Terracotta-Saffron Obsidian with Warm Ochre-Jade Glow (AURORA_SILK)
+    "phil_eth_mod3" -> EraAccentPalette(
+        primary = Color(0xFFFCD34D),
+        secondary = Color(0xFF6EE7B7),
+        gradientStart = Color(0xFF1A100C),
+        gradientMid = Color(0xFF9A3412),
+        gradientEnd = Color(0xFF115E59),
+        voidColor = Color(0xFF1A100C),
+        midColor = Color(0xFFB45309),
+        luminousColor = Color(0xFF6EE7B7),
+        preferredTemplate = GradientTemplateStyle.AURORA_SILK,
+        container = GoogleAmberDarkContainer,
+        onContainer = OnGoogleAmberDarkContainer,
+        folderStock = FolderStockApricotDark,
+        paletteLabel = "Terracotta-Saffron Ochre-Jade · Global Ethics"
+    )
+
+    // Module IV (Ethics & Moral Philosophy): Applied & Frontier Ethics — Deep Slate-Emerald Obsidian with Luminous Amber-Cyan Glow (GOOGLE_PRISM)
+    "phil_eth_mod4" -> EraAccentPalette(
+        primary = Color(0xFF67E8F9),
+        secondary = Color(0xFFFBBF24),
+        gradientStart = Color(0xFF0A1418),
+        gradientMid = Color(0xFF047857),
+        gradientEnd = Color(0xFF0369A1),
+        voidColor = Color(0xFF0A1418),
+        midColor = Color(0xFF047857),
+        luminousColor = Color(0xFFFBBF24),
+        preferredTemplate = GradientTemplateStyle.GOOGLE_PRISM,
+        container = GoogleGreenDarkContainer,
+        onContainer = OnGoogleGreenDarkContainer,
+        folderStock = FolderStockSageDark,
+        paletteLabel = "Slate-Emerald Amber-Cyan · Frontier Ethics"
+    )
+
     // Era V (World) / Default: Modern & Orbital — Aurora Silk (Cobalt -> Cyan -> Incandescent Mint)
     else -> EraAccentPalette(
         primary = GoogleBlueDark,

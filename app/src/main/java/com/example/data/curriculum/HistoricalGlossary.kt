@@ -2210,6 +2210,153 @@ object HistoricalGlossary {
             plainDefinition = "Susan Wolf's 1982 critique arguing that a life devoted exclusively to maximizing moral perfection—whether utilitarian or Kantian—would crowd out humor, art, friendship, and vibrant personal ideals.",
             whyItMatters = "Reminds ethicists that morality is an indispensable boundary and compass within a full human life, not a tyrannical erasure of individuality.",
             eraAnchor = "Susan Wolf · 1982"
+        ),
+        GlossaryEntry(
+            term = "Svadharma",
+            aliases = listOf("sādhāraṇa dharma"),
+            plainDefinition = "In classical Indian ethics, contextual role duty tied to one's vocation and social station—contrasted with sādhāraṇa dharma, universal moral duties like truthfulness and non-harm binding every human being.",
+            whyItMatters = "Exposes the timeless tragic tension explored in the Bhagavad Gītā when institutional obligations collide with universal conscience.",
+            eraAnchor = "Bhagavad Gītā · c. 200 BCE"
+        ),
+        GlossaryEntry(
+            term = "Niṣkāma Karma",
+            aliases = listOf("Niskama Karma", "desireless action"),
+            plainDefinition = "The Bhagavad Gītā's ethic of performing principled action wholeheartedly while releasing anxious, egoistic clinging to personal praise, profit, or victory.",
+            whyItMatters = "Offers a disciplined middle way between selfish reward-chasing and passive withdrawal from civic responsibility.",
+            eraAnchor = "Bhagavad Gītā 2.47"
+        ),
+        GlossaryEntry(
+            term = "Lokasaṃgraha",
+            aliases = listOf("Lokasamgraha", "welfare of the world"),
+            plainDefinition = "Literally 'holding the world together'—the Bhagavad Gītā's outward civic standard directing principled action toward social cohesion, mutual trust, and shared public welfare.",
+            whyItMatters = "Inspired Tilak, Gandhi, and modern Indian civic ethics by uniting personal integrity with public solidarity.",
+            eraAnchor = "Bhagavad Gītā 3.20"
+        ),
+        GlossaryEntry(
+            term = "Nīti vs. Nyāya",
+            aliases = listOf("Niti vs. Nyaya", "nīti", "nyāya"),
+            plainDefinition = "Amartya Sen's distinction from classical Sanskrit jurisprudence between nīti (pure institutional rule-correctness and strict duty) and nyāya (realized human lives and actual consequences in the world).",
+            whyItMatters = "Reframes Krishna versus Arjuna—and modern theories of justice—around preventing concrete human suffering rather than perfecting abstract rules alone.",
+            eraAnchor = "Amartya Sen · 2009"
+        ),
+        GlossaryEntry(
+            term = "Karuṇā",
+            aliases = listOf("Karuna", "mettā", "sīla"),
+            plainDefinition = "Active Buddhist compassion—paired with mettā (loving-kindness) and sīla (ethical discipline)—cultivating the fearless resolve to alleviate suffering wherever it arises.",
+            whyItMatters = "Culminates in Śāntideva's Nalanda proof that suffering has no permanent ego-owner and ought to be prevented regardless of whose body feels it.",
+            eraAnchor = "Buddhist Ethics & Śāntideva"
+        ),
+        GlossaryEntry(
+            term = "Ahiṃsā",
+            aliases = listOf("Ahimsa", "aparigraha"),
+            plainDefinition = "Jainism's supreme ethical law (ahiṃsā paramo dharmaḥ) commanding radical non-violence in thought, speech, and bodily deed toward every living creature (jīva), paired with non-possessiveness (aparigraha).",
+            whyItMatters = "Pioneered universal animal and ecological ethics millennia ago and inspired modern non-violent civil rights movements worldwide.",
+            eraAnchor = "Mahāvīra · Ācārāṅga Sūtra"
+        ),
+        GlossaryEntry(
+            term = "Ren (Confucian)",
+            aliases = listOf("Confucian ren", "humaneness"),
+            plainDefinition = "Confucius's highest moral virtue—warm humaneness, sympathetic empathy, and reciprocity ('do not impose on others what you do not desire') nurtured inside family and civic relationships.",
+            whyItMatters = "Anchors East Asian virtue ethics in concrete relational care rather than solitary abstract individualism.",
+            eraAnchor = "Confucius · Analects"
+        ),
+        GlossaryEntry(
+            term = "Li (Ritual Propriety)",
+            aliases = listOf("ritual propriety"),
+            plainDefinition = "Confucian social choreography—shared customs, music, manners, and civic ceremonies that embody inner humaneness (ren) and sculpt moral character through daily habit.",
+            whyItMatters = "Demonstrates how everyday social norms sustain civic trust far more deeply than harsh coercive policing alone.",
+            eraAnchor = "Confucius & Xunzi"
+        ),
+        GlossaryEntry(
+            term = "Jian Ai (Impartial Care)",
+            aliases = listOf("Jian Ai", "impartial universal care"),
+            plainDefinition = "Mozi's fifth-century BCE consequentialist principle demanding impartial concern for every family and state equally—rejecting Confucian graded family favoritism as a root cause of war.",
+            whyItMatters = "Launched Asia's earliest systematic consequentialism over two millennia before Jeremy Bentham.",
+            eraAnchor = "Mozi · c. 430 BCE"
+        ),
+        GlossaryEntry(
+            term = "Ubuntu",
+            aliases = listOf("umuntu ngumuntu ngabantu"),
+            plainDefinition = "Southern African relational ethic ('a person is a person through other persons') holding that full moral humanity flourishes through solidarity, shared identity, dignity, and restorative justice.",
+            whyItMatters = "Guided South Africa's Truth and Reconciliation Commission and its 1995 Constitutional Court abolition of the death penalty.",
+            eraAnchor = "Desmond Tutu & Thaddeus Metz"
+        ),
+        GlossaryEntry(
+            term = "Oikeiōsis",
+            aliases = listOf("Oikeiosis", "Hierocles' circles", "cosmopolis"),
+            plainDefinition = "The Stoic developmental process of 'making familiar'—modeled by Hierocles' concentric circles—systematically pulling family, neighbors, strangers, and all humanity inward into one shared cosmopolis.",
+            whyItMatters = "Bridges warm local loyalty with universal cosmopolitan human rights across borders.",
+            eraAnchor = "Hierocles & Marcus Aurelius"
+        ),
+        GlossaryEntry(
+            term = "Principlism",
+            aliases = listOf("Four Principles", "Beneficence", "Non-Maleficence"),
+            plainDefinition = "Tom Beauchamp and James Childress's landmark bioethical framework balancing four co-equal prima facie norms: Autonomy, Beneficence, Non-Maleficence ('do no harm'), and Justice.",
+            whyItMatters = "Gives clinicians, hospital boards, and pandemic triage panels a transparent shared moral compass.",
+            eraAnchor = "Beauchamp & Childress · 1979"
+        ),
+        GlossaryEntry(
+            term = "Informed Consent",
+            aliases = listOf("Nuremberg Code", "Belmont Report"),
+            plainDefinition = "Voluntary, uncoerced authorization by a competent patient or research participant after clear disclosure and genuine comprehension of material risks and alternatives.",
+            whyItMatters = "Forged by the 1947 Nuremberg Code and 1979 Belmont Report to end medical paternalism and shield vulnerable subjects from exploitation.",
+            eraAnchor = "Nuremberg (1947) & Belmont (1979)"
+        ),
+        GlossaryEntry(
+            term = "Germline Editing",
+            aliases = listOf("CRISPR germline", "somatic editing"),
+            plainDefinition = "Altering the DNA of human embryos, eggs, or sperm so genetic changes pass permanently to every future descendant—contrasted with non-heritable somatic gene therapy for one consenting patient.",
+            whyItMatters = "Raises profound bioethical concerns over non-consent of the unborn, irreversible off-target risk, and biological inequality.",
+            eraAnchor = "CRISPR Bioethics · 2012 – Present"
+        ),
+        GlossaryEntry(
+            term = "Speciesism",
+            aliases = listOf("expanding moral circle"),
+            plainDefinition = "The arbitrary moral bias (coined by Richard Ryder and popularized by Peter Singer) of discounting a sentient being's suffering solely because it belongs to a non-human biological species.",
+            whyItMatters = "Challenges factory farming and widens modern ethics around sentience—the capacity to suffer and flourish.",
+            eraAnchor = "Peter Singer · 1975"
+        ),
+        GlossaryEntry(
+            term = "Non-Identity Problem",
+            aliases = listOf("Repugnant Conclusion"),
+            plainDefinition = "Derek Parfit's 1984 population-ethics puzzle showing that major climate or energy policies alter which specific future individuals are ever born—complicating narrow 'worse-off victim' harm definitions.",
+            whyItMatters = "Proves our moral obligations to future generations require broader impersonal or baseline-dignity standards beyond individual victim identity.",
+            eraAnchor = "Derek Parfit · 1984"
+        ),
+        GlossaryEntry(
+            term = "Perfect Moral Storm",
+            aliases = listOf("intergenerational buck-passing"),
+            plainDefinition = "Stephen Gardiner's 2011 diagnosis of climate change as a convergence of three ethical traps—global spatial asymmetry, intergenerational buck-passing onto the unborn, and thin moral theories inviting delay.",
+            whyItMatters = "Explains why smart, decent societies still rationalize climate procrastination unless anchored by durable intergenerational institutions.",
+            eraAnchor = "Stephen M. Gardiner · 2011"
+        ),
+        GlossaryEntry(
+            term = "Value Alignment",
+            aliases = listOf("Goodhart's Law", "reward hacking"),
+            plainDefinition = "The technical and political challenge of ensuring powerful AI systems act reliably in accordance with plural human values rather than gaming narrow proxy metrics (Goodhart's Law / reward hacking).",
+            whyItMatters = "Demonstrates that specifying what humanity genuinely values is a democratic moral problem, never purely a coding problem.",
+            eraAnchor = "Wiener (1960) & AI Ethics"
+        ),
+        GlossaryEntry(
+            term = "Responsibility Gap",
+            aliases = listOf("fairness impossibility"),
+            plainDefinition = "Andreas Matthias's 2004 diagnosis of the accountability vacuum when self-learning autonomous systems cause unforeseen harms that neither programmers nor operators directly intended.",
+            whyItMatters = "Drives modern AI governance toward strict deployer liability, contestability rights, and mandatory human oversight in high-stakes decisions.",
+            eraAnchor = "Andreas Matthias · 2004"
+        ),
+        GlossaryEntry(
+            term = "Reflective Equilibrium",
+            aliases = listOf("Wide Reflective Equilibrium"),
+            plainDefinition = "John Rawls's self-correcting ethical method—expanded by Norman Daniels—working back and forth between general moral principles, concrete considered judgments, global traditions, and empirical facts until they cohere.",
+            whyItMatters = "Provides disciplined ethical reasoning without relying on rigid dogmas or unexamined gut prejudices.",
+            eraAnchor = "John Rawls · 1971"
+        ),
+        GlossaryEntry(
+            term = "Moral Uncertainty",
+            aliases = listOf("moral hedging"),
+            plainDefinition = "The decision-theoretic framework (Lockhart; MacAskill, Bykvist & Ord) for choosing responsibly when genuinely uncertain which fundamental ethical theory is true—favoring robust options and avoiding catastrophic moral error.",
+            whyItMatters = "Combines epistemic humility with practical courage, guarding against ethical fanaticism under real-world complexity.",
+            eraAnchor = "MacAskill, Bykvist & Ord · 2020"
         )
     )
 
@@ -2226,7 +2373,7 @@ object HistoricalGlossary {
             .sortedByDescending { it.first.length }
             .map { (variant, entry) ->
                 CompiledPattern(
-                    regex = Regex("(?i)\\b${Regex.escape(variant)}\\b"),
+                    regex = Regex("(?iu)(?<![\\p{L}\\p{N}_])${Regex.escape(variant)}(?![\\p{L}\\p{N}_])"),
                     entry = entry
                 )
             }
